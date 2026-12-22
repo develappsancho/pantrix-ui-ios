@@ -14,9 +14,9 @@ Which library to take depends on the project:
 | Android alone, with Jetpack Compose | Pantrix UI Android, `com.pantrixui.android:…` |
 | iOS alone, with SwiftUI | Pantrix UI iOS, this package |
 
-**Status:** being written, and not released yet. The skeleton stands: the package with its three modules, the demo's
-project, the checks and the comparison with the Compose Multiplatform library. The theme and the tokens come next, then the
-108 components in six stages. [The design](./docs/SWIFTUI_LIBRARY.md), in Turkish, has the whole plan.
+**Status:** being written, and not released yet. `PantrixFoundation` and `PantrixTesting` are written: the theme, the
+tokens, the words, the adaptive window and the services. The 108 components come next, in six stages.
+[The design](./docs/SWIFTUI_LIBRARY.md), in Turkish, has the whole plan.
 
 ## Getting started
 
@@ -55,6 +55,7 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 | The tests, or one suite of them | `./pantrix test`, `./pantrix test HostedViewTests` |
 | Writing the files the way swift-format does | `./pantrix format` |
 | The public API, and its dumps anew for a change that is meant | `./pantrix api`, `./pantrix api --update` |
+| The lines the tests run through and the size of each module | `./pantrix measure` |
 | Parity with the Compose Multiplatform library | `./pantrix parity` |
 | The tools' own tests | `swift test --package-path Tools` |
 

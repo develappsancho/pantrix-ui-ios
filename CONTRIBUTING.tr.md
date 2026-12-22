@@ -76,7 +76,7 @@ Taban çizgisi yok: nedeni yazılmamış bir izin ve hiçbir şeye izin vermeyen
 Aynı değişiklikte şunlarla gelir:
 
 - belgeleri, ve yanındaki bir `…Previews.swift`'te açık ve koyu temada `#Preview`'ları;
-- testleri: bir `HostedView`'da etiketinden bulunur, okunur, basılır. Bir hareketin ya da bir tuşun hesapladığı şey düz bir
+- testleri: bir `HostedView`'da etiketinden bulunur, okunur, basılır; çizdiğine bir `Ink`'te bakılır. Bir hareketin ya da bir tuşun hesapladığı şey düz bir
   tipte hesaplanır ve orada sınanır, çünkü bir uygulamanın içindeki test bir dokunuş gönderemez;
 - ekran görüntüleri, açık ve koyu, Compose Multiplatform kütüphanesinin sahne adlarıyla;
 - demo'da bir sayfa, Maestro akışıyla.
@@ -85,7 +85,7 @@ Aynı değişiklikte şunlarla gelir:
 
 - **Her şey:** `./pantrix check`. Pull request'te neyin doğrulandığı, hangi cihazlarda, ve neyin doğrulanmadığı söylenir.
 - **Genel API:** genel bir bildirim bilerek değiştiyse `./pantrix api --update`, yeniden yazılan `API/` aynı değişiklikte.
-  İstenmemiş bir değişiklik bir bulgudur, güncellenecek bir döküm değil.
+  Artık derlenmeyecek çağrıları adıyla söyler. İstenmemiş bir değişiklik bir bulgudur, güncellenecek bir döküm değil.
 - **Eşitlik:** istenen bir fark `Parity/known-differences.txt`'de nedeniyle bir satır alır. Bütünüyle yazılan bir Kotlin
   paketi `Parity/complete.txt`'de satırını alır. Yazılacak olanları `build/parity.txt` sıralar.
 - **Araçlar:** `Tools/`'ta bir şey değiştiyse `swift test --package-path Tools`.

@@ -53,11 +53,34 @@ public struct Xcode: Sendable {
     ///   - tests: The one suite or test to run, such as `HostedViewTests`, or nil for all of them.
     public func test(on device: String, only tests: String? = nil) throws -> Outcome {
         var command = [
-            "test", "-project", project, "-scheme", "PantrixTests", "-destination", "id=\(try identifier(of: device))"
+            "test", "-project", project, "-scheme", "PantrixTests", "-destination", "id=\(try identifier(of: device))",
+            // What they would collect after a test that failed takes a minute, and says nothing the log does not.
+            "-collect-test-diagnostics", "never"
         ]
         if let tests { command.append("-only-testing:PantrixTests/\(tests)") }
         return try run("tests", command)
     }
+
+    /// Runs the library's tests and keeps count of the lines they run through.
+    ///
+    /// - Parameter device: The simulator's name or its identifier.
+    public func testWithCoverage(on device: String) throws -> Outcome {
+        try? FileManager.default.removeItem(at: covered.appending(path: "Build/ProfileData"))
+        return try run(
+            "coverage",
+            [
+                "test", "-project", project, "-scheme", "PantrixTests", "-destination",
+                "id=\(try identifier(of: device))", "-collect-test-diagnostics", "never", "-enableCodeCoverage", "YES",
+                "ONLY_ACTIVE_ARCH=YES"
+            ]
+        )
+    }
+
+    /// Where `testWithCoverage(on:)` keeps its products.
+    public var covered: URL { products(of: "coverage") }
+
+    /// Where `buildLibrary()` puts the modules.
+    public var released: URL { products(of: "library").appending(path: "Build/Products/Release-iphoneos") }
 
     /// The simulator the screenshots belong to, and the one the tests run on unless another is asked for.
     public static let device = "iPhone 18 Pro Max"

@@ -35,7 +35,7 @@ private struct Documented {
             return nil
         }
         // What a protocol asks for says what it is in the protocol.
-        .filter { !["body", "==", "hash", "description", "debugDescription"].contains($0.name) }
+        .filter { !["body", "==", "<", "hash", "description", "debugDescription"].contains($0.name) }
     }
 
     private static func make(
@@ -61,7 +61,11 @@ enum DocSentence: LintRule {
             guard !first.isEmpty else {
                 return (declaration.node, "`\(declaration.name)` is public and says nothing of what it is for")
             }
-            guard let start = first.first, !start.isLowercase, let end = first.last, ".:?!`".contains(end) else {
+            // `iOS's` starts a sentence as it is.
+            let word = first.prefix { $0 != " " }
+            guard first.first?.isLowercase == false || word.contains(where: \.isUppercase), let end = first.last,
+                ".:?!`".contains(end)
+            else {
                 return (declaration.node, "the documentation of `\(declaration.name)` is not a full sentence: \(first)")
             }
             return nil

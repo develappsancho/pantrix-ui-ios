@@ -1,0 +1,1028 @@
+EnvironmentValues.isUnderPantrixModal | @MainActor var isUnderPantrixModal: Bool { get }
+EnvironmentValues.pantrixClipboard | var pantrixClipboard: any PantrixClipboard { get set }
+EnvironmentValues.pantrixClock | var pantrixClock: PantrixClock { get set }
+EnvironmentValues.pantrixContentColor | var pantrixContentColor: Color? { get set }
+EnvironmentValues.pantrixFilePicker | var pantrixFilePicker: (any PantrixFilePicker)? { get set }
+EnvironmentValues.pantrixFileSaver | var pantrixFileSaver: (any PantrixFileSaver)? { get set }
+EnvironmentValues.pantrixGround | var pantrixGround: Color? { get set }
+EnvironmentValues.pantrixShareSheet | var pantrixShareSheet: (any PantrixShareSheet)? { get set }
+EnvironmentValues.pantrixTestScope | var pantrixTestScope: String? { get set }
+EnvironmentValues.pantrixTextStyle | var pantrixTextStyle: PantrixTextStyle { get set }
+EnvironmentValues.pantrixTheme | var pantrixTheme: PantrixThemeValues { get set }
+EnvironmentValues.pantrixWindow | var pantrixWindow: PantrixWindow { get set }
+PantrixAnalytics | @MainActor protocol PantrixAnalytics : Sendable
+PantrixAnalytics.noOp | @MainActor static var noOp: PantrixNoAnalytics { get }
+PantrixAnalytics.track(_:) | @MainActor func track(_ event: PantrixUIEvent)
+PantrixBreakpoints | struct PantrixBreakpoints
+PantrixBreakpoints.expanded | let expanded: CGFloat
+PantrixBreakpoints.extraLarge | let extraLarge: CGFloat
+PantrixBreakpoints.heightClass(of:) | func heightClass(of height: CGFloat) -> PantrixWindowHeightClass
+PantrixBreakpoints.heightExpanded | let heightExpanded: CGFloat
+PantrixBreakpoints.heightMedium | let heightMedium: CGFloat
+PantrixBreakpoints.init(medium:expanded:large:extraLarge:heightMedium:heightExpanded:) | init(medium: CGFloat = 600, expanded: CGFloat = 840, large: CGFloat = 1200, extraLarge: CGFloat = 1600, heightMedium: CGFloat = 480, heightExpanded: CGFloat = 900)
+PantrixBreakpoints.large | let large: CGFloat
+PantrixBreakpoints.medium | let medium: CGFloat
+PantrixBreakpoints.standard | static let standard: PantrixBreakpoints
+PantrixBreakpoints.widthClass(of:) | func widthClass(of width: CGFloat) -> PantrixWindowWidthClass
+PantrixCheck | enum PantrixCheck
+PantrixCheck.duplicateTestTag | case duplicateTestTag
+PantrixCheck.graphCycle | case graphCycle
+PantrixCheck.lowContrast | case lowContrast
+PantrixCheck.missingName | case missingName
+PantrixCheck.noStringsForLanguage | case noStringsForLanguage
+PantrixCheck.shadowedShortcut | case shadowedShortcut
+PantrixCheck.smallTouchTarget | case smallTouchTarget
+PantrixClipboard | @MainActor protocol PantrixClipboard : Sendable
+PantrixClipboard.copyText(_:) | @MainActor func copyText(_ text: String) async -> Bool
+PantrixClipboard.readText() | @MainActor func readText() async -> String?
+PantrixClipboard.traits | @MainActor var traits: PantrixClipboardTraits { get }
+PantrixClipboardTraits | struct PantrixClipboardTraits
+PantrixClipboardTraits.announcedBySystem | var announcedBySystem: Bool
+PantrixClipboardTraits.init(writable:announcedBySystem:readable:) | init(writable: Bool = true, announcedBySystem: Bool = false, readable: Bool = true)
+PantrixClipboardTraits.readable | var readable: Bool
+PantrixClipboardTraits.writable | var writable: Bool
+PantrixClock | struct PantrixClock
+PantrixClock.init(now:utcOffset:) | init(now: @escaping @Sendable () -> Date, utcOffset: @escaping PantrixUTCOffset = PantrixClock.systemUTCOffset)
+PantrixClock.now | var now: @Sendable () -> Date
+PantrixClock.system | static let system: PantrixClock
+PantrixClock.systemUTCOffset | static let systemUTCOffset: PantrixUTCOffset
+PantrixClock.time() | func time() -> PantrixTime
+PantrixClock.today() | func today() -> PantrixDate
+PantrixClock.utcOffset | var utcOffset: PantrixUTCOffset
+PantrixColor | struct PantrixColor
+PantrixColor.color | var color: Color
+PantrixColor.container | var container: Color
+PantrixColor.init(color:onColor:container:onContainer:) | init(color: Color, onColor: Color, container: Color, onContainer: Color)
+PantrixColor.onColor | var onColor: Color
+PantrixColor.onContainer | var onContainer: Color
+PantrixColorScale | struct PantrixColorScale
+PantrixColorScale.init(shade50:shade100:shade200:shade300:shade400:shade500:shade600:shade700:shade800:shade900:shade950:) | init(shade50: Color, shade100: Color, shade200: Color, shade300: Color, shade400: Color, shade500: Color, shade600: Color, shade700: Color, shade800: Color, shade900: Color, shade950: Color)
+PantrixColorScale.shade100 | var shade100: Color
+PantrixColorScale.shade200 | var shade200: Color
+PantrixColorScale.shade300 | var shade300: Color
+PantrixColorScale.shade400 | var shade400: Color
+PantrixColorScale.shade50 | var shade50: Color
+PantrixColorScale.shade500 | var shade500: Color
+PantrixColorScale.shade600 | var shade600: Color
+PantrixColorScale.shade700 | var shade700: Color
+PantrixColorScale.shade800 | var shade800: Color
+PantrixColorScale.shade900 | var shade900: Color
+PantrixColorScale.shade950 | var shade950: Color
+PantrixColors | struct PantrixColors
+PantrixColors.background | var background: Color
+PantrixColors.border | var border: Color
+PantrixColors.borderHover | var borderHover: Color
+PantrixColors.borderStrong | var borderStrong: Color
+PantrixColors.chart | var chart: [Color] { get set }
+PantrixColors.chartColor(_:) | func chartColor(_ index: Int) -> Color
+PantrixColors.contentColor(for:) | func contentColor(for container: Color) -> Color?
+PantrixColors.contentColor(on:usual:otherwise:) | func contentColor(on given: Color?, usual: Color, otherwise: Color) -> Color
+PantrixColors.danger | var danger: PantrixColor
+PantrixColors.dark | static let dark: PantrixColors
+PantrixColors.disabledContainer | var disabledContainer: Color
+PantrixColors.disabledContent | var disabledContent: Color
+PantrixColors.divider | var divider: Color
+PantrixColors.focusRing | var focusRing: Color
+PantrixColors.info | var info: PantrixColor
+PantrixColors.init(primary:success:info:warning:danger:neutral:background:surface:onSurface:disabledContainer:disabledContent:textPrimary:textSecondary:textDisabled:textInverse:border:borderHover:borderStrong:divider:focusRing:scrim:chart:) | init(primary: PantrixColor, success: PantrixColor, info: PantrixColor, warning: PantrixColor, danger: PantrixColor, neutral: PantrixColor, background: Color, surface: Color, onSurface: Color, disabledContainer: Color, disabledContent: Color, textPrimary: Color, textSecondary: Color, textDisabled: Color, textInverse: Color, border: Color, borderHover: Color, borderStrong: Color, divider: Color, focusRing: Color, scrim: Color, chart: [Color])
+PantrixColors.light | static let light: PantrixColors
+PantrixColors.neutral | var neutral: PantrixColor
+PantrixColors.onSurface | var onSurface: Color
+PantrixColors.primary | var primary: PantrixColor
+PantrixColors.roles | var roles: [PantrixColor] { get }
+PantrixColors.scrim | var scrim: Color
+PantrixColors.success | var success: PantrixColor
+PantrixColors.surface | var surface: Color
+PantrixColors.textDisabled | var textDisabled: Color
+PantrixColors.textInverse | var textInverse: Color
+PantrixColors.textPrimary | var textPrimary: Color
+PantrixColors.textSecondary | var textSecondary: Color
+PantrixColors.warning | var warning: PantrixColor
+PantrixComponentTokenOverrides | struct PantrixComponentTokenOverrides
+PantrixComponentTokenOverrides.dimension(_:) | func dimension(_ path: String) -> CGFloat?
+PantrixComponentTokenOverrides.dimensions | var dimensions: [String : CGFloat]
+PantrixComponentTokenOverrides.hasOverrides(for:) | func hasOverrides(for component: String) -> Bool
+PantrixComponentTokenOverrides.iconSize(_:) | func iconSize(_ path: String) -> PantrixIconSizeSpec?
+PantrixComponentTokenOverrides.init(shapes:dimensions:) | init(shapes: [String : PantrixShapeRole] = [:], dimensions: [String : CGFloat] = [:])
+PantrixComponentTokenOverrides.none | static let none: PantrixComponentTokenOverrides
+PantrixComponentTokenOverrides.shape(_:) | func shape(_ path: String) -> PantrixShapeSpec?
+PantrixComponentTokenOverrides.shapes | var shapes: [String : PantrixShapeRole]
+PantrixContrastNeed | enum PantrixContrastNeed
+PantrixContrastNeed.largeText | case largeText
+PantrixContrastNeed.mark | case mark
+PantrixContrastNeed.ratio | var ratio: Double { get }
+PantrixContrastNeed.text | case text
+PantrixContrastPair | struct PantrixContrastPair
+PantrixContrastPair.background | var background: Color
+PantrixContrastPair.foreground | var foreground: Color
+PantrixContrastPair.init(_:_:on:need:) | init(_ what: String, _ foreground: Color, on background: Color, need: PantrixContrastNeed)
+PantrixContrastPair.need | var need: PantrixContrastNeed
+PantrixContrastPair.what | var what: String
+PantrixDate | struct PantrixDate
+PantrixDate.<(_:_:) | static func < (lhs: PantrixDate, rhs: PantrixDate) -> Bool
+PantrixDate.adding(days:) | func adding(days: Int) -> PantrixDate
+PantrixDate.adding(months:) | func adding(months: Int) -> PantrixDate
+PantrixDate.adding(years:) | func adding(years: Int) -> PantrixDate
+PantrixDate.at(_:offsetAt:) | func at(_ time: PantrixTime, offsetAt: PantrixUTCOffset = PantrixClock.systemUTCOffset) -> Date
+PantrixDate.day | let day: Int
+PantrixDate.dayOfWeek | var dayOfWeek: Int { get }
+PantrixDate.daysInMonth(year:month:) | static func daysInMonth(year: Int, month: Int) -> Int
+PantrixDate.description | var description: String { get }
+PantrixDate.epochDays | var epochDays: Int { get }
+PantrixDate.init(_:offset:) | init(_ moment: Date, offset: TimeInterval? = nil)
+PantrixDate.init(epochDays:) | init(epochDays: Int)
+PantrixDate.init(year:month:day:) | init(year: Int, month: Int, day: Int)
+PantrixDate.isLeapYear(_:) | static func isLeapYear(_ year: Int) -> Bool
+PantrixDate.month | let month: Int
+PantrixDate.parse(_:) | static func parse(_ text: String) -> PantrixDate?
+PantrixDate.today() | static func today() -> PantrixDate
+PantrixDate.year | let year: Int
+PantrixDateRange | struct PantrixDateRange
+PantrixDateRange.contains(_:) | func contains(_ date: PantrixDate) -> Bool
+PantrixDateRange.description | var description: String { get }
+PantrixDateRange.end | let end: PantrixDate
+PantrixDateRange.init(start:end:) | init(start: PantrixDate, end: PantrixDate)
+PantrixDateRange.start | let start: PantrixDate
+PantrixDensity | enum PantrixDensity
+PantrixDensity.comfortable | case comfortable
+PantrixDensity.compact | case compact
+PantrixDensity.scale | var scale: CGFloat { get }
+PantrixDensity.spacious | case spacious
+PantrixDesignPreset | protocol PantrixDesignPreset : Sendable
+PantrixDesignPreset.colors(dark:) | func colors(dark: Bool) -> PantrixColors
+PantrixDesignPreset.componentOverrides() | func componentOverrides() -> PantrixComponentTokenOverrides
+PantrixDesignPreset.componentOverrides() | func componentOverrides() -> PantrixComponentTokenOverrides
+PantrixDesignPreset.name | var name: String { get }
+PantrixDesignPreset.shapes() | func shapes() -> PantrixShapes
+PantrixDesignPreset.shapes() | func shapes() -> PantrixShapes
+PantrixDesignPreset.typography() | func typography() -> PantrixTypography
+PantrixDesignPreset.typography() | func typography() -> PantrixTypography
+PantrixDiagnostics | @MainActor protocol PantrixDiagnostics : Sendable
+PantrixDiagnostics.log | @MainActor static var log: PantrixLoggingDiagnostics { get }
+PantrixDiagnostics.off | @MainActor static var off: PantrixNoDiagnostics { get }
+PantrixDiagnostics.report(_:) | @MainActor func report(_ finding: PantrixFinding)
+PantrixEasing | enum PantrixEasing
+PantrixEasing.curve | var curve: UnitCurve { get }
+PantrixEasing.emphasized | case emphasized
+PantrixEasing.linear | case linear
+PantrixEasing.standard | case standard
+PantrixElevation | struct PantrixElevation
+PantrixElevation.init(none:sm:md:lg:xl:) | init(none: CGFloat = 0, sm: CGFloat = 1, md: CGFloat = 2, lg: CGFloat = 4, xl: CGFloat = 8)
+PantrixElevation.lg | var lg: CGFloat
+PantrixElevation.md | var md: CGFloat
+PantrixElevation.none | var none: CGFloat
+PantrixElevation.sm | var sm: CGFloat
+PantrixElevation.xl | var xl: CGFloat
+PantrixFile | struct PantrixFile
+PantrixFile.init(name:data:mimeType:) | init(name: String, data: Data, mimeType: String? = nil)
+PantrixFile.init(url:name:) | init(url: URL, name: String? = nil)
+PantrixFile.mimeType | let mimeType: String
+PantrixFile.name | let name: String
+PantrixFile.readBytes() | func readBytes() async throws -> Data
+PantrixFile.size | let size: Int?
+PantrixFile.url | var url: URL? { get }
+PantrixFilePickRequest | struct PantrixFilePickRequest
+PantrixFilePickRequest.accept | let accept: [PantrixFileType]
+PantrixFilePickRequest.accepts(_:) | func accepts(_ file: PantrixFile) -> Bool
+PantrixFilePickRequest.imagesOnly | var imagesOnly: Bool { get }
+PantrixFilePickRequest.init(accept:multiple:) | init(accept: [PantrixFileType] = [.any], multiple: Bool = false)
+PantrixFilePickRequest.multiple | let multiple: Bool
+PantrixFilePicker | @MainActor protocol PantrixFilePicker : Sendable
+PantrixFilePicker.pick(_:) | @MainActor func pick(_ request: PantrixFilePickRequest) async -> [PantrixFile]
+PantrixFileSaveResult | enum PantrixFileSaveResult
+PantrixFileSaveResult.cancelled | case cancelled
+PantrixFileSaveResult.failed | case failed
+PantrixFileSaveResult.saved | case saved
+PantrixFileSaver | @MainActor protocol PantrixFileSaver : Sendable
+PantrixFileSaver.save(_:) | @MainActor func save(_ file: PantrixFile) async -> PantrixFileSaveResult
+PantrixFileType | struct PantrixFileType
+PantrixFileType.accepts(_:) | func accepts(_ file: PantrixFile) -> Bool
+PantrixFileType.any | static let any: PantrixFileType
+PantrixFileType.audio | static let audio: PantrixFileType
+PantrixFileType.extensions | let extensions: [String]
+PantrixFileType.images | static let images: PantrixFileType
+PantrixFileType.init(_:extensions:) | init(_ mimeType: String, extensions: [String] = [])
+PantrixFileType.mimeType | let mimeType: String
+PantrixFileType.pdf | static let pdf: PantrixFileType
+PantrixFileType.text | static let text: PantrixFileType
+PantrixFileType.videos | static let videos: PantrixFileType
+PantrixFinding | struct PantrixFinding
+PantrixFinding.check | var check: PantrixCheck
+PantrixFinding.component | var component: String?
+PantrixFinding.init(check:component:testTag:screen:message:values:) | init(check: PantrixCheck, component: String? = nil, testTag: String? = nil, screen: String? = nil, message: String, values: [String : String] = [:])
+PantrixFinding.message | var message: String
+PantrixFinding.screen | var screen: String?
+PantrixFinding.testTag | var testTag: String?
+PantrixFinding.values | var values: [String : String]
+PantrixFindings | @MainActor final class PantrixFindings
+PantrixFindings.all | @MainActor var all: [PantrixFinding] { get set }
+PantrixFindings.boundsOf(_:) | @MainActor func boundsOf(_ finding: PantrixFinding) -> CGRect?
+PantrixFindings.clear() | @MainActor func clear()
+PantrixFindings.init(then:) | @MainActor init(then next: any PantrixDiagnostics = .off)
+PantrixFindings.report(_:) | @MainActor func report(_ finding: PantrixFinding)
+PantrixFoldOrientation | enum PantrixFoldOrientation
+PantrixFoldOrientation.horizontal | case horizontal
+PantrixFoldOrientation.vertical | case vertical
+PantrixFoldsReader | @MainActor struct PantrixFoldsReader<Content> where Content : View
+PantrixFoldsReader.body | @MainActor var body: some View { get }
+PantrixFoldsReader.init(content:) | @MainActor init(@ViewBuilder content: @escaping (_ folds: [PantrixWindowFold]) -> Content)
+PantrixFont | struct PantrixFont
+PantrixFont.init(resource:weight:isItalic:) | init(resource: URL, weight: Font.Weight = .regular, isItalic: Bool = false)
+PantrixFont.isItalic | var isItalic: Bool
+PantrixFont.resource | var resource: URL
+PantrixFont.weight | var weight: Font.Weight
+PantrixFontFamily | enum PantrixFontFamily
+PantrixFontFamily.monospaced | case monospaced
+PantrixFontFamily.system | case system
+PantrixFontFamily.typeface(_:) | case typeface(PantrixTypeface)
+PantrixHapticType | enum PantrixHapticType
+PantrixHapticType.error | case error
+PantrixHapticType.impact | case impact
+PantrixHapticType.longPress | case longPress
+PantrixHapticType.selection | case selection
+PantrixHapticType.success | case success
+PantrixHapticType.toggleOff | case toggleOff
+PantrixHapticType.toggleOn | case toggleOn
+PantrixHapticType.warning | case warning
+PantrixHaptics | @MainActor protocol PantrixHaptics : Sendable
+PantrixHaptics.noOp | @MainActor static var noOp: PantrixNoHaptics { get }
+PantrixHaptics.perform(_:) | @MainActor func perform(_ type: PantrixHapticType)
+PantrixHaptics.system | @MainActor static var system: PantrixSystemHaptics { get }
+PantrixIconSizeRole | enum PantrixIconSizeRole
+PantrixIconSizeRole.extraLarge | case extraLarge
+PantrixIconSizeRole.extraSmall | case extraSmall
+PantrixIconSizeRole.large | case large
+PantrixIconSizeRole.medium | case medium
+PantrixIconSizeRole.small | case small
+PantrixIconSizeSpec | enum PantrixIconSizeSpec
+PantrixIconSizeSpec.extraLarge | static let extraLarge: PantrixIconSizeSpec
+PantrixIconSizeSpec.extraSmall | static let extraSmall: PantrixIconSizeSpec
+PantrixIconSizeSpec.fixed(_:) | case fixed(CGFloat)
+PantrixIconSizeSpec.large | static let large: PantrixIconSizeSpec
+PantrixIconSizeSpec.medium | static let medium: PantrixIconSizeSpec
+PantrixIconSizeSpec.resolve(on:) | func resolve(on sizes: PantrixIconSizes) -> CGFloat
+PantrixIconSizeSpec.role(_:) | case role(PantrixIconSizeRole)
+PantrixIconSizeSpec.small | static let small: PantrixIconSizeSpec
+PantrixIconSizes | struct PantrixIconSizes
+PantrixIconSizes.init(xs:sm:md:lg:xl:) | init(xs: CGFloat = 12, sm: CGFloat = 14, md: CGFloat = 16, lg: CGFloat = 20, xl: CGFloat = 24)
+PantrixIconSizes.lg | var lg: CGFloat
+PantrixIconSizes.md | var md: CGFloat
+PantrixIconSizes.sm | var sm: CGFloat
+PantrixIconSizes.xl | var xl: CGFloat
+PantrixIconSizes.xs | var xs: CGFloat
+PantrixIcons | enum PantrixIcons
+PantrixIcons.arrowBack | static let arrowBack: PantrixVector
+PantrixIcons.arrowForward | static let arrowForward: PantrixVector
+PantrixIcons.calendar | static let calendar: PantrixVector
+PantrixIcons.check | static let check: PantrixVector
+PantrixIcons.chevronBack | static let chevronBack: PantrixVector
+PantrixIcons.chevronDown | static let chevronDown: PantrixVector
+PantrixIcons.chevronForward | static let chevronForward: PantrixVector
+PantrixIcons.chevronUp | static let chevronUp: PantrixVector
+PantrixIcons.clipboard | static let clipboard: PantrixVector
+PantrixIcons.clock | static let clock: PantrixVector
+PantrixIcons.close | static let close: PantrixVector
+PantrixIcons.code | static let code: PantrixVector
+PantrixIcons.copy | static let copy: PantrixVector
+PantrixIcons.delete | static let delete: PantrixVector
+PantrixIcons.download | static let download: PantrixVector
+PantrixIcons.error | static let error: PantrixVector
+PantrixIcons.externalLink | static let externalLink: PantrixVector
+PantrixIcons.eye | static let eye: PantrixVector
+PantrixIcons.eyeOff | static let eyeOff: PantrixVector
+PantrixIcons.file | static let file: PantrixVector
+PantrixIcons.firstPage | static let firstPage: PantrixVector
+PantrixIcons.fitScreen | static let fitScreen: PantrixVector
+PantrixIcons.folder | static let folder: PantrixVector
+PantrixIcons.history | static let history: PantrixVector
+PantrixIcons.image | static let image: PantrixVector
+PantrixIcons.inbox | static let inbox: PantrixVector
+PantrixIcons.info | static let info: PantrixVector
+PantrixIcons.lastPage | static let lastPage: PantrixVector
+PantrixIcons.menu | static let menu: PantrixVector
+PantrixIcons.minus | static let minus: PantrixVector
+PantrixIcons.moon | static let moon: PantrixVector
+PantrixIcons.moreHorizontal | static let moreHorizontal: PantrixVector
+PantrixIcons.pause | static let pause: PantrixVector
+PantrixIcons.person | static let person: PantrixVector
+PantrixIcons.play | static let play: PantrixVector
+PantrixIcons.plus | static let plus: PantrixVector
+PantrixIcons.refresh | static let refresh: PantrixVector
+PantrixIcons.search | static let search: PantrixVector
+PantrixIcons.settings | static let settings: PantrixVector
+PantrixIcons.share | static let share: PantrixVector
+PantrixIcons.star | static let star: PantrixVector
+PantrixIcons.success | static let success: PantrixVector
+PantrixIcons.sun | static let sun: PantrixVector
+PantrixIcons.upload | static let upload: PantrixVector
+PantrixIcons.warning | static let warning: PantrixVector
+PantrixIcons.zoomIn | static let zoomIn: PantrixVector
+PantrixIcons.zoomOut | static let zoomOut: PantrixVector
+PantrixLayout | struct PantrixLayout
+PantrixLayout.columns | var columns: Int
+PantrixLayout.gutter | var gutter: CGFloat
+PantrixLayout.init(margin:gutter:columns:maxContentWidth:) | init(margin: CGFloat, gutter: CGFloat, columns: Int = 4, maxContentWidth: CGFloat? = nil)
+PantrixLayout.margin | var margin: CGFloat
+PantrixLayout.maxContentWidth | var maxContentWidth: CGFloat?
+PantrixLayout.scaled(by:) | func scaled(by factor: CGFloat) -> PantrixLayout
+PantrixLayout.spanWidth(available:span:) | func spanWidth(available: CGFloat, span: Int) -> CGFloat
+PantrixLayouts | struct PantrixLayouts
+PantrixLayouts.compact | var compact: PantrixLayout
+PantrixLayouts.expanded | var expanded: PantrixLayout
+PantrixLayouts.extraLarge | var extraLarge: PantrixLayout
+PantrixLayouts.forWidth(_:) | func forWidth(_ widthClass: PantrixWindowWidthClass) -> PantrixLayout
+PantrixLayouts.init(compact:medium:expanded:large:extraLarge:) | init(compact: PantrixLayout = PantrixLayout(margin: 16, gutter: 16, columns: 4), medium: PantrixLayout = PantrixLayout(margin: 24, gutter: 16, columns: 8), expanded: PantrixLayout = PantrixLayout(margin: 24, gutter: 24, columns: 12), large: PantrixLayout = PantrixLayout(margin: 32, gutter: 24, columns: 12, maxContentWidth: 1040), extraLarge: PantrixLayout? = nil)
+PantrixLayouts.large | var large: PantrixLayout
+PantrixLayouts.medium | var medium: PantrixLayout
+PantrixLayouts.scaled(by:) | func scaled(by factor: CGFloat) -> PantrixLayouts
+PantrixListConjunction | enum PantrixListConjunction
+PantrixListConjunction.and | case and
+PantrixListConjunction.or | case or
+PantrixLocale | struct PantrixLocale
+PantrixLocale.arabic | static let arabic: PantrixLocale
+PantrixLocale.areInOrder(_:_:) | func areInOrder(_ first: String, _ second: String) -> Bool
+PantrixLocale.contains(_:_:) | func contains(_ text: String, _ part: String) -> Bool
+PantrixLocale.english | static let english: PantrixLocale
+PantrixLocale.firstDayOfWeek | var firstDayOfWeek: Int
+PantrixLocale.fold(_:) | func fold(_ text: String) -> String
+PantrixLocale.init(_:) | init(_ locale: Locale)
+PantrixLocale.init(_:layoutDirection:firstDayOfWeek:) | init(_ languageTag: String, layoutDirection: LayoutDirection? = nil, firstDayOfWeek: Int? = nil)
+PantrixLocale.language | var language: String { get }
+PantrixLocale.languageTag | var languageTag: String
+PantrixLocale.layoutDirection | var layoutDirection: LayoutDirection
+PantrixLocale.textOrder(_:_:) | func textOrder(_ first: String, _ second: String) -> ComparisonResult
+PantrixLocale.turkish | static let turkish: PantrixLocale
+PantrixLoggingDiagnostics | @MainActor struct PantrixLoggingDiagnostics
+PantrixLoggingDiagnostics.init() | nonisolated init()
+PantrixLoggingDiagnostics.report(_:) | @MainActor func report(_ finding: PantrixFinding)
+PantrixModalLayer | @MainActor struct PantrixModalLayer<Content> where Content : View
+PantrixModalLayer.body | @MainActor var body: some View { get }
+PantrixModalLayer.init(content:) | @MainActor init(@ViewBuilder content: () -> Content)
+PantrixMotion | struct PantrixMotion
+PantrixMotion.duration(_:) | func duration(_ seconds: TimeInterval) -> TimeInterval
+PantrixMotion.emphasizedEasing | var emphasizedEasing: PantrixEasing
+PantrixMotion.fast | var fast: TimeInterval
+PantrixMotion.init(fast:normal:slow:standardEasing:emphasizedEasing:reduceMotion:) | init(fast: TimeInterval = 0.1, normal: TimeInterval = 0.2, slow: TimeInterval = 0.35, standardEasing: PantrixEasing = .standard, emphasizedEasing: PantrixEasing = .emphasized, reduceMotion: Bool = false)
+PantrixMotion.normal | var normal: TimeInterval
+PantrixMotion.reduceMotion | var reduceMotion: Bool
+PantrixMotion.slow | var slow: TimeInterval
+PantrixMotion.standardEasing | var standardEasing: PantrixEasing
+PantrixNoAnalytics | @MainActor struct PantrixNoAnalytics
+PantrixNoAnalytics.init() | nonisolated init()
+PantrixNoAnalytics.track(_:) | @MainActor func track(_ event: PantrixUIEvent)
+PantrixNoDiagnostics | @MainActor struct PantrixNoDiagnostics
+PantrixNoDiagnostics.init() | nonisolated init()
+PantrixNoDiagnostics.report(_:) | @MainActor func report(_ finding: PantrixFinding)
+PantrixNoHaptics | @MainActor struct PantrixNoHaptics
+PantrixNoHaptics.init() | nonisolated init()
+PantrixNoHaptics.perform(_:) | @MainActor func perform(_ type: PantrixHapticType)
+PantrixPalette | enum PantrixPalette
+PantrixPalette.all | static let all: KeyValuePairs<String, PantrixColorScale>
+PantrixPalette.amber | static let amber: PantrixColorScale
+PantrixPalette.blue | static let blue: PantrixColorScale
+PantrixPalette.cyan | static let cyan: PantrixColorScale
+PantrixPalette.emerald | static let emerald: PantrixColorScale
+PantrixPalette.green | static let green: PantrixColorScale
+PantrixPalette.indigo | static let indigo: PantrixColorScale
+PantrixPalette.neutral | static let neutral: PantrixColorScale
+PantrixPalette.orange | static let orange: PantrixColorScale
+PantrixPalette.pink | static let pink: PantrixColorScale
+PantrixPalette.purple | static let purple: PantrixColorScale
+PantrixPalette.red | static let red: PantrixColorScale
+PantrixPalette.rose | static let rose: PantrixColorScale
+PantrixPalette.sky | static let sky: PantrixColorScale
+PantrixPalette.slate | static let slate: PantrixColorScale
+PantrixPalette.teal | static let teal: PantrixColorScale
+PantrixPalette.violet | static let violet: PantrixColorScale
+PantrixPalette.yellow | static let yellow: PantrixColorScale
+PantrixPalette.zinc | static let zinc: PantrixColorScale
+PantrixPlatform | struct PantrixPlatform
+PantrixPlatform.focusRingReach | var focusRingReach: CGFloat { get }
+PantrixPlatform.focusRingWidth | var focusRingWidth: CGFloat
+PantrixPlatform.init(minTouchTarget:showFocusRingOnlyForKeyboard:focusRingWidth:) | init(minTouchTarget: CGFloat = 44, showFocusRingOnlyForKeyboard: Bool = true, focusRingWidth: CGFloat = 2)
+PantrixPlatform.minTouchTarget | var minTouchTarget: CGFloat
+PantrixPlatform.of(highContrast:) | static func of(highContrast: Bool) -> PantrixPlatform
+PantrixPlatform.scaled(by:) | func scaled(by density: PantrixDensity) -> PantrixPlatform
+PantrixPlatform.showFocusRingOnlyForKeyboard | var showFocusRingOnlyForKeyboard: Bool
+PantrixPressIndication | @MainActor struct PantrixPressIndication
+PantrixPressIndication.init(pressColor:pressAlpha:shape:) | @MainActor init(pressColor: Color? = nil, pressAlpha: Double = 0.1, shape: PantrixShape = .rectangle)
+PantrixPressIndication.makeBody(configuration:) | @MainActor func makeBody(configuration: Configuration) -> some View
+PantrixPreviewTheme | @MainActor struct PantrixPreviewTheme<Content> where Content : View
+PantrixPreviewTheme.body | @MainActor var body: some View { get }
+PantrixPreviewTheme.init(dark:window:clock:content:) | @MainActor init(dark: Bool = false, window: PantrixWindow? = nil, clock: PantrixClock? = nil, @ViewBuilder content: () -> Content)
+PantrixShadow | struct PantrixShadow
+PantrixShadow.init(_:) | init(_ layers: PantrixShadowLayer...)
+PantrixShadow.init(layers:) | init(layers: [PantrixShadowLayer])
+PantrixShadow.layers | var layers: [PantrixShadowLayer]
+PantrixShadow.none | static let none: PantrixShadow
+PantrixShadowLayer | struct PantrixShadowLayer
+PantrixShadowLayer.blur | var blur: CGFloat
+PantrixShadowLayer.color | var color: Color
+PantrixShadowLayer.init(color:offsetX:offsetY:blur:spread:) | init(color: Color, offsetX: CGFloat = 0, offsetY: CGFloat = 0, blur: CGFloat = 0, spread: CGFloat = 0)
+PantrixShadowLayer.offsetX | var offsetX: CGFloat
+PantrixShadowLayer.offsetY | var offsetY: CGFloat
+PantrixShadowLayer.spread | var spread: CGFloat
+PantrixShadowRole | enum PantrixShadowRole
+PantrixShadowRole.extraLarge | case extraLarge
+PantrixShadowRole.extraSmall | case extraSmall
+PantrixShadowRole.large | case large
+PantrixShadowRole.medium | case medium
+PantrixShadowRole.none | case none
+PantrixShadowRole.small | case small
+PantrixShadowSpec | enum PantrixShadowSpec
+PantrixShadowSpec.fixed(_:) | case fixed(PantrixShadow)
+PantrixShadowSpec.resolve(on:) | func resolve(on shadows: PantrixShadows) -> PantrixShadow
+PantrixShadowSpec.role(_:) | case role(PantrixShadowRole)
+PantrixShadows | struct PantrixShadows
+PantrixShadows.init(xs:sm:md:lg:xl:) | init(xs: PantrixShadow = PantrixShadow(.init(color: .black.opacity(0.05), offsetY: 1, blur: 2)), sm: PantrixShadow = PantrixShadow( .init(color: .black.opacity(0.10), offsetY: 1, blur: 3), .init(color: .black.opacity(0.06), offsetY: 1, blur: 2) ), md: PantrixShadow = PantrixShadow( .init(color: .black.opacity(0.10), offsetY: 4, blur: 6, spread: -1), .init(color: .black.opacity(0.06), offsetY: 2, blur: 4, spread: -1) ), lg: PantrixShadow = PantrixShadow( .init(color: .black.opacity(0.10), offsetY: 10, blur: 15, spread: -3), .init(color: .black.opacity(0.05), offsetY: 4, blur: 6, spread: -2) ), xl: PantrixShadow = PantrixShadow( .init(color: .black.opacity(0.10), offsetY: 20, blur: 25, spread: -5), .init(color: .black.opacity(0.04), offsetY: 8, blur: 10, spread: -6) ))
+PantrixShadows.lg | var lg: PantrixShadow
+PantrixShadows.md | var md: PantrixShadow
+PantrixShadows.sm | var sm: PantrixShadow
+PantrixShadows.xl | var xl: PantrixShadow
+PantrixShadows.xs | var xs: PantrixShadow
+PantrixShape | struct PantrixShape
+PantrixShape.capsule | static let capsule: PantrixShape
+PantrixShape.inset(by:) | func inset(by amount: CGFloat) -> PantrixShape
+PantrixShape.path(in:) | func path(in rect: CGRect) -> Path
+PantrixShape.rectangle | static let rectangle: PantrixShape
+PantrixShape.rounded(_:) | static func rounded(_ radius: CGFloat) -> PantrixShape
+PantrixShape.rounded(topLeading:bottomLeading:bottomTrailing:topTrailing:) | static func rounded(topLeading: CGFloat = 0, bottomLeading: CGFloat = 0, bottomTrailing: CGFloat = 0, topTrailing: CGFloat = 0) -> PantrixShape
+PantrixShapeRole | enum PantrixShapeRole
+PantrixShapeRole.extraLarge | case extraLarge
+PantrixShapeRole.extraSmall | case extraSmall
+PantrixShapeRole.full | case full
+PantrixShapeRole.large | case large
+PantrixShapeRole.medium | case medium
+PantrixShapeRole.small | case small
+PantrixShapeSpec | enum PantrixShapeSpec
+PantrixShapeSpec.extraLarge | static let extraLarge: PantrixShapeSpec
+PantrixShapeSpec.extraSmall | static let extraSmall: PantrixShapeSpec
+PantrixShapeSpec.fixed(_:) | case fixed(PantrixShape)
+PantrixShapeSpec.full | static let full: PantrixShapeSpec
+PantrixShapeSpec.large | static let large: PantrixShapeSpec
+PantrixShapeSpec.medium | static let medium: PantrixShapeSpec
+PantrixShapeSpec.resolve(on:) | func resolve(on shapes: PantrixShapes) -> PantrixShape
+PantrixShapeSpec.role(_:) | case role(PantrixShapeRole)
+PantrixShapeSpec.small | static let small: PantrixShapeSpec
+PantrixShapes | struct PantrixShapes
+PantrixShapes.full | var full: PantrixShape { get }
+PantrixShapes.init(xs:sm:md:lg:xl:) | init(xs: PantrixShape = .rounded(2), sm: PantrixShape = .rounded(4), md: PantrixShape = .rounded(8), lg: PantrixShape = .rounded(12), xl: PantrixShape = .rounded(16))
+PantrixShapes.lg | var lg: PantrixShape
+PantrixShapes.md | var md: PantrixShape
+PantrixShapes.none | var none: PantrixShape { get }
+PantrixShapes.pill | static let pill: PantrixShapes
+PantrixShapes.sharp | static let sharp: PantrixShapes
+PantrixShapes.sm | var sm: PantrixShape
+PantrixShapes.xl | var xl: PantrixShape
+PantrixShapes.xs | var xs: PantrixShape
+PantrixShareResult | enum PantrixShareResult
+PantrixShareResult.cancelled | case cancelled
+PantrixShareResult.failed | case failed
+PantrixShareResult.shared | case shared
+PantrixShareSheet | @MainActor protocol PantrixShareSheet : Sendable
+PantrixShareSheet.share(_:title:) | @MainActor func share(_ text: String, title: String?) async -> PantrixShareResult
+PantrixShortcut | struct PantrixShortcut
+PantrixShortcut.alt | var alt: Bool
+PantrixShortcut.command | var command: Bool
+PantrixShortcut.init(_:command:shift:alt:) | init(_ key: KeyEquivalent, command: Bool = false, shift: Bool = false, alt: Bool = false)
+PantrixShortcut.isPressed(by:) | func isPressed(by press: KeyPress) -> Bool
+PantrixShortcut.key | var key: KeyEquivalent
+PantrixShortcut.keys() | func keys() -> [String]
+PantrixShortcut.shift | var shift: Bool
+PantrixShortcut.written() | func written() -> String
+PantrixSpacing | struct PantrixSpacing
+PantrixSpacing.init(none:xs:sm:md:lg:xl:xxl:) | init(none: CGFloat = 0, xs: CGFloat = 4, sm: CGFloat = 8, md: CGFloat = 12, lg: CGFloat = 16, xl: CGFloat = 24, xxl: CGFloat = 32)
+PantrixSpacing.lg | var lg: CGFloat
+PantrixSpacing.md | var md: CGFloat
+PantrixSpacing.none | var none: CGFloat
+PantrixSpacing.scaled(by:) | func scaled(by factor: CGFloat) -> PantrixSpacing
+PantrixSpacing.sm | var sm: CGFloat
+PantrixSpacing.xl | var xl: CGFloat
+PantrixSpacing.xs | var xs: CGFloat
+PantrixSpacing.xxl | var xxl: CGFloat
+PantrixStrings | @dynamicMemberLookup struct PantrixStrings
+PantrixStrings.==(_:_:) | static func == (lhs: PantrixStrings, rhs: PantrixStrings) -> Bool
+PantrixStrings.Words | struct Words
+PantrixStrings.Words.absoluteTime | var absoluteTime: String
+PantrixStrings.Words.am | var am: String
+PantrixStrings.Words.apply | var apply: String
+PantrixStrings.Words.autoRefresh | var autoRefresh: String
+PantrixStrings.Words.back | var back: String
+PantrixStrings.Words.billionsTemplate | var billionsTemplate: String
+PantrixStrings.Words.breadcrumb | var breadcrumb: String
+PantrixStrings.Words.bytesTemplate | var bytesTemplate: String
+PantrixStrings.Words.cancel | var cancel: String
+PantrixStrings.Words.caretDown | var caretDown: String
+PantrixStrings.Words.caretLeft | var caretLeft: String
+PantrixStrings.Words.caretRight | var caretRight: String
+PantrixStrings.Words.caretUp | var caretUp: String
+PantrixStrings.Words.characterCountTemplate | var characterCountTemplate: String
+PantrixStrings.Words.chart | var chart: String
+PantrixStrings.Words.chooseFiles | var chooseFiles: String
+PantrixStrings.Words.chooseTime | var chooseTime: String
+PantrixStrings.Words.chooseYear | var chooseYear: String
+PantrixStrings.Words.clear | var clear: String
+PantrixStrings.Words.close | var close: String
+PantrixStrings.Words.closingValue | var closingValue: String
+PantrixStrings.Words.codeEditor | var codeEditor: String
+PantrixStrings.Words.codeEditorKeysTemplate | var codeEditorKeysTemplate: String
+PantrixStrings.Words.collapsed | var collapsed: String
+PantrixStrings.Words.columnWidthTemplate | var columnWidthTemplate: String
+PantrixStrings.Words.commands | var commands: String
+PantrixStrings.Words.commonlyUsed | var commonlyUsed: String
+PantrixStrings.Words.copied | var copied: String
+PantrixStrings.Words.copy | var copy: String
+PantrixStrings.Words.currentPage | var currentPage: String
+PantrixStrings.Words.dateBetweenTemplate | var dateBetweenTemplate: String
+PantrixStrings.Words.dateFormatTemplate | var dateFormatTemplate: String
+PantrixStrings.Words.dateFromTemplate | var dateFromTemplate: String
+PantrixStrings.Words.dateQuickSelect | var dateQuickSelect: String
+PantrixStrings.Words.dateTemplate | var dateTemplate: String
+PantrixStrings.Words.dateUntilTemplate | var dateUntilTemplate: String
+PantrixStrings.Words.day | var day: String
+PantrixStrings.Words.dayLetters | var dayLetters: String
+PantrixStrings.Words.dayMonthTemplate | var dayMonthTemplate: String
+PantrixStrings.Words.dayNotAllowed | var dayNotAllowed: String
+PantrixStrings.Words.decimalSeparator | var decimalSeparator: String
+PantrixStrings.Words.diagnostics | var diagnostics: String
+PantrixStrings.Words.diffAddedTemplate | var diffAddedTemplate: String
+PantrixStrings.Words.diffChange | var diffChange: String
+PantrixStrings.Words.diffNoChanges | var diffNoChanges: String
+PantrixStrings.Words.diffRemovedTemplate | var diffRemovedTemplate: String
+PantrixStrings.Words.diffSummaryTemplate | var diffSummaryTemplate: String
+PantrixStrings.Words.diffUnchangedLinesTemplate | var diffUnchangedLinesTemplate: String
+PantrixStrings.Words.digits | var digits: String
+PantrixStrings.Words.dropToAdd | var dropToAdd: String
+PantrixStrings.Words.endDate | var endDate: String
+PantrixStrings.Words.expanded | var expanded: String
+PantrixStrings.Words.exportChart | var exportChart: String
+PantrixStrings.Words.filesAddedTemplate | var filesAddedTemplate: String
+PantrixStrings.Words.filesRejectedTemplate | var filesRejectedTemplate: String
+PantrixStrings.Words.findingCountTemplate | var findingCountTemplate: String
+PantrixStrings.Words.firstPage | var firstPage: String
+PantrixStrings.Words.fitToView | var fitToView: String
+PantrixStrings.Words.flowFromTemplate | var flowFromTemplate: String
+PantrixStrings.Words.flowToTemplate | var flowToTemplate: String
+PantrixStrings.Words.fullDateTemplate | var fullDateTemplate: String
+PantrixStrings.Words.gigabytesTemplate | var gigabytesTemplate: String
+PantrixStrings.Words.goToPage | var goToPage: String
+PantrixStrings.Words.groupSeparator | var groupSeparator: String
+PantrixStrings.Words.hidePassword | var hidePassword: String
+PantrixStrings.Words.highestValue | var highestValue: String
+PantrixStrings.Words.hour | var hour: String
+PantrixStrings.Words.hourLetters | var hourLetters: String
+PantrixStrings.Words.hoursShort | var hoursShort: String
+PantrixStrings.Words.inRange | var inRange: String
+PantrixStrings.Words.indent | var indent: String
+PantrixStrings.Words.indeterminate | var indeterminate: String
+PantrixStrings.Words.invalidDate | var invalidDate: String
+PantrixStrings.Words.invalidInput | var invalidInput: String
+PantrixStrings.Words.invalidRegularExpression | var invalidRegularExpression: String
+PantrixStrings.Words.itemCountTemplate | var itemCountTemplate: String
+PantrixStrings.Words.itemPositionTemplate | var itemPositionTemplate: String
+PantrixStrings.Words.jsonUnreadableTemplate | var jsonUnreadableTemplate: String
+PantrixStrings.Words.kilobytesTemplate | var kilobytesTemplate: String
+PantrixStrings.Words.lastPage | var lastPage: String
+PantrixStrings.Words.lastTime | var lastTime: String
+PantrixStrings.Words.levelTemplate | var levelTemplate: String
+PantrixStrings.Words.listEndTemplate | var listEndTemplate: String
+PantrixStrings.Words.listOrEndTemplate | var listOrEndTemplate: String
+PantrixStrings.Words.listOrPairTemplate | var listOrPairTemplate: String
+PantrixStrings.Words.listPairTemplate | var listPairTemplate: String
+PantrixStrings.Words.listSeparator | var listSeparator: String
+PantrixStrings.Words.listWidth | var listWidth: String
+PantrixStrings.Words.loading | var loading: String
+PantrixStrings.Words.longDateTemplate | var longDateTemplate: String
+PantrixStrings.Words.longMonthNames | var longMonthNames: [String]
+PantrixStrings.Words.longMonthYearTemplate | var longMonthYearTemplate: String
+PantrixStrings.Words.lowestValue | var lowestValue: String
+PantrixStrings.Words.matchCase | var matchCase: String
+PantrixStrings.Words.matchCountTemplate | var matchCountTemplate: String
+PantrixStrings.Words.matchPositionTemplate | var matchPositionTemplate: String
+PantrixStrings.Words.megabytesTemplate | var megabytesTemplate: String
+PantrixStrings.Words.millionsTemplate | var millionsTemplate: String
+PantrixStrings.Words.minute | var minute: String
+PantrixStrings.Words.minuteLetters | var minuteLetters: String
+PantrixStrings.Words.minutesShort | var minutesShort: String
+PantrixStrings.Words.month | var month: String
+PantrixStrings.Words.monthLetters | var monthLetters: String
+PantrixStrings.Words.monthNames | var monthNames: [String]
+PantrixStrings.Words.monthToDate | var monthToDate: String
+PantrixStrings.Words.monthYearTemplate | var monthYearTemplate: String
+PantrixStrings.Words.moreActions | var moreActions: String
+PantrixStrings.Words.moreTemplate | var moreTemplate: String
+PantrixStrings.Words.needsUpdating | var needsUpdating: String
+PantrixStrings.Words.nextMatch | var nextMatch: String
+PantrixStrings.Words.nextMonth | var nextMonth: String
+PantrixStrings.Words.nextPage | var nextPage: String
+PantrixStrings.Words.nextSlide | var nextSlide: String
+PantrixStrings.Words.nextTime | var nextTime: String
+PantrixStrings.Words.nextTimeWindow | var nextTimeWindow: String
+PantrixStrings.Words.noData | var noData: String
+PantrixStrings.Words.noMatches | var noMatches: String
+PantrixStrings.Words.noOptions | var noOptions: String
+PantrixStrings.Words.noRows | var noRows: String
+PantrixStrings.Words.noSuchDay | var noSuchDay: String
+PantrixStrings.Words.noSuchTime | var noSuchTime: String
+PantrixStrings.Words.notOnScreen | var notOnScreen: String
+PantrixStrings.Words.notSorted | var notSorted: String
+PantrixStrings.Words.nowTime | var nowTime: String
+PantrixStrings.Words.nowTimeExplained | var nowTimeExplained: String
+PantrixStrings.Words.off | var off: String
+PantrixStrings.Words.on | var on: String
+PantrixStrings.Words.openCalendar | var openCalendar: String
+PantrixStrings.Words.openingValue | var openingValue: String
+PantrixStrings.Words.optional | var optional: String
+PantrixStrings.Words.orDropHere | var orDropHere: String
+PantrixStrings.Words.others | var others: String
+PantrixStrings.Words.othersTemplate | var othersTemplate: String
+PantrixStrings.Words.overLimitTemplate | var overLimitTemplate: String
+PantrixStrings.Words.pageOfTemplate | var pageOfTemplate: String
+PantrixStrings.Words.pageTemplate | var pageTemplate: String
+PantrixStrings.Words.pagination | var pagination: String
+PantrixStrings.Words.paneSize | var paneSize: String
+PantrixStrings.Words.pauseSlides | var pauseSlides: String
+PantrixStrings.Words.perPage | var perPage: String
+PantrixStrings.Words.percentTemplate | var percentTemplate: String
+PantrixStrings.Words.period | var period: String
+PantrixStrings.Words.playSlides | var playSlides: String
+PantrixStrings.Words.pm | var pm: String
+PantrixStrings.Words.previousMatch | var previousMatch: String
+PantrixStrings.Words.previousMonth | var previousMonth: String
+PantrixStrings.Words.previousPage | var previousPage: String
+PantrixStrings.Words.previousSlide | var previousSlide: String
+PantrixStrings.Words.previousTimeWindow | var previousTimeWindow: String
+PantrixStrings.Words.quickSelect | var quickSelect: String
+PantrixStrings.Words.rangeEnd | var rangeEnd: String
+PantrixStrings.Words.rangeInView | var rangeInView: String
+PantrixStrings.Words.rangeStart | var rangeStart: String
+PantrixStrings.Words.rangeTemplate | var rangeTemplate: String
+PantrixStrings.Words.recentlyUsed | var recentlyUsed: String
+PantrixStrings.Words.redo | var redo: String
+PantrixStrings.Words.refresh | var refresh: String
+PantrixStrings.Words.refreshEvery | var refreshEvery: String
+PantrixStrings.Words.regularExpression | var regularExpression: String
+PantrixStrings.Words.relativeTime | var relativeTime: String
+PantrixStrings.Words.removeTemplate | var removeTemplate: String
+PantrixStrings.Words.replace | var replace: String
+PantrixStrings.Words.replaceAll | var replaceAll: String
+PantrixStrings.Words.required | var required: String
+PantrixStrings.Words.resetZoom | var resetZoom: String
+PantrixStrings.Words.rowDetails | var rowDetails: String
+PantrixStrings.Words.rowDetailsTemplate | var rowDetailsTemplate: String
+PantrixStrings.Words.rowRangeTemplate | var rowRangeTemplate: String
+PantrixStrings.Words.scrollBack | var scrollBack: String
+PantrixStrings.Words.scrollForward | var scrollForward: String
+PantrixStrings.Words.search | var search: String
+PantrixStrings.Words.searchCommands | var searchCommands: String
+PantrixStrings.Words.searching | var searching: String
+PantrixStrings.Words.secondsShort | var secondsShort: String
+PantrixStrings.Words.selectAllRows | var selectAllRows: String
+PantrixStrings.Words.selectRow | var selectRow: String
+PantrixStrings.Words.selectRowTemplate | var selectRowTemplate: String
+PantrixStrings.Words.selectedCountTemplate | var selectedCountTemplate: String
+PantrixStrings.Words.setEndToNow | var setEndToNow: String
+PantrixStrings.Words.setStartToNow | var setStartToNow: String
+PantrixStrings.Words.shareOfFirstTemplate | var shareOfFirstTemplate: String
+PantrixStrings.Words.shareOfPreviousTemplate | var shareOfPreviousTemplate: String
+PantrixStrings.Words.shortWeekdayNames | var shortWeekdayNames: [String]
+PantrixStrings.Words.showDates | var showDates: String
+PantrixStrings.Words.showFullPath | var showFullPath: String
+PantrixStrings.Words.showPassword | var showPassword: String
+PantrixStrings.Words.slidePositionTemplate | var slidePositionTemplate: String
+PantrixStrings.Words.sortOrderTemplate | var sortOrderTemplate: String
+PantrixStrings.Words.sortedAscending | var sortedAscending: String
+PantrixStrings.Words.sortedDescending | var sortedDescending: String
+PantrixStrings.Words.startDate | var startDate: String
+PantrixStrings.Words.statusBar | var statusBar: String
+PantrixStrings.Words.supportingPaneWidth | var supportingPaneWidth: String
+PantrixStrings.Words.thisMonth | var thisMonth: String
+PantrixStrings.Words.thisWeek | var thisWeek: String
+PantrixStrings.Words.thisYear | var thisYear: String
+PantrixStrings.Words.thousandsTemplate | var thousandsTemplate: String
+PantrixStrings.Words.timeBetweenTemplate | var timeBetweenTemplate: String
+PantrixStrings.Words.timeFormatTemplate | var timeFormatTemplate: String
+PantrixStrings.Words.timeFromTemplate | var timeFromTemplate: String
+PantrixStrings.Words.timeTense | var timeTense: String
+PantrixStrings.Words.timeUnit | var timeUnit: String
+PantrixStrings.Words.timeUntilTemplate | var timeUntilTemplate: String
+PantrixStrings.Words.timeValue | var timeValue: String
+PantrixStrings.Words.timeWords | var timeWords: any PantrixTimeWords { get set }
+PantrixStrings.Words.timeZone | var timeZone: String
+PantrixStrings.Words.today | var today: String
+PantrixStrings.Words.tooLong | var tooLong: String
+PantrixStrings.Words.total | var total: String
+PantrixStrings.Words.trillionsTemplate | var trillionsTemplate: String
+PantrixStrings.Words.twelveHourTemplate | var twelveHourTemplate: String
+PantrixStrings.Words.undo | var undo: String
+PantrixStrings.Words.unsaved | var unsaved: String
+PantrixStrings.Words.update | var update: String
+PantrixStrings.Words.weekToDate | var weekToDate: String
+PantrixStrings.Words.weekdayNames | var weekdayNames: [String]
+PantrixStrings.Words.wholeWord | var wholeWord: String
+PantrixStrings.Words.year | var year: String
+PantrixStrings.Words.yearLetters | var yearLetters: String
+PantrixStrings.Words.yearToDate | var yearToDate: String
+PantrixStrings.Words.yesterday | var yesterday: String
+PantrixStrings.Words.zoomIn | var zoomIn: String
+PantrixStrings.Words.zoomOut | var zoomOut: String
+PantrixStrings.arabic | static let arabic: PantrixStrings
+PantrixStrings.characterCount(_:max:) | func characterCount(_ count: Int, max: Int) -> String
+PantrixStrings.clock(hour:minute:second:) | func clock(hour: Int, minute: Int, second: Int? = nil) -> String
+PantrixStrings.codeEditorKeys(_:) | func codeEditorKeys(_ label: String) -> String
+PantrixStrings.columnWidth(_:) | func columnWidth(_ label: String) -> String
+PantrixStrings.compact(_:fractionDigits:minFractionDigits:) | func compact(_ value: Double, fractionDigits: Int = 1, minFractionDigits: Int = 0) -> String
+PantrixStrings.copy(_:) | func copy(_ change: (inout Words) -> Void) -> PantrixStrings
+PantrixStrings.date(day:month:year:) | func date(day: Int, month: Int, year: Int) -> String
+PantrixStrings.dateBetween(_:_:) | func dateBetween(_ start: String, _ end: String) -> String
+PantrixStrings.dateFormat(_:) | func dateFormat(_ pattern: String) -> String
+PantrixStrings.dateFrom(_:) | func dateFrom(_ start: String) -> String
+PantrixStrings.dateUntil(_:) | func dateUntil(_ end: String) -> String
+PantrixStrings.dayMonth(day:month:) | func dayMonth(day: Int, month: Int) -> String
+PantrixStrings.decimal(_:fractionDigits:minFractionDigits:grouped:) | func decimal(_ value: Double, fractionDigits: Int = 2, minFractionDigits: Int = 0, grouped: Bool = true) -> String
+PantrixStrings.diffAdded(_:) | func diffAdded(_ line: Int) -> String
+PantrixStrings.diffRemoved(_:) | func diffRemoved(_ line: Int) -> String
+PantrixStrings.diffSummary(added:removed:) | func diffSummary(added: Int, removed: Int) -> String
+PantrixStrings.diffUnchangedLines(_:) | func diffUnchangedLines(_ count: Int) -> String
+PantrixStrings.english | static let english: PantrixStrings
+PantrixStrings.fileSize(_:) | func fileSize(_ bytes: Int) -> String
+PantrixStrings.filesAdded(_:) | func filesAdded(_ count: Int) -> String
+PantrixStrings.filesRejected(_:) | func filesRejected(_ count: Int) -> String
+PantrixStrings.findingCount(_:) | func findingCount(_ count: Int) -> String
+PantrixStrings.flowFrom(_:) | func flowFrom(_ label: String) -> String
+PantrixStrings.flowTo(_:) | func flowTo(_ label: String) -> String
+PantrixStrings.forLocale(_:) | static func forLocale(_ locale: PantrixLocale) -> PantrixStrings
+PantrixStrings.fullDate(day:month:year:) | func fullDate(day: Int, month: Int, year: Int) -> String
+PantrixStrings.hash(into:) | func hash(into hasher: inout Hasher)
+PantrixStrings.itemCount(_:) | func itemCount(_ count: Int) -> String
+PantrixStrings.itemPosition(_:count:) | func itemPosition(_ position: Int, count: Int) -> String
+PantrixStrings.jsonUnreadable(line:column:) | func jsonUnreadable(line: Int, column: Int) -> String
+PantrixStrings.level(_:) | func level(_ level: Int) -> String
+PantrixStrings.list(_:conjunction:) | func list(_ items: [String], conjunction: PantrixListConjunction = .and) -> String
+PantrixStrings.listWithMore(_:more:conjunction:) | func listWithMore(_ items: [String], more: Int, conjunction: PantrixListConjunction = .and) -> String
+PantrixStrings.longDate(day:month:year:) | func longDate(day: Int, month: Int, year: Int) -> String
+PantrixStrings.longMonth(_:) | func longMonth(_ month: Int) -> String
+PantrixStrings.longMonthYear(month:year:) | func longMonthYear(month: Int, year: Int) -> String
+PantrixStrings.matchCount(_:) | func matchCount(_ count: Int) -> String
+PantrixStrings.matchPosition(_:count:) | func matchPosition(_ position: Int, count: Int) -> String
+PantrixStrings.month(_:) | func month(_ month: Int) -> String
+PantrixStrings.monthYear(month:year:) | func monthYear(month: Int, year: Int) -> String
+PantrixStrings.more(_:) | func more(_ count: Int) -> String
+PantrixStrings.number(_:) | func number(_ value: Int) -> String
+PantrixStrings.overLimit(_:) | func overLimit(_ count: Int) -> String
+PantrixStrings.page(_:) | func page(_ page: Int) -> String
+PantrixStrings.pageOf(_:count:) | func pageOf(_ page: Int, count: Int) -> String
+PantrixStrings.percent(_:fractionDigits:minFractionDigits:) | func percent(_ share: Double, fractionDigits: Int = 0, minFractionDigits: Int = 0) -> String
+PantrixStrings.range(_:_:) | func range(_ first: String, _ last: String) -> String
+PantrixStrings.remove(_:) | func remove(_ label: String) -> String
+PantrixStrings.rowDetails(_:) | func rowDetails(_ label: String?) -> String
+PantrixStrings.rowRange(_:_:count:) | func rowRange(_ first: Int, _ last: Int, count: Int) -> String
+PantrixStrings.selectRow(_:) | func selectRow(_ label: String?) -> String
+PantrixStrings.selectedCount(_:) | func selectedCount(_ count: Int) -> String
+PantrixStrings.shareOfFirst(_:) | func shareOfFirst(_ share: String) -> String
+PantrixStrings.shareOfPrevious(_:) | func shareOfPrevious(_ share: String) -> String
+PantrixStrings.shortWeekday(_:) | func shortWeekday(_ dayOfWeek: Int) -> String
+PantrixStrings.slidePosition(_:count:) | func slidePosition(_ position: Int, count: Int) -> String
+PantrixStrings.sortOrder(_:) | func sortOrder(_ position: Int) -> String
+PantrixStrings.subscript(dynamicMember:) | subscript<Value>(dynamicMember word: KeyPath<Words, Value>) -> Value { get }
+PantrixStrings.time(hour:minute:second:is24Hour:) | func time(hour: Int, minute: Int, second: Int? = nil, is24Hour: Bool) -> String
+PantrixStrings.timeBetween(_:_:) | func timeBetween(_ start: String, _ end: String) -> String
+PantrixStrings.timeFormat(_:) | func timeFormat(_ pattern: String) -> String
+PantrixStrings.timeFrom(_:) | func timeFrom(_ start: String) -> String
+PantrixStrings.timeUntil(_:) | func timeUntil(_ end: String) -> String
+PantrixStrings.turkish | static let turkish: PantrixStrings
+PantrixStrings.weekday(_:) | func weekday(_ dayOfWeek: Int) -> String
+PantrixStrings.words | var words: Words { get }
+PantrixStyle | protocol PantrixStyle : Hashable, Sendable
+PantrixStyle.merged(with:) | func merged(with other: Self?) -> Self
+PantrixStyle.scaled(by:) | func scaled(by scale: CGFloat) -> Self
+PantrixStyleKey | protocol PantrixStyleKey : PantrixStyle
+PantrixStyleKey.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> Self?
+PantrixStyleKey.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> Self?
+PantrixStyleKey.name | static var name: String { get }
+PantrixStyleKey.preset | static var preset: Self { get }
+PantrixStyleKey.resolve(componentOverrides:styles:density:) | static func resolve(componentOverrides: PantrixComponentTokenOverrides = .none, styles: PantrixStyles = .none, density: PantrixDensity = .comfortable) -> Self
+PantrixStyles | struct PantrixStyles
+PantrixStyles.+(_:_:) | static func + (lhs: PantrixStyles, rhs: PantrixStyles) -> PantrixStyles
+PantrixStyles.init(_:) | init(_ overrides: any PantrixStyleKey...)
+PantrixStyles.none | static let none: PantrixStyles
+PantrixStyles.override(for:) | func override<Style>(for key: Style.Type) -> Style? where Style : PantrixStyleKey
+PantrixSystemClipboard | @MainActor struct PantrixSystemClipboard
+PantrixSystemClipboard.copyText(_:) | @MainActor func copyText(_ text: String) async -> Bool
+PantrixSystemClipboard.init() | nonisolated init()
+PantrixSystemClipboard.readText() | @MainActor func readText() async -> String?
+PantrixSystemClipboard.traits | @MainActor let traits: PantrixClipboardTraits
+PantrixSystemHaptics | @MainActor final class PantrixSystemHaptics
+PantrixSystemHaptics.perform(_:) | @MainActor func perform(_ type: PantrixHapticType)
+PantrixTestScope | @MainActor struct PantrixTestScope<Content> where Content : View
+PantrixTestScope.body | @MainActor var body: some View { get }
+PantrixTestScope.init(_:content:) | @MainActor init(_ name: String, @ViewBuilder content: () -> Content)
+PantrixTestTagPolicy | enum PantrixTestTagPolicy
+PantrixTestTagPolicy.off | case off
+PantrixTestTagPolicy.stable | case stable
+PantrixTextStyle | struct PantrixTextStyle
+PantrixTextStyle.color | var color: Color?
+PantrixTextStyle.family | var family: PantrixFontFamily?
+PantrixTextStyle.init(family:weight:size:lineHeight:letterSpacing:isItalic:color:) | init(family: PantrixFontFamily? = nil, weight: Font.Weight? = nil, size: CGFloat? = nil, lineHeight: CGFloat? = nil, letterSpacing: CGFloat? = nil, isItalic: Bool? = nil, color: Color? = nil)
+PantrixTextStyle.isItalic | var isItalic: Bool?
+PantrixTextStyle.letterSpacing | var letterSpacing: CGFloat?
+PantrixTextStyle.lineHeight | var lineHeight: CGFloat?
+PantrixTextStyle.merged(with:) | func merged(with other: PantrixTextStyle?) -> PantrixTextStyle
+PantrixTextStyle.size | var size: CGFloat?
+PantrixTextStyle.weight | var weight: Font.Weight?
+PantrixTheme | @MainActor struct PantrixTheme<Content> where Content : View
+PantrixTheme.body | @MainActor var body: some View { get }
+PantrixTheme.init(preset:darkTheme:colors:typography:density:shapes:motion:spacing:elevation:platform:window:layouts:componentOverrides:styles:locale:strings:testTagPolicy:analytics:haptics:diagnostics:followSystemBars:iconSizes:shadows:content:) | @MainActor init(preset: (any PantrixDesignPreset)? = nil, darkTheme: Bool? = nil, colors: PantrixColors? = nil, typography: PantrixTypography? = nil, density: PantrixDensity? = nil, shapes: PantrixShapes? = nil, motion: PantrixMotion? = nil, spacing: PantrixSpacing? = nil, elevation: PantrixElevation? = nil, platform: PantrixPlatform? = nil, window: PantrixWindow? = nil, layouts: PantrixLayouts? = nil, componentOverrides: PantrixComponentTokenOverrides? = nil, styles: PantrixStyles? = nil, locale: PantrixLocale? = nil, strings: PantrixStrings? = nil, testTagPolicy: PantrixTestTagPolicy? = nil, analytics: (any PantrixAnalytics)? = nil, haptics: (any PantrixHaptics)? = nil, diagnostics: (any PantrixDiagnostics)? = nil, followSystemBars: Bool = true, iconSizes: PantrixIconSizes? = nil, shadows: PantrixShadows? = nil, @ViewBuilder content: () -> Content)
+PantrixThemeValues | struct PantrixThemeValues
+PantrixThemeValues.analytics | var analytics: any PantrixAnalytics { get }
+PantrixThemeValues.colors | var colors: PantrixColors { get }
+PantrixThemeValues.componentOverrides | var componentOverrides: PantrixComponentTokenOverrides { get }
+PantrixThemeValues.density | var density: PantrixDensity { get }
+PantrixThemeValues.diagnostics | var diagnostics: any PantrixDiagnostics { get }
+PantrixThemeValues.elevation | var elevation: PantrixElevation { get }
+PantrixThemeValues.haptics | var haptics: any PantrixHaptics { get }
+PantrixThemeValues.iconSize(_:) | func iconSize(_ spec: PantrixIconSizeSpec) -> CGFloat
+PantrixThemeValues.iconSizes | var iconSizes: PantrixIconSizes { get }
+PantrixThemeValues.isDark | var isDark: Bool { get }
+PantrixThemeValues.layout(for:) | func layout(for window: PantrixWindow) -> PantrixLayout
+PantrixThemeValues.locale | var locale: PantrixLocale { get }
+PantrixThemeValues.motion | var motion: PantrixMotion { get }
+PantrixThemeValues.platform | var platform: PantrixPlatform { get }
+PantrixThemeValues.shadow(_:) | func shadow(_ spec: PantrixShadowSpec) -> PantrixShadow
+PantrixThemeValues.shadows | var shadows: PantrixShadows { get }
+PantrixThemeValues.shape(_:) | func shape(_ spec: PantrixShapeSpec) -> PantrixShape
+PantrixThemeValues.shapes | var shapes: PantrixShapes { get }
+PantrixThemeValues.spacing | var spacing: PantrixSpacing { get }
+PantrixThemeValues.strings | var strings: PantrixStrings { get }
+PantrixThemeValues.style(_:override:) | func style<Style>(_ key: Style.Type, override: Style? = nil) -> Style where Style : PantrixStyleKey
+PantrixThemeValues.styles | var styles: PantrixStyles { get }
+PantrixThemeValues.testTagPolicy | var testTagPolicy: PantrixTestTagPolicy { get }
+PantrixThemeValues.typography | var typography: PantrixTypography { get }
+PantrixTime | struct PantrixTime
+PantrixTime.<(_:_:) | static func < (lhs: PantrixTime, rhs: PantrixTime) -> Bool
+PantrixTime.description | var description: String { get }
+PantrixTime.hour | let hour: Int
+PantrixTime.init(_:offset:) | init(_ moment: Date, offset: TimeInterval? = nil)
+PantrixTime.init(hour:minute:second:) | init(hour: Int, minute: Int, second: Int = 0)
+PantrixTime.init(secondOfDay:) | init(secondOfDay: Int)
+PantrixTime.minute | let minute: Int
+PantrixTime.now() | static func now() -> PantrixTime
+PantrixTime.parse(_:) | static func parse(_ text: String) -> PantrixTime?
+PantrixTime.second | let second: Int
+PantrixTime.secondOfDay | var secondOfDay: Int { get }
+PantrixTimePoint | enum PantrixTimePoint
+PantrixTimePoint.absolute(_:) | case absolute(Date)
+PantrixTimePoint.now | case now
+PantrixTimePoint.parseDateMath(_:) | static func parseDateMath(_ text: String) -> PantrixTimePoint?
+PantrixTimePoint.relative(_:_:roundTo:) | case relative(Int, PantrixTimeUnit, roundTo: PantrixTimeUnit? = nil)
+PantrixTimePoint.resolve(now:asEnd:firstDayOfWeek:offsetAt:) | func resolve(now: Date = Date(), asEnd: Bool = false, firstDayOfWeek: Int = 1, offsetAt: @escaping PantrixUTCOffset = PantrixClock.systemUTCOffset) -> Date
+PantrixTimePoint.toDateMath(offsetAt:) | func toDateMath(offsetAt: PantrixUTCOffset = PantrixClock.systemUTCOffset) -> String
+PantrixTimeRange | struct PantrixTimeRange
+PantrixTimeRange.end | var end: PantrixTimePoint
+PantrixTimeRange.init(start:end:) | init(start: PantrixTimePoint, end: PantrixTimePoint)
+PantrixTimeRange.resolve(now:firstDayOfWeek:offsetAt:) | func resolve(now: Date = Date(), firstDayOfWeek: Int = 1, offsetAt: @escaping PantrixUTCOffset = PantrixClock.systemUTCOffset) -> ClosedRange<Date>?
+PantrixTimeRange.start | var start: PantrixTimePoint
+PantrixTimeRange.toDateMath(offsetAt:) | func toDateMath(offsetAt: PantrixUTCOffset = PantrixClock.systemUTCOffset) -> (start: String, end: String)
+PantrixTimeUnit | enum PantrixTimeUnit
+PantrixTimeUnit.days | case days
+PantrixTimeUnit.hours | case hours
+PantrixTimeUnit.minutes | case minutes
+PantrixTimeUnit.months | case months
+PantrixTimeUnit.seconds | case seconds
+PantrixTimeUnit.weeks | case weeks
+PantrixTimeUnit.years | case years
+PantrixTimeWords | protocol PantrixTimeWords : Hashable, Sendable
+PantrixTimeWords.ago(_:_:approximate:) | func ago(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String
+PantrixTimeWords.fromNow(_:_:approximate:) | func fromNow(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String
+PantrixTimeWords.last(_:_:) | func last(_ amount: Int, _ unit: PantrixTimeUnit) -> String
+PantrixTimeWords.next(_:_:) | func next(_ amount: Int, _ unit: PantrixTimeUnit) -> String
+PantrixTimeWords.now | var now: String { get }
+PantrixTimeWords.range(_:_:) | func range(_ start: String, _ end: String) -> String
+PantrixTimeWords.roundTo(_:) | func roundTo(_ unit: PantrixTimeUnit) -> String
+PantrixTimeWords.rounded(_:to:) | func rounded(_ phrase: String, to unit: PantrixTimeUnit) -> String
+PantrixTimeWords.unit(_:count:) | func unit(_ unit: PantrixTimeUnit, count: Int) -> String
+PantrixTimeWords.unitAgo(_:count:) | func unitAgo(_ unit: PantrixTimeUnit, count: Int) -> String
+PantrixTimeWords.unitFromNow(_:count:) | func unitFromNow(_ unit: PantrixTimeUnit, count: Int) -> String
+PantrixToday | @MainActor struct PantrixToday<Content> where Content : View
+PantrixToday.body | @MainActor var body: some View { get }
+PantrixToday.init(content:) | @MainActor init(@ViewBuilder content: @escaping (_ today: PantrixDate) -> Content)
+PantrixTypeRole | enum PantrixTypeRole
+PantrixTypeRole.body | case body
+PantrixTypeRole.callout | case callout
+PantrixTypeRole.caption | case caption
+PantrixTypeRole.code | case code
+PantrixTypeRole.display | case display
+PantrixTypeRole.footnote | case footnote
+PantrixTypeRole.headline | case headline
+PantrixTypeRole.label | case label
+PantrixTypeRole.title | case title
+PantrixTypeface | struct PantrixTypeface
+PantrixTypeface.fonts | var fonts: [PantrixFont]
+PantrixTypeface.init(fonts:) | init(fonts: [PantrixFont])
+PantrixTypeface.standard | static let standard: PantrixTypeface
+PantrixTypography | struct PantrixTypography
+PantrixTypography.body | var body: PantrixTextStyle
+PantrixTypography.callout | var callout: PantrixTextStyle
+PantrixTypography.caption | var caption: PantrixTextStyle
+PantrixTypography.code | var code: PantrixTextStyle
+PantrixTypography.display | var display: PantrixTextStyle
+PantrixTypography.footnote | var footnote: PantrixTextStyle
+PantrixTypography.headline | var headline: PantrixTextStyle
+PantrixTypography.init(display:headline:title:callout:body:label:footnote:caption:code:) | init(display: PantrixTextStyle, headline: PantrixTextStyle, title: PantrixTextStyle, callout: PantrixTextStyle, body: PantrixTextStyle, label: PantrixTextStyle, footnote: PantrixTextStyle, caption: PantrixTextStyle, code: PantrixTextStyle)
+PantrixTypography.init(family:headingFamily:codeFamily:) | init(family: PantrixFontFamily, headingFamily: PantrixFontFamily? = nil, codeFamily: PantrixFontFamily = .monospaced)
+PantrixTypography.init(typeface:codeTypeface:) | init(typeface: PantrixTypeface, codeTypeface: PantrixTypeface? = nil)
+PantrixTypography.label | var label: PantrixTextStyle
+PantrixTypography.standard | static let standard: PantrixTypography
+PantrixTypography.subscript(_:) | subscript(role: PantrixTypeRole) -> PantrixTextStyle { get }
+PantrixTypography.title | var title: PantrixTextStyle
+PantrixUIEvent | struct PantrixUIEvent
+PantrixUIEvent.action | var action: String
+PantrixUIEvent.component | var component: String
+PantrixUIEvent.init(component:action:testTag:screen:props:) | init(component: String, action: String, testTag: String? = nil, screen: String? = nil, props: [String : String] = [:])
+PantrixUIEvent.props | var props: [String : String]
+PantrixUIEvent.screen | var screen: String?
+PantrixUIEvent.testTag | var testTag: String?
+PantrixUTCOffset | typealias PantrixUTCOffset = @Sendable (Date) -> TimeInterval
+PantrixVector | struct PantrixVector
+PantrixVector.isMirrored | let isMirrored: Bool
+PantrixVector.layoutDirectionBehavior | var layoutDirectionBehavior: LayoutDirectionBehavior { get }
+PantrixVector.name | let name: String
+PantrixVector.path(in:) | func path(in rect: CGRect) -> Path
+PantrixVerticalBarReader | @MainActor struct PantrixVerticalBarReader<Content> where Content : View
+PantrixVerticalBarReader.body | @MainActor var body: some View { get }
+PantrixVerticalBarReader.init(content:) | @MainActor init(@ViewBuilder content: @escaping (_ verticalBar: PantrixWindowVerticalBar?) -> Content)
+PantrixWindow | struct PantrixWindow
+PantrixWindow.breakpoints | var breakpoints: PantrixBreakpoints
+PantrixWindow.byHeight(compact:medium:expanded:) | func byHeight<Value>(compact: Value, medium: Value? = nil, expanded: Value? = nil) -> Value
+PantrixWindow.byPosture(flat:book:tabletop:) | func byPosture<Value>(flat: Value, book: Value? = nil, tabletop: Value? = nil) -> Value
+PantrixWindow.byWidth(compact:medium:expanded:large:extraLarge:) | func byWidth<Value>(compact: Value, medium: Value? = nil, expanded: Value? = nil, large: Value? = nil, extraLarge: Value? = nil) -> Value
+PantrixWindow.hash(into:) | func hash(into hasher: inout Hasher)
+PantrixWindow.heightClass | var heightClass: PantrixWindowHeightClass { get }
+PantrixWindow.init(size:posture:breakpoints:verticalBar:) | init(size: CGSize, posture: PantrixWindowPosture = .flat, breakpoints: PantrixBreakpoints = .standard, verticalBar: PantrixWindowVerticalBar? = nil)
+PantrixWindow.isNarrow | var isNarrow: Bool { get }
+PantrixWindow.isShort | var isShort: Bool { get }
+PantrixWindow.isSizeKnown | var isSizeKnown: Bool { get }
+PantrixWindow.paneCount(maxPanes:) | func paneCount(maxPanes: Int = 2) -> Int
+PantrixWindow.posture | var posture: PantrixWindowPosture
+PantrixWindow.size | var size: CGSize
+PantrixWindow.verticalBar | var verticalBar: PantrixWindowVerticalBar?
+PantrixWindow.widthClass | var widthClass: PantrixWindowWidthClass { get }
+PantrixWindowFold | struct PantrixWindowFold
+PantrixWindowFold.bounds | var bounds: CGRect
+PantrixWindowFold.clearance | var clearance: CGRect
+PantrixWindowFold.hash(into:) | func hash(into hasher: inout Hasher)
+PantrixWindowFold.init(bounds:orientation:isHalfOpened:isSeparating:isOccluding:clearance:) | init(bounds: CGRect, orientation: PantrixFoldOrientation, isHalfOpened: Bool, isSeparating: Bool, isOccluding: Bool, clearance: CGRect? = nil)
+PantrixWindowFold.isHalfOpened | var isHalfOpened: Bool
+PantrixWindowFold.isOccluding | var isOccluding: Bool
+PantrixWindowFold.isSeparating | var isSeparating: Bool
+PantrixWindowFold.orientation | var orientation: PantrixFoldOrientation
+PantrixWindowFrame | @MainActor struct PantrixWindowFrame<Content> where Content : View
+PantrixWindowFrame.body | @MainActor var body: some View { get }
+PantrixWindowFrame.init(_:content:) | @MainActor init(_ window: PantrixWindow?, @ViewBuilder content: () -> Content)
+PantrixWindowHeightClass | enum PantrixWindowHeightClass
+PantrixWindowHeightClass.compact | case compact
+PantrixWindowHeightClass.expanded | case expanded
+PantrixWindowHeightClass.medium | case medium
+PantrixWindowPosture | struct PantrixWindowPosture
+PantrixWindowPosture.flat | static let flat: PantrixWindowPosture
+PantrixWindowPosture.folds | var folds: [PantrixWindowFold]
+PantrixWindowPosture.init(folds:) | init(folds: [PantrixWindowFold] = [])
+PantrixWindowPosture.isBook | var isBook: Bool { get }
+PantrixWindowPosture.isTabletop | var isTabletop: Bool { get }
+PantrixWindowPosture.separatingFold | var separatingFold: PantrixWindowFold? { get }
+PantrixWindowReader | @MainActor struct PantrixWindowReader<Content> where Content : View
+PantrixWindowReader.body | @MainActor var body: some View { get }
+PantrixWindowReader.init(contentAlignment:breakpoints:content:) | @MainActor init(contentAlignment: Alignment = .topLeading, breakpoints: PantrixBreakpoints? = nil, @ViewBuilder content: @escaping (_ room: PantrixWindow) -> Content)
+PantrixWindowVerticalBar | struct PantrixWindowVerticalBar
+PantrixWindowVerticalBar.barBounds | var barBounds: CGRect
+PantrixWindowVerticalBar.bounds | var bounds: CGRect
+PantrixWindowVerticalBar.hash(into:) | func hash(into hasher: inout Hasher)
+PantrixWindowVerticalBar.init(bounds:barBounds:) | init(bounds: CGRect, barBounds: CGRect)
+PantrixWindowWidthClass | enum PantrixWindowWidthClass
+PantrixWindowWidthClass.compact | case compact
+PantrixWindowWidthClass.expanded | case expanded
+PantrixWindowWidthClass.extraLarge | case extraLarge
+PantrixWindowWidthClass.large | case large
+PantrixWindowWidthClass.medium | case medium
+View.checkContrast(_:pairs:) | @MainActor func checkContrast(_ component: String, pairs: @escaping () -> [PantrixContrastPair]) -> some View
+View.checkGraphCycles(_:cycles:) | @MainActor func checkGraphCycles(_ component: String, cycles: [String]) -> some View
+View.checkName(_:name:) | @MainActor func checkName(_ component: String, name: String?) -> some View
+View.checkTouchTarget(min:beyond:) | @MainActor func checkTouchTarget(min: CGFloat, beyond: CGSize) -> some View
+View.clearFocusOnTap() | @MainActor func clearFocusOnTap() -> some View
+View.fileDropTarget(enabled:onOver:onFiles:) | @MainActor func fileDropTarget(enabled: Bool = true, onOver: @escaping (Bool) -> Void = { _ in }, onFiles: @escaping ([PantrixFile]) -> Void) -> some View
+View.focusRing(_:shape:color:width:inset:) | @MainActor func focusRing(_ isFocused: Bool, shape: PantrixShape, color: Color, width: CGFloat, inset: Bool = false) -> some View
+View.keepClearOfFolds() | @MainActor func keepClearOfFolds() -> some View
+View.maxContentWidth(alignment:) | @MainActor func maxContentWidth(alignment: HorizontalAlignment = .leading) -> some View
+View.minTouchTarget(_:) | @MainActor func minTouchTarget(_ min: CGFloat) -> some View
+View.numberKeyboard(decimal:withReturnKey:) | @MainActor func numberKeyboard(decimal: Bool = false, withReturnKey: Bool = false) -> some View
+View.onPaste(enabled:perform:) | @MainActor func onPaste(enabled: Bool = true, perform: @escaping (String) -> Void) -> some View
+View.onShortcut(_:title:enabled:onTrigger:) | @MainActor func onShortcut(_ shortcut: PantrixShortcut, title: String = "", enabled: Bool = true, onTrigger: @escaping () -> Void) -> some View
+View.pantrixShadow(_:in:) | @MainActor func pantrixShadow(_ shadow: PantrixShadow, in shape: PantrixShape) -> some View
+View.pantrixStyles(_:) | @MainActor func pantrixStyles(_ styles: any PantrixStyleKey...) -> some View
+View.pantrixTestTag(_:) | @MainActor func pantrixTestTag(_ tag: String?) -> some View
+View.pantrixTextStyle(_:) | @MainActor func pantrixTextStyle(_ style: PantrixTextStyle) -> some View
+View.pantrixTransient(_:onDismiss:) | @MainActor func pantrixTransient(_ isShown: Bool, onDismiss: @escaping () -> Void) -> some View
+contrastRatio(of:on:) | func contrastRatio(of foreground: Color, on background: Color) -> Double
+derivedTagKey(_:part:) | func derivedTagKey(_ tagKey: String, part: String) -> String
+maxTagKeyLength | let maxTagKeyLength: Int
+pantrixTestTagOf(_:tagKey:scope:) | func pantrixTestTagOf(_ component: String, tagKey: String, scope: String? = nil) -> String

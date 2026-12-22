@@ -14,8 +14,8 @@ Hangi kütüphanenin alınacağı projeye bağlıdır:
 | Yalnızca Android, Jetpack Compose ile | Pantrix UI Android, `com.pantrixui.android:…` |
 | Yalnızca iOS, SwiftUI ile | Pantrix UI iOS, bu paket |
 
-**Durum:** yazılıyor, henüz bir sürümü yok. İskelet duruyor: üç modülüyle paket, demo'nun projesi, denetimler ve Compose
-Multiplatform kütüphanesiyle karşılaştırma. Sırada tema ve token'lar, sonra altı aşamada 108 bileşen var. Bütün plan
+**Durum:** yazılıyor, henüz bir sürümü yok. `PantrixFoundation` ve `PantrixTesting` yazıldı: tema, token'lar,
+sözcükler, uyarlanabilir pencere ve hizmetler. Sırada, altı aşamada, 108 bileşen var. Bütün plan
 [kurguda](./docs/SWIFTUI_LIBRARY.md).
 
 ## Başlarken
@@ -55,6 +55,7 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Testler, ya da onların bir takımı | `./pantrix test`, `./pantrix test HostedViewTests` |
 | Dosyaları swift-format'ın yazdığı gibi yazmak | `./pantrix format` |
 | Genel API, ve istenen bir değişiklik için dökümlerini yeniden yazmak | `./pantrix api`, `./pantrix api --update` |
+| Testlerin geçtiği satırlar ve her modülün boyutu | `./pantrix measure` |
 | Compose Multiplatform kütüphanesiyle eşitlik | `./pantrix parity` |
 | Araçların kendi testleri | `swift test --package-path Tools` |
 

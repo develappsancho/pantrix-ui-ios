@@ -35,8 +35,10 @@ struct LintTests {
 
     @Test func `the strings hold words only`() {
         let strings =
-            "struct PantrixStrings { var close: String\n var months: [String]\n static let a = 1\n var is24: Bool }"
-        #expect(rules(strings) == ["SettingInStrings"])
+            "struct Words { public var close: String\n public var months: [String]\n public var is24: Bool }"
+        #expect(rules(strings, in: "Sources/PantrixFoundation/Languages/Words.swift").contains("SettingInStrings"))
+        let words = "struct Words { public var close: String }"
+        #expect(!rules(words, in: "Sources/PantrixFoundation/Languages/Words.swift").contains("SettingInStrings"))
     }
 
     @Test func `the library stands on Apple's frameworks`() {

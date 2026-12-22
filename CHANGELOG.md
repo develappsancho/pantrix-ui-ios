@@ -13,4 +13,27 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
-Nothing an app can use yet: the package's modules are empty.
+### Added
+
+- `PantrixTheme` gives everything inside it the brand's colours, type, shapes, shadows, spacing, motion, density, language
+  and words, read with `@Environment(\.pantrixTheme)`. A `PantrixDesignPreset` holds a brand's look in one value, and
+  `PantrixPreviewTheme` shows a screen in Xcode's previews.
+- The tokens: `PantrixColors`, `PantrixPalette`, `PantrixTypography` in Plus Jakarta Sans, `PantrixShapes`, `PantrixShadows`,
+  `PantrixSpacing`, `PantrixElevation`, `PantrixIconSizes`, `PantrixMotion` and `PantrixDensity`.
+- `PantrixStrings` has the library's words in English, Turkish and Arabic, and writes numbers, dates, times, file sizes and
+  lists as each language does. `PantrixLocale` folds, searches and orders texts by a language's own letters.
+- `PantrixDate`, `PantrixTime`, `PantrixTimePoint` and `PantrixTimeRange` count days and moments, and `PantrixClock` gives a
+  screen its now.
+- `PantrixWindow` says how wide, how tall and how folded a window is; `PantrixWindowReader`, `PantrixFoldsReader`,
+  `PantrixVerticalBarReader` and `keepClearOfFolds()` lay a screen out by it, the folding iPhone included.
+- `PantrixIcons` holds 47 icons as shapes.
+- `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,
+  `onShortcut(_:title:enabled:onTrigger:)` and `numberKeyboard(decimal:withReturnKey:)` give an app's own controls what the
+  components have.
+- `PantrixClipboard`, `PantrixHaptics`, `PantrixShareSheet`, `PantrixFilePicker` and `PantrixFileSaver` stand for the
+  system's services, and an app or a test can put its own in their place.
+- `PantrixAnalytics` hears what a person does with the components, `PantrixTestScope` and `pantrixTestTag(_:)` name them for
+  UI tests, and `PantrixDiagnostics` reports low contrast, small touch targets, missing names and doubled tags on the running
+  screen.
+- `PantrixTesting` has `PantrixTestTheme`, which is the same on every run, and what a test puts in place of the clipboard,
+  the clock, the files, the haptics and the analytics.

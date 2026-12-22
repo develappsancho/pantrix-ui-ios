@@ -43,11 +43,15 @@ public struct ParityCheck {
     public func compare(_ kotlin: [KotlinDeclaration], with swift: [SwiftSymbol]) -> Outcome {
         var outcome = Outcome()
         var used: Set<KnownDifferences.Line> = []
-        let index = SwiftIndex(swift)
+        let index = SwiftIndex(swift, lookups: mapping.lookups)
         var claimed: Set<String> = []
         var claimedLabels: [String: Set<String>] = [:]
         for expectation in Set(kotlin.flatMap { ParityExpectation.all(of: $0, mapping: mapping) }) {
             claimed.insert(expectation.path)
+            claimed.formUnion(index.enumCase(for: expectation.path).map { [$0.joined] } ?? [])
+            if let (type, name) = expectation.path.splitAtLastDot, let other = mapping.lookups[type] {
+                claimed.formUnion([other, "\(other).\(name)"])
+            }
             if case .initializer(let labels) = expectation.kind {
                 claimedLabels[expectation.path, default: []].formUnion(labels.map(\.name))
             }
@@ -89,10 +93,12 @@ private struct SwiftIndex {
     private var types: [String: SwiftSymbol] = [:]
     private var members: [String: SwiftSymbol] = [:]
     private var initializers: [String: [SwiftSymbol]] = [:]
+    private let lookups: [String: String]
 
-    init(_ symbols: [SwiftSymbol]) {
+    init(_ symbols: [SwiftSymbol], lookups: [String: String]) {
+        self.lookups = lookups
         for symbol in symbols {
-            let path = (symbol.path.dropLast() + [symbol.baseName]).joined(separator: ".")
+            let path = symbol.joined
             switch symbol.kind {
             case .type: types[path] = symbol
             case .initializer: initializers[symbol.owner ?? "", default: []].append(symbol)
@@ -103,12 +109,27 @@ private struct SwiftIndex {
     }
 
     func has(_ expectation: ParityExpectation) -> Bool {
+        let path = expectation.path
         switch expectation.kind {
-        case .type: types[expectation.path] != nil
-        case .member: members[expectation.path] != nil || types[expectation.path] != nil
+        case .type: return types[path] != nil || enumCase(for: path) != nil
+        case .member:
+            if members[path] != nil || types[path] != nil { return true }
+            guard let (owner, name) = path.splitAtLastDot else { return false }
+            if let other = lookups[owner], members["\(other).\(name)"] != nil { return true }
+            return enumCase(for: owner).map { $0.labels.contains(name) || $0.labels == ["_"] } ?? false
         case .initializer(let labels):
-            initializers[expectation.path, default: []].contains { Self.takes(labels, in: $0.labels) }
+            let ways = initializers[path] ?? enumCase(for: path).map { [$0] } ?? []
+            return ways.contains { Self.takes(labels, in: $0.labels) }
         }
+    }
+
+    /// The enum's case that stands for a type inside another, as Kotlin's sealed types have them.
+    ///
+    /// - Parameter path: The path the type would have.
+    func enumCase(for path: String) -> SwiftSymbol? {
+        guard types[path] == nil, let (owner, name) = path.splitAtLastDot, let first = name.first else { return nil }
+        let symbol = members["\(owner).\(first.lowercased())\(name.dropFirst())"]
+        return symbol?.kind == .enumCase ? symbol : nil
     }
 
     /// Whether an initializer takes each of the labels, those that are no closures in their order. One it takes without
@@ -132,7 +153,7 @@ private struct SwiftIndex {
     /// What no Kotlin declaration asked for, by the name a known difference gives it.
     func extras(claimed: Set<String>, labels: [String: Set<String>]) -> [(id: String, message: String)] {
         // What a view, a comparable value or a described one has to have.
-        let conformances: Set = ["body", "==", "hash", "hashValue", "description", "debugDescription", "id"]
+        let conformances: Set = ["body", "==", "<", "hash", "hashValue", "description", "debugDescription", "id"]
         var extras: [(String, String)] = []
         for (path, symbol) in types where !claimed.contains(path) {
             extras.append(("\(symbol.module)/\(path)", "a type the Kotlin library has not"))
@@ -148,5 +169,17 @@ private struct SwiftIndex {
             }
         }
         return extras.sorted { $0.0 < $1.0 }
+    }
+}
+
+extension SwiftSymbol {
+    /// The path the parity check knows the symbol by.
+    fileprivate var joined: String { (path.dropLast() + [baseName]).joined(separator: ".") }
+}
+
+extension String {
+    /// A path's owner and its last name.
+    fileprivate var splitAtLastDot: (owner: String, name: String)? {
+        lastIndex(of: ".").map { (String(self[..<$0]), String(self[index(after: $0)...])) }
     }
 }

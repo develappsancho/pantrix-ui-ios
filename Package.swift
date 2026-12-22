@@ -1,11 +1,8 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
-/// The library's own code runs on the main actor unless it says otherwise, as SwiftUI's views do.
 let settings: [SwiftSetting] = [
-    .defaultIsolation(MainActor.self),
-    .enableUpcomingFeature("MemberImportVisibility"),
-    .enableUpcomingFeature("InternalImportsByDefault")
+    .enableUpcomingFeature("MemberImportVisibility")
 ]
 
 let package = Package(
@@ -20,7 +17,11 @@ let package = Package(
     targets: [
         .target(
             name: "PantrixFoundation",
-            resources: [.process("Resources")],
+            resources: [
+                .process("Resources/PrivacyInfo.xcprivacy"),
+                .copy("Resources/Fonts"),
+                .copy("Resources/Licenses")
+            ],
             swiftSettings: settings
         ),
         .target(

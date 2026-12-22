@@ -121,10 +121,52 @@ struct ParityTests {
     @Test func `a value and its callback are one label`() throws {
         let mapping = try ParityMapping(self.mapping)
         func labels(_ names: String...) -> [String] {
-            mapping.labels(of: names.map { .init(name: $0, type: "T") }).map(\.name)
+            mapping.labels(of: names.map { .init(name: $0, type: "T") }, in: "").map(\.name)
         }
         #expect(labels("options", "selected", "onSelect", "modifier") == ["options", "selected"])
         #expect(labels("onSelect") == ["onSelect"])
+    }
+
+    @Test func `a label can be one declaration's alone`() throws {
+        let mapping = try ParityMapping("label a.b/Clock clock now\nlabel a.b/Clock zone -\nparameter clock time")
+        let parameters = ["clock", "zone"].map { KotlinDeclaration.Parameter(name: $0, type: "T") }
+        #expect(mapping.labels(of: parameters, in: "a.b/Clock").map(\.name) == ["now"])
+        #expect(mapping.labels(of: parameters, in: "a.b/Other").map(\.name) == ["time", "zone"])
+    }
+
+    @Test func `a star in both sides of a name stands for the same thing`() throws {
+        let mapping = try ParityMapping("name a.b/Theme.* ThemeValues.*\nname a.b/Theme.old -\nmember Default standard")
+        #expect(mapping.name(for: "a.b/Theme.Colors") == .some("ThemeValues.colors"))
+        #expect(mapping.name(for: "a.b/Theme.old") == .some(nil))
+        #expect(mapping.name(for: "a.b/Other") == nil)
+        #expect(mapping.member("Default") == "standard")
+        #expect(mapping.member("MAX_TAG_KEY_LENGTH") == "maxTagKeyLength")
+        #expect(throws: ParityMapping.Problem.self) { try ParityMapping("name a*/b* C.*") }
+    }
+
+    @Test func `a sealed type's kinds are an enum's cases, and a type may look its members up in another`() throws {
+        func declared(_ kind: KotlinDeclaration.Kind, _ name: String, _ parameters: [String]? = nil)
+            -> KotlinDeclaration
+        {
+            let parameters = parameters?.map { KotlinDeclaration.Parameter(name: $0, type: "T") }
+            return KotlinDeclaration(kind: kind, package: "a", name: name, parameters: parameters)
+        }
+        let kotlin = [
+            declared(.interface, "Point"), declared(.object, "Point.Now"),
+            declared(.type, "Point.Relative", ["amount"]),
+            declared(.property, "Point.Relative.amount"), declared(.type, "Words"), declared(.property, "Words.close"),
+            declared(.function, "Window", ["size"]), declared(.type, "Window")
+        ]
+        let swift = [
+            symbol(.type, "PantrixPoint"), symbol(.enumCase, "PantrixPoint", "now"),
+            symbol(.enumCase, "PantrixPoint", "relative(_:)"), symbol(.type, "PantrixWords"),
+            symbol(.type, "PantrixWords", "Pack"), symbol(.property, "PantrixWords", "Pack", "close"),
+            symbol(.type, "PantrixWindow"), symbol(.initializer, "PantrixWindow", "init(size:)")
+        ]
+        let check = try ParityCheck(mapping: "lookup PantrixWords PantrixWords.Pack", known: "", complete: "")
+        let outcome = check.compare(kotlin, with: swift)
+        #expect(outcome.missing.isEmpty, "\(outcome.missing)")
+        #expect(outcome.findings.isEmpty, "\(outcome.findings)")
     }
 
     @Test func `a type has the prefix once and no companion`() throws {
@@ -139,7 +181,8 @@ struct ParityTests {
         let repository = try #require(Repository.around(URL(filePath: #filePath)))
         let store = ParityStore(repository: repository)
         let outcome = try store.check().compare(store.declarations(), with: [])
-        #expect(outcome.findings.isEmpty)
+        // Compared with nothing, the lines about what Swift alone has fit nothing.
+        #expect(!outcome.findings.contains { $0.message.contains(": com.") }, "\(outcome.findings)")
         #expect(outcome.missing.values.reduce(0) { $0 + $1.count } > 3000)
     }
 
@@ -177,5 +220,52 @@ struct SwiftSymbolTests {
         #expect(symbols[0].owner == "PantrixButton")
         #expect(symbols[0].labels == ["_", "tagKey"])
         #expect(PublicAPI.dump(symbols) == "PantrixButton.init(_:tagKey:) | init(_ text: String)\n")
+    }
+}
+
+struct PublicAPITests {
+    private func symbol(_ name: String, _ declaration: String) -> SwiftSymbol {
+        SwiftSymbol(
+            module: "M",
+            kind: .function,
+            path: name.split(separator: ".").map(String.init),
+            declaration: declaration
+        )
+    }
+
+    @Test func `a call that would no longer compile is named`() {
+        let dump = """
+            Button.init(_:size:) | init(_ text: String, size: Size = .medium)
+            Button.press() | func press()
+            Button.size | var size: Size
+            """
+        func broken(_ symbols: SwiftSymbol...) -> [String] { PublicAPI.broken(from: dump, to: symbols) }
+        let press = symbol("Button.press()", "func press()")
+        let size = symbol("Button.size", "var size: Size")
+        let more = symbol("Button.init(_:tone:size:)", "init(_ text: String, tone: Tone = .calm, size: Size = .medium)")
+        #expect(broken(more, press, size).isEmpty, "one more that need not be given")
+        let asked = symbol("Button.init(_:tone:size:)", "init(_ text: String, tone: Tone, size: Size = .medium)")
+        #expect(broken(asked, press, size) == ["Button.init(_:size:)"])
+        let less = symbol("Button.init(_:)", "init(_ text: String)")
+        #expect(broken(less, press) == ["Button.init(_:size:)", "Button.size"])
+    }
+}
+
+struct MeasureTests {
+    @Test func `the lines of each module are counted by the folder their file stands in`() throws {
+        let report = """
+            {"data": [{"files": [
+              {"filename": "/r/Sources/PantrixFoundation/A.swift", "summary": {"lines": {"count": 10, "covered": 9}}},
+              {"filename": "/r/Sources/PantrixFoundation/B/C.swift", "summary": {"lines": {"count": 10, "covered": 6}}},
+              {"filename": "/r/Tests/D.swift", "summary": {"lines": {"count": 10, "covered": 0}}}
+            ]}]}
+            """
+        let modules = try Measure.coverage(in: Data(report.utf8))
+        #expect(modules.count == 1)
+        #expect(modules["PantrixFoundation"]?.coverage == 75)
+    }
+
+    @Test func `code and data are read from the table size writes`() {
+        #expect(Measure.codeBytes(in: "__TEXT\t__DATA\t__OBJC\tothers\tdec\thex\n900\t50\t0\t7\t957\t3bd\tA.o") == 950)
     }
 }

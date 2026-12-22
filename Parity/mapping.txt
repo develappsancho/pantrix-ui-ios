@@ -5,11 +5,14 @@
 # environment, and a parameter keeps its name and its place.
 #
 #   parameter <Kotlin's> <Swift's label, or - where SwiftUI's own way takes its place>
+#   label <a declaration's path> <Kotlin's parameter> <Swift's label, in this declaration alone>
 #   pair <value> <callback> <label of the one binding that takes the place of both>
-#   receiver <the Kotlin type an extension is called on> <the Swift type>
+#   receiver <a Kotlin type> <the Swift type that stands for it>
+#   member <the name of a member of any type> <its name in Swift>
+#   lookup <a Swift type> <the type its members are looked up in as well>
 #   name <a declaration's path, a star for any run of characters> <its Swift path, or - for one that is not written>
 #
-# The reason stands after ` # `. Where several `name` lines fit, the last one holds.
+# A star in both sides of a `name` line stands for the same thing. The reason stands after ` # `. Where several `name` lines fit, the last one holds.
 
 # SwiftUI's own way, the same on every view.
 parameter modifier - # SwiftUI's modifiers
@@ -35,14 +38,131 @@ pair sort onSortChange sort
 pair page onPageChange page
 pair open onOpenChange open
 
-# What an extension is called on.
+# What an extension is called on, and types whose name Swift writes otherwise.
 receiver Modifier View
 receiver Dp CGFloat
 receiver Color Color
 receiver String String
 receiver List Array
+receiver PantrixUiEvent PantrixUIEvent
+
+# Names that say the same in Swift's way.
+member Default standard # `default` is a word of the language
+member merge merged # a value that comes back, as in `sorted`
+lookup PantrixStrings PantrixStrings.Words # @dynamicMemberLookup: strings.close
 
 # What remembers a state in Kotlin is the state's own initializer in Swift, held by @State.
 name */remember* - # @State private var state = PantrixTableState()
-name */TestScope PantrixTestScope
-name */LocalPantrix* - # one theme in the environment: @Environment(\.pantrixTheme)
+
+# The parts of the theme are read from the one value of it in the environment: @Environment(\.pantrixTheme).
+name com.pantrixui.foundation.theme/PantrixTheme.* PantrixThemeValues.*
+name com.pantrixui.foundation.theme/PantrixTheme.isUnderModal EnvironmentValues.isUnderPantrixModal
+name com.pantrixui.foundation.theme/PantrixTheme.window EnvironmentValues.pantrixWindow
+name com.pantrixui.foundation.a11y/LocalPantrixPlatform PantrixThemeValues.platform
+name com.pantrixui.foundation.adaptive/LocalPantrixLayouts PantrixThemeValues.layout # the window's own of them
+name com.pantrixui.foundation.analytics/LocalPantrixAnalytics PantrixThemeValues.analytics
+name com.pantrixui.foundation.diagnostics/LocalPantrixDiagnostics PantrixThemeValues.diagnostics
+name com.pantrixui.foundation.l10n/LocalPantrixLocale PantrixThemeValues.locale
+name com.pantrixui.foundation.l10n/LocalPantrixStrings PantrixThemeValues.strings
+name com.pantrixui.foundation.platform/LocalPantrixHaptics PantrixThemeValues.haptics
+name com.pantrixui.foundation.testing/LocalTestTagPolicy PantrixThemeValues.testTagPolicy
+name com.pantrixui.foundation.token.color/LocalPantrixColors PantrixThemeValues.colors
+name com.pantrixui.foundation.token.density/LocalPantrixDensity PantrixThemeValues.density
+name com.pantrixui.foundation.token.elevation/LocalPantrixElevation PantrixThemeValues.elevation
+name com.pantrixui.foundation.token.iconsize/LocalPantrixIconSizes PantrixThemeValues.iconSizes
+name com.pantrixui.foundation.token.motion/LocalPantrixMotion PantrixThemeValues.motion
+name com.pantrixui.foundation.token.shadow/LocalPantrixShadows PantrixThemeValues.shadows
+name com.pantrixui.foundation.token.shape/LocalPantrixShapes PantrixThemeValues.shapes
+name com.pantrixui.foundation.token.spacing/LocalPantrixSpacing PantrixThemeValues.spacing
+name com.pantrixui.foundation.token.typography/LocalPantrixTypography PantrixThemeValues.typography
+
+# The rest of the environment, with the library's prefix, which iOS's own values would otherwise stand beside.
+name com.pantrixui.foundation.files/LocalFilePicker EnvironmentValues.pantrixFilePicker
+name com.pantrixui.foundation.files/LocalFileSaver EnvironmentValues.pantrixFileSaver
+name com.pantrixui.foundation.platform/LocalClipboardTraits PantrixClipboard.traits # the clipboard says it itself
+name com.pantrixui.foundation.platform/currentClipboardTraits PantrixClipboard.traits
+name com.pantrixui.foundation.platform/LocalShareSheet EnvironmentValues.pantrixShareSheet
+name com.pantrixui.foundation.testing/TestScope PantrixTestScope
+name com.pantrixui.foundation.testing/LocalTestScope EnvironmentValues.pantrixTestScope
+
+# A provider is a modifier, or a value of the environment.
+name com.pantrixui.foundation.token.contentcolor/ProvidePantrixContentColor EnvironmentValues.pantrixContentColor
+name com.pantrixui.foundation.token.contentcolor/ProvidePantrixGround EnvironmentValues.pantrixGround
+name com.pantrixui.foundation.token.typography/ProvidePantrixTextStyle View.pantrixTextStyle
+name com.pantrixui.foundation.token.style/ProvidePantrixStyles View.pantrixStyles
+name com.pantrixui.foundation.overlay/PantrixTransient View.pantrixTransient
+
+# A reader hands what it measured to its content.
+name com.pantrixui.foundation.adaptive/BoxWithPantrixWindow PantrixWindowReader
+name com.pantrixui.foundation.adaptive/FoldsInNode PantrixFoldsReader
+name com.pantrixui.foundation.adaptive/FoldsInNode.* - # the reader's content is given them
+name com.pantrixui.foundation.adaptive/VerticalBarInNode PantrixVerticalBarReader
+name com.pantrixui.foundation.adaptive/VerticalBarInNode.* - # the reader's content is given it
+name com.pantrixui.foundation.adaptive/responsive PantrixWindow.byWidth # window.byWidth(compact:medium:…)
+name com.pantrixui.foundation.adaptive/PantrixBreakpoints.widthClassOf PantrixBreakpoints.widthClass
+name com.pantrixui.foundation.adaptive/PantrixBreakpoints.heightClassOf PantrixBreakpoints.heightClass
+
+# What makes a value is its initializer, and what adds to one is `adding`.
+name com.pantrixui.foundation.date/PantrixDate.Companion.of PantrixDate(_:offset:)
+name com.pantrixui.foundation.date/PantrixDate.Companion.ofEpochDays PantrixDate(epochDays:)
+name com.pantrixui.foundation.date/PantrixDate.plus* PantrixDate.adding # adding(days:), adding(months:), adding(years:)
+name com.pantrixui.foundation.date/PantrixTime.Companion.of PantrixTime(_:offset:)
+name com.pantrixui.foundation.date/PantrixTime.Companion.ofSecondOfDay PantrixTime(secondOfDay:)
+name com.pantrixui.foundation.date/PantrixTimePoint.Now PantrixTimePoint.now
+label com.pantrixui.foundation.date/PantrixClock clock now # () -> Date
+name com.pantrixui.foundation.date/PantrixClock.clock PantrixClock.now
+name com.pantrixui.foundation.a11y/PantrixPlatform.Companion.forType PantrixPlatform.of # of(highContrast:)
+name com.pantrixui.foundation.l10n/PantrixLocale.Companion.forLanguageTag PantrixLocale(_:)
+name com.pantrixui.foundation.l10n/PantrixTimeWords.roundedTo PantrixTimeWords.rounded
+name com.pantrixui.foundation.platform/systemUtcOffset PantrixClock.systemUTCOffset
+label com.pantrixui.foundation.files/PantrixFile bytes data
+name com.pantrixui.foundation.files/PantrixFile.bytes PantrixFile.data
+label com.pantrixui.foundation.diagnostics/ContrastPair foreground _
+label com.pantrixui.foundation.diagnostics/ContrastPair background on
+label com.pantrixui.foundation.date/PantrixTimePoint.Relative unit _
+name com.pantrixui.foundation.date/PantrixTimePoint.Relative.* - # `case relative(amount, unit, roundTo:)`
+
+label com.pantrixui.foundation.theme/PantrixPreviewTheme platform - # always iOS
+
+# The names an API of Apple's has them by.
+name com.pantrixui.foundation.keyboard/PantrixShortcut.isPressedBy PantrixShortcut.isPressed # isPressed(by:)
+name com.pantrixui.foundation.keyboard/PantrixShortcut.keysOn PantrixShortcut.keys
+name com.pantrixui.foundation.keyboard/PantrixShortcut.writtenOn PantrixShortcut.written
+name com.pantrixui.foundation.platform/numberKeyboardOptions View.numberKeyboard
+name com.pantrixui.foundation.primitives/pantrixPressIndication PantrixPressIndication # a ButtonStyle
+name com.pantrixui.foundation.primitives/pantrixPressIndicationWithColor PantrixPressIndication
+name com.pantrixui.foundation.token.color/PantrixColors.contentColorFor PantrixColors.contentColor # contentColor(for:)
+name com.pantrixui.foundation.token.color/PantrixColors.contentOn PantrixColors.contentColor # contentColor(on:…)
+
+# A size that is not given is nil, and `??` gives another.
+name */*Spec.Unspecified -
+name */*Spec.takeOrElse -
+# The theme turns a role into what it stands for.
+name com.pantrixui.foundation.token.iconsize/IconSizeSpec.toDp PantrixThemeValues.iconSize
+name com.pantrixui.foundation.token.shadow/ShadowSpec.toShadow PantrixThemeValues.shadow
+name com.pantrixui.foundation.token.style/ShapeSpec.toShape PantrixThemeValues.shape
+name com.pantrixui.foundation.token.style/Dp.scaledForDensity - # PantrixStyle.scaled(by:)
+
+# A style is its own override: the values that are not nil.
+name com.pantrixui.foundation.token.style/ComponentTokenOverrides.hasOverridesFor PantrixComponentTokenOverrides.hasOverrides
+name com.pantrixui.foundation.token.style/PantrixStyleKey.presets PantrixStyleKey.preset # one platform
+name com.pantrixui.foundation.token.style/PantrixStyleKey.override -
+name com.pantrixui.foundation.token.style/PantrixStyleOverride* -
+name com.pantrixui.foundation.token.style/PantrixStyles.overrideFor PantrixStyles.override # override(for:)
+name com.pantrixui.foundation.token.style/PantrixStyles.plus PantrixStyles.+
+name com.pantrixui.foundation.token.style/pantrixStyles PantrixStyles(_:)
+name com.pantrixui.foundation.token.typography/PantrixTypography.get PantrixTypography.subscript # typography[.title]
+name com.pantrixui.foundation.token.typography/buildPantrixTypography PantrixTypography(family:headingFamily:codeFamily:)
+name com.pantrixui.foundation.token.typography/rememberPantrixTypography PantrixTypography(typeface:codeTypeface:)
+label com.pantrixui.foundation.token.typography/PantrixFont style isItalic
+name com.pantrixui.foundation.token.typography/PantrixFont.style PantrixFont.isItalic
+
+# Tests: a tree of semantics is XCUITest's, which finds by an identifier.
+name com.pantrixui.testing/hasPantrixTag hasPantrixTag # a predicate for XCUITest's `matching(_:)`
+name com.pantrixui.testing/*.pantrixTags pantrixTags # of the identifiers a query gives
+name com.pantrixui.testing/ComposeUiTest.assertNoFindings PantrixFindings.settled # #expect(await findings.settled().isEmpty)
+name com.pantrixui.testing/RecordingAnalytics.eventsOf PantrixRecordingAnalytics.events # events(of:)
+name com.pantrixui.testing/TestClock.advanceBy PantrixTestClock.advance # advance(by:)
+label com.pantrixui.testing/PantrixTestTheme platform - # always iOS
+label com.pantrixui.testing/PantrixTestTheme system - # always iOS
+label com.pantrixui.testing/PantrixTestTheme fontScale dynamicTypeSize

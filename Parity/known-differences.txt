@@ -5,6 +5,7 @@
 # No platform concept: this library is iOS's alone, and a style has one preset.
 com.pantrixui.foundation.platform/PlatformType* # The platform is always iOS
 com.pantrixui.foundation.platform/OperatingSystem* # The system is always iOS
+com.pantrixui.foundation.platform/LocalOperatingSystem # The system is always iOS
 com.pantrixui.foundation.platform/currentPlatformType # The platform is always iOS
 com.pantrixui.foundation.platform/currentOperatingSystem # The system is always iOS
 com.pantrixui.foundation.token.style/PlatformPresets* # A style has one preset
@@ -12,6 +13,87 @@ com.pantrixui.foundation.token.style/PlatformPresets* # A style has one preset
 # What does something on the web or the desktop alone.
 com.pantrixui.foundation.keyboard/*keepFromBrowser # No browser has an app's keys before it
 com.pantrixui.foundation.platform/PantrixWindowTitle* # iOS shows no window's title
+com.pantrixui.foundation.platform/LocalPantrixWindowTitleFormat # iOS shows no window's title
+com.pantrixui.foundation.l10n/PantrixStrings*.dropFilesHere # Said where a pointer drags files in; a phone is asked to choose first
+com.pantrixui.foundation.l10n/PantrixStrings*.orChooseFiles # Said where a pointer drags files in; a phone is asked to choose first
+com.pantrixui.foundation.l10n/PantrixStrings*.saveFile # The title of the desktop's window
 com.pantrixui.foundation.token.typography/PantrixTypefaceGate* # A font is read where it is asked for
 com.pantrixui.foundation.token.typography/areTypefacesLoaded # A font is read where it is asked for
 com.pantrixui.foundation.token.typography/isPantrixTypefaceLoaded # A font is read where it is asked for
+
+# What SwiftUI or iOS does by itself.
+com.pantrixui.foundation.a11y/PantrixPlatform(* # The platform is always iOS, and iOS's own conventions are its initializer's defaults
+com.pantrixui.foundation.a11y/PantrixPlatform.isTouch # An iPhone and an iPad are touched
+com.pantrixui.foundation.a11y/PantrixPlatform.type # The platform is always iOS
+com.pantrixui.foundation.a11y/PantrixViewConfiguration* # A touch target is widened by `minTouchTarget`, and SwiftUI widens none
+com.pantrixui.foundation.a11y/Modifier.scrollPadding # SwiftUI keeps a focused field clear of the content margins and of the keyboard
+com.pantrixui.foundation.adaptive/systemVerticalBar # `PantrixTheme` reads it into the window of the environment
+com.pantrixui.foundation.adaptive/systemWindowPosture # `PantrixTheme` reads it into the window of the environment
+com.pantrixui.foundation.keyboard/Modifier.shortcutRoot # `onShortcut` hears a key wherever the focus is
+com.pantrixui.foundation.overlay/Modifier.pantrixTransientsRoot # A transient hears the taps of its own window
+com.pantrixui.foundation.overlay/PantrixPortal* # A presentation of SwiftUI takes the environment along
+com.pantrixui.foundation.platform/PantrixPointerIcons* # SwiftUI's own `pointerStyle(_:)`
+com.pantrixui.foundation.platform/systemDifferentiatesWithoutColor # SwiftUI's environment: `accessibilityDifferentiateWithoutColor`
+com.pantrixui.foundation.platform/systemIsInHighContrast # SwiftUI's environment: `colorSchemeContrast`
+com.pantrixui.foundation.platform/systemPantrixLocale # SwiftUI's environment: `locale`
+com.pantrixui.foundation.platform/systemPointerIsTouch # An iPhone and an iPad are touched
+com.pantrixui.foundation.platform/systemReduceMotion # SwiftUI's environment: `accessibilityReduceMotion`
+com.pantrixui.foundation.primitives/Modifier.thenIf* # A modifier takes a value that says it is off
+com.pantrixui.foundation.testing/Modifier.pantrixAutomationRoot # An identifier of iOS needs no root to be seen
+
+# What iOS always gives an answer to.
+com.pantrixui.foundation.files/FileSaveResult.Started # The window that saves a file says how it ended
+com.pantrixui.foundation.platform/ShareResult.Started # The share sheet says how it ended
+com.pantrixui.foundation.token.typography/PantrixTypeface(* # iOS falls back to its own fonts for a letter a typeface has not
+com.pantrixui.foundation.token.typography/PantrixTypeface.fallbacks # iOS falls back to its own fonts for a letter a typeface has not
+com.pantrixui.foundation.token.typography/PantrixFont(* # A variable font is set to the weight that is asked for
+com.pantrixui.foundation.token.typography/PantrixFont.variationSettings # A variable font is set to the weight that is asked for
+
+# What Compose has of its own and SwiftUI has not, or has in another form.
+PantrixFoundation/EnvironmentValues.pantrixClipboard # Compose has a clipboard in its composition
+PantrixFoundation/PantrixFontFamily # Compose's FontFamily
+PantrixFoundation/PantrixShape # Compose's Shape: a shape that can be compared and drawn inset
+PantrixFoundation/PantrixTextStyle # Compose's TextStyle
+PantrixFoundation/PantrixVector # Compose's ImageVector
+PantrixFoundation/PantrixUTCOffset # Kotlin writes the function's type where it is used
+PantrixFoundation/PantrixToday # Kotlin's `today()` composes again at midnight; a view does that by a view
+PantrixFoundation/PantrixFile(url) # A file of iOS stands at a URL
+PantrixFoundation/PantrixPressIndication.makeBody # A `ButtonStyle` has it
+PantrixFoundation/PantrixPressIndication(shape) # A `ButtonStyle` draws the press, so it is told the shape
+PantrixFoundation/PantrixLocale.areInOrder # What `sorted(by:)` takes
+
+# How Swift writes what Kotlin writes otherwise.
+PantrixFoundation/EnvironmentValues.pantrixTheme # The theme is one value of the environment
+PantrixFoundation/PantrixThemeValues # The theme is one value of the environment
+com.pantrixui.foundation.l10n/PantrixTimeWords.Companion.* # `PantrixStrings.turkish.timeWords`
+PantrixFoundation/PantrixStrings.subscript # `strings.close`, by the word's place
+PantrixFoundation/PantrixStrings.words # A word whose name a function has: `strings.words.month`
+PantrixFoundation/PantrixTypography.standard # The scale in the library's typeface, which Kotlin remembers
+PantrixFoundation/PantrixIconSizeSpec.* # A role where a size is asked for: `.small`
+PantrixFoundation/PantrixShadowSpec.role # A role where a shadow is asked for: `.sm`
+PantrixFoundation/PantrixShapeSpec.* # A role where a shape is asked for: `.medium`
+PantrixFoundation/PantrixFindings.report # What the protocol asks for, which Kotlin does not write out again
+PantrixFoundation/PantrixNo* # The type behind `.noOp` and `.off`
+PantrixFoundation/PantrixLoggingDiagnostics # The type behind `.log`
+PantrixFoundation/PantrixSystem* # The type behind the environment's own value
+PantrixFoundation/PantrixHaptics.system # The feedback of iOS, which Kotlin remembers
+
+# Tests.
+com.pantrixui.testing/ComposeUiTest.onEachPlatform # There is one platform
+com.pantrixui.testing/SemanticsNode*.assertHasName # XCUITest's `label`
+com.pantrixui.testing/SemanticsNode*.assertTouchTargetOf # XCUITest's `frame`, and the diagnostics report a small target
+com.pantrixui.testing/SemanticsNode*.performPaste # XCUITest's `typeKey(_:modifierFlags:)`
+com.pantrixui.testing/SemanticsNode*.performShortcut # XCUITest's `typeKey(_:modifierFlags:)`
+com.pantrixui.testing/SemanticsNode*.readText # XCUITest's `label` and `value`
+com.pantrixui.testing/SemanticsNode*.on*Pantrix* # XCUITest's queries: `app.buttons[pantrixTestTagOf(…)]`
+com.pantrixui.testing/TestClipboard.entries # A copy is a text
+PantrixTesting/*.track # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/*.perform # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/PantrixTestClipboard.copyText # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/PantrixTestClipboard.readText # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/*.pick # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/*.save # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/*.share # What the protocol asks for, which Kotlin does not write out again
+PantrixTesting/PantrixTestClock.clock # Kotlin's own clock is an interface the test clock is
+PantrixTesting/PantrixTestTheme(fileSaver) # The service a test may hand over, beside the picker
+PantrixTesting/PantrixTestTheme(shareSheet) # The service a test may hand over, beside the picker

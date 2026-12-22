@@ -15,7 +15,10 @@ let help = """
       ./pantrix lint
           The library's own rules.
       ./pantrix api [--update]
-          Compares the public API with the dumps in API/; --update writes them anew, for a change that is meant.
+          Compares the public API with the dumps in API/; --update writes them anew, for a change that is meant, and
+          names the calls that would no longer compile.
+      ./pantrix measure [--device <name or identifier>]
+          How many of each module's lines the tests run through, and what each module adds to an app.
       ./pantrix parity
           Compares the public API with the Compose Multiplatform library's; what is to write goes to build/parity.txt.
       ./pantrix parity follow [<commit>]
@@ -73,8 +76,13 @@ do {
         passed = check.report("Lint", try Lint.findings(in: repository))
     case "api":
         let symbols = try builtSymbols()
-        if has("--update", in: &arguments) { try PublicAPI(repository: repository).update(with: symbols) }
+        if has("--update", in: &arguments) {
+            let broken = try PublicAPI(repository: repository).update(with: symbols)
+            if !broken.isEmpty { print("Calls that no longer compile:\n" + broken.map { "  \($0)\n" }.joined()) }
+        }
         passed = check.report("Public API", try PublicAPI(repository: repository).findings(for: symbols))
+    case "measure":
+        passed = try await check.measure(on: device)
     case "parity" where arguments.first == "follow":
         let folder = ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"] ?? "../pantrix-ui-cmp"
         let checkout = URL(filePath: folder, relativeTo: repository.root)

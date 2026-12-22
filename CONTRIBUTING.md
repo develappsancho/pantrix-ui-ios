@@ -73,7 +73,7 @@ There is no baseline: an allowance without a reason, or one that allows nothing,
 It comes in the same change with:
 
 - its documentation, and its `#Preview`s in the light theme and the dark one, in a `…Previews.swift` beside it;
-- its tests: found by its tag, read and acted on in a `HostedView`. What a gesture or a key works out is reckoned in a
+- its tests: found by its tag, read and acted on in a `HostedView`, and what it draws looked at in an `Ink`. What a gesture or a key works out is reckoned in a
   plain type of its own and tested there, since no test can send a touch from inside an app;
 - its screenshots, light and dark, by the scene names of the Compose Multiplatform library;
 - a page in the demo, with its Maestro flow.
@@ -82,7 +82,8 @@ It comes in the same change with:
 
 - **Everything:** `./pantrix check`. Say in the pull request what was verified, on which devices, and what was not.
 - **Public API:** when a public declaration changed on purpose, `./pantrix api --update`, with the rewritten `API/` in the
-  same change. A change that was not meant is a finding, not a dump to update.
+  same change. It names the calls that would no longer compile. A change that was not meant is a finding, not a dump to
+  update.
 - **Parity:** a difference that is meant gets a line in `Parity/known-differences.txt` with its reason. A Kotlin package
   that is written in full gets its line in `Parity/complete.txt`. `build/parity.txt` lists what is still to be written.
 - **The tools:** `swift test --package-path Tools` when something in `Tools/` changed.

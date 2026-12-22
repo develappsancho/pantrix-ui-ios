@@ -90,7 +90,9 @@ public enum SymbolGraph {
                         .type
                     case "swift.init": .initializer
                     case "swift.enum.case": .enumCase
-                    case "swift.func", "swift.method", "swift.type.method": .function
+                    case "swift.func", "swift.method", "swift.type.method", "swift.func.op",
+                        "swift.subscript", "swift.type.subscript":
+                        .function
                     case "swift.var", "swift.property", "swift.type.property": .property
                     default: .other(symbol.kind.identifier)
                     }

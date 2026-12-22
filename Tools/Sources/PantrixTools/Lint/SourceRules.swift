@@ -4,7 +4,9 @@ import SwiftSyntax
 enum ForeignImport: LintRule {
     static let name = "ForeignImport"
     private static let allowed: Set = [
-        "Accessibility", "CoreGraphics", "CoreText", "Foundation", "Observation", "OSLog", "SwiftUI", "Synchronization",
+        "Accessibility", "CoreGraphics", "CoreText", "Foundation", "Observation", "LinkPresentation", "OSLog",
+        "PhotosUI", "SwiftUI",
+        "Synchronization",
         "UIKit", "UniformTypeIdentifiers", "PantrixFoundation", "PantrixComponents"
     ]
     /// Apple's test frameworks, for the module that helps an app's tests.

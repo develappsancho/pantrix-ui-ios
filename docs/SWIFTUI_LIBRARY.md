@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-22):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, aynı gün tamamlandı; sırada 13.3, temel, var. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+**Durum (2026-12-22):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, aynı gün tamamlandı; sırada 13.4, bileşenler, var. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
 
 ## 1. Ne İçin
 
@@ -384,7 +384,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Biçim:** Xcode'la gelen `swift-format`.
 *   **Lint:** kütüphanenin kendi kuralları, `Tools/`'ta `swift-syntax` ile: `tagKey`'in yeri, etiketsiz kontrol, Pantrix'in sarmalayıcısı yerine çıplak `Text`, elle yazılmış ölçü ve renk, sağa ya da sola bağlı yerleşim. Uygulamalar için olanlar 13.5'te ayrıca sunulur.
 *   **Genel API:** sembol grafiğinden yazılan bir döküm depoda durur; istenmeyen bir değişiklik `check`'i düşürür.
-*   **Kapsama ve boyut:** Xcode'un kendi kapsama raporu ve her modülün sürüm derlemesinin boyutu. Alt sınır ve bütçe sahibinin kararıyla, 13.3'te ölçülen sayılarla.
+*   **Kapsama ve boyut:** `./pantrix measure`: testlerin geçtiği satırlar ve her modülün sürüm derlemesinin boyutu. Xcode'un kendi raporu, testlere bağlanan bir paketi saymıyor; sayı derleyicinin profilinden okunur. Alt sınır ve bütçe sahibinin kararıyla.
 *   **Belgeler:** Swift'in belge yorumları Xcode'da okunur. Rehberler Türkçe ve İngilizce, bugünkü düzenle. Ayrı bir DocC sitesi kurulmaz.
 *   **Kodlama asistanları:** projenin kendi `pantrix-ui-ios.json`'u, `llms.txt`'i ve becerisi. MCP sunucusunun biçimi 13.7'de sorulur, Android'de olduğu gibi.
 *   **Web sitesi:** en son, sahibinin kararıyla: kurulumun SwiftUI sekmesi ve yol haritası.
@@ -424,7 +424,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | :--- | :--- | :--- | :--- | :--- |
 | 13.1 | Kurgu | Bu belge ve sahibinin cevapları | Tamamlandı (2026-12-22) | Küçük |
 | 13.2 | İskelet | Paket, boş üç modül, demo projesi, `Tools/`: `check`, eşitlik, lint, API dökümü; kök belgeler | Tamamlandı (2026-12-22): `check` geçiyor; eşitlik 0 yazılmış, 31 bilinen fark, 3.831 yazılacak sayıyor | Orta |
-| 13.3 | Temel | `PantrixFoundation`'ın tamamı ve `PantrixTesting` | Temelin API'si eşit; token ve sözcük testleri; simülatör | Büyük |
+| 13.3 | Temel | `PantrixFoundation`'ın tamamı ve `PantrixTesting` | Tamamlandı (2026-12-22): temelin API'si eşit, token ve sözcük testleri geçiyor; iPhone, iPad ve katlanan iPhone simülatörlerinde bakıldı | Büyük |
 | 13.4 | Bileşenler | Altı aşama, aşağıda | Her aşamada: API eşit, testler, açık ve koyu görüntüler, önizlemeler, simülatörde deneme | Çok büyük |
 | 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Ölçülen hızlar, iki cihazda gezilen her bileşen | Orta |
 | 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Her sayfa iki dilde çizilir, akışlar geçer | Büyük |
@@ -441,6 +441,17 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Açık içerik:** bir makinenin yolu, kişisel adres, imza takımı ve anahtar aranır.
 *   **Genel API:** döküm, kütüphanenin sürüm derlemesi sırasında yazılan sembol grafiklerinden çıkar.
 *   Denetimlerin yakaladığı, geçici bir hatalı bileşen ve düşen bir testle görüldü: biçim, lint, derleyici uyarısı, test, genel API ve eşitlik, her biri kendi bulgusunu verdi. Araçların 41 testi geçiyor.
+
+**13.3'te yazılanlar (2026-12-22):**
+
+*   **`PantrixFoundation`, bütünüyle:** tema ve preset, token'lar, stillerin düzeneği, üç dil, tarih ve saat, uyarlanabilir pencere ve katlanma, 47 simge, erişilebilirlik, kısayollar, analitik, test etiketleri, tanılama ve sistemin hizmetleri.
+*   **`PantrixTesting`:** test teması, kaydeden analitik ve titreşim, testin kendi panosu, saati, dosya seçicisi, kaydedicisi ve paylaşma sayfası; etiketle bulan koşul XCUITest içindir.
+*   **Eşitlik:** temelin ve `testing`'in 27 paketinden 26'sı `Parity/complete.txt`'de: eksik bir bildirim artık denetimi düşürür. Kalan `foundation.adaptive`'de yalnızca `OverlayWindow` eksik; o, açılan pencerelerin katmanıyla birlikte 13.4'ün 3. aşamasına kaldı. Bilinen her fark nedeniyle `Parity/known-differences.txt`'de.
+*   **Testler:** token'lar, tipografi, eğriler ve sözcükler `Parity/`'deki dosyalarla değer değer karşılaştırılır. Tarih, sayı, dil, etiket ve dosya testlerinin beklentileri öteki kütüphanenin testlerinden elle alındı. `Tests/Support/Ink.swift` bir görünümün çizdiğine piksel piksel bakar.
+*   **Aktör:** pakette varsayılan aktör yok. Ekrana çizen ve iOS'la konuşan `@MainActor`'dır; token'lar, stiller, sözcükler ve tarihler her aktörün taşıyabildiği değerlerdir.
+*   **Pencere** UIKit'ten okunur: SwiftUI bir uygulamaya kendi penceresinin boyunu ve dikey bar'ı söylemiyor. Doğru boy ilk kareden önce gelir; ekran bir an yanlış düzende görünmez.
+*   **Demo** tek sayfada temeli gösterir: tema seçimi, pencere, renkler, yazı, simgeler, gölgeler, sözcükler ve hizmetler.
+*   **Araçlar:** `./pantrix measure` kapsamayı ve boyutu söyler; `api --update` artık derlenmeyecek çağrıları adıyla yazar; `./pantrix format` uzun yorumları da yeniden böler.
 
 13.4'ün aşamaları:
 
@@ -463,7 +474,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Açılan pencereler,** sistemin sayfalarıyla birlikte (6. bölüm).
 *   **Hız:** 37 parametreli bir tablo, binlerce satır ve uzun kod SwiftUI'da ölçülmedi. 5. aşama ölçümle başlar.
 *   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
-*   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. iOS 18'inki sahibinin izniyle indirilir; indirilmezse en düşük sürüm yalnızca derlenmiş olur, denenmiş olmaz.
+*   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Sahibi iOS 18'inkini istedi (2026-12-22), ama Xcode 27.3 onu indirmiyor: 18.0'dan 18.6'ya hepsi "not available for download". En düşük sürüm şimdilik yalnızca derleniyor.
 *   **Testteki özel anahtar** bir iOS sürümünde çalışmayabilir; o zaman o testler XCUITest'e geçer.
 
 ## 16. Açık Kalanlar
@@ -471,5 +482,5 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 Kurgunun açık sorusu kalmadı. Sonraya kalanlar:
 
 *   Bu belgenin yeni projedeki kopyasında klasör yolu ve özel depoya giden bağlantılar bulunmaz, çünkü o depo açık olacak.
-*   iOS 18 simülatörünün indirilmesi: sahibinin kararı (15. bölüm).
-*   Sonraki adımlarda sorulacaklar: kapsamanın alt sınırı ve boyut bütçesi (13.3), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.
+*   Eski bir iOS'ta denemenin yolu: indirilebilen en eski simülatör ya da iOS 18 yüklü bir telefon (15. bölüm). Sahibinin kararı.
+*   Sonraki adımlarda sorulacaklar: kapsamanın alt sınırı ve boyut bütçesi (sayılar `docs/OPEN_ITEMS.md`'de), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.

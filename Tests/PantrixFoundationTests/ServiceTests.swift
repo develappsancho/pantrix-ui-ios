@@ -1,0 +1,167 @@
+import Foundation
+import SwiftUI
+import Testing
+import UniformTypeIdentifiers
+
+@testable import PantrixFoundation
+
+struct FileTests {
+    private func file(_ name: String, _ type: String? = nil) -> PantrixFile {
+        PantrixFile(name: name, data: Data(), mimeType: type)
+    }
+
+    @Test func `a file made in memory has its name, its size and its type`() async throws {
+        let report = PantrixFile(name: "Report.pdf", data: Data([1, 2, 3]))
+        #expect(report.size == 3)
+        #expect(report.mimeType == "application/pdf")
+        #expect(try await report.readBytes() == Data([1, 2, 3]))
+        #expect(file("notes").mimeType == "application/octet-stream")
+        #expect(file("notes", "text/x-own").mimeType == "text/x-own")
+    }
+
+    @Test func `a file on the disk is read where it stands`() async throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).csv")
+        try Data("a,b".utf8).write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let sheet = PantrixFile(url: url, name: "sheet.csv")
+        #expect(sheet.name == "sheet.csv")
+        #expect(sheet.size == 3)
+        #expect(sheet.mimeType == "text/csv")
+        #expect(try await sheet.readBytes() == Data("a,b".utf8))
+    }
+
+    @Test func `a file fits a kind by its type or by its extension`() {
+        #expect(PantrixFileType.pdf.accepts(file("a", "Application/PDF")))
+        #expect(PantrixFileType.text.accepts(file("a", "text/plain; charset=utf-8")))
+        #expect(PantrixFileType("*/png").accepts(file("a", "image/png")))
+        #expect(!PantrixFileType.images.accepts(file("a", "video/png")))
+        #expect(!PantrixFileType.pdf.accepts(file("a", "application/pdfx")))
+        #expect(PantrixFileType.pdf.accepts(file("report.PDF", "application/octet-stream")))
+        #expect(PantrixFileType.images.accepts(file("photo.HEIC", "")))
+        #expect(!PantrixFileType.pdf.accepts(file("report.pdf.zip", "application/octet-stream")))
+        #expect(PantrixFileType.any.accepts(file("notes", "nonsense")))
+    }
+
+    @Test func `the kinds given take their own files alone`() {
+        let kinds: [(PantrixFileType, String)] = [
+            (.images, "image/webp"), (.videos, "video/mp4"), (.audio, "audio/mpeg"), (.pdf, "application/pdf"),
+            (.text, "text/csv")
+        ]
+        for (kind, _) in kinds {
+            for (other, type) in kinds { #expect(kind.accepts(file("file", type)) == (kind == other)) }
+            for named in kind.extensions { #expect(kind.accepts(file("x.\(named)")), "\(named)") }
+        }
+    }
+
+    @Test(
+        arguments: [
+            "html": "text/html", "json": "application/json", "xml": "application/xml", "zip": "application/zip",
+            "jpg": "image/jpeg", "csv": "text/csv", "doc": "application/msword", "xls": "application/vnd.ms-excel",
+            "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "unknown": "application/octet-stream"
+        ]
+    )
+    func `a name's extension stands for a type`(_ named: String, _ type: String) {
+        #expect(file("a.\(named)").mimeType == type)
+    }
+
+    @Test func `a request takes a file of any of its kinds, and pictures alone come from the photos`() {
+        #expect(PantrixFilePickRequest().accepts(file("anything")))
+        let request = PantrixFilePickRequest(accept: [.pdf, .images])
+        #expect(request.accepts(file("a.png")))
+        #expect(!request.accepts(file("a.txt")))
+        #expect(!request.imagesOnly)
+        #expect(PantrixFilePickRequest(accept: [.images, PantrixFileType("IMAGE/JPEG")]).imagesOnly)
+        #expect(!PantrixFilePickRequest(accept: [PantrixFileType("*/png")]).imagesOnly)
+    }
+}
+
+struct TemporaryFileTests {
+    @Test func `a file that is lent is copied before it is taken away, under its own name`() async throws {
+        let provider = NSItemProvider(
+            item: Data("a,b".utf8) as NSData,
+            typeIdentifier: UTType.commaSeparatedText.identifier
+        )
+        provider.suggestedName = "sheet"
+        let files = await TemporaryFiles.load([(provider, .commaSeparatedText), (NSItemProvider(), .image)])
+        let sheet = try #require(files.first)
+        #expect(files.count == 1, "one that cannot be loaded is left out")
+        #expect(sheet.name == "sheet.csv")
+        #expect(sheet.mimeType == "text/csv")
+        #expect(try await sheet.readBytes() == Data("a,b".utf8))
+    }
+
+    @Test func `a name leads nowhere but into its own folder`() throws {
+        for name in ["../../a.txt", "/etc/a.txt", "..", "a/b.txt"] {
+            let place = try TemporaryFiles.place(for: name)
+            defer { try? FileManager.default.removeItem(at: place.deletingLastPathComponent()) }
+            #expect(place.standardized == place)
+            #expect(place.path.contains("com.pantrixui.files/"), "\(name)")
+        }
+        let written = try TemporaryFiles.write(Data([1]), name: "a.bin")
+        defer { try? FileManager.default.removeItem(at: written.deletingLastPathComponent()) }
+        #expect(try Data(contentsOf: written) == Data([1]))
+    }
+
+    @Test func `a lent file is known by the name it was given and the extension it has`() {
+        let lent = URL(filePath: "/tmp/1234.jpeg")
+        #expect(TemporaryFiles.name("Photo", for: lent) == "Photo.jpeg")
+        #expect(TemporaryFiles.name("Photo.JPEG", for: lent) == "Photo.JPEG")
+        #expect(TemporaryFiles.name(nil, for: lent) == "1234.jpeg")
+        #expect(TemporaryFiles.name(" ", for: lent) == "1234.jpeg")
+    }
+}
+
+struct TagTests {
+    @Test func `a key is written in small letters and digits, one separator between its words`() {
+        #expect(pantrixTestTagOf("Button", tagKey: "save") == "Button_save")
+        #expect(pantrixTestTagOf("Button", tagKey: "Save Draft") == "Button_save_draft")
+        #expect(pantrixTestTagOf("Button", tagKey: "--orders//2026--") == "Button_orders_2026")
+        #expect(pantrixTestTagOf("Button", tagKey: "save", scope: "Checkout.Payment") == "Checkout.Payment.Button_save")
+        let long = String(repeating: "a", count: maxTagKeyLength - 1)
+        #expect(pantrixTestTagOf("Button", tagKey: long + "aaaa") == "Button_\(long)a")
+        #expect(pantrixTestTagOf("Button", tagKey: long + "_more") == "Button_\(long)", "it ends in no separator")
+    }
+
+    @Test func `a derived key is the outer key and the part's name, which is kept whole`() {
+        #expect(derivedTagKey("orders", part: "page_size") == "orders_page_size")
+        #expect(derivedTagKey("Path", part: "more") == "path_more")
+        let long = "quarterly_orders_of_the_northern_region"
+        #expect(derivedTagKey(long, part: "page_size") == "quarterly_orders_of_th_page_size")
+        #expect(derivedTagKey("abcdefghijklmnopqrstu_vwxyz", part: "page_size") == "abcdefghijklmnopqrstu_page_size")
+        #expect(derivedTagKey("___", part: "page_size") == "page_size")
+        #expect(derivedTagKey("orders", part: "Page Size") == "orders_page_size")
+        let whole = String(repeating: "x", count: maxTagKeyLength)
+        #expect(derivedTagKey("orders", part: whole + "xxxx") == whole)
+    }
+}
+
+struct ShortcutTests {
+    @Test func `a shortcut is written as a Mac writes it`() {
+        let all = PantrixShortcut("k", command: true, shift: true, alt: true)
+        #expect(all.keys() == ["⌥", "⇧", "⌘", "K"])
+        #expect(all.written() == "⌥⇧⌘K")
+        #expect(PantrixShortcut(.return, shift: true).written() == "⇧↩")
+    }
+
+    @Test func `the keys have the names their keycaps carry`() {
+        let names: [(KeyEquivalent, String)] = [
+            ("a", "A"), ("0", "0"), (",", ","), ("\\", "\\"), (.upArrow, "↑"), (.downArrow, "↓"), (.leftArrow, "←"),
+            (.rightArrow, "→"), (.return, "↩"), (.escape, "⎋"), (.tab, "⇥"), (.space, "Space"), (.delete, "⌫"),
+            (.deleteForward, "⌦"), (.home, "↖"), (.end, "↘"), (.pageUp, "⇞"), (.pageDown, "⇟")
+        ]
+        for (key, name) in names { #expect(PantrixShortcut(key).written() == name) }
+    }
+}
+
+struct PlatformTests {
+    @Test func `iOS's conventions are 44 points and a ring of 2, wider in high contrast`() {
+        let platform = PantrixPlatform()
+        #expect(platform.minTouchTarget == 44)
+        #expect(platform.focusRingWidth == 2)
+        #expect(PantrixPlatform.of(highContrast: false) == platform)
+        #expect(PantrixPlatform.of(highContrast: true).focusRingWidth > platform.focusRingWidth)
+        #expect(platform.scaled(by: .compact).minTouchTarget == 44, "never under the platform's")
+        #expect(platform.scaled(by: .spacious).minTouchTarget > 44)
+    }
+}

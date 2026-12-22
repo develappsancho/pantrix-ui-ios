@@ -23,7 +23,7 @@ struct ParityExpectation: Hashable {
         func expect(_ kind: Kind, _ path: String, id: String = id) -> ParityExpectation {
             ParityExpectation(id: id, package: declaration.package, kind: kind, path: path)
         }
-        let labels = declaration.parameters.map(mapping.labels(of:))
+        let labels = declaration.parameters.map { mapping.labels(of: $0, in: id) }
         func initializer(of path: String, _ labels: [ParityMapping.Label]) -> ParityExpectation {
             expect(.initializer(labels), path, id: "\(id)(\(labels.map(\.name).joined(separator: ", ")))")
         }
@@ -35,28 +35,38 @@ struct ParityExpectation: Hashable {
             var all = [expect(.type, path)]
             if let labels { all.append(initializer(of: path, labels)) }
             all += (declaration.entries ?? []).map {
-                expect(.member, "\(path).\(ParityMapping.member($0))", id: "\(id).\($0)")
+                expect(.member, "\(path).\(mapping.member($0))", id: "\(id).\($0)")
             }
             return all
         case .function, .property:
-            if let path = said.flatMap({ $0 }) { return [expect(.member, path)] }
+            if let path = said.flatMap({ $0 }) {
+                // `PantrixDate(epochDays:)`: an initializer takes the function's place.
+                guard let bracket = path.firstIndex(of: "(") else { return [expect(.member, path)] }
+                let labels = path[bracket...].dropFirst().dropLast().split(separator: ":")
+                    .map { ParityMapping.Label(name: String($0), isClosure: false) }
+                return [expect(.initializer(labels), String(path[..<bracket]))]
+            }
             let parts = declaration.name.split(separator: ".").map(String.init)
             let name = parts.last ?? declaration.name
             let owner = parts.count > 1 ? parts.dropLast().joined(separator: ".") : nil
             if let receiver = declaration.receiver {
                 let bare = String(receiver.prefix { $0 != "<" && $0 != "?" })
-                return [expect(.member, "\(mapping.type(bare)).\(ParityMapping.member(name))")]
+                return [expect(.member, "\(mapping.type(bare)).\(mapping.member(name))")]
             }
-            if let owner { return [expect(.member, "\(mapping.type(owner)).\(ParityMapping.member(name))")] }
+            if let owner { return [expect(.member, "\(mapping.type(owner)).\(mapping.member(name))")] }
             // A component is a function in Kotlin and a view in Swift.
-            if declaration.isComposable == true, name.first?.isUppercase == true {
+            if declaration.kind == .function, declaration.isComposable == true, name.first?.isUppercase == true {
                 let path = mapping.type(name)
                 return [expect(.type, path), initializer(of: path, labels ?? [])]
             }
             if declaration.kind == .property, name.hasPrefix("Local") {
-                return [expect(.member, "EnvironmentValues.\(ParityMapping.member(String(name.dropFirst(5))))")]
+                return [expect(.member, "EnvironmentValues.\(mapping.member(String(name.dropFirst(5))))")]
             }
-            return [expect(.member, ParityMapping.member(name))]
+            // A function with a type's name makes the type.
+            if declaration.kind == .function, name.first?.isUppercase == true {
+                return [initializer(of: mapping.type(name), labels ?? [])]
+            }
+            return [expect(.member, mapping.member(name))]
         }
     }
 }

@@ -13,38 +13,60 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Nerede: `Package.swift`, `Demo/Config/Demo.xcconfig`.
     *   Ne: geliştirme makinesinde yalnızca iOS 27.3 simülatörü var. Derleyici iOS 18'de olmayan bir API'yi yakalar, ama iOS
         18'in farklı davranışını yakalamaz.
-    *   Öneri: iOS 18 simülatörü indirilir ve 13.3'ten başlayarak her aşamanın sonunda testler onda da koşar
-        (`./pantrix test --device <kimlik>`). Sahibinin kararı.
-*   [ ] **Kapsama ve paket boyutu ölçülmüyor (2026-12-22).** Ölçülecek kod yok. İki komut 13.3'te, ilk kodla gelir; alt sınır
-    ve bütçe o zaman ölçülen sayılarla sahibine sorulur.
-*   [ ] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).**
-    *   Nerede: `Tools/Sources/PantrixTools/API/PublicAPI.swift`.
-    *   Ne: öteki iki kütüphanede yeni bir parametre `tagKey`'in hemen önüne girmemişse döküm güncellenmez. Burada lint'in
-        `TagKeyPlace`'i yalnızca `tagKey`'in yerini tutuyor; araya giren bir parametreyi görmez. Swift'te etiketli bir çağrı
-        sırayı da korumak zorunda olduğundan bu bir çağrıyı kırar.
-    *   Öneri: 13.3'te, ilk genel API'yle: yeni dökümün her `init`'i eskisinin etiketlerini aynı sırayla içermeli.
+    *   Denendi (2026-12-22, 13.3): sahibi iOS 18 simülatörünü istedi, ama Xcode 27.3 onu indirmiyor. 18.0'dan 18.6'ya sekiz
+        sürümün hepsi için "not available for download" dedi.
+    *   Öneri: indirilebilen en eski sürümle (iOS 26 olabilir) bir tur, ya da iOS 18 yüklü gerçek bir telefon. Sahibinin
+        kararı.
+*   [x] **Kapsama ve paket boyutu ölçülmüyor (2026-12-22).** Kapandı (2026-12-22, 13.3): `./pantrix measure` ikisini de her
+    modül için söyler. İlk sayılar: `PantrixFoundation` %89,9 kapsama, 1,08 MB kod ve 182 KB dosya; `PantrixTesting` %96,8.
+*   [ ] **Kapsamanın alt sınırı ve boyutun bütçesi yok (2026-12-22).**
+    *   Nerede: `Tools/Sources/PantrixTools/Check/Measure.swift`.
+    *   Ne: sayılar ölçülüyor ama bir düşüş ya da büyüme `check`'i düşürmüyor.
+    *   Öneri: temelin alt sınırı %88; boyutun bütçesi bileşenlerin ilk aşamasıyla konur, çünkü sayı her aşamada bilerek
+        büyüyecek. Sahibinin kararı.
+*   [x] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).** Kapandı (2026-12-22,
+    13.3): eskisi gibi çağrılamayan her bildirimi adıyla söyler. Durdurmaz: 1.0.0'dan önce kırıcı değişiklik serbest.
 *   [ ] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).**
     *   Nerede: `Tests/Support/HostedView.swift`, `_AXSSetAutomationEnabled`.
     *   Ne: SwiftUI ağacı ancak bir ekran okuyucu ya da otomasyon aracı isterse kuruyor. Anahtar yalnızca test kodunda, iş
         bitince eski hâline dönüyor. iOS'un bir sürümü onu kaldırırsa testler `Missing.automation` ile düşer.
     *   Öneri: düşerse bileşen testleri XCUITest'e geçer; o yavaştır ama Apple'ın açık yoludur.
 
+*   [ ] **Klavye, sürükleyip bırakma ve titreşim denenmedi (2026-12-22).**
+    *   Nerede: `onShortcut`, `onPaste`, `fileDropTarget`, `PantrixSystemHaptics`.
+    *   Ne: simülatörde denendi: paylaşma, dosya ve fotoğraf seçme, dosya kaydetme, kopyalama. Bağlı bir klavyenin tuşları,
+        iPad'de iki uygulama arasında sürüklenen bir dosya ve titreşimin kendisi denenmedi; bir testin içinden de
+        gönderilemiyorlar.
+    *   Öneri: 13.4'ün 1. aşamasında, iPad'de ve sahibinin telefonunda bir tur.
+*   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
+    *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
+    *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
+        ancak iOS 26'nın `lineHeight(_:)`'ıyla yaklaştırıyor. Daha eski sürümlerde tek satırlık başlık doğru yükseklikte
+        durur, iki satırlık bir başlığın satırları 3,4 ve 1,3 nokta daha açık olur.
+    *   Öneri: olduğu gibi kalır; en düşük sürüm iOS 26'ya çıkınca kendiliğinden kapanır.
+
 ## 2. Eşitlik
 
 *   [ ] **Ekran görüntüleri kaydedilmiyor ve karşılaştırılmıyor (2026-12-22).** İlk sahneler bileşenlerle, 13.4'ün 1.
     aşamasında gelir; kayıt, piksel karşılaştırması ve bugünkü iOS görüntüleriyle ölçü karşılaştırması onlarla yazılır.
-*   [ ] **Token'ları ve sözcükleri karşılaştıran testler yok (2026-12-22).** Karşılaştırılacak veri `Parity/tokens.json` ve
-    `Parity/words.json`'da duruyor; testler 13.3'te Swift değerleriyle birlikte yazılır.
+*   [x] **Token'ları ve sözcükleri karşılaştıran testler yok (2026-12-22).** Kapandı (2026-12-22, 13.3): `TokenTests` ve
+    `LanguageTests`, `Parity/`'deki iki dosyayla değer değer karşılaştırır.
 *   [ ] **`PantrixTimeWords`'ün sözcükleri `words.json`'da yok (2026-12-22).**
     *   Nerede: `Tools/Sources/PantrixTools/Parity/KotlinWords.swift`.
     *   Ne: okuyucu `PantrixStrings.kt`'yi okuyor; `timeWords` alanının değeri başka bir sınıfın paketi, `parity follow` onu
         "not words" diye söylüyor.
-    *   Öneri: 13.3'te, dil paketleri yazılırken `PantrixTimeWords.kt` de okunur.
-*   [ ] **Test yardımcılarının üç alıcısının Swift'teki karşılığı belli değil (2026-12-22).**
-    *   Nerede: `Parity/mapping.txt`.
-    *   Ne: Kotlin'in `testing` modülündeki 10 uzantı `SemanticsNodeInteraction`, `SemanticsNodeInteractionsProvider` ve
-        `ComposeUiTest` üstünde. SwiftUI'da böyle tipler yok; denetim onları şimdilik `Pantrix…` önekli tiplerde bekliyor.
-    *   Öneri: `PantrixTesting`'in tipleri 13.3'te kurgulanınca üç `receiver` satırı.
+    *   Bugün: `TimeWordsTests` aynı cümleleri elle sabitliyor (2026-12-22, 13.3); öteki kütüphanede bir cümle değişirse
+        denetim bunu söylemez.
+    *   Öneri: `parity follow`, `PantrixTimeWords.kt`'nin özetini de yazar; özet değişince elle bakılır.
+*   [x] **Test yardımcılarının üç alıcısının Swift'teki karşılığı belli değil (2026-12-22).** Kapandı (2026-12-22, 13.3):
+    SwiftUI'da ekrandaki bir şeyi bulan XCUITest'tir. `hasPantrixTag` ona bir koşul verir, `pantrixTags` bir ekranın
+    etiketlerini süzer, `PantrixFindings.settled()` bulguları okur; gerisi `Parity/known-differences.txt`'de.
+*   [ ] **`OverlayWindow` yazılmadı (2026-12-22).**
+    *   Nerede: `com.pantrixui.foundation.adaptive`, Kotlin'de altı bildirim.
+    *   Ne: açılan bir pencerenin durduğu yeri ve katlanma çizgisini söyler. Neye benzeyeceği, açılan pencerelerin SwiftUI'da
+        hangi katmanda çizileceğine bağlı, o da denenmedi.
+    *   Öneri: 13.4'ün 3. aşamasının başında, katmanla birlikte. O güne kadar `foundation.adaptive`,
+        `Parity/complete.txt`'de yok.
 
 ## 3. Demo
 

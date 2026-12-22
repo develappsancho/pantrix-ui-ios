@@ -1,1 +1,27 @@
 # The Kotlin packages that are written in full, one a line: anything missing in them stops the parity check.
+com.pantrixui.foundation.a11y
+com.pantrixui.foundation.analytics
+com.pantrixui.foundation.date
+com.pantrixui.foundation.diagnostics
+com.pantrixui.foundation.files
+com.pantrixui.foundation.icons
+com.pantrixui.foundation.keyboard
+com.pantrixui.foundation.l10n
+com.pantrixui.foundation.overlay
+com.pantrixui.foundation.platform
+com.pantrixui.foundation.primitives
+com.pantrixui.foundation.testing
+com.pantrixui.foundation.theme
+com.pantrixui.foundation.theme.preset
+com.pantrixui.foundation.token.color
+com.pantrixui.foundation.token.contentcolor
+com.pantrixui.foundation.token.density
+com.pantrixui.foundation.token.elevation
+com.pantrixui.foundation.token.iconsize
+com.pantrixui.foundation.token.motion
+com.pantrixui.foundation.token.shadow
+com.pantrixui.foundation.token.shape
+com.pantrixui.foundation.token.spacing
+com.pantrixui.foundation.token.style
+com.pantrixui.foundation.token.typography
+com.pantrixui.testing

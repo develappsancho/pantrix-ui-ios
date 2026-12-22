@@ -123,7 +123,9 @@ struct KotlinReader {
             let list = takeBrackets()
             let read = Self.parameters(in: list)
             if hasPublicConstructor { parameters = read.map(\.parameter) }
-            properties = read.filter(\.isPublicProperty).map(\.parameter.name)
+            // The explicit API mode asks for no `public` on a data class's own.
+            let isData = modifiers.contains("data")
+            properties = read.filter { $0.isPublicProperty || isData && !$0.isHidden }.map(\.parameter.name)
         } else if kind == .type, hasPublicConstructor, !modifiers.contains("abstract"), !modifiers.contains("sealed") {
             parameters = []
         }
@@ -273,6 +275,8 @@ struct KotlinReader {
     private struct ReadParameter {
         var parameter: KotlinDeclaration.Parameter
         var isPublicProperty: Bool
+        /// Whether it is no property, or one that says who may see it.
+        var isHidden: Bool
     }
 
     private static func parameters(in list: [KotlinToken]) -> [ReadParameter] {
@@ -280,6 +284,7 @@ struct KotlinReader {
             var pieces = pieces[...]
             var isPublic = false
             var isProperty = false
+            var isHidden = false
             while let first = pieces.first {
                 if first.text == "@" {
                     pieces = pieces.dropFirst(2)
@@ -287,9 +292,11 @@ struct KotlinReader {
                     if pieces.first?.text == "(", pieces.first?.isJoined == true { pieces = afterBrackets(pieces) }
                 } else if ["vararg", "noinline", "crossinline", "private", "internal", "protected"].contains(first.text)
                 {
+                    isHidden = isHidden || ["private", "internal", "protected"].contains(first.text)
                     pieces = pieces.dropFirst()
                 } else if ["public", "override"].contains(first.text) {
                     isPublic = first.text == "public"
+                    isHidden = first.text == "override"
                     pieces = pieces.dropFirst()
                 } else if ["val", "var"].contains(first.text) {
                     isProperty = true
@@ -307,7 +314,8 @@ struct KotlinReader {
                     type: text(of: rest[..<(equals ?? rest.endIndex)]),
                     default: equals.map { text(of: rest[($0 + 1)...]) }
                 ),
-                isPublicProperty: isPublic && isProperty
+                isPublicProperty: isPublic && isProperty,
+                isHidden: isHidden || !isProperty
             )
         }
     }

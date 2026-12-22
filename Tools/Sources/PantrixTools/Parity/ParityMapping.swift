@@ -13,10 +13,16 @@ public struct ParityMapping: Sendable {
     /// Kotlin parameters by their Swift label, or nil where SwiftUI's own way takes their place.
     private(set) var parameters: [String: String?] = [:]
     private(set) var pairs: [Pair] = []
-    /// Kotlin types an extension is called on, by the Swift type that stands for them.
+    /// The labels of single declarations' parameters: `com.pantrixui.date/PantrixClock:clock`.
+    private(set) var labels: [String: String?] = [:]
+    /// Kotlin types by the Swift type that stands for them, where the general rule names another.
     private(set) var receivers: [String: String] = [:]
     /// Single declarations by their Swift path, or nil for one that is not written. The last line that fits holds.
     private(set) var names: [(pattern: String, path: String?)] = []
+    /// Members of any type by their Swift name.
+    private(set) var members: [String: String] = [:]
+    /// Swift types whose members are looked up in another type as well.
+    private(set) var lookups: [String: String] = [:]
 
     public struct Problem: Error, CustomStringConvertible {
         public let description: String
@@ -31,7 +37,11 @@ public struct ParityMapping: Sendable {
             case ("parameter", 3): parameters[words[1]] = .some(words[2] == "-" ? nil : words[2])
             case ("pair", 4): pairs.append(.init(value: words[1], callback: words[2], label: words[3]))
             case ("receiver", 3): receivers[words[1]] = words[2]
-            case ("name", 3): names.append((words[1], words[2] == "-" ? nil : words[2]))
+            case ("label", 4): labels["\(words[1]):\(words[2])"] = .some(words[3] == "-" ? nil : words[3])
+            case ("member", 3): members[words[1]] = words[2]
+            case ("lookup", 3): lookups[words[1]] = words[2]
+            case ("name", 3) where !words[2].contains("*") || words[1].filter { $0 == "*" }.count == 1:
+                names.append((words[1], words[2] == "-" ? nil : words[2]))
             default: throw Problem(description: "Parity/mapping.txt:\(index + 1): not understood: \(raw)")
             }
         }
@@ -46,21 +56,31 @@ public struct ParityMapping: Sendable {
     }
 
     /// The labels a Kotlin function's parameters have in Swift, in their order.
-    func labels(of parameters: [KotlinDeclaration.Parameter]) -> [Label] {
+    ///
+    /// - Parameters:
+    ///   - parameters: The parameters of the function, or of the type's constructor.
+    ///   - path: The path of the declaration they belong to.
+    func labels(of parameters: [KotlinDeclaration.Parameter], in path: String) -> [Label] {
         let names = Set(parameters.map(\.name))
         return parameters.compactMap { parameter in
             if let pair = pairs.first(where: { $0.value == parameter.name && names.contains($0.callback) }) {
                 return Label(name: pair.label, isClosure: false)
             }
             if pairs.contains(where: { $0.callback == parameter.name && names.contains($0.value) }) { return nil }
-            let mapped = self.parameters[parameter.name] ?? parameter.name
+            let mapped = labels["\(path):\(parameter.name)"] ?? self.parameters[parameter.name] ?? parameter.name
             return mapped.map { Label(name: $0, isClosure: parameter.type.contains("->")) }
         }
     }
 
     /// What a single declaration is said to be called; nil in the outer optional where nothing is said of it.
     func name(for path: String) -> String?? {
-        names.last { matches(path, pattern: $0.pattern) }.map(\.path)
+        guard let line = names.last(where: { matches(path, pattern: $0.pattern) }) else { return nil }
+        guard let swift = line.path, swift.contains("*") else { return .some(line.path) }
+        // The star stands for the same thing on both sides.
+        let sides = line.pattern.split(separator: "*", omittingEmptySubsequences: false)
+        let star = path.dropFirst(sides[0].count).dropLast(sides[1].count)
+        let parts = swift.split(separator: ".").map { $0 == "*" ? member(String(star)) : String($0) }
+        return .some(parts.joined(separator: "."))
     }
 
     /// A Kotlin type's name in Swift: the prefix before the outermost type, and no companion.
@@ -71,7 +91,13 @@ public struct ParityMapping: Sendable {
         return ([first.hasPrefix("Pantrix") ? first : "Pantrix\(first)"] + parts.dropFirst()).joined(separator: ".")
     }
 
-    static func member(_ name: String) -> String {
+    /// A member's name in Swift: a small first letter, and a constant's words written together.
+    func member(_ name: String) -> String {
+        if let mapped = members[name] { return mapped }
+        if name.contains("_"), name == name.uppercased() {
+            let words = name.split(separator: "_").map { $0.lowercased() }
+            return words[0] + words.dropFirst().map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined()
+        }
         guard let first = name.first else { return name }
         return first.lowercased() + name.dropFirst()
     }

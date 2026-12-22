@@ -38,10 +38,59 @@ public struct PublicAPI {
     /// Writes the dumps anew, for a change of the API that is meant.
     ///
     /// - Parameter symbols: Each module's public symbols.
-    public func update(with symbols: [String: [SwiftSymbol]]) throws {
-        for module in Repository.modules {
+    /// - Returns: What was there before and can no longer be called as it was.
+    @discardableResult
+    public func update(with symbols: [String: [SwiftSymbol]]) throws -> [String] {
+        try Repository.modules.flatMap { module in
+            let kept = try String(contentsOf: file(of: module), encoding: .utf8)
             try Self.dump(symbols[module] ?? []).write(to: file(of: module), atomically: true, encoding: .utf8)
+            return Self.broken(from: kept, to: symbols[module] ?? [])
         }
+    }
+
+    /// The symbols of a dump that a call can no longer use as it did: gone, or without a parameter it had, or with one
+    /// more that has to be given.
+    ///
+    /// - Parameters:
+    ///   - dump: The dump as it was.
+    ///   - symbols: The module's public symbols as they are.
+    static func broken(from dump: String, to symbols: [SwiftSymbol]) -> [String] {
+        let now = Dictionary(grouping: symbols) { ([$0.owner ?? "", $0.baseName]).joined(separator: ".") }
+        return lines(dump).sorted().compactMap { line in
+            let name = line.firstRange(of: " | ").map { String(line[..<$0.lowerBound]) } ?? line
+            let old = SwiftSymbol(module: "", kind: .other(""), path: path(name), declaration: "")
+            let still = now[[old.owner ?? "", old.baseName].joined(separator: ".")] ?? []
+            return still.contains { takes(old.labels, $0) } ? nil : name
+        }
+    }
+
+    /// Whether a function still takes the arguments it took, in their order, and asks for no more.
+    private static func takes(_ labels: [String], _ symbol: SwiftSymbol) -> Bool {
+        var rest = labels[...]
+        for label in symbol.labels {
+            if rest.first == label {
+                rest = rest.dropFirst()
+            } else if !hasDefault(label, in: symbol.declaration) {
+                return false
+            }
+        }
+        return rest.isEmpty
+    }
+
+    /// Whether a parameter need not be given: `size: Size = .medium`.
+    private static func hasDefault(_ label: String, in declaration: String) -> Bool {
+        let parameter = declaration.split(whereSeparator: { ",(".contains($0) }).first {
+            $0.drop { $0 == " " }.hasPrefix("\(label):") || $0.drop { $0 == " " }.hasPrefix("\(label) ")
+        }
+        return parameter?.contains(" = ") == true
+    }
+
+    /// A symbol's path out of its name in a dump, whose last part may hold dots of its own: `Range...(_:_:)`.
+    private static func path(_ name: String) -> [String] {
+        let labels = name.firstIndex(of: "(") ?? name.endIndex
+        var parts = name[..<labels].split(separator: ".").map(String.init)
+        guard let last = parts.popLast() else { return [name] }
+        return parts + [last + name[labels...]]
     }
 
     private static func lines(_ text: String) -> Set<String> {

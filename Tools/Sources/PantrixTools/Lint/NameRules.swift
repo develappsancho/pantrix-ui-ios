@@ -9,9 +9,7 @@ enum TagKeyPlace: LintRule {
     static func applies(to file: LintFile) -> Bool { file.module != nil }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        let lists =
-            file.tree.all(InitializerDeclSyntax.self).map(\.signature.parameterClause.parameters)
-            + file.tree.all(FunctionDeclSyntax.self).map(\.signature.parameterClause.parameters)
+        let lists = file.tree.all(InitializerDeclSyntax.self).map(\.signature.parameterClause.parameters)
         return lists.compactMap { list in
             guard let index = list.firstIndex(where: { $0.firstName.text == "tagKey" }) else { return nil }
             guard let after = list[list.index(after: index)...].first(where: { !$0.type.isClosure }) else { return nil }
@@ -87,14 +85,14 @@ enum TagFromVisibleText: LintRule {
 /// `PantrixStrings` holds words. A setting is a component's parameter.
 enum SettingInStrings: LintRule {
     static let name = "SettingInStrings"
-    private static let words: Set = ["String", "[String]", "PantrixTimeWords"]
+    private static let words: Set = ["String", "[String]", "any PantrixTimeWords"]
 
-    static func applies(to file: LintFile) -> Bool { file.module != nil }
+    static func applies(to file: LintFile) -> Bool { file.path.hasPrefix("Sources/PantrixFoundation/Languages/") }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(StructDeclSyntax.self).filter { $0.name.text == "PantrixStrings" }
+        file.tree.all(StructDeclSyntax.self).filter { $0.name.text == "Words" }
             .flatMap { $0.memberBlock.members.compactMap { $0.decl.as(VariableDeclSyntax.self) } }
-            .filter { !$0.modifiers.contains { $0.name.text == "static" } }
+            .filter(\.modifiers.isPublic)
             .flatMap(\.bindings)
             .compactMap { binding in
                 guard let type = binding.typeAnnotation?.type.trimmedDescription, !words.contains(type) else {

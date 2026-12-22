@@ -14,12 +14,12 @@ final class HostedView {
     /// - Parameters:
     ///   - size: The window's size in points: an iPhone's unless told.
     ///   - content: The view.
-    init(size: CGSize = CGSize(width: 402, height: 874), @ViewBuilder content: () -> some View) async throws {
+    init(size: CGSize = CGSize(width: 402, height: 874), @ViewBuilder content: @escaping () -> some View) async throws {
         try Automation.turnOn()
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { throw Missing.scene }
         window = UIWindow(windowScene: scene)
         window.frame = CGRect(origin: .zero, size: size)
-        window.rootViewController = UIHostingController(rootView: content())
+        window.rootViewController = UIHostingController(rootView: Hosted(content: content))
         window.isHidden = false
         window.layoutIfNeeded()
         await settle()
@@ -35,6 +35,7 @@ final class HostedView {
         case scene
         case automation
         case element(String)
+        case change
     }
 
     /// Lets SwiftUI draw what changed.
@@ -45,8 +46,24 @@ final class HostedView {
         }
     }
 
+    /// Lets SwiftUI draw until something holds, for two seconds at the most.
+    ///
+    /// - Parameter condition: What is waited for.
+    func settle(until condition: () -> Bool) async throws {
+        for _ in 0..<100 where !condition() { try await Task.sleep(for: .milliseconds(20)) }
+        guard condition() else { throw Missing.change }
+    }
+
     /// Everything a screen reader would find, in the order it would read it.
     var elements: [Element] { window.rootViewController.map { Element.all(under: $0.view) } ?? [] }
+
+    /// The text fields under SwiftUI's own, in the order they stand.
+    var fields: [UITextField] {
+        func fields(under view: UIView) -> [UITextField] {
+            (view as? UITextField).map { [$0] } ?? view.subviews.flatMap(fields)
+        }
+        return window.rootViewController.map { fields(under: $0.view) } ?? []
+    }
 
     /// The one element that carries a tag.
     ///
@@ -97,6 +114,13 @@ final class HostedView {
             return found
         }
     }
+}
+
+/// The hosted content, read in a body of its own: what it reads of a test's `Box` is drawn again when that changes.
+private struct Hosted<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View { content() }
 }
 
 /// The switch that makes the system build the accessibility tree while no screen reader runs.

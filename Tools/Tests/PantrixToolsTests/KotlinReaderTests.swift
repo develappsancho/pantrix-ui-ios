@@ -29,6 +29,16 @@ struct KotlinReaderTests {
         public val LocalButton: ProvidableCompositionLocal<String?> = compositionLocalOf { null }
         """
 
+    @Test func `a data class's own values are public without saying so`() {
+        let source = """
+            package a
+            public data class Colors(val primary: Color, private val hidden: Int, override val name: String, plain: Int)
+            public class Clock(val now: Int, public val offset: Int)
+            """
+        let properties = KotlinReader.declarations(in: source).filter { $0.kind == .property }.map(\.name)
+        #expect(properties == ["Colors.primary", "Clock.offset"])
+    }
+
     @Test func `a function comes with its parameters and their defaults`() throws {
         let function = try #require(KotlinReader.declarations(in: button).first)
         #expect(function.path == "com.pantrixui.components.elements.button/PantrixButton")

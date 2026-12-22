@@ -46,6 +46,21 @@ public struct Check {
         return passed
     }
 
+    /// Measures each module and says it: the lines the tests run through, and what the module adds to an app.
+    ///
+    /// - Parameter device: The simulator the tests run on.
+    public func measure(on device: String) async throws -> Bool {
+        let xcode = Xcode(repository: repository)
+        async let library = Self.detached { try xcode.buildLibrary() }
+        async let tests = Self.detached { try xcode.testWithCoverage(on: device) }
+        var passed = report("Library", try await library)
+        passed = report("Tests", try await tests) && passed
+        guard passed else { return false }
+        try Measure(repository: repository).modules(products: xcode.released, tests: xcode.covered)
+            .forEach { say("  " + $0.description) }
+        return true
+    }
+
     /// Each module's public symbols, out of the graphs the library's build wrote.
     ///
     /// - Parameter xcode: The build that wrote them.
@@ -98,9 +113,14 @@ public struct Check {
             }
     }
 
-    /// Writes every Swift file the way Xcode's own formatter does.
+    /// Writes every Swift file the way Xcode's own formatter does, its comments no wider than its code.
     public func reformat() throws {
         let files = try repository.files().filter { $0.pathExtension == "swift" }.map(\.path)
+        for path in files {
+            let source = try String(contentsOfFile: path, encoding: .utf8)
+            let wrapped = CommentWrapper.wrapped(source, width: Self.lineLength)
+            if wrapped != source { try wrapped.write(toFile: path, atomically: true, encoding: .utf8) }
+        }
         try Shell.run(["xcrun", "swift-format", "format", "--in-place", "--parallel"] + files, in: repository.root)
     }
 
