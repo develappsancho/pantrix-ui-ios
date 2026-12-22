@@ -1,0 +1,58 @@
+# Pantrix UI iOS
+
+Pantrix UI's design system for iOS alone, in Swift and SwiftUI, on Apple's frameworks and nothing else: the same
+components, parameters, tokens, presets, words and automation tags as Pantrix UI's Compose Multiplatform library
+(`../pantrix-ui-cmp`, a private repository beside this one). The design is `docs/SWIFTUI_LIBRARY.md`.
+
+## How I want you to work
+
+You are my eyes on the code. If something catches your attention while reading code or logs — a bug, a risk, a smell,
+something surprising — flag it, even if it is unrelated to the task at hand. I will never see it unless you tell me.
+
+## The owner's rules
+
+- **The owner commits.** Never a git command that writes (`add`, `commit`, `restore`, `reset`, `stash`, `checkout`, `mv`,
+  `rm`, `tag`, `init`); read-only git is fine. Each hand-over ends with one commit message, one line `[TYPE][Summary]`
+  with no body and no trailers (`CONTRIBUTING.md#commits`), the new files to add, and a commit by path.
+- **This repository is public, its history included.** No path of a machine, no personal detail, no signing team, no key,
+  and nothing out of a private repository but what `Parity/` holds.
+- **Reports to the owner in Turkish.** Code, its documentation and commit messages in English; the languages of everything
+  else are in `CONTRIBUTING.md`.
+- **Written by hand, from scratch.** The Compose Multiplatform library is the measure; its files are never converted by a
+  tool, and nothing of it is a dependency. Only `./pantrix parity follow` reads it, by git.
+- **Its changes come in at the end of each stage** of the plan: the pin moves on purpose then, and the difference goes into
+  that stage's hand-over.
+- **Open items.** What catches your eye and is outside the work at hand goes into `docs/OPEN_ITEMS.md`, under its
+  heading, and gets a line in the report. A closed item is ticked and dated, never deleted. A small thing inside the work
+  at hand is fixed at once instead. A gap in the Compose Multiplatform library goes into that library's
+  `docs/OPEN_ITEMS.md`.
+- **Nothing of yours in `.claude/`.**
+
+## Project map
+
+| Path | What it is |
+| :--- | :--- |
+| `Package.swift` | The package an app takes: three modules, no dependency |
+| `Sources/PantrixFoundation` | The theme and presets, the tokens, accessibility, the adaptive window, languages, the platform's services. Empty until step 13.3 |
+| `Sources/PantrixComponents` | The components, a folder for each group. Empty until step 13.4 |
+| `Sources/PantrixTesting` | Helpers for an app's tests. Empty until step 13.3 |
+| `Tests` | The library's tests. `Support/HostedView.swift` shows a view on a screen, finds things in it by their tag and presses them |
+| `Demo/PantrixDemo.xcodeproj` | The demo (`PantrixDemo`, `com.pantrixui.ios.demo`, links `pantrixui-ios://page/<key>`), the app the tests run in (`PantrixTestHost`) and the tests (`PantrixTests`, the folder `Tests`). Its folders are synchronized: a new file needs no entry in the project |
+| `Tools` | A package of its own, so that swift-syntax never reaches an app: the Kotlin reader and the parity check (`Parity/`), the lint rules (`Lint/`), the dump of the public API (`API/`), the public content and the builds (`Check/`), with their tests |
+| `Parity` | `pin.json`, the commit that is followed; `api.json`, `tokens.json` and `words.json`, read out of it; `mapping.txt`, how Kotlin's names are written in Swift; `known-differences.txt` and `complete.txt` |
+| `API` | The dumps of the public API, a file a module |
+| `docs` | `SWIFTUI_LIBRARY.md`, the design; `OPEN_ITEMS.md` |
+
+iOS 18 at the least, Swift 6's language mode, the main actor by default.
+
+## Checks
+
+- `./pantrix check`: everything a change has to pass, about half a minute once the tools are built. Its logs and reports are
+  in `build/`, which git ignores: `parity.txt` lists what is still to be written.
+- `swift test --package-path Tools` when the tools changed.
+- `./pantrix api --update` when a change of the public API is meant, the new `API/` in the same change.
+- `./pantrix parity follow <commit>` moves the pin. It stops when its reader and the ABI dumps of the Kotlin library do not
+  agree.
+- The tests run on the iPhone 18 Pro Max simulator, which the owner uses too: leave it running, and take nothing of theirs
+  off it.
+- Say what was verified, on which device, and what was not.

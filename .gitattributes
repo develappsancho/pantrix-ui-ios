@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+# Written by ./pantrix parity follow and ./pantrix api --update.
+Parity/api.json linguist-generated
+Parity/words.json linguist-generated
+Parity/tokens.json linguist-generated
+API/*.txt linguist-generated

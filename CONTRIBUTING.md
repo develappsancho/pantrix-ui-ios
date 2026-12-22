@@ -1,0 +1,147 @@
+# Contributing to Pantrix UI iOS
+
+Türkçesi: [CONTRIBUTING.tr.md](./CONTRIBUTING.tr.md)
+
+This file says how a change comes into Pantrix UI iOS, what it carries and how it is checked. Its rules are the project's
+own, and every change follows them, whoever writes it.
+
+## Before you start
+
+- A bug or an idea starts as an issue: what you saw or want, on which iOS versions and devices, and how to see it.
+- A larger change starts as a design proposal in its issue, before any code: a new component, a new module or a change
+  to public API. The proposal says what the change is for, a sketch of its API and where it lives, the options weighed,
+  and the questions still open. Code follows once the proposal is agreed.
+- A vulnerability is never reported in an issue: [SECURITY.md](./SECURITY.md) says how to report one.
+- Everyone taking part follows the [code of conduct](./CODE_OF_CONDUCT.md).
+
+## Setting up
+
+- Xcode 27.3 or newer, with an iPhone 18 Pro Max simulator. The library runs on iOS 18 and newer.
+- `./pantrix help` lists the repository's commands. The first one builds the tools, which takes a minute or two.
+- The tests run in an app, `PantrixTestHost`, on the simulator: without an app there is no accessibility tree to find
+  anything in. That is why they are in `Demo/PantrixDemo.xcodeproj` and not in the package.
+
+## The library's measure
+
+- **Written by hand.** Pantrix UI's Compose Multiplatform library is the measure of this one: its public API, its
+  documentation, its tests, its screenshots, its tokens, its words and its tags. Its files are never converted by a tool.
+- **Nothing of it is a dependency.** What this project needs, it writes.
+- **What is compared is kept here.** That library's repository is not public, so `Parity/` holds what was read out of it at
+  the commit that is followed: `api.json`, `tokens.json` and `words.json`. Nobody edits the three by hand;
+  `./pantrix parity follow` writes them.
+- **Its changes come in at the end of a stage.** The pin moves on purpose then, and what it changes is work of that stage.
+
+## How the API reads
+
+A parameter keeps its name and its place. Where SwiftUI has a way of its own that works on every view, that way is used.
+`Parity/mapping.txt` holds the whole table; [the design](./docs/SWIFTUI_LIBRARY.md) has five components in both languages.
+
+- **A type has the `Pantrix` prefix.** SwiftUI has a `ButtonStyle` and a `ToolbarItem` too.
+- **A value and its callback are one binding:** `selected: $country`.
+- **`tagKey` is the last parameter before the closures.** A new parameter goes right before it.
+- **A slot is a `@ViewBuilder` closure** whose default is `{ EmptyView() }`. A slot that takes a value, such as a row's
+  detail, gets a second initializer without it: Swift cannot tell the type of one that is left out.
+- **Text is a `String`.** An app gives `String(localized:)`.
+
+## The library's rules
+
+- **Apple's frameworks alone.** No package and no UI library of another maker; Swift Charts neither, since the library draws
+  its own charts. UIKit comes in only where SwiftUI has nothing.
+- **Text goes through Pantrix's own wrappers,** not SwiftUI's `Text`, `TextField`, `SecureField` or `TextEditor`.
+- **`PantrixStrings` holds words only.** A setting is a component's parameter. A new field has its words in English,
+  Turkish and Arabic.
+- **Automation tags are `Component_key`,** from `tagKey`, qualified by the test scope. Visible text is never the source of a
+  tag.
+- **The documentation says in full sentences what something is for,** not how it is drawn, and describes each parameter.
+- **Sizes and colours come from tokens and styles.** A component's sizes live in its `…Style.swift` or in a named constant
+  of its own geometry; its colours come from the theme or from its own colours.
+- **An API newer than iOS 18** stands behind `#available`, with what older systems get in its place.
+- **Nothing private.** What Apple has not made public never goes into `PantrixFoundation` or `PantrixComponents`: an app is
+  turned down for it.
+
+The lint holds these rules, each by its name (`./pantrix lint`). A finding is fixed, or let off where it stands, with its
+reason:
+
+```swift
+.multilineTextAlignment(.left) // lint:allow FixedSide: A JSON document is laid out from the left in every language.
+```
+
+There is no baseline: an allowance without a reason, or one that allows nothing, is a finding too.
+
+## A new component
+
+It comes in the same change with:
+
+- its documentation, and its `#Preview`s in the light theme and the dark one, in a `…Previews.swift` beside it;
+- its tests: found by its tag, read and acted on in a `HostedView`. What a gesture or a key works out is reckoned in a
+  plain type of its own and tested there, since no test can send a touch from inside an app;
+- its screenshots, light and dark, by the scene names of the Compose Multiplatform library;
+- a page in the demo, with its Maestro flow.
+
+## Before you open a pull request
+
+- **Everything:** `./pantrix check`. Say in the pull request what was verified, on which devices, and what was not.
+- **Public API:** when a public declaration changed on purpose, `./pantrix api --update`, with the rewritten `API/` in the
+  same change. A change that was not meant is a finding, not a dump to update.
+- **Parity:** a difference that is meant gets a line in `Parity/known-differences.txt` with its reason. A Kotlin package
+  that is written in full gets its line in `Parity/complete.txt`. `build/parity.txt` lists what is still to be written.
+- **The tools:** `swift test --package-path Tools` when something in `Tools/` changed.
+- **On a simulator or a device:** a change that is seen or touched is tried by hand.
+
+## A public repository
+
+Anyone can read every commit that was ever made here. No path of a machine, no personal address, no signing team and no key
+goes into a file, not even for one commit; `./pantrix check` looks for them. An app that takes the package downloads the
+whole history with it, so pictures are recorded again only when they changed.
+
+## Open items
+
+- What catches the eye during a change and lies outside it, a bug, a risk, an inconsistency, something that could not
+  be checked, goes into [docs/OPEN_ITEMS.md](./docs/OPEN_ITEMS.md) under its heading: where it is, what it is, and the
+  fix proposed. The pull request names it.
+- A small thing inside the change is fixed in it instead.
+- A closed item is ticked and dated, with what closed it, and is never deleted.
+
+## The changelog
+
+[CHANGELOG.md](./CHANGELOG.md), and its Turkish copy [CHANGELOG.tr.md](./CHANGELOG.tr.md), say what changed for someone
+who uses the library.
+
+- **What gets a line:** a change a user of the library can see gets a line under `Unreleased`, in the same commit: a new
+  or changed public API, a change in behaviour or look, a fix a user would notice. Tools, tests, the demo and
+  documentation alone get none.
+- **Where:** the line goes in the section of its kind: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` or
+  `Security`.
+- **How:** it names the public API it is about and says, in one sentence, what changed for the user. A change that breaks
+  a call or a behaviour starts with **Breaking:**.
+- **Both files:** the same line goes in the Turkish copy, in its section.
+
+## Commits
+
+A commit message is one line, `[TYPE][Summary]`, and nothing else: no body and no trailers.
+
+| Type | For |
+| :--- | :--- |
+| `DEV` | New or changed behaviour: features, API, refactors, tools, the demo |
+| `FIX` | Behaviour that was wrong and is now right |
+| `TEST` | Only tests, and the setup they run on |
+| `DOCS` | Only documentation |
+| `CI` | Only what the CI service runs |
+| `RELEASE` | Preparing or marking a release |
+
+- A commit that mixes takes the type of its main purpose; work handed over at once is one commit with one message.
+- The summary is English, imperative, and starts with a capitalised verb; it names components and APIs by their public
+  names; several changes are listed in it, each with its own verb, with commas and `and` before the last. It has no full
+  stop.
+
+## Languages
+
+- **Code, its documentation and commit messages** are in English.
+- **The files at the root** (this one, the README, the changelog, the security policy and the code of conduct) are in
+  English, each with a Turkish copy beside it (`*.tr.md`), and the two are changed together.
+- **The design and the open items** in `docs/` are in Turkish.
+
+## Licence
+
+Pantrix UI iOS is licensed under the [Apache License 2.0](./LICENSE). A contribution is made under the same licence: there is
+no separate agreement to sign and no sign-off line in commits.

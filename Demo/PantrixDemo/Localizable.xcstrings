@@ -1,0 +1,19 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Pantrix UI" : {
+      "shouldTranslate" : false
+    },
+    "The library is being written." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kütüphane yazılıyor."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

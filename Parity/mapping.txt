@@ -1,0 +1,48 @@
+# How the names of Pantrix UI's Compose Multiplatform library are written in Swift (docs/SWIFTUI_LIBRARY.md, 5).
+#
+# What is not said here follows the general rule: a type has the prefix `Pantrix`, everything else starts with a small
+# letter, a composable function is a view, a companion's members are the type's own, `LocalX` is a value of the
+# environment, and a parameter keeps its name and its place.
+#
+#   parameter <Kotlin's> <Swift's label, or - where SwiftUI's own way takes its place>
+#   pair <value> <callback> <label of the one binding that takes the place of both>
+#   receiver <the Kotlin type an extension is called on> <the Swift type>
+#   name <a declaration's path, a star for any run of characters> <its Swift path, or - for one that is not written>
+#
+# The reason stands after ` # `. Where several `name` lines fit, the last one holds.
+
+# SwiftUI's own way, the same on every view.
+parameter modifier - # SwiftUI's modifiers
+parameter enabled - # .disabled(_:)
+parameter interactionSource - # SwiftUI has none to hand over
+parameter keyboardOptions - # .keyboardType(_:), .submitLabel(_:), .autocorrectionDisabled(_:)
+parameter keyboardActions - # .onSubmit(of:_:)
+parameter onKeyboardAction - # .onSubmit(of:_:)
+parameter contentType - # .textContentType(_:)
+
+# The same thing by the name it has on iOS.
+parameter onClick action
+parameter contentDescription accessibilityLabel
+
+# A value and its callback are one binding.
+pair value onValueChange value
+pair selected onSelect selected
+pair selected onSelectionChange selected
+pair selected onSelectedChange selected
+pair checked onCheckedChange checked
+pair expanded onExpandedChange expanded
+pair sort onSortChange sort
+pair page onPageChange page
+pair open onOpenChange open
+
+# What an extension is called on.
+receiver Modifier View
+receiver Dp CGFloat
+receiver Color Color
+receiver String String
+receiver List Array
+
+# What remembers a state in Kotlin is the state's own initializer in Swift, held by @State.
+name */remember* - # @State private var state = PantrixTableState()
+name */TestScope PantrixTestScope
+name */LocalPantrix* - # one theme in the environment: @Environment(\.pantrixTheme)

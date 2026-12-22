@@ -1,0 +1,11 @@
+# Xcode's and Swift Package Manager's products, and the reports of ./pantrix.
+/build/
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Each developer's own signing (Demo/Config/Demo.xcconfig).
+Local.xcconfig

@@ -1,0 +1,17 @@
+# What this library has in another form than Pantrix UI's Compose Multiplatform library, or has not, and why
+# (docs/SWIFTUI_LIBRARY.md, 5 and 7). A line is a declaration's path, in which a star stands for any run of characters,
+# and its reason after " # ". A line that matches nothing any more stops the check.
+
+# No platform concept: this library is iOS's alone, and a style has one preset.
+com.pantrixui.foundation.platform/PlatformType* # The platform is always iOS
+com.pantrixui.foundation.platform/OperatingSystem* # The system is always iOS
+com.pantrixui.foundation.platform/currentPlatformType # The platform is always iOS
+com.pantrixui.foundation.platform/currentOperatingSystem # The system is always iOS
+com.pantrixui.foundation.token.style/PlatformPresets* # A style has one preset
+
+# What does something on the web or the desktop alone.
+com.pantrixui.foundation.keyboard/*keepFromBrowser # No browser has an app's keys before it
+com.pantrixui.foundation.platform/PantrixWindowTitle* # iOS shows no window's title
+com.pantrixui.foundation.token.typography/PantrixTypefaceGate* # A font is read where it is asked for
+com.pantrixui.foundation.token.typography/areTypefacesLoaded # A font is read where it is asked for
+com.pantrixui.foundation.token.typography/isPantrixTypefaceLoaded # A font is read where it is asked for

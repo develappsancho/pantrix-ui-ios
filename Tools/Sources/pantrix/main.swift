@@ -1,0 +1,93 @@
+import Foundation
+import PantrixTools
+
+let help = """
+    The commands of this repository:
+
+      ./pantrix check [--read-only] [--device <name or identifier>]
+          Everything a change has to pass: format, lint, public content, the builds, the tests, the public API and
+          parity.
+          --read-only builds nothing.
+      ./pantrix test [<suite>] [--device <name or identifier>]
+          The library's tests, or one suite of them, in the test host.
+      ./pantrix format
+          Writes every Swift file the way swift-format does.
+      ./pantrix lint
+          The library's own rules.
+      ./pantrix api [--update]
+          Compares the public API with the dumps in API/; --update writes them anew, for a change that is meant.
+      ./pantrix parity
+          Compares the public API with the Compose Multiplatform library's; what is to write goes to build/parity.txt.
+      ./pantrix parity follow [<commit>]
+          Moves the pin to a commit and reads the library there, or reads the pinned one again. Needs a checkout of it
+          in ../pantrix-ui-cmp, or in the folder $PANTRIX_CMP_DIR names.
+    """
+
+/// Takes an option and its value out of the arguments.
+func take(_ option: String, from arguments: inout [String]) -> String? {
+    guard let index = arguments.firstIndex(of: option), index + 1 < arguments.count else { return nil }
+    let value = arguments[index + 1]
+    arguments.removeSubrange(index...(index + 1))
+    return value
+}
+
+/// Takes a switch out of the arguments and gives whether it was there.
+func has(_ option: String, in arguments: inout [String]) -> Bool {
+    guard let index = arguments.firstIndex(of: option) else { return false }
+    arguments.remove(at: index)
+    return true
+}
+
+var arguments = Array(CommandLine.arguments.dropFirst())
+guard let repository = Repository.around(URL(filePath: FileManager.default.currentDirectoryPath)) else {
+    print("Run this inside the repository.")
+    exit(2)
+}
+setvbuf(stdout, nil, _IOLBF, 0)
+let check = Check(repository: repository) { print($0) }
+let xcode = Xcode(repository: repository)
+let device = take("--device", from: &arguments) ?? Xcode.device
+
+/// Builds the library and gives its public symbols, or ends the command where it does not build.
+@MainActor
+func builtSymbols() throws -> [String: [SwiftSymbol]] {
+    let outcome = try xcode.buildLibrary()
+    if !outcome.succeeded {
+        check.report("Library", outcome)
+        exit(1)
+    }
+    return try check.symbols(of: xcode)
+}
+
+do {
+    var passed = true
+    switch arguments.isEmpty ? "help" : arguments.removeFirst() {
+    case "check":
+        passed = try await check.run(on: device, builds: !has("--read-only", in: &arguments))
+    case "test":
+        passed = check.report("Tests", try xcode.test(on: device, only: arguments.first))
+    case "format":
+        try check.reformat()
+        passed = check.report("Format", try check.format())
+    case "lint":
+        passed = check.report("Lint", try Lint.findings(in: repository))
+    case "api":
+        let symbols = try builtSymbols()
+        if has("--update", in: &arguments) { try PublicAPI(repository: repository).update(with: symbols) }
+        passed = check.report("Public API", try PublicAPI(repository: repository).findings(for: symbols))
+    case "parity" where arguments.first == "follow":
+        let folder = ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"] ?? "../pantrix-ui-cmp"
+        let checkout = URL(filePath: folder, relativeTo: repository.root)
+        try ParityStore(repository: repository).follow(arguments.dropFirst().first, in: checkout).forEach { print($0) }
+    case "parity":
+        let outcome = try check.parity(with: builtSymbols())
+        passed = check.report("Parity", outcome.findings)
+        print(outcome.report.split(separator: "\n").filter { !$0.hasPrefix("  ") }.joined(separator: "\n"))
+    default:
+        print(help)
+    }
+    exit(passed ? 0 : 1)
+} catch {
+    print("✘ \(error)")
+    exit(1)
+}

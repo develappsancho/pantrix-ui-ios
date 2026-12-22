@@ -1,0 +1,475 @@
+# 🍎 SwiftUI Kütüphanesi: Kurgu
+
+Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
+
+**Durum (2026-12-22):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, aynı gün tamamlandı; sırada 13.3, temel, var. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+
+## 1. Ne İçin
+
+*   Swift ile yazılan yerel bir iOS projesi Pantrix'i SwiftUI görünümleri olarak kullanabilsin: aynı bileşenler, aynı token'lar, preset'ler, sözcükler ve otomasyon etiketleriyle.
+*   Bir geliştirici kütüphaneyi projesinin türüne göre seçer: Compose Multiplatform projesi bugünkü kütüphaneyi, yerel bir Android projesi `com.pantrixui.android`'i, yerel bir iOS projesi bunu alır.
+*   Bugünkü kütüphanenin iOS çıktısı bunun yerini tutmaz: SwiftUI görünümleri değil, Compose'un çizdiği bir `UIViewController`'dır. Bir SwiftUI ekranının içine tek tek bileşen olarak konamaz, erişilebilirliği de Compose'un köprüsünden geçer.
+
+## 2. Sahibinin Kararları
+
+2026-10-27:
+
+*   Ayrı bir kod tabanıdır, bu deponun dışında, kendi projesinde yazılır.
+*   Swift ve SwiftUI ile yazılır. Yalnızca iOS.
+*   Web sitesinde "Later" olarak görünür; sürümü kurguyla belli olur.
+
+2026-12-22:
+
+*   "pantrixui android özelinde jetpackcompose projesini geliştirdik. aynı mantık birde bunu swiftui projesi ni geliştirmek istiyorum. kurgunu ve planlamanı yeni bir oturum açarak yap": Android projesinin kararları burada varsayılandır, Swift'in resmi değiştirdiği yerde sorulur.
+*   Web sitesi en son güncellenir: iki yerel kütüphane bittikten sonra, onlarla birlikte.
+
+Kurgunun on bir sorusuna, aynı gün: "hepsi önerdiğin gibi olsun"; yalnızca 9. soruda başka bir karar: "proje açık kaynak olacak github ta paylaşacağım spm olarak dağıtırız. Proje pantrix-ui-ios olur paket burdan dağıtılır".
+
+| # | Soru | Karar |
+| :--- | :--- | :--- |
+| 1 | API Swift'te nasıl okunur | Kotlin'in parametreleri, aynı adlarla; SwiftUI'ın her görünüm için zaten bir yolu varsa o yol (`$text`, `.disabled`). `tagKey` bir parametre |
+| 2 | Tiplerin adları | Hepsi `Pantrix` önekiyle: `ButtonStyle` → `PantrixButtonStyle` |
+| 3 | Metinlerin türü | `String`, bugünkü gibi; uygulama `String(localized:)` verir |
+| 4 | Ne çizilir, ne sistemindir | Görünen her şey Pantrix'in, grafikler dahil; altında sistemin metin girişi, kaydırması ve hizmetleri |
+| 5 | En düşük iOS | iOS 18 |
+| 6 | Cihazlar | iPhone, iPad ve katlanan iPhone (menteşe, dış ekranın dikey bar'ı) |
+| 7 | Eşitlik denetimi | API, token'lar, sözcükler ve görüntülerin ölçüleri; yazının kenarlarına bir pay |
+| 8 | Başlangıç noktası | Bugünkü kütüphanenin başı, `f1f08390`; şimdi başlanır |
+| 9 | Dağıtım | **Açık kaynak:** paket, projenin kendi deposundan (`pantrix-ui-ios`) Swift Package Manager ile dağıtılır; ayrı bir paket deposu yok |
+| 10 | Adlar ve yer | `develappsancho/pantrix-ui-ios`, klasörü öteki projelerin yanında; modüller `PantrixFoundation`, `PantrixComponents`, `PantrixTesting` |
+| 11 | Sürümler | Kendi numaraları; ilk yayın 1.0.0, bugünkü kütüphanenin 1.0.0'ından sonra |
+
+## 3. Ölçülenler
+
+### 3.1 Bugünkü kütüphanede
+
+2026-12-22'de `f1f08390` üzerinde ölçüldü.
+
+| Ne | Ölçülen |
+| :--- | :--- |
+| Ortak kod | `ui/foundation` 99 dosya, 14.762 satır; `ui/components` 620 dosya, 131.227 satır; `ui/testing` 763, `ui/material3` 357 satır |
+| Ortak testler | `ui/foundation` 70 dosya, 12.708 satır; `ui/components` 424 dosya, 159.008 satır, 5.552 test |
+| iOS'a özgü kod | `ui/foundation` 23 dosya, 995 satır; `ui/components` 4 dosya, 66 satır; `ui/testing` 1 dosya, 42 satır |
+| Bileşenler | 108: elements 26, inputs 8, date 7, container 18, navigation 4, overlay 11, data 14, chart 20 |
+| Genel API | `pantrix-ui.json`'da 805 bildirim, 433'ü tip; `Pantrix…` adlı 114 bileşen işlevinin 161 aşırı yüklemesi. En uzunu `PantrixDataTable`, 37 parametre |
+| En sık parametreler (161'de) | `modifier` 161, `style` 137, `tagKey` 136, `colors` 127, `enabled` 74, `contentDescription` 70, `interactionSource` 51 |
+| iOS görüntüleri | 127 sahne, açık ve koyu 254 görüntü, nokta başına bir pikselle |
+| Demo | 127 sayfa: 108 bileşen, 19 temel konu; `app/maestro`'da 150 dosya |
+| 1.0.0'dan önceki kırıcı API işi | Döküm 14 madde saymıştı; 14'ü de `f1f08390`'da kapandı |
+| Değişimin hızı | 0.2.1'den 0.4.0'a `ui/` altında 583 dosya; Android projesi bunu 619 dosyalık tek bir teslimle geçti. 0.4.0'dan `f1f08390`'a bir günde 205 dosya |
+
+### 3.2 Bileşenlerin dayandıkları ve SwiftUI'daki karşılıkları
+
+Dosya sayısı `ui/components`'in ortak kodundandır, önizlemeler hariç. En düşük sürümler iOS 27.3 SDK'sının arayüz dosyalarından okundu.
+
+| Compose'da | Dosya | SwiftUI'da | iOS |
+| :--- | ---: | :--- | :--- |
+| Çizim (`Canvas`, `drawBehind`) | 99 | `Canvas`, `Path`, `Shape` | 15 |
+| Kendi yerleşimi (`Layout`, içsel ölçüler) | 72 | `Layout` protokolü | 16 |
+| Semantik | 114 | Erişilebilirlik değiştiricileri; grafikte `accessibilityChartDescriptor` | 15 |
+| Odak | 62 | `@FocusState`, `focusable` | 17 |
+| Tuşlar | 38 | `onKeyPress`, `keyboardShortcut` | 17 |
+| Dokunuş ve sürükleme | 34 | `DragGesture`, `MagnifyGesture`; ince ayar için `UIGestureRecognizerRepresentable` | 18 |
+| Metin ölçme | 33 | `Canvas`'ın çözülmüş metni, `Layout` | 16 |
+| Uzun listeler | 30 | `LazyVStack`, `ScrollPosition`, `onScrollGeometryChange` | 18 |
+| Metin girişi | 28 | `TextField(text:selection:)`, `SecureField`; kod editöründe `UITextView` | 18 |
+| Animasyon | 27 | `Animation`, `Animatable` | 13 |
+| İşaretçi | 16 | `onContinuousHover`, `hoverEffect` (iPad) | 17 |
+| Açılan pencereler | 7 | Kendi katmanımız, temanın kökünde (6. bölüm) | 16.4 |
+| İç içe kaydırma | 5 | `onScrollGeometryChange` | 18 |
+| Sayfalı kaydırma | 1 | `scrollTargetBehavior(.paging)` | 17 |
+| Katlanma | iOS köprüsü | `onHingeChange`, `GeometryProxy.reservedRegions` | 27.1 |
+
+İki sonuç:
+
+*   **iOS 18 bir eşiktir.** Metnin seçimi (`TextSelection`), kaydırmanın yeri ve UIKit hareketlerinin SwiftUI'a bağlanması o sürümle geldi. iOS 17'de üçü de UIKit sarmalayıcısı ister.
+*   **Katlanma için UIKit gerekmiyor.** SwiftUI'ın kendi menteşe API'si var; bugünkü kütüphanenin Objective-C köprüsünün karşılığı burada yazılmaz. UIKit'te kalan, dış ekranın dikey bar'ıdır (`UITraitCollection.verticalBarEdge`).
+
+### 3.3 Denenenler
+
+Kararı belirleyen varsayımlar, depoya girmeyen bir deneme paketinde sınandı (Xcode 27.3, Swift 6.4.4, iOS 27.3 simülatörü, en düşük hedef iOS 18).
+
+| Denenen | Görülen |
+| :--- | :--- |
+| Tek `init`, birkaç `@ViewBuilder` yuvası, varsayılanı boş | Derleniyor: yuva sayısı kadar aşırı yükleme gerekmiyor |
+| Satırı alan bir yuva (`rowDetail`) için aynı varsayılan | Yuva verilmeyince çağrı derlenmiyor. İkinci bir `init` (yuvasız) ile derleniyor; bugün yalnızca 10 aşırı yüklemede böyle bir yuva var |
+| Beş bileşenin çağrıları (5. bölüm) | Derleniyor |
+| Tarih maskesi, SwiftUI'ın kendi alanında | `25122026` → `25/12/2026`; ortaya yazılan rakamdan sonra imleç doğru yerde. UIKit gerekmedi |
+| Dışarıdan verilen `.keyboardType`, `.textContentType`, `.submitLabel`, `.disabled` | Bizim görünümümüzün içindeki alana ulaşıyor: bunlar için parametre gerekmiyor |
+| Plus Jakarta Sans, paketin kaynaklarından | Yükleniyor; ağırlıklar doğru |
+| Bir düğme satırı, bugünkü kütüphanenin iOS görüntüsüyle | Ölçüler piksel piksel aynı (166 × 40). 12.800 pikselin 296'sı farklı (yüzde 2,3), en büyük fark 255'te 128'in altında |
+| Genel API'nin Swift paketinden okunması (sembol grafiği) | Adlar, etiketler, türler, varsayılanlar ve belgeler geliyor; önbellek dolunca bir saniyenin altında |
+| Kotlin kaynaklarının okunması | 30 satırlık bir okuyucu 319 işlevin 303'ünü buldu; eksikleri ABI dökümüyle sayım gösterdi |
+| Etiketin bir kutuya konması | SwiftUI onu çocuklarına da yazıyor: aynı etiket iki kez. Kutu `accessibilityElement(children: .contain)` ister |
+| Uygulamanın `.accessibilityIdentifier`'ı | Bileşeninkinin yerine geçiyor, bugünkü `Modifier.testTag` gibi |
+| Erişilebilirlik ağacı bir testte | Uygulamasız paket testinde boş. Bir uygulamanın içinde, test açılırken özel bir sistem anahtarı çevrilince dolu; düğme etiketinden bulunup basıldı |
+| `LocalizedStringResource` alan bir parametre | Yazılan söz çeviri kataloğuna düşüyor, ama `String` bir değişken verilince derlenmiyor |
+
+Denenmeyenler: kendi açılan pencere katmanımız, sistem sayfalarının üstünde bir menü, uzun tablo ve kod editörünün hızı, VoiceOver ile dinlemek, menteşe hareketi, iOS 18'in kendisi (bu Mac'te simülatörü yok).
+
+## 4. Proje
+
+| Ne | Değer |
+| :--- | :--- |
+| Proje | `pantrix-ui-ios` |
+| Depo | `develappsancho/pantrix-ui-ios`: açık kaynak, paketin de kendisi (12. bölüm). Lisansı Apache 2.0, öteki ikisi gibi |
+| Demo uygulaması | `com.pantrixui.ios.demo`, adı "Px iOS"; bağlantısı `pantrixui-ios://page/<anahtar>` |
+| iOS | En düşük 18.0; iOS 27.3 SDK'sıyla derlenir. Yeni sistemlerin API'si `#available` ile |
+| Swift | Paket biçimi 6.2, dil kipi Swift 6: eşzamanlılık denetimi tam. Bileşenler `@MainActor`, token'lar ve stiller `Sendable` |
+| Bağımlılık | Yayımlanan pakette hiçbiri: yalnızca Apple'ın çatıları |
+
+Bir Swift modülünün adında nokta olamaz; paketler `Pantrix` önekli modüllere döner:
+
+| Modül | Ne | Bugünkü karşılığı |
+| :--- | :--- | :--- |
+| `PantrixFoundation` | Tema, preset, token'lar, erişilebilirlik, uyarlanabilir pencere, diller, platform hizmetleri | `com.pantrixui:foundation` |
+| `PantrixComponents` | 108 bileşen; klasörleri bugünkü gruplar | `com.pantrixui:components` |
+| `PantrixTesting` | Bir uygulamanın testleri için: etiketle bulmak, test teması, hizmetlerin sahteleri | `com.pantrixui:testing` |
+
+```
+pantrix-ui-ios/
+  Package.swift            üç modül, bağımlılıksız
+  Sources/                 PantrixFoundation, PantrixComponents, PantrixTesting
+  Tests/                   testler ve ekran görüntüleri
+  Demo/                    Xcode projesi: demo, testlerin koştuğu uygulama, Maestro akışları
+  Samples/                 analitik örneği (13.6'da)
+  Tools/                   ayrı bir paket: eşitlik, lint, genel API, denetimler
+  Parity/                  izlenen commit, ondan okunanlar, ad eşlemeleri, bilinen farklar
+  API/                     genel API'nin dökümleri
+  docs/                    bu belge, açık maddeler, rehberler
+  pantrix                  deponun komutları: ./pantrix check
+```
+
+*   `Tools/` ayrı bir pakettir: Apple'ın `swift-syntax`'ı gibi araç bağımlılıkları kütüphaneyi alan uygulamaya geçmez.
+*   Bugünkü kütüphanenin hiçbir modülü, aracı ya da testi kullanılmaz, Android'deki gibi. Ondan yalnızca eşitlik denetiminin karşılaştırdığı dosyalar okunur, `git show` ile.
+*   `Package.swift` deponun kökündedir: Swift Package Manager paketi oradan okur.
+*   Demo'nun Xcode projesi depoda durur; onu üreten üçüncü taraf bir araç yoktur.
+
+## 5. API'nin Swift'te Okunuşu
+
+**Kural:** bir parametre Kotlin'deki adıyla ve sırasıyla gelir. Ayrıldığı tek yer, SwiftUI'ın aynı şeyi her görünüm için zaten yaptığı yerdir; orada SwiftUI'ın yolu kullanılır. Bu eşleme tek bir tablodur ve eşitlik denetimi onu okur.
+
+| Kotlin | Swift |
+| :--- | :--- |
+| `modifier` | Yok: SwiftUI'ın kendi değiştiricileri |
+| `enabled = false` | `.disabled(true)` |
+| `value` + `onValueChange`, `selected` + `onSelect` | Tek bir `Binding`: `text: $email`, `selected: $country` |
+| `onClick` | `action`, sondaki kapanış |
+| `@Composable` yuva | `@ViewBuilder` kapanış, adıyla |
+| `keyboardOptions`, `contentType`, `onKeyboardAction` | `.keyboardType`, `.submitLabel`, `.textContentType`, `.onSubmit` |
+| `interactionSource` | Yok: SwiftUI'da karşılığı yok |
+| `contentDescription` | `accessibilityLabel` parametresi |
+| `variant`, `size`, `style`, `colors`, `shape` | Aynı parametreler; "verilmedi" `nil`'dir |
+| `rememberDataTableState()` | `@State private var state = PantrixDataTableState()`, `@Observable` bir sınıf |
+| `PantrixTheme(…) { }`, `PantrixTheme.colors` | `PantrixTheme(…) { }`, `@Environment(\.pantrixTheme) private var theme` |
+| `tagKey` | Aynı parametre, kapanışlardan önceki son yerde |
+| `TestScope("Checkout") { }` | `PantrixTestScope("Checkout") { }` |
+| `Dp`, `sp`, `Color` | `CGFloat`, Dynamic Type'la büyüyen ölçü, SwiftUI'ın `Color`'ı |
+
+**Neden tipler önekli:** Kotlin'in 433 tip adından 7'si bugün SwiftUI'da da var: `ButtonStyle`, `TextFieldStyle`, `DatePickerStyle`, `MenuStyle`, `ShapeRole`, `ToolbarItem`, `CommandGroup`. İki kütüphaneyi birden `import` eden her dosyada o adlar belirsiz kalır; Apple her yıl yenilerini ekler. Çağrı yerinde önek çoğu zaman görünmez: `variant: .soft`.
+
+**Neden `tagKey` parametre:** bir değiştirici ortamdan akardı ve içteki bileşenlere de geçerdi; analitik olayı ve form alanı da etiketi bileşenin kendisinden okur.
+
+Beş bileşen, artan zorlukla. Swift çağrıları taslak imzalarla derlendi.
+
+**Düğme**
+
+```kotlin
+PantrixButton(
+    text = stringResource(Res.string.save),
+    onClick = { viewModel.save() },
+    variant = ButtonVariant.Soft,
+    enabled = email.isNotEmpty(),
+    loading = saving,
+    leadingIcon = { PantrixIcon(PantrixIcons.Check, contentDescription = null) },
+    tagKey = "save"
+)
+```
+
+```swift
+PantrixButton(String(localized: "save"), variant: .soft, loading: saving, tagKey: "save") {
+    model.save()
+} leadingIcon: {
+    PantrixIcon(.check)
+}
+.disabled(email.isEmpty)
+```
+
+**Metin alanı**
+
+```kotlin
+PantrixTextField(
+    value = email,
+    onValueChange = { email = it },
+    label = "Email",
+    supportingText = problem,
+    error = problem != null,
+    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+    tagKey = "email"
+)
+```
+
+```swift
+PantrixTextField(
+    text: $email,
+    label: "Email",
+    supportingText: problem,
+    error: problem != nil,
+    tagKey: "email"
+)
+.keyboardType(.emailAddress)
+```
+
+**Seçim**
+
+```kotlin
+PantrixSelect(
+    options = countries.map { SelectOption(value = it.code, label = it.name, tagKey = it.code) },
+    selected = country,
+    onSelect = { country = it },
+    label = "Country",
+    searchable = true,
+    tagKey = "country"
+)
+```
+
+```swift
+PantrixSelect(
+    options: countries.map { .init(value: $0.code, label: $0.name, tagKey: $0.code) },
+    selected: $country,
+    label: "Country",
+    searchable: true,
+    tagKey: "country"
+)
+```
+
+**Veri tablosu**
+
+```kotlin
+PantrixDataTable(
+    rows = orders,
+    columns = listOf(
+        DataTableColumn.text(key = "customer", header = "Customer", sortable = true) { it.customer },
+        DataTableColumn(key = "state", header = "State", width = 120.dp) { PantrixTag(text = it.state) }
+    ),
+    rowKey = { it.id },
+    sort = sort,
+    onSortChange = { sort = it },
+    selected = chosen,
+    onSelectionChange = { chosen = it },
+    variant = DataTableVariant.Bordered,
+    tagKey = "orders"
+)
+```
+
+```swift
+PantrixDataTable(
+    rows: orders,
+    columns: [
+        .text(key: "customer", header: "Customer", sortable: true) { $0.customer },
+        .init(key: "state", header: "State", width: 120) { PantrixTag($0.state) }
+    ],
+    rowKey: \.id,
+    sort: $sort,
+    selected: $chosen,
+    variant: .bordered,
+    tagKey: "orders"
+)
+```
+
+**Çizgi grafiği**
+
+```kotlin
+PantrixLineChart(
+    data = sales,
+    x = { it.month },
+    values = listOf(
+        ChartValue(key = "web", name = "Web") { it.web },
+        ChartValue(key = "store", name = "Store") { it.store }
+    ),
+    curve = ChartCurve.Smooth,
+    tagKey = "sales"
+)
+```
+
+```swift
+PantrixLineChart(
+    data: sales,
+    x: \.month,
+    values: [
+        .init(key: "web", name: "Web", y: \.web),
+        .init(key: "store", name: "Store", y: \.store)
+    ],
+    curve: .smooth,
+    tagKey: "sales"
+)
+```
+
+*   **Elle, sıfırdan:** kod bu projede yazılır, bir araçla Kotlin'den dönüştürülmez. Ölçü bugünkü kütüphanedir: API'si, KDoc'u, testleri, görüntüleri, token'ları, sözcükleri, etiketleri.
+*   **iOS'un kendi yolları:** pano, titreşim, dosyalar, paylaşma, sistem ayarları ve katlanma Apple'ın API'leriyle yazılır. Swift belgeleri yalnızca iOS'u anlatır.
+*   **Düşen parçalar,** Android'deki ilkeyle (iOS'ta bir şey yapmayan API boş kabuk olarak kalmaz):
+    *   platform kavramı: `PlatformType`, `PlatformPresets`, temanın platform parametresi; her stilin tek preset'i olur, bugünkü iOS değerleriyle;
+    *   web ve masaüstü parçaları: yazı tipi kapısı ve `fallbacks`, Pantrix Symbols, `keepFromBrowser`, `PantrixWindowTitle`, `DocumentLanguage`, masaüstünün pencereleri, metin alanını sürükleyerek uzatan tutamaç;
+    *   Compose'a özgü yardımcılar: `interactionSource`, `Modifier` uzantılarından SwiftUI'da karşılığı olanlar;
+    *   Material 3 köprüsü ve örneği: iOS'ta Material yok.
+*   **Kalan, Android'de düşmüştü:** dış ekranın dikey bar'ı (`NavigationBarOrientation`, `VerticalBar`), menteşenin boşluğu, `⌘` ile yazılan kısayollar.
+*   **Bilinen bir fark:** Kotlin'de `tagKey` verilmeyen bir bileşen çağrıldığı yerden bir etiket türetir (`Button#1k3z9`). SwiftUI'da bunun karşılığı yok: anahtarı olmayan bileşen etiketsizdir.
+
+## 6. Çizilen ve Sistemin Olan
+
+| Pantrix çizer | Sistem taşır |
+| :--- | :--- |
+| Bütün bileşenlerin görünüşü: düğme, alanın kutusu ve etiketi, seçim, menü, popover, dialog, sayfa, snackbar | Metin girişi: klavye, imleç, seçim, düzeltme, yapıştırma |
+| Takvim, saat, tarih alanları | Kaydırmanın fiziği, sistemin geri hareketi |
+| Gezinme çubuğu, üst bar, kenar menüsü, bölmeler | VoiceOver, Dynamic Type, Reduce Motion, titreşim |
+| Yirmi grafiğin hepsi | Paylaşma, dosya seçme ve kaydetme, pano |
+
+*   **Neden kendi çizimi:** token'lar ve preset'ler ancak böyle aynı sonucu verir. Sistemin denetimleri iOS 26'dan beri Liquid Glass'la çizilir ve her sürümde değişir.
+*   **Neden Swift Charts değil:** çizgi, çubuk, alan, nokta ve pasta için kurulu; radar, sankey, treemap, huni ve gösterge orada hazır yok. Ekseni, işareti, yakınlaştırması ve dışa aktarması da kendi görünüşünü taşır: iki ayrı grafik dili çıkar.
+*   **Açılan pencereler en riskli parçadır.** Menü, popover ve dialog temanın köküne konan bir katmanda çizilir; sistemin bir sayfası açıkken o katman altta kalır. Çözümü (her sayfanın kendi katmanı ya da ayrı bir `UIWindow`) 13.4'ün 3. aşamasının başında denenir; bu denenmedi.
+*   **UIKit** yalnızca SwiftUI'ın karşılığı olmadığı yerde: kod editörünün metni, dikey bar, sistemin paylaşma sayfası. Üçüncü taraf bir arayüz kütüphanesi yok (sahibinin 13. bölümdeki sınırı).
+
+## 7. Eşitlik Denetimi
+
+Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu; Kotlin ile Swift arasında bu olmaz. Karşılaştırılan, iki taraftan çıkarılan aynı biçimde bir listedir.
+
+*   **İzlenen sürüm:** bugünkü kütüphanenin bir commit'i, `Parity/`'de tek bir yerde.
+*   **Depo açık, bugünkü kütüphaneninki özel:** denetim, katkı veren birinin makinesinde de koşabilmelidir. İzlenen commit'ten çıkarılan API listesi, token'lar ve sözcükler `Parity/`'de durur ve commit ilerleyince yeniden yazılır. Bugünkü görüntülerle karşılaştırma yalnızca o deponun bulunduğu makinede koşar; bulunmadığında atlandığını söyler.
+*   **API:**
+    *   Kotlin tarafı: genel bildirimler o commit'in kaynaklarından okunur (ad, parametreler ve sıraları, varsayılanlar, enum değerleri, stillerin alanları). ABI dökümü parametre adı taşımaz, ama sayımı verir: okuyucunun kaçırdığı bir bildirim denetimi düşürür.
+    *   Swift tarafı: derlemenin sembol grafiği.
+    *   Eşleme: 5. bölümün tablosu, dosya olarak. Eksik olan yapılacak iştir ve her aşamanın listesini verir; fazlası ya bir hatadır ya da `Parity/known-differences.txt`'de gerekçesiyle durur.
+*   **Token'lar:** Android'deki yol. Bir test, Swift değerlerini `tooling/design-system/project/tokens.json`'un izlenen commit'teki hâliyle karşılaştırır. Üç kütüphaneye ortak bir dosyadan kod üretilmez: o dosyayı bugünkü kütüphanenin kendi değerleri yazar, ikinci bir kaynak olmaz.
+*   **Sözcükler:** `PantrixStrings`'in 226 alanı, üç dilde, kodda; kendi testi aynı sözleri sabitler. Çeviri kataloğuna taşınmaz: bir uygulama kendi paketini bugünkü gibi verir.
+*   **Görüntüler,** iki ayrı denetim:
+    *   Kendi kayıtları: her sahne açık ve koyu temada, tek bir simülatörde, kendi önceki görüntüsüyle piksel piksel.
+    *   Bugünkü iOS görüntüleriyle: aynı ad, aynı boyut, kutuların ve kenarların aynı yeri; yazının kenarlarına küçük bir pay. Payın sayısı 1. aşamanın görüntüleriyle konur.
+*   **Aynı olamayacaklar, açıkça:**
+    *   harflerin kenarları: bugünkü kütüphanede Skia, burada Apple'ın metin motoru çizer; bir satır nadiren başka yerden kırılabilir;
+    *   gölgelerin bulanıklığı, emoji, imleç ve seçim tutamaçları;
+    *   sistemin parçaları: klavye, paylaşma sayfası, kaydırmanın hızı;
+    *   VoiceOver'ın okuyuş sırası ve sözleri: Apple'ın kendi yolu izlenir;
+    *   parametre türleri birebir değil, eşlemeyle karşılaştırılır.
+*   **Ne zaman ilerler:** izlenen commit her aşamanın sonunda bilerek ilerletilir, aradaki fark aynı teslime girer, Android'deki gibi.
+
+## 8. Kaynaklar ve Diller
+
+*   **Yazı tipi:** Plus Jakarta Sans `PantrixFoundation`'ın kaynaklarında; ilk kullanımda kendiliğinden kaydedilir, uygulamanın `Info.plist`'ine satır gerekmez. Lisansı (OFL) yanında.
+*   **İkonlar:** `PantrixIcons` kodda çizilmiş yollardır; SF Symbols'a dönmez, ama yuvalara konabilir.
+*   **Diller:** İngilizce, Türkçe, Arapça. Sağdan sola yerleşim SwiftUI'ın `layoutDirection`'ından. Sayılar ve tarihler bugünkü kurallarla yazılır; `PantrixDate` ve `PantrixTime` kalır, Foundation'ın `Date`'ine çevirileriyle.
+*   **Gizlilik:** bir `PrivacyInfo.xcprivacy` pakette gelir; kütüphane veri toplamaz.
+
+## 9. Testler
+
+*   **Swift Testing,** simülatörde. Testler demo projesinin içindeki boş bir uygulamada koşar: uygulamasız koşuda erişilebilirlik ağacı boş (3.3).
+*   **Bileşen testi** bileşeni bir pencerede gösterir, ağacı okur, etiketiyle bulur ve eylemini çalıştırır. Bunun için sistemin özel bir erişilebilirlik anahtarı çevrilir; yalnızca test kodunda durur, kütüphaneye ve App Store'a giden uygulamaya girmez.
+*   **Android'den en büyük ayrılık:** SwiftUI'da bir testin içinden parmak, fare ya da tuş göndermenin açık bir yolu yok. Bugünkü testlerin 82 dosyası dokunuş, 69'u fare, 95'i tuş gönderiyor (bir dosya birden çoğunu gönderebilir). Karşılığı:
+    *   hareketin ve tuşun hesabı görünümden ayrı, düz bir tipte yazılır ve doğrudan sınanır;
+    *   hareketin kendisi XCUITest ve Maestro ile, az sayıda ve her bileşenin asıl davranışı için.
+*   **Renkler `TOLD_APART`'ta,** bugünkü gibi: rollerin renkleri birbirinden ayrı bir temada.
+*   **Önizlemeler:** her bileşenin `#Preview`'ları, açık ve koyu.
+*   **Maestro:** aynı akışlar, aynı etiketler. Değişen uygulama kimliği ve bağlantı şemasıdır.
+*   **Cihazda:** her aşamanın sonunda simülatörde dokunarak; sahibinin iPhone'unda bir tur.
+
+## 10. Demo ve Örnekler
+
+*   Bugünkü demo'nun sayfaları, aynı sırayla ve aynı Türkçe ve İngilizce metinlerle; web'e, masaüstüne ve Material'a özgü örnekler gelmez.
+*   Kabuk iOS'undur: iPhone'da liste ve sayfa, iPad'de kenar menüsü.
+*   Her örnek gerçek, derlenen bir Swift dosyasıdır; sayfadaki kod ondan okunur. `@PantrixComponent` gibi işaretlerin yerine örneğin dosyası ve belge yorumu geçer: bir Swift makrosu `swift-syntax`'ı kütüphaneyi alan her uygulamaya taşırdı.
+*   Analitik örneği gelir; Material 3 örneği gelmez.
+
+## 11. Araçlar ve Belgeler
+
+*   **Tek komut:** `./pantrix check`: biçim, lint, açık içerik, derlemeler, testler, genel API ve eşitlik. Android'deki `./gradlew build`'in karşılığı.
+*   **Biçim:** Xcode'la gelen `swift-format`.
+*   **Lint:** kütüphanenin kendi kuralları, `Tools/`'ta `swift-syntax` ile: `tagKey`'in yeri, etiketsiz kontrol, Pantrix'in sarmalayıcısı yerine çıplak `Text`, elle yazılmış ölçü ve renk, sağa ya da sola bağlı yerleşim. Uygulamalar için olanlar 13.5'te ayrıca sunulur.
+*   **Genel API:** sembol grafiğinden yazılan bir döküm depoda durur; istenmeyen bir değişiklik `check`'i düşürür.
+*   **Kapsama ve boyut:** Xcode'un kendi kapsama raporu ve her modülün sürüm derlemesinin boyutu. Alt sınır ve bütçe sahibinin kararıyla, 13.3'te ölçülen sayılarla.
+*   **Belgeler:** Swift'in belge yorumları Xcode'da okunur. Rehberler Türkçe ve İngilizce, bugünkü düzenle. Ayrı bir DocC sitesi kurulmaz.
+*   **Kodlama asistanları:** projenin kendi `pantrix-ui-ios.json`'u, `llms.txt`'i ve becerisi. MCP sunucusunun biçimi 13.7'de sorulur, Android'de olduğu gibi.
+*   **Web sitesi:** en son, sahibinin kararıyla: kurulumun SwiftUI sekmesi ve yol haritası.
+
+## 12. Dağıtım
+
+*   Swift Package Manager bir paketi Git deposundan ve sürüm etiketinden çözer. GitHub Packages'ın Swift için bir kaydı yok (GitHub'ın belgeleri, 2026-12-22'de okundu).
+*   **Paket, projenin kendi deposudur (sahibi, 2026-12-22).** Öteki iki kütüphanenin tersine ayrı bir paket deposu yoktur: depo açık kaynaktır, bir sürüm onun bir etiketidir (`1.0.0`).
+*   Uygulama tek satır yazar; hesap ya da anahtar gerekmez:
+
+```swift
+.package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.0.0")
+```
+
+*   **Açık kaynak olmasının getirdikleri:**
+    *   kökteki belgeler (README, LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT) iskeletle birlikte gelir;
+    *   açıldığı gün bütün geçmişi görünür: ilk commit'ten başlayarak hiçbir dosyada bu Mac'in yolu, kişisel bilgi ya da anahtar bulunmaz, `check` bunu arar;
+    *   özel kalan bugünkü kütüphanenin yalnızca API listesi, token'ları ve sözcükleri buraya geçer; onlar yayımlanan kaynaklarda zaten görünüyor.
+*   **Deponun boyu önemlidir:** paketi alan her uygulama depoyu geçmişiyle indirir. Görüntüler nokta başına bir pikselle kaydedilir (bugünkü 254 iOS görüntüsü 6,6 MB) ve gereksiz yere yeniden kaydedilmez; demo'nun paketleri ve derleme çıktıları depoya girmez.
+*   `main`'e zorla gönderim yok, sürüm etiketleri yerinden oynamaz: paketi alanların kilidi etikete bağlıdır.
+*   Deponun ne zaman açılacağı sahibinindir; ilk etiket 13.8'de gelir.
+*   Yayımlanmadan denemek için uygulama paketi yerel klasöründen ekler; mavenLocal'in karşılığı budur.
+
+## 13. Sürümler
+
+*   Kendi numaraları vardır. İlk yayını 1.0.0'dır ve bugünkü kütüphanenin 1.0.0'ından sonra çıkar, Android kütüphanesi gibi.
+*   Yayından önce izlenen commit bugünkü kütüphanenin 1.0.0'ına ilerletilir.
+*   Her sürüm hangi sürümü izlediğini `README.md`'deki eşleme tablosunda söyler.
+
+**Başlangıç noktası neden bugünkü baş:** kırıcı API paketinin 14 maddesi de `f1f08390`'da bitti; 1.0.0'a kalanlar hata ve düzeltmelerdir. 0.4.0'dan başlamak, silinmiş bir API'yi yazıp sonra kaldırmak olurdu.
+
+**Değişiklikleri izlemenin bedeli:** Android'de 0.2.1'den 0.4.0'a geçiş, bütün bileşenler yazılmışken, 619 dosyalık bir teslimdi. Burada kod da çevrilmediği için aynı fark daha pahalıdır. Bu yüzden 1.0.0 yaklaşırken, yani bugünkü kütüphanede bir API değişikliği beklenirken, yeni bir aşamaya başlamadan önce o değişikliğin bitmesi beklenir.
+
+## 14. Adımlar
+
+| # | Adım | İçindekiler | Bittiğini gösteren | Büyüklük |
+| :--- | :--- | :--- | :--- | :--- |
+| 13.1 | Kurgu | Bu belge ve sahibinin cevapları | Tamamlandı (2026-12-22) | Küçük |
+| 13.2 | İskelet | Paket, boş üç modül, demo projesi, `Tools/`: `check`, eşitlik, lint, API dökümü; kök belgeler | Tamamlandı (2026-12-22): `check` geçiyor; eşitlik 0 yazılmış, 31 bilinen fark, 3.831 yazılacak sayıyor | Orta |
+| 13.3 | Temel | `PantrixFoundation`'ın tamamı ve `PantrixTesting` | Temelin API'si eşit; token ve sözcük testleri; simülatör | Büyük |
+| 13.4 | Bileşenler | Altı aşama, aşağıda | Her aşamada: API eşit, testler, açık ve koyu görüntüler, önizlemeler, simülatörde deneme | Çok büyük |
+| 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Ölçülen hızlar, iki cihazda gezilen her bileşen | Orta |
+| 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Her sayfa iki dilde çizilir, akışlar geçer | Büyük |
+| 13.7 | Belgeler | Rehberler, `ai/`, MCP | İki dilin denetimi, belge testleri | Orta |
+| 13.8 | Yayın | İzlenen commit 1.0.0'a, sürümün etiketi, yayın betiği; sonra site | Boş bir uygulama paketi adresinden alır ve çalışır | Orta |
+
+**13.2'de yazılanlar (2026-12-22):**
+
+*   **Paket:** üç modül, bağımlılıksız; iOS 18, Swift 6, varsayılan olarak ana aktör. Gizlilik bildirimi `PantrixFoundation`'ın kaynaklarında.
+*   **Demo'nun projesi:** demo (`com.pantrixui.ios.demo`, iki dilde tek bir ekran), testlerin içinde koştuğu boş uygulama ve testler. Klasörler eşzamanlı: yeni bir dosya projeye satır istemez.
+*   **Test düzeneği:** bir görünümü ekranda gösterir, erişilebilirlik ağacını okur, etiketinden bulur ve basar. Simülatörün anahtarını iş bitince eski hâline döndürür.
+*   **Eşitlik:** `./pantrix parity follow` izlenen commit'i git ile okur. 3.208 Kotlin bildirimi okundu; okuyucu, üç modülün ABI dökümüyle sayıca tutmazsa durur. Üç dilin sözcükleri ve token'lar da `Parity/`'dedir.
+*   **Lint:** on dört kural, `swift-syntax` ile. Nedeni yazılmamış ya da hiçbir şeye izin vermeyen bir istisna da bulgudur.
+*   **Açık içerik:** bir makinenin yolu, kişisel adres, imza takımı ve anahtar aranır.
+*   **Genel API:** döküm, kütüphanenin sürüm derlemesi sırasında yazılan sembol grafiklerinden çıkar.
+*   Denetimlerin yakaladığı, geçici bir hatalı bileşen ve düşen bir testle görüldü: biçim, lint, derleyici uyarısı, test, genel API ve eşitlik, her biri kendi bulgusunu verdi. Araçların 41 testi geçiyor.
+
+13.4'ün aşamaları:
+
+| Aşama | Gruplar | Bileşen | En zoru |
+| :--- | :--- | ---: | :--- |
+| 1 | `common`, `PantrixSurface`, `elements` | 27 | Basış, odak halkası, görüntülerin payı |
+| 2 | `inputs` | 8 | Maske, seçim, form |
+| 3 | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
+| 4 | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
+| 5 | `data` | 14 | Tablo, kod editörü, uzun ağaç |
+| 6 | `chart` | 20 | Yakınlaştırma, dışa aktarma |
+
+*   Her aşama bir teslimdir, tek bir commit mesajıyla.
+*   Android'de bileşenler Kotlin'den Kotlin'e yazılmıştı; burada dil, yerleşim ve test araçları da değişiyor. Bu yüzden her adım Android'deki karşılığından büyüktür.
+*   3. aşama en geniş ve en belirsiz olandır: açılan pencereler çözülmeden başlamaz.
+
+## 15. Riskler
+
+*   **Hareket ve tuş testleri** Android'deki kadar sık olmayacak (9. bölüm). Karşılığı, hesabı görünümden ayırmak ve cihaz turlarıdır.
+*   **Açılan pencereler,** sistemin sayfalarıyla birlikte (6. bölüm).
+*   **Hız:** 37 parametreli bir tablo, binlerce satır ve uzun kod SwiftUI'da ölçülmedi. 5. aşama ölçümle başlar.
+*   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
+*   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. iOS 18'inki sahibinin izniyle indirilir; indirilmezse en düşük sürüm yalnızca derlenmiş olur, denenmiş olmaz.
+*   **Testteki özel anahtar** bir iOS sürümünde çalışmayabilir; o zaman o testler XCUITest'e geçer.
+
+## 16. Açık Kalanlar
+
+Kurgunun açık sorusu kalmadı. Sonraya kalanlar:
+
+*   Bu belgenin yeni projedeki kopyasında klasör yolu ve özel depoya giden bağlantılar bulunmaz, çünkü o depo açık olacak.
+*   iOS 18 simülatörünün indirilmesi: sahibinin kararı (15. bölüm).
+*   Sonraki adımlarda sorulacaklar: kapsamanın alt sınırı ve boyut bütçesi (13.3), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.
