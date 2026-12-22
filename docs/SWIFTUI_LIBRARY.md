@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-22):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, aynı gün tamamlandı; sırada 13.4, bileşenler, var. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün 1. aşaması, `elements`, 2026-12-23'te tamamlandı. Sırada 2. aşama, `inputs`, var. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
 
 ## 1. Ne İçin
 
@@ -343,7 +343,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Sözcükler:** `PantrixStrings`'in 226 alanı, üç dilde, kodda; kendi testi aynı sözleri sabitler. Çeviri kataloğuna taşınmaz: bir uygulama kendi paketini bugünkü gibi verir.
 *   **Görüntüler,** iki ayrı denetim:
     *   Kendi kayıtları: her sahne açık ve koyu temada, tek bir simülatörde, kendi önceki görüntüsüyle piksel piksel.
-    *   Bugünkü iOS görüntüleriyle: aynı ad, aynı boyut, kutuların ve kenarların aynı yeri; yazının kenarlarına küçük bir pay. Payın sayısı 1. aşamanın görüntüleriyle konur.
+    *   Bugünkü iOS görüntüleriyle: aynı ad, aynı boyut, kutuların ve kenarların aynı yeri; yazının kenarlarına küçük bir pay. Payın sayısı 1. aşamanın görüntüleriyle kondu (14. bölüm).
 *   **Aynı olamayacaklar, açıkça:**
     *   harflerin kenarları: bugünkü kütüphanede Skia, burada Apple'ın metin motoru çizer; bir satır nadiren başka yerden kırılabilir;
     *   gölgelerin bulanıklığı, emoji, imleç ve seçim tutamaçları;
@@ -453,11 +453,22 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Demo** tek sayfada temeli gösterir: tema seçimi, pencere, renkler, yazı, simgeler, gölgeler, sözcükler ve hizmetler.
 *   **Araçlar:** `./pantrix measure` kapsamayı ve boyutu söyler; `api --update` artık derlenmeyecek çağrıları adıyla yazar; `./pantrix format` uzun yorumları da yeniden böler.
 
+**13.4, 1. aşamada yazılanlar (2026-12-23):**
+
+*   **27 bileşen:** düğme, ikon düğmesi, düğme grubu, bağlantı; onay kutusu (üç durumlusu da), radyo düğmesi ve grubu, anahtar, segment; çip (seçim çipi de), rozet ve rozetli kutu, avatar, ikon, resim, metin, kendini sığdıran metin, ayırıcı, tuş, dönen halka, ilerleme halkası, iskelet, dosya bırakma alanı ve dosya satırı, `PantrixSurface`; formlar (`PantrixFormState`, `PantrixFormField`, `PantrixRule`).
+*   **Eşitlik:** `elements`'in 23 paketi ve `container.surface` `Parity/complete.txt`'de. Bilerek farklı olanlar: kaydırma çubuğunu iOS çizer; bağlantı her zaman altı çizilidir, çünkü iOS dokunmayla kullanılır; ilerleme halkasının dışa aktarması grafiklerle gelir.
+*   **Görüntüler:** 25 sahne, açık ve koyu 50 görüntü, `Screenshots/`'ta, nokta başına bir pikselle. `./pantrix screenshots` her birini kendi kaydının ve, kopyası yandaysa, Compose Multiplatform kütüphanesinin iOS görüntüsünün üstüne koyar. Tuşların sahnesi yalnız kendi kaydıyla karşılaştırılır: iOS'ta Windows tuşları yok.
+*   **Pay (7. bölümün açık sayısı):** genişlik aynı; yükseklikte en çok 6 nokta; o kadar kaymış olanlar sayılmadan, farklı çizilen piksel en çok binde 5. Ölçülen: 24 sahnenin 17'sinin boyu noktası noktasına aynı, en büyük boy farkı 6 nokta (radyo grubu, metinlerin yüksekliği yukarı yuvarlandığı için); piksel farkı, kendini sığdıran metin dışında (binde 4,7), binde 1'in altında.
+*   **Görüntülerin yakaladıkları:** bir metnin ilk satırının üstünde ve son satırının altında satır aralığının payı kalmıyor, temel buna göre düzeltildi; temalı bir görünümün resmini `ImageRenderer` ile çıkaran bir uygulama arkasında bir uyarı işareti görüyordu, artık görmüyor.
+*   **Basış:** SwiftUI'ın `ButtonStyle`'ı basışı, imleci ve odağı söyler; bileşenin çizimi ondan çıkar (`Common/Press.swift`). Odak halkası görünümün dışında çizilir ve yer kaplamaz.
+*   **Kapsamanın alt sınırı** her modül için %88 (sahibi, 2026-12-23); `check` tutar. Aşamanın sonunda temel %90,4, bileşenler %94,5; önizlemeler sayılmaz.
+*   **Demo'da** bileşenler denenebilen tek bir sayfada; kendi sayfaları 13.6'da.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |
 | :--- | :--- | ---: | :--- |
-| 1 | `common`, `PantrixSurface`, `elements` | 27 | Basış, odak halkası, görüntülerin payı |
+| 1 (tamamlandı, 2026-12-23) | `common`, `PantrixSurface`, `elements` | 27 | Basış, odak halkası, görüntülerin payı |
 | 2 | `inputs` | 8 | Maske, seçim, form |
 | 3 | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
 | 4 | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
@@ -474,7 +485,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Açılan pencereler,** sistemin sayfalarıyla birlikte (6. bölüm).
 *   **Hız:** 37 parametreli bir tablo, binlerce satır ve uzun kod SwiftUI'da ölçülmedi. 5. aşama ölçümle başlar.
 *   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
-*   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Sahibi iOS 18'inkini istedi (2026-12-22), ama Xcode 27.3 onu indirmiyor: 18.0'dan 18.6'ya hepsi "not available for download". En düşük sürüm şimdilik yalnızca derleniyor.
+*   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Xcode 27.3 iOS 18'inkini indirmiyor. Sahibi daha eski bir simülatör istemedi (2026-12-23): en düşük sürüm derlenerek tutulur.
 *   **Testteki özel anahtar** bir iOS sürümünde çalışmayabilir; o zaman o testler XCUITest'e geçer.
 
 ## 16. Açık Kalanlar
@@ -482,5 +493,4 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 Kurgunun açık sorusu kalmadı. Sonraya kalanlar:
 
 *   Bu belgenin yeni projedeki kopyasında klasör yolu ve özel depoya giden bağlantılar bulunmaz, çünkü o depo açık olacak.
-*   Eski bir iOS'ta denemenin yolu: indirilebilen en eski simülatör ya da iOS 18 yüklü bir telefon (15. bölüm). Sahibinin kararı.
-*   Sonraki adımlarda sorulacaklar: kapsamanın alt sınırı ve boyut bütçesi (sayılar `docs/OPEN_ITEMS.md`'de), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.
+*   Sonraki adımlarda sorulacaklar: boyut bütçesi (sayılar `docs/OPEN_ITEMS.md`'de), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.

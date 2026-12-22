@@ -2,7 +2,7 @@ import SwiftUI
 
 /// An icon as lines on a grid of 24 units, drawn in one colour.
 ///
-/// It is a `Shape` whose fill is the icon: `PantrixIcons.check.fill(theme.colors.onSurface)`. The lines are two units
+/// It is a `Shape` whose fill is the icon: `PantrixVector.check.fill(theme.colors.onSurface)`. The lines are two units
 /// thick and round at their ends and corners, the geometry most icon sets use, so an app's own icons sit beside these
 /// without looking a different weight.
 public struct PantrixVector: Shape, Hashable {

@@ -22,6 +22,8 @@ parameter keyboardOptions - # .keyboardType(_:), .submitLabel(_:), .autocorrecti
 parameter keyboardActions - # .onSubmit(of:_:)
 parameter onKeyboardAction - # .onSubmit(of:_:)
 parameter contentType - # .textContentType(_:)
+parameter onTextLayout - # a `TextRenderer` is given a text's lines
+parameter inlineContent - # SwiftUI's `Text` takes a picture among its words by itself, and no other view
 
 # The same thing by the name it has on iOS.
 parameter onClick action
@@ -49,6 +51,8 @@ receiver PantrixUiEvent PantrixUIEvent
 # Names that say the same in Swift's way.
 member Default standard # `default` is a word of the language
 member merge merged # a value that comes back, as in `sorted`
+member onClick action
+member contentDescription accessibilityLabel
 lookup PantrixStrings PantrixStrings.Words # @dynamicMemberLookup: strings.close
 
 # What remembers a state in Kotlin is the state's own initializer in Swift, held by @State.
@@ -123,6 +127,34 @@ label com.pantrixui.foundation.date/PantrixTimePoint.Relative unit _
 name com.pantrixui.foundation.date/PantrixTimePoint.Relative.* - # `case relative(amount, unit, roundTo:)`
 
 label com.pantrixui.foundation.theme/PantrixPreviewTheme platform - # always iOS
+
+# The icons are the vector's own members, so that a call reads PantrixIcon(.check).
+name com.pantrixui.foundation.icons/PantrixIcons PantrixVector
+name com.pantrixui.foundation.icons/PantrixIcons.* PantrixVector.*
+
+# The elements.
+label com.pantrixui.components.elements.image/PantrixImage painter _
+label com.pantrixui.components.elements.image/PantrixImage imageVector _
+label com.pantrixui.components.elements.image/PantrixImage bitmap _ # Image(uiImage:)
+label com.pantrixui.components.elements.image/PantrixImage colorFilter tint
+label com.pantrixui.components.elements.image/PantrixImage contentScale contentMode
+label com.pantrixui.components.elements.image/PantrixImage filterQuality interpolation
+label com.pantrixui.components.elements.link/PantrixLink underline - # iOS is used by touch, where a link is underlined always
+label com.pantrixui.components.elements.progresscircle/PantrixProgressCircle export - # comes with the charts
+label com.pantrixui.components.elements.radiobutton/RadioOption enabled enabled # a choice is no view: `.disabled()` is not its own
+label com.pantrixui.components.elements.segmentbutton/SegmentOption enabled enabled
+label com.pantrixui.components.elements.buttongroup/GroupButton enabled enabled
+label com.pantrixui.components.elements.buttongroup/GroupButton text _
+label com.pantrixui.components.elements.chip/PantrixChoiceChip selected selected # one of several, whose choice is the screen's
+label com.pantrixui.components.elements.chip/PantrixChoiceChip onSelect action
+name com.pantrixui.components.elements.form/FormField.focusRequester View.pantrixFormField # for a field of an app's own
+name com.pantrixui.components.elements.form/FormField.onValueChange PantrixFormField.value # it is told by being set
+name com.pantrixui.components.elements.form/FormState.RegisterSubmit View.registerSubmit
+name com.pantrixui.components.elements.form/FormState.fields PantrixFormState.fieldIDs # what a field holds is its own type
+name com.pantrixui.components.elements.form/Rules PantrixRule
+name com.pantrixui.components.elements.form/Rules.* PantrixRule.*
+name com.pantrixui.components.elements.skeleton/LocalSkeletonColors View.pantrixSkeletonColors
+name com.pantrixui.components.elements.skeleton/ProvideSkeletonColors View.pantrixSkeletonColors
 
 # The names an API of Apple's has them by.
 name com.pantrixui.foundation.keyboard/PantrixShortcut.isPressedBy PantrixShortcut.isPressed # isPressed(by:)

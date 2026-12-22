@@ -60,6 +60,21 @@ struct KotlinReaderTests {
         #expect(KotlinReader.declarations(in: button)[1].receiver == "PantrixColor")
     }
 
+    @Test func `a type can be made in more ways than one`() {
+        let found = KotlinReader.declarations(
+            in: """
+                package com.pantrixui
+                public class GroupButton {
+                    public val text: String?
+                    public constructor(text: String, onClick: () -> Unit) {}
+                    public constructor(icon: ImageVector, onClick: () -> Unit) {}
+                }
+                """
+        )
+        #expect(found.map(\.name) == ["GroupButton", "GroupButton.text", "GroupButton"])
+        #expect(found.map { $0.parameters?.map(\.name) } == [["text", "onClick"], nil, ["icon", "onClick"]])
+    }
+
     @Test func `a type comes with its constructor, its properties and what stands in it`() {
         let read = KotlinReader.declarations(
             in: """

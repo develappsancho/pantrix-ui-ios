@@ -70,13 +70,15 @@ public struct PantrixTextStyle: Hashable, Sendable {
         let family = family ?? .system
         let weight = weight ?? .regular
         let isItalic = isItalic ?? false
-        let natural = family.uiFont(size: size, weight: weight, isItalic: isItalic).lineHeight
+        let measured = family.uiFont(size: size, weight: weight, isItalic: isItalic)
+        let natural = measured.lineHeight
         return ResolvedTextStyle(
             font: family.font(size: size, weight: weight, isItalic: isItalic),
             size: size,
             lineHeight: lineHeight.map { $0 * scale } ?? natural,
             naturalLineHeight: natural,
-            letterSpacing: (letterSpacing ?? 0) * scale
+            letterSpacing: (letterSpacing ?? 0) * scale,
+            baseline: measured.ascender - natural / 2
         )
     }
 }
@@ -89,9 +91,11 @@ package struct ResolvedTextStyle: Hashable, Sendable {
     /// The height the font gives a line by itself.
     package let naturalLineHeight: CGFloat
     package let letterSpacing: CGFloat
+    /// How far under the middle of a line its letters stand: what sets a mark beside a text on the text's first line.
+    package let baseline: CGFloat
 
-    /// What each line lacks to be as tall as the style says. It is under nought where the style's lines are lower than
-    /// the font's own, as a large heading's are.
+    /// What stands between two lines, for them to be as far from each other as the style says. It is under nought where
+    /// the style's lines are lower than the font's own, as a large heading's are.
     package var lineSpacing: CGFloat { lineHeight - naturalLineHeight }
 }
 
@@ -109,9 +113,6 @@ extension View {
     /// colour where it has one. It follows the reader's type size.
     ///
     /// SwiftUI's own `Text` is set by it too: `Text("Total").pantrixTextStyle(theme.typography.title)`.
-    ///
-    /// It goes on a text, or on what holds one: the room a line has over and under its letters is put around the view,
-    /// and not around each text inside it.
     ///
     /// - Parameter style: The style, over the one around it.
     public func pantrixTextStyle(_ style: PantrixTextStyle) -> some View { modifier(TextStyleModifier(style: style)) }
@@ -134,20 +135,21 @@ private struct TextStyleModifier: ViewModifier {
     }
 }
 
-/// Makes each line as tall as a style says, its letters in the line's middle.
+/// Sets the lines as far from each other as a style says. A text starts at the top of its first line's letters and ends
+/// under its last's, as the font has them: one line is as tall whatever the style says of lines.
 private struct LineHeight: ViewModifier {
     let style: ResolvedTextStyle
 
     func body(content: Content) -> some View {
         let space = style.lineSpacing
         if #available(iOS 26, *), space < 0 {
-            // SwiftUI puts lines closer together than the font has them only when it is told their height, and then
-            // puts the letters where a taller line has them too high.
-            content.lineHeight(.exact(points: style.lineHeight))
+            // SwiftUI puts lines closer together than the font has them only when it is told their height, as a share
+            // of the type's size here, so that a text that is set smaller to fit takes its lines along. It takes the
+            // room off the first line and the last as well, which get it back.
+            content.lineHeight(.multiple(factor: style.lineHeight / style.size)).padding(.vertical, -space / 2)
         } else {
-            // The first line and the last have half of the space over and under them, as every line between them has.
-            // Before iOS 26 lines that are to stand closer keep the font's own height, and the text its place.
-            content.lineSpacing(max(0, space)).padding(.vertical, space / 2)
+            // Before iOS 26 lines that are to stand closer keep the font's own height.
+            content.lineSpacing(max(0, space))
         }
     }
 }

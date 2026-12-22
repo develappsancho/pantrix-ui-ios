@@ -26,7 +26,15 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   screen its now.
 - `PantrixWindow` says how wide, how tall and how folded a window is; `PantrixWindowReader`, `PantrixFoldsReader`,
   `PantrixVerticalBarReader` and `keepClearOfFolds()` lay a screen out by it, the folding iPhone included.
-- `PantrixIcons` holds 47 icons as shapes.
+- `PantrixVector` is an icon as a shape, and has 47 of them: `PantrixIcon(.check)`.
+- The first components: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
+  `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
+  `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,
+  `PantrixText`, `PantrixAutoText`, `PantrixDivider`, `PantrixVerticalDivider`, `PantrixKeycaps`, `PantrixSpinner`,
+  `PantrixProgressCircle`, `PantrixSkeleton`, `PantrixSkeletonText`, `PantrixFileDrop`, `PantrixFileItem` and
+  `PantrixSurface`.
+- `PantrixFormState` holds a form's fields and what is wrong with them. A control takes a field in place of its value, a
+  `PantrixButton` given the form shows the first error and goes to it, and `PantrixRule` has the rules most forms ask for.
 - `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,
   `onShortcut(_:title:enabled:onTrigger:)` and `numberKeyboard(decimal:withReturnKey:)` give an app's own controls what the
   components have.

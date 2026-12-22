@@ -28,7 +28,15 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 - `PantrixWindow` bir pencerenin ne kadar geniş, ne kadar yüksek ve nasıl katlı olduğunu söyler; `PantrixWindowReader`,
   `PantrixFoldsReader`, `PantrixVerticalBarReader` ve `keepClearOfFolds()` ekranı ona göre yerleştirir, katlanan iPhone'da
   da.
-- `PantrixIcons`, 47 simgeyi şekil olarak taşır.
+- `PantrixVector`, şekil olarak bir simgedir ve 47 simge taşır: `PantrixIcon(.check)`.
+- İlk bileşenler: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
+  `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
+  `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,
+  `PantrixText`, `PantrixAutoText`, `PantrixDivider`, `PantrixVerticalDivider`, `PantrixKeycaps`, `PantrixSpinner`,
+  `PantrixProgressCircle`, `PantrixSkeleton`, `PantrixSkeletonText`, `PantrixFileDrop`, `PantrixFileItem` ve
+  `PantrixSurface`.
+- `PantrixFormState` bir formun alanlarını ve onlarda yanlış olanı tutar. Bir denetim değerinin yerine bir alan alır, form
+  verilen bir `PantrixButton` ilk hatayı gösterip ona gider, `PantrixRule` çoğu formun istediği kuralları taşır.
 - `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,
   `onShortcut(_:title:enabled:onTrigger:)` ve `numberKeyboard(decimal:withReturnKey:)`, bileşenlerde olanı bir uygulamanın
   kendi denetimlerine verir.

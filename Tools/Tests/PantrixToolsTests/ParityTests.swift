@@ -72,6 +72,20 @@ struct ParityTests {
         #expect(outcome.report.hasPrefix("0 written, 0 known differences, 6 to write\n"))
     }
 
+    @Test func `what is said of one declaration stands before what is said of all`() throws {
+        let chip = """
+            pair selected onSelect selected
+            label com.pantrixui.chip/ChoiceChip selected selected
+            label com.pantrixui.chip/ChoiceChip onSelect action
+            """
+        let parameters: [KotlinDeclaration.Parameter] = [
+            .init(name: "selected", type: "Boolean"), .init(name: "onSelect", type: "() -> Unit")
+        ]
+        let read = try ParityMapping(chip)
+        #expect(read.labels(of: parameters, in: "com.pantrixui.chip/ChoiceChip").map(\.name) == ["selected", "action"])
+        #expect(read.labels(of: parameters, in: "com.pantrixui.chip/ChipGroup").map(\.name) == ["selected"])
+    }
+
     @Test func `a written component is found, its closure where Swift puts it`() throws {
         let outcome = try compare(swift)
         #expect(outcome.missing.isEmpty)
@@ -257,12 +271,20 @@ struct MeasureTests {
             {"data": [{"files": [
               {"filename": "/r/Sources/PantrixFoundation/A.swift", "summary": {"lines": {"count": 10, "covered": 9}}},
               {"filename": "/r/Sources/PantrixFoundation/B/C.swift", "summary": {"lines": {"count": 10, "covered": 6}}},
+              {"filename": "/Sources/PantrixTesting/Previews.swift", "summary": {"lines": {"count": 9, "covered": 0}}},
               {"filename": "/r/Tests/D.swift", "summary": {"lines": {"count": 10, "covered": 0}}}
             ]}]}
             """
         let modules = try Measure.coverage(in: Data(report.utf8))
         #expect(modules.count == 1)
         #expect(modules["PantrixFoundation"]?.coverage == 75)
+    }
+
+    @Test func `a module the tests run through too little of is a finding`() {
+        var module = Measure.Module(name: "PantrixFoundation", coveredLines: 88, lines: 100)
+        #expect(Measure.findings(for: [module, Measure.Module(name: "PantrixComponents")]).isEmpty)
+        module.coveredLines = 87
+        #expect(Measure.findings(for: [module]).map(\.file) == ["Sources/PantrixFoundation"])
     }
 
     @Test func `code and data are read from the table size writes`() {

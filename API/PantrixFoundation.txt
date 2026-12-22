@@ -270,54 +270,6 @@ PantrixIconSizes.md | var md: CGFloat
 PantrixIconSizes.sm | var sm: CGFloat
 PantrixIconSizes.xl | var xl: CGFloat
 PantrixIconSizes.xs | var xs: CGFloat
-PantrixIcons | enum PantrixIcons
-PantrixIcons.arrowBack | static let arrowBack: PantrixVector
-PantrixIcons.arrowForward | static let arrowForward: PantrixVector
-PantrixIcons.calendar | static let calendar: PantrixVector
-PantrixIcons.check | static let check: PantrixVector
-PantrixIcons.chevronBack | static let chevronBack: PantrixVector
-PantrixIcons.chevronDown | static let chevronDown: PantrixVector
-PantrixIcons.chevronForward | static let chevronForward: PantrixVector
-PantrixIcons.chevronUp | static let chevronUp: PantrixVector
-PantrixIcons.clipboard | static let clipboard: PantrixVector
-PantrixIcons.clock | static let clock: PantrixVector
-PantrixIcons.close | static let close: PantrixVector
-PantrixIcons.code | static let code: PantrixVector
-PantrixIcons.copy | static let copy: PantrixVector
-PantrixIcons.delete | static let delete: PantrixVector
-PantrixIcons.download | static let download: PantrixVector
-PantrixIcons.error | static let error: PantrixVector
-PantrixIcons.externalLink | static let externalLink: PantrixVector
-PantrixIcons.eye | static let eye: PantrixVector
-PantrixIcons.eyeOff | static let eyeOff: PantrixVector
-PantrixIcons.file | static let file: PantrixVector
-PantrixIcons.firstPage | static let firstPage: PantrixVector
-PantrixIcons.fitScreen | static let fitScreen: PantrixVector
-PantrixIcons.folder | static let folder: PantrixVector
-PantrixIcons.history | static let history: PantrixVector
-PantrixIcons.image | static let image: PantrixVector
-PantrixIcons.inbox | static let inbox: PantrixVector
-PantrixIcons.info | static let info: PantrixVector
-PantrixIcons.lastPage | static let lastPage: PantrixVector
-PantrixIcons.menu | static let menu: PantrixVector
-PantrixIcons.minus | static let minus: PantrixVector
-PantrixIcons.moon | static let moon: PantrixVector
-PantrixIcons.moreHorizontal | static let moreHorizontal: PantrixVector
-PantrixIcons.pause | static let pause: PantrixVector
-PantrixIcons.person | static let person: PantrixVector
-PantrixIcons.play | static let play: PantrixVector
-PantrixIcons.plus | static let plus: PantrixVector
-PantrixIcons.refresh | static let refresh: PantrixVector
-PantrixIcons.search | static let search: PantrixVector
-PantrixIcons.settings | static let settings: PantrixVector
-PantrixIcons.share | static let share: PantrixVector
-PantrixIcons.star | static let star: PantrixVector
-PantrixIcons.success | static let success: PantrixVector
-PantrixIcons.sun | static let sun: PantrixVector
-PantrixIcons.upload | static let upload: PantrixVector
-PantrixIcons.warning | static let warning: PantrixVector
-PantrixIcons.zoomIn | static let zoomIn: PantrixVector
-PantrixIcons.zoomOut | static let zoomOut: PantrixVector
 PantrixLayout | struct PantrixLayout
 PantrixLayout.columns | var columns: Int
 PantrixLayout.gutter | var gutter: CGFloat
@@ -944,10 +896,57 @@ PantrixUIEvent.screen | var screen: String?
 PantrixUIEvent.testTag | var testTag: String?
 PantrixUTCOffset | typealias PantrixUTCOffset = @Sendable (Date) -> TimeInterval
 PantrixVector | struct PantrixVector
+PantrixVector.arrowBack | static let arrowBack: PantrixVector
+PantrixVector.arrowForward | static let arrowForward: PantrixVector
+PantrixVector.calendar | static let calendar: PantrixVector
+PantrixVector.check | static let check: PantrixVector
+PantrixVector.chevronBack | static let chevronBack: PantrixVector
+PantrixVector.chevronDown | static let chevronDown: PantrixVector
+PantrixVector.chevronForward | static let chevronForward: PantrixVector
+PantrixVector.chevronUp | static let chevronUp: PantrixVector
+PantrixVector.clipboard | static let clipboard: PantrixVector
+PantrixVector.clock | static let clock: PantrixVector
+PantrixVector.close | static let close: PantrixVector
+PantrixVector.code | static let code: PantrixVector
+PantrixVector.copy | static let copy: PantrixVector
+PantrixVector.delete | static let delete: PantrixVector
+PantrixVector.download | static let download: PantrixVector
+PantrixVector.error | static let error: PantrixVector
+PantrixVector.externalLink | static let externalLink: PantrixVector
+PantrixVector.eye | static let eye: PantrixVector
+PantrixVector.eyeOff | static let eyeOff: PantrixVector
+PantrixVector.file | static let file: PantrixVector
+PantrixVector.firstPage | static let firstPage: PantrixVector
+PantrixVector.fitScreen | static let fitScreen: PantrixVector
+PantrixVector.folder | static let folder: PantrixVector
+PantrixVector.history | static let history: PantrixVector
+PantrixVector.image | static let image: PantrixVector
+PantrixVector.inbox | static let inbox: PantrixVector
+PantrixVector.info | static let info: PantrixVector
 PantrixVector.isMirrored | let isMirrored: Bool
+PantrixVector.lastPage | static let lastPage: PantrixVector
 PantrixVector.layoutDirectionBehavior | var layoutDirectionBehavior: LayoutDirectionBehavior { get }
+PantrixVector.menu | static let menu: PantrixVector
+PantrixVector.minus | static let minus: PantrixVector
+PantrixVector.moon | static let moon: PantrixVector
+PantrixVector.moreHorizontal | static let moreHorizontal: PantrixVector
 PantrixVector.name | let name: String
 PantrixVector.path(in:) | func path(in rect: CGRect) -> Path
+PantrixVector.pause | static let pause: PantrixVector
+PantrixVector.person | static let person: PantrixVector
+PantrixVector.play | static let play: PantrixVector
+PantrixVector.plus | static let plus: PantrixVector
+PantrixVector.refresh | static let refresh: PantrixVector
+PantrixVector.search | static let search: PantrixVector
+PantrixVector.settings | static let settings: PantrixVector
+PantrixVector.share | static let share: PantrixVector
+PantrixVector.star | static let star: PantrixVector
+PantrixVector.success | static let success: PantrixVector
+PantrixVector.sun | static let sun: PantrixVector
+PantrixVector.upload | static let upload: PantrixVector
+PantrixVector.warning | static let warning: PantrixVector
+PantrixVector.zoomIn | static let zoomIn: PantrixVector
+PantrixVector.zoomOut | static let zoomOut: PantrixVector
 PantrixVerticalBarReader | @MainActor struct PantrixVerticalBarReader<Content> where Content : View
 PantrixVerticalBarReader.body | @MainActor var body: some View { get }
 PantrixVerticalBarReader.init(content:) | @MainActor init(@ViewBuilder content: @escaping (_ verticalBar: PantrixWindowVerticalBar?) -> Content)

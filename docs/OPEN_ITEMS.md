@@ -15,15 +15,16 @@ yarım kalan ya da doğrulanamayan bir şey.
         18'in farklı davranışını yakalamaz.
     *   Denendi (2026-12-22, 13.3): sahibi iOS 18 simülatörünü istedi, ama Xcode 27.3 onu indirmiyor. 18.0'dan 18.6'ya sekiz
         sürümün hepsi için "not available for download" dedi.
-    *   Öneri: indirilebilen en eski sürümle (iOS 26 olabilir) bir tur, ya da iOS 18 yüklü gerçek bir telefon. Sahibinin
-        kararı.
+    *   Karar (sahibi, 2026-12-23): daha eski bir simülatör indirilmez; en düşük sürüm derlenerek tutulur. iOS 18 yüklü bir
+        telefon ele geçerse bir tur atılır.
 *   [x] **Kapsama ve paket boyutu ölçülmüyor (2026-12-22).** Kapandı (2026-12-22, 13.3): `./pantrix measure` ikisini de her
     modül için söyler. İlk sayılar: `PantrixFoundation` %89,9 kapsama, 1,08 MB kod ve 182 KB dosya; `PantrixTesting` %96,8.
-*   [ ] **Kapsamanın alt sınırı ve boyutun bütçesi yok (2026-12-22).**
+*   [x] **Kapsamanın alt sınırı yok (2026-12-22).** Kapandı (2026-12-23): sahibi %88'i seçti; her modül için `check` tutar.
+*   [ ] **Boyutun bütçesi yok (2026-12-22).**
     *   Nerede: `Tools/Sources/PantrixTools/Check/Measure.swift`.
-    *   Ne: sayılar ölçülüyor ama bir düşüş ya da büyüme `check`'i düşürmüyor.
-    *   Öneri: temelin alt sınırı %88; boyutun bütçesi bileşenlerin ilk aşamasıyla konur, çünkü sayı her aşamada bilerek
-        büyüyecek. Sahibinin kararı.
+    *   Karar (sahibi, 2026-12-23): sayısı 13.4'ün 1. aşamasının sonunda, ilk bileşenlerin ölçüsüyle konur.
+    *   Ölçü (2026-12-23, 1. aşamanın sonu): kod, `PantrixFoundation` 1.082 KB, `PantrixComponents` 1.457 KB; dosyalar 182 KB.
+    *   Öneri: ölçünün onda bir üstü, 1.200 ve 1.600 KB; `check` tutar, her aşamanın sonunda bileşenlerinki yeniden konur.
 *   [x] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).** Kapandı (2026-12-22,
     13.3): eskisi gibi çağrılamayan her bildirimi adıyla söyler. Durdurmaz: 1.0.0'dan önce kırıcı değişiklik serbest.
 *   [ ] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).**
@@ -37,7 +38,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: simülatörde denendi: paylaşma, dosya ve fotoğraf seçme, dosya kaydetme, kopyalama. Bağlı bir klavyenin tuşları,
         iPad'de iki uygulama arasında sürüklenen bir dosya ve titreşimin kendisi denenmedi; bir testin içinden de
         gönderilemiyorlar.
-    *   Öneri: 13.4'ün 1. aşamasında, iPad'de ve sahibinin telefonunda bir tur.
+    *   Bileşenlerle birlikte (2026-12-23): seçimlerin ok tuşları, odak halkası, imlecin üstüne gelişi ve dosya bırakma alanı da
+        yalnızca hesaplarıyla sınandı.
+    *   Öneri: 13.5'in turunda, iPad'de ve sahibinin telefonunda.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
@@ -47,8 +50,12 @@ yarım kalan ya da doğrulanamayan bir şey.
 
 ## 2. Eşitlik
 
-*   [ ] **Ekran görüntüleri kaydedilmiyor ve karşılaştırılmıyor (2026-12-22).** İlk sahneler bileşenlerle, 13.4'ün 1.
-    aşamasında gelir; kayıt, piksel karşılaştırması ve bugünkü iOS görüntüleriyle ölçü karşılaştırması onlarla yazılır.
+*   [x] **Ekran görüntüleri kaydedilmiyor ve karşılaştırılmıyor (2026-12-22).** Kapandı (2026-12-23, 13.4 1. aşama):
+    `./pantrix screenshots`, ve testlerin içinde `ScreenshotTests`. Pay: yükseklikte 6 nokta, farklı çizilen piksel binde 5.
+*   [ ] **Tuşların `⇧` işareti soluk çiziliyor (2026-12-23).**
+    *   Nerede: `PantrixKeycaps`; Compose Multiplatform kütüphanesinde de aynı.
+    *   Ne: yazı tipimizin `⇧` harfi çok ince; `⌘` ve harflerin yanında soluk kalıyor.
+    *   Öneri: iki kütüphanede birlikte: işaretler sistemin yazı tipiyle yazılır.
 *   [x] **Token'ları ve sözcükleri karşılaştıran testler yok (2026-12-22).** Kapandı (2026-12-22, 13.3): `TokenTests` ve
     `LanguageTests`, `Parity/`'deki iki dosyayla değer değer karşılaştırır.
 *   [ ] **`PantrixTimeWords`'ün sözcükleri `words.json`'da yok (2026-12-22).**

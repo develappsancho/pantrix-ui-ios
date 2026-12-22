@@ -71,7 +71,11 @@ public struct PantrixShape: InsettableShape, Hashable, Sendable {
         switch outline {
         case .capsule: return Capsule(style: .circular).path(in: inner)
         case .corners(let radii):
-            func moved(_ radius: CGFloat) -> CGFloat { radius == 0 ? 0 : max(0, radius - insetAmount) }
+            let half = min(inner.width, inner.height) / 2
+            /// A corner without a radius of its own is as round as it can be.
+            func moved(_ radius: CGFloat) -> CGFloat {
+                radius == .infinity ? half : radius == 0 ? 0 : max(0, radius - insetAmount)
+            }
             let own = RectangleCornerRadii(
                 topLeading: moved(radii.topLeading),
                 bottomLeading: moved(radii.bottomLeading),
@@ -81,6 +85,51 @@ public struct PantrixShape: InsettableShape, Hashable, Sendable {
             return UnevenRoundedRectangle(cornerRadii: own, style: .circular).path(in: inner)
         }
     }
+
+    /// The outline of one part of a control that is made of several side by side: the first keeps the corners the
+    /// control starts with, the last the ones it ends with, and where two parts meet they are square.
+    ///
+    /// - Parameters:
+    ///   - isFirst: Whether the part is the control's first.
+    ///   - isLast: Whether it is the last.
+    ///   - axis: Which way the parts follow one another.
+    package func part(isFirst: Bool, isLast: Bool, along axis: Axis) -> PantrixShape {
+        var radii =
+            switch outline {
+            case .capsule:
+                Radii(
+                    topLeading: .infinity,
+                    bottomLeading: .infinity,
+                    bottomTrailing: .infinity,
+                    topTrailing: .infinity
+                )
+            case .corners(let own): own
+            }
+        if !isFirst {
+            radii.topLeading = 0
+            if axis == .horizontal { radii.bottomLeading = 0 } else { radii.topTrailing = 0 }
+        }
+        if !isLast {
+            radii.bottomTrailing = 0
+            if axis == .horizontal { radii.topTrailing = 0 } else { radii.bottomLeading = 0 }
+        }
+        return PantrixShape(.corners(radii))
+    }
+
+    /// The outline of what stands inside this one, a distance from its edge: its corners smaller by as much, so that
+    /// the two curve round the same centres.
+    ///
+    /// - Parameter distance: How far inside it stands.
+    package func inner(by distance: CGFloat) -> PantrixShape {
+        guard case .corners(var radii) = outline else { return self }
+        for corner in [\Radii.topLeading, \.bottomLeading, \.bottomTrailing, \.topTrailing] {
+            radii[keyPath: corner] = max(0, radii[keyPath: corner] - distance)
+        }
+        return PantrixShape(.corners(radii))
+    }
+
+    /// Whether the ends are fully round, however large what it is drawn round is.
+    package var isCapsule: Bool { outline == .capsule }
 
     /// The outline moved inwards, its round corners staying even with the ones it had.
     ///

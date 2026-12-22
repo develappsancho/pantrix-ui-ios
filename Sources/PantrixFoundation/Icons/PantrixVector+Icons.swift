@@ -1,12 +1,14 @@
 import CoreGraphics
 
+// `PantrixIcon(.check)` reads them, and `PantrixVector.check.fill(…)` draws one as any shape.
+
 /// The icons a component library cannot do without: a select's chevron, a dialog's close, an alert's status marks.
 ///
 /// Without them those components are broken, not unstyled, and an alert whose tone only its colour tells says nothing
 /// to anyone who cannot see the colour. A few more are for an app's own screens. The six that point back or forward,
 /// `chevronForward`, `chevronBack`, `firstPage`, `lastPage`, `arrowBack` and `arrowForward`, turn round in a language
 /// written from the right; the rest read the same in every language.
-public enum PantrixIcons {
+extension PantrixVector {
     /// Confirmation. Symmetrical in meaning, so it never mirrors.
     public static let check = PantrixVector(
         "check",

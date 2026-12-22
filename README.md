@@ -15,7 +15,8 @@ Which library to take depends on the project:
 | iOS alone, with SwiftUI | Pantrix UI iOS, this package |
 
 **Status:** being written, and not released yet. `PantrixFoundation` and `PantrixTesting` are written: the theme, the
-tokens, the words, the adaptive window and the services. The 108 components come next, in six stages.
+tokens, the words, the adaptive window and the services. Of the 108 components the first 27 are: buttons, choices, forms,
+chips, badges, avatars, texts, progress and files. The others come in five more stages.
 [The design](./docs/SWIFTUI_LIBRARY.md), in Turkish, has the whole plan.
 
 ## Getting started
@@ -53,6 +54,7 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 | Everything: format, lint, public content, the builds, the tests, the public API, parity | `./pantrix check` |
 | What needs no build: format, lint, public content | `./pantrix check --read-only` |
 | The tests, or one suite of them | `./pantrix test`, `./pantrix test HostedViewTests` |
+| Every component's picture against the one that is kept, and keeping the ones that changed | `./pantrix screenshots`, `./pantrix screenshots --record` |
 | Writing the files the way swift-format does | `./pantrix format` |
 | The public API, and its dumps anew for a change that is meant | `./pantrix api`, `./pantrix api --update` |
 | The lines the tests run through and the size of each module | `./pantrix measure` |

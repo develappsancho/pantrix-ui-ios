@@ -38,8 +38,12 @@ extension EnvironmentValues {
 extension View {
     /// Reads the window the view stands in into a theme's root.
     func readingTheWindow(into root: PantrixWindowRoot) -> some View {
-        background { WindowProbe(root: root).accessibilityHidden(true).allowsHitTesting(false).ignoresSafeArea() }
-            .modifier(FoldProbe(root: root))
+        // As tall as the content, to be told of a change, and of no width: `ImageRenderer` draws a sign in the place of
+        // a view of UIKit's, which would show behind a themed view an app makes a picture of.
+        background {
+            WindowProbe(root: root).frame(width: 0).accessibilityHidden(true).allowsHitTesting(false).ignoresSafeArea()
+        }
+        .modifier(FoldProbe(root: root))
     }
 }
 

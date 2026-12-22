@@ -10,6 +10,9 @@ let help = """
           --read-only builds nothing.
       ./pantrix test [<suite>] [--device <name or identifier>]
           The library's tests, or one suite of them, in the test host.
+      ./pantrix screenshots [--record] [--device <name or identifier>]
+          Draws every component and compares it with the picture kept in Screenshots/; --record keeps the ones that
+          have changed. What sets them apart goes to build/screenshots.
       ./pantrix format
           Writes every Swift file the way swift-format does.
       ./pantrix lint
@@ -69,6 +72,9 @@ do {
         passed = try await check.run(on: device, builds: !has("--read-only", in: &arguments))
     case "test":
         passed = check.report("Tests", try xcode.test(on: device, only: arguments.first))
+    case "screenshots":
+        let records = has("--record", in: &arguments)
+        passed = check.report("Screenshots", try xcode.screenshots(on: device, records: records))
     case "format":
         try check.reformat()
         passed = check.report("Format", try check.format())

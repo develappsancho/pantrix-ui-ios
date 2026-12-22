@@ -75,7 +75,9 @@ It comes in the same change with:
 - its documentation, and its `#Preview`s in the light theme and the dark one, in a `…Previews.swift` beside it;
 - its tests: found by its tag, read and acted on in a `HostedView`, and what it draws looked at in an `Ink`. What a gesture or a key works out is reckoned in a
   plain type of its own and tested there, since no test can send a touch from inside an app;
-- its screenshots, light and dark, by the scene names of the Compose Multiplatform library;
+- its scene in `Tests/Screenshots`, by the name and with the words of the Compose Multiplatform library's, and its two
+  pictures in `Screenshots/`, light and dark: `./pantrix screenshots --record`. Look at them: a recording succeeds whatever
+  it shows. Where a checkout of that library stands beside this one they are laid over its pictures of iOS too;
 - a page in the demo, with its Maestro flow.
 
 ## Before you open a pull request

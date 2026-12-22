@@ -15,7 +15,8 @@ Hangi kütüphanenin alınacağı projeye bağlıdır:
 | Yalnızca iOS, SwiftUI ile | Pantrix UI iOS, bu paket |
 
 **Durum:** yazılıyor, henüz bir sürümü yok. `PantrixFoundation` ve `PantrixTesting` yazıldı: tema, token'lar,
-sözcükler, uyarlanabilir pencere ve hizmetler. Sırada, altı aşamada, 108 bileşen var. Bütün plan
+sözcükler, uyarlanabilir pencere ve hizmetler. 108 bileşenin ilk 27'si de yazıldı: düğmeler, seçimler, formlar, çipler,
+rozetler, avatarlar, metinler, ilerleme ve dosyalar. Kalanı beş aşamada gelir. Bütün plan
 [kurguda](./docs/SWIFTUI_LIBRARY.md).
 
 ## Başlarken
@@ -53,6 +54,7 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Her şey: biçim, lint, açık içerik, derlemeler, testler, genel API, eşitlik | `./pantrix check` |
 | Derleme istemeyenler: biçim, lint, açık içerik | `./pantrix check --read-only` |
 | Testler, ya da onların bir takımı | `./pantrix test`, `./pantrix test HostedViewTests` |
+| Her bileşenin görüntüsü, saklananla karşılaştırılarak, ve değişenleri saklamak | `./pantrix screenshots`, `./pantrix screenshots --record` |
 | Dosyaları swift-format'ın yazdığı gibi yazmak | `./pantrix format` |
 | Genel API, ve istenen bir değişiklik için dökümlerini yeniden yazmak | `./pantrix api`, `./pantrix api --update` |
 | Testlerin geçtiği satırlar ve her modülün boyutu | `./pantrix measure` |

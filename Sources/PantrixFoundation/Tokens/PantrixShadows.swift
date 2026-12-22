@@ -46,6 +46,18 @@ public struct PantrixShadow: Hashable, Sendable {
 
     /// No shadow.
     public static let none = PantrixShadow(layers: [])
+
+    /// The shadow under a surface that stands a number of points off what is under it: a wide one that falls down, and
+    /// a tight one all round.
+    ///
+    /// - Parameter elevation: How far it stands off.
+    package static func elevation(_ elevation: CGFloat) -> PantrixShadow {
+        guard elevation > 0 else { return .none }
+        return PantrixShadow(
+            PantrixShadowLayer(color: .black.opacity(0.2), offsetY: elevation / 2, blur: elevation * 2),
+            PantrixShadowLayer(color: .black.opacity(0.06), blur: elevation)
+        )
+    }
 }
 
 /// The shadow scale: how far a surface lifts off what is under it.

@@ -54,7 +54,11 @@ PantrixFoundation/EnvironmentValues.pantrixClipboard # Compose has a clipboard i
 PantrixFoundation/PantrixFontFamily # Compose's FontFamily
 PantrixFoundation/PantrixShape # Compose's Shape: a shape that can be compared and drawn inset
 PantrixFoundation/PantrixTextStyle # Compose's TextStyle
-PantrixFoundation/PantrixVector # Compose's ImageVector
+PantrixFoundation/PantrixVector.name # Compose's ImageVector
+PantrixFoundation/PantrixVector.isMirrored # Compose's ImageVector
+PantrixFoundation/PantrixVector.path # Compose's ImageVector
+PantrixFoundation/PantrixVector.layoutDirectionBehavior # Compose's ImageVector
+PantrixComponents/PantrixCheckboxState # Compose's ToggleableState
 PantrixFoundation/PantrixUTCOffset # Kotlin writes the function's type where it is used
 PantrixFoundation/PantrixToday # Kotlin's `today()` composes again at midnight; a view does that by a view
 PantrixFoundation/PantrixFile(url) # A file of iOS stands at a URL
@@ -97,3 +101,15 @@ PantrixTesting/*.share # What the protocol asks for, which Kotlin does not write
 PantrixTesting/PantrixTestClock.clock # Kotlin's own clock is an interface the test clock is
 PantrixTesting/PantrixTestTheme(fileSaver) # The service a test may hand over, beside the picker
 PantrixTesting/PantrixTestTheme(shareSheet) # The service a test may hand over, beside the picker
+
+# The elements.
+PantrixComponents/*Style.name # What every style has
+PantrixComponents/*Style.preset # What every style has
+PantrixComponents/*Style.brandOverride # What every style has
+PantrixComponents/*Style.merged # What every style has
+PantrixComponents/*Style.scaled # What every style has
+com.pantrixui.components.elements.link/LinkUnderline* # iOS is used by touch, where a link is underlined always
+com.pantrixui.components.elements.scrollbar/Modifier.pantrixVerticalScroll # iOS draws the bar of a scroll view, and a pointer drags it
+com.pantrixui.components.elements.scrollbar/Modifier.pantrixScrollBar # iOS draws the bar of a scroll view, and a pointer drags it
+com.pantrixui.components.elements.segmentbutton/SegmentOption.leading # Given to the initializer, and the control's to draw
+com.pantrixui.components.elements.segmentbutton/SegmentOption.trailing # Given to the initializer, and the control's to draw

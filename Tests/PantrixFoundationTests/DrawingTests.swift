@@ -10,14 +10,19 @@ struct DrawingTests {
         try #require(Ink { content().environment(\.layoutDirection, direction) })
     }
 
+    @Test func `a picture of a themed view shows the view alone`() throws {
+        let ink = try #require(Ink { PantrixTheme { Color.clear.frame(width: 20, height: 20) } })
+        #expect(ink.bounds.isNull)
+    }
+
     @Test func `an icon that points turns round in a language written from the right, and no other`() throws {
-        for icon in PantrixIcons.all {
+        for icon in PantrixVector.all {
             let left = try ink { icon.fill(.black).frame(width: 48, height: 48) }
             let right = try ink(.rightToLeft) { icon.fill(.black).frame(width: 48, height: 48) }
             #expect(right.isSame(as: icon.isMirrored ? left.mirrored : left), "\(icon.name)")
         }
-        #expect(PantrixIcons.chevronForward.isMirrored)
-        #expect(!PantrixIcons.check.isMirrored)
+        #expect(PantrixVector.chevronForward.isMirrored)
+        #expect(!PantrixVector.check.isMirrored)
     }
 
     @Test func `a corner is where a line starts, in either direction`() throws {

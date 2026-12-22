@@ -30,7 +30,24 @@ public struct Measure {
         private func kilobytes(_ bytes: Int) -> Double { Double(bytes) / 1000 }
     }
 
+    /// The least of a module's lines that the tests are to run through, in a hundred.
+    static let leastCoverage = 88.0
+
     let repository: Repository
+
+    /// The modules the tests run through too little of. One with no code yet is none of them.
+    ///
+    /// - Parameter modules: What was measured.
+    static func findings(for modules: [Module]) -> [Finding] {
+        modules.filter { $0.lines > 0 && $0.coverage < leastCoverage }.map {
+            let message = String(
+                format: "the tests run through %.1f%% of it, and are to run through %.0f%%",
+                $0.coverage,
+                leastCoverage
+            )
+            return Finding(file: "Sources/\($0.name)", rule: "Coverage", message: message)
+        }
+    }
 
     public init(repository: Repository) { self.repository = repository }
 
@@ -105,7 +122,9 @@ public struct Measure {
             let data: [Export]
         }
         var modules: [String: Module] = [:]
-        for file in try JSONDecoder().decode(Report.self, from: report).data.flatMap(\.files) {
+        for file in try JSONDecoder().decode(Report.self, from: report).data.flatMap(\.files)
+        // Xcode's previews are drawn by a person who looks at them, and no app has them.
+        where !file.filename.hasSuffix("Previews.swift") {
             guard let name = Repository.modules.first(where: { file.filename.contains("/Sources/\($0)/") }) else {
                 continue
             }

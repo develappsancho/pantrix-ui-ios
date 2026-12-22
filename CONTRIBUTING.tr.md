@@ -78,7 +78,9 @@ Aynı değişiklikte şunlarla gelir:
 - belgeleri, ve yanındaki bir `…Previews.swift`'te açık ve koyu temada `#Preview`'ları;
 - testleri: bir `HostedView`'da etiketinden bulunur, okunur, basılır; çizdiğine bir `Ink`'te bakılır. Bir hareketin ya da bir tuşun hesapladığı şey düz bir
   tipte hesaplanır ve orada sınanır, çünkü bir uygulamanın içindeki test bir dokunuş gönderemez;
-- ekran görüntüleri, açık ve koyu, Compose Multiplatform kütüphanesinin sahne adlarıyla;
+- `Tests/Screenshots`'ta sahnesi, Compose Multiplatform kütüphanesindekinin adıyla ve sözcükleriyle, ve `Screenshots/`'ta açık
+  ve koyu iki görüntüsü: `./pantrix screenshots --record`. Onlara bakılır: kayıt, ne gösterirse göstersin başarılı olur. O
+  kütüphanenin bir kopyası bunun yanında duruyorsa görüntüler onun iOS görüntülerinin de üstüne konur;
 - demo'da bir sayfa, Maestro akışıyla.
 
 ## Pull request açmadan önce

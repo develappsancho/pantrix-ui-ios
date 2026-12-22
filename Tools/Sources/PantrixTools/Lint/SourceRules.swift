@@ -34,11 +34,18 @@ enum PrivateAPI: LintRule {
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
         file.tree.all(FunctionCallExprSyntax.self).filter { call in
-            if calls.contains(call.calledName) { return call.calledName != "perform" || !call.isBare }
+            if call.calledName == "perform" { return !call.isBare && !isHaptic(call) }
+            if calls.contains(call.calledName) { return true }
             let label = call.arguments.first?.label?.text
             return ["value", "setValue"].contains(call.calledName) && ["forKey", "forKeyPath"].contains(label)
         }
         .map { (Syntax($0), "`\($0.calledName)` reaches what Apple keeps to itself, and an app is turned down for it") }
+    }
+
+    /// Whether a `perform` is the theme's own: `theme.haptics.perform(.error)`.
+    private static func isHaptic(_ call: FunctionCallExprSyntax) -> Bool {
+        let receiver = call.calledExpression.as(MemberAccessExprSyntax.self)?.base?.trimmedDescription
+        return receiver?.split(separator: ".").last == "haptics"
     }
 }
 

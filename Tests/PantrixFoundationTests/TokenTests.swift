@@ -291,7 +291,7 @@ struct ColorTests {
 struct IconTests {
     @Test func `every icon draws inside its grid`() {
         let room = CGRect(x: 0, y: 0, width: 24, height: 24)
-        let icons = PantrixIcons.all
+        let icons = PantrixVector.all
         #expect(Set(icons.map(\.name)).count == icons.count)
         for icon in icons {
             let drawn = icon.path(in: room).boundingRect
@@ -317,12 +317,15 @@ struct TextStyleTests {
     }
 
     @Test(arguments: PantrixTypeRole.allCases)
-    func `each line is as tall as its role says`(_ role: PantrixTypeRole) throws {
+    func `lines stand as far from each other as their role says, and one is as tall as its letters`(
+        _ role: PantrixTypeRole
+    ) throws {
         let style = PantrixTypography.standard[role]
         let wanted = try #require(style.lineHeight)
+        let natural = style.resolved(for: .large).naturalLineHeight
         // SwiftUI gives a text whole pixels.
-        #expect(abs(try size("Ag", style).height - wanted) < 0.5)
-        #expect(abs(try size("Ag\nAg", style).height - wanted * 2) < 0.5)
+        #expect(abs(try size("Ag", style).height - natural) < 0.5)
+        #expect(abs(try size("Ag\nAg\nAg", style).height - natural - wanted * 2) < 0.7)
     }
 
     @Test func `a text grows with the reader's type size`() throws {

@@ -63,11 +63,15 @@ public struct ParityMapping: Sendable {
     func labels(of parameters: [KotlinDeclaration.Parameter], in path: String) -> [Label] {
         let names = Set(parameters.map(\.name))
         return parameters.compactMap { parameter in
+            // What is said of a single declaration stands before what is said of all.
+            if let own = labels["\(path):\(parameter.name)"] {
+                return own.map { Label(name: $0, isClosure: parameter.type.contains("->")) }
+            }
             if let pair = pairs.first(where: { $0.value == parameter.name && names.contains($0.callback) }) {
                 return Label(name: pair.label, isClosure: false)
             }
             if pairs.contains(where: { $0.callback == parameter.name && names.contains($0.value) }) { return nil }
-            let mapped = labels["\(path):\(parameter.name)"] ?? self.parameters[parameter.name] ?? parameter.name
+            let mapped = self.parameters[parameter.name] ?? parameter.name
             return mapped.map { Label(name: $0, isClosure: parameter.type.contains("->")) }
         }
     }

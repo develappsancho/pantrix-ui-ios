@@ -52,7 +52,15 @@ struct LintTests {
         #expect(rules("let a = dlsym(library, \"a\")") == ["PrivateAPI"])
         #expect(rules("let a = view.value(forKey: \"_private\")") == ["PrivateAPI"])
         #expect(rules("let a = perform()").isEmpty)
+        #expect(rules("let a = view.perform(selector)") == ["PrivateAPI"])
+        #expect(rules("let a = theme.haptics.perform(.error)").isEmpty)
         #expect(rules("let a = dlsym(library, \"a\")", in: "Sources/PantrixTesting/Find.swift").isEmpty)
+    }
+
+    @Test func `what every style has is described where it is asked for`() {
+        let merged = "public func merged(with other: Self?) -> Self { self }"
+        #expect(rules("/// A style.\npublic struct PantrixAStyle: PantrixStyleKey { \(merged) }").isEmpty)
+        #expect(!rules("/// Some colours.\npublic struct PantrixAColors: Hashable { \(merged) }").isEmpty)
     }
 
     @Test func `text goes through the wrappers`() {

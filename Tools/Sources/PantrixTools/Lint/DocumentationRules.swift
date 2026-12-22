@@ -35,7 +35,16 @@ private struct Documented {
             return nil
         }
         // What a protocol asks for says what it is in the protocol.
-        .filter { !["body", "==", "<", "hash", "description", "debugDescription"].contains($0.name) }
+        .filter { !["body", "==", "<", "hash", "description", "debugDescription"].contains($0.name) && !$0.isAStyles }
+    }
+
+    /// Whether it is what `PantrixStyle` and `PantrixStyleKey` ask of every style.
+    private var isAStyles: Bool {
+        guard ["name", "preset", "brandOverride", "merged", "scaled"].contains(name) else { return false }
+        let type = sequence(first: node, next: \.parent).lazy.compactMap { $0.asProtocol((any DeclGroupSyntax).self) }
+            .first
+        let parents = type?.inheritanceClause?.inheritedTypes.map(\.type.trimmedDescription) ?? []
+        return parents.contains("PantrixStyle") || parents.contains("PantrixStyleKey")
     }
 
     private static func make(

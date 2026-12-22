@@ -1,0 +1,152 @@
+import PantrixFoundation
+import PantrixTesting
+import SwiftUI
+import Testing
+
+@testable import PantrixComponents
+
+struct StyleAndLayoutTests {
+    /// What every style promises, whatever it holds.
+    private func check<Style: PantrixStyleKey>(_ type: Style.Type) {
+        #expect(!Style.name.isEmpty)
+        #expect(Style.preset.merged(with: nil) == Style.preset)
+        #expect(Style.preset.merged(with: Style.preset) == Style.preset)
+        #expect(Style.preset.scaled(by: 1) == Style.preset)
+        #expect(Style.brandOverride(PantrixComponentTokenOverrides()) == nil)
+    }
+
+    @Test func `every style keeps what it is not given`() {
+        check(PantrixAvatarStyle.self)
+        check(PantrixBadgeStyle.self)
+        check(PantrixButtonStyle.self)
+        check(PantrixButtonGroupStyle.self)
+        check(PantrixCheckboxStyle.self)
+        check(PantrixChipStyle.self)
+        check(PantrixFileDropStyle.self)
+        check(PantrixFileItemStyle.self)
+        check(PantrixIconButtonStyle.self)
+        check(PantrixIconStyle.self)
+        check(PantrixKeycapsStyle.self)
+        check(PantrixProgressCircleStyle.self)
+        check(PantrixRadioStyle.self)
+        check(PantrixSegmentButtonStyle.self)
+        check(PantrixSpinnerStyle.self)
+        check(PantrixSwitchStyle.self)
+    }
+
+    /// Whether a brand's override at each of a style's paths changes the style.
+    private func checkBrand<Style: PantrixStyleKey>(
+        _ type: Style.Type,
+        shapes: [String] = [],
+        dimensions: [String] = []
+    ) {
+        let start = Style.name + "."
+        for path in shapes {
+            let brand = Style.brandOverride(PantrixComponentTokenOverrides(shapes: [start + path: .extraLarge]))
+            #expect(brand != nil && Style.preset.merged(with: brand) != Style.preset, "\(start + path)")
+        }
+        for path in dimensions {
+            let brand = Style.brandOverride(PantrixComponentTokenOverrides(dimensions: [start + path: 333]))
+            #expect(brand != nil && Style.preset.merged(with: brand) != Style.preset, "\(start + path)")
+        }
+        #expect(Style.preset.scaled(by: 0.5).merged(with: Style.preset) == Style.preset)
+    }
+
+    @Test func `a brand sets each of a style's sizes by its path`() {
+        let sizes = ["extraSmall", "small", "medium", "large", "extraLarge"]
+        checkBrand(PantrixAvatarStyle.self, shapes: ["shape"], dimensions: ["borderWidth", "size"])
+        checkBrand(PantrixBadgeStyle.self, dimensions: ["dotSize", "height", "horizontalPadding", "minWidth"])
+        checkBrand(
+            PantrixButtonStyle.self,
+            shapes: ["shape"],
+            dimensions: sizes.flatMap { ["size.\($0).height", "size.\($0).horizontalPadding", "size.\($0).iconSize"] }
+        )
+        checkBrand(PantrixButtonGroupStyle.self, shapes: ["shape"], dimensions: ["dividerWidth", "gap"])
+        checkBrand(PantrixCheckboxStyle.self, shapes: ["shape"], dimensions: ["size", "strokeWidth"])
+        checkBrand(
+            PantrixChipStyle.self,
+            shapes: ["shape"],
+            dimensions: ["borderWidth", "height", "horizontalPadding", "iconPadding", "iconSize"]
+        )
+        checkBrand(
+            PantrixFileDropStyle.self,
+            shapes: ["shape"],
+            dimensions: ["borderWidth", "dashGap", "dashLength", "gap", "iconSize", "minHeight", "padding"]
+        )
+        checkBrand(
+            PantrixFileItemStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "borderWidth", "gap", "horizontalPadding", "iconSize", "minHeight", "progressHeight", "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixIconButtonStyle.self,
+            dimensions: sizes.flatMap { ["size.\($0).size", "size.\($0).iconSize"] }
+        )
+        checkBrand(PantrixIconStyle.self, dimensions: ["size"])
+        checkBrand(
+            PantrixKeycapsStyle.self,
+            shapes: ["shape"],
+            dimensions: ["borderWidth", "gap"]
+                + ["small", "medium"].flatMap {
+                    ["size.\($0).minWidth", "size.\($0).horizontalPadding", "size.\($0).verticalPadding"]
+                }
+        )
+        checkBrand(PantrixProgressCircleStyle.self, dimensions: ["size", "strokeWidth"])
+        checkBrand(PantrixRadioStyle.self, dimensions: ["dotSize", "size", "strokeWidth"])
+        checkBrand(
+            PantrixSegmentButtonStyle.self,
+            shapes: ["shape"],
+            dimensions: ["height", "iconGap", "iconSize", "segmentPadding", "trackPadding"]
+        )
+        checkBrand(PantrixSpinnerStyle.self, dimensions: ["size"])
+        checkBrand(
+            PantrixSwitchStyle.self,
+            dimensions: [
+                "strokeWidth", "thumbShadow", "thumbSizeOff", "thumbSizeOn", "thumbSizePressed", "trackHeight",
+                "trackWidth"
+            ]
+        )
+    }
+
+    @Test func `a reader's larger type makes a control taller`() async throws {
+        var heights: [[String: CGFloat]] = []
+        for size in [DynamicTypeSize.large, .accessibility5] {
+            let seen = Box<[String: CGFloat]>([:])
+            let stage = try await Stage(dynamicTypeSize: size) {
+                PantrixButton("Save") {}.sized { seen.value["button"] = $0.height }
+                PantrixChip("Swift", action: {}).sized { seen.value["chip"] = $0.height }
+                PantrixBadge(count: 12).sized { seen.value["badge"] = $0.height }
+                PantrixCheckbox(checked: .constant(true), label: "Remember me").sized { seen.value["box"] = $0.height }
+                PantrixSegmentButton(
+                    options: [.init(value: 1, label: "Day"), .init(value: 2, label: "Week")],
+                    selected: .constant(1)
+                )
+                .sized { seen.value["segments"] = $0.height }
+            }
+            heights.append(seen.value)
+            _ = stage
+        }
+        #expect(heights[0].count == 5)
+        for (name, height) in heights[0] { #expect(heights[1][name] ?? 0 > height, "\(name)") }
+    }
+
+    @Test func `the texts of a line stand on one baseline, and a long one goes under`() async throws {
+        let places = Box<[Int: CGRect]>([:])
+        let stage = try await Stage {
+            FlowLayout(spacing: 10, lineSpacing: 5) {
+                ForEach([100, 200, 80, 150], id: \.self) { width in
+                    Color.clear.frame(width: CGFloat(width), height: 20)
+                        .placed { places.value[width] = $0 }
+                }
+            }
+            .frame(width: 320, alignment: .leading)
+        }
+        let first = try #require(places.value[100])
+        #expect(places.value[200]?.minX == first.minX + 110)
+        #expect(places.value[80]?.minY == first.minY + 25)
+        #expect(places.value[150]?.minX == first.minX + 90)
+        _ = stage
+    }
+}

@@ -3,100 +3,15 @@ import SwiftUI
 
 /// What the components stand on: the theme's colours, type, shapes and icons, the window, the words and the services.
 struct FoundationPage: View {
-    @State private var isDark: Bool?
-    @State private var density = PantrixDensity.comfortable
-    @State private var locale: PantrixLocale?
-
     var body: some View {
-        PantrixTheme(
-            darkTheme: isDark,
-            density: density,
-            locale: locale,
-            diagnostics: .log
-        ) {
-            PantrixTestScope("Foundation") {
-                Sections(isDark: $isDark, density: $density, locale: $locale)
-            }
-        }
-    }
-}
-
-private struct Sections: View {
-    @Binding var isDark: Bool?
-    @Binding var density: PantrixDensity
-    @Binding var locale: PantrixLocale?
-    @Environment(\.pantrixTheme) private var theme
-    @Environment(\.pantrixWindow) private var window
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: theme.spacing.xl) {
-                Text(verbatim: "Pantrix UI").pantrixTextStyle(theme.typography.display)
-                Choices(isDark: $isDark, density: $density, locale: $locale)
-                Part("Window") { WindowFacts() }
-                Part("Colours") { Colours() }
-                Part("Type") { TypeScale() }
-                Part("Icons") { Icons() }
-                Part("Shapes and shadows") { Surfaces() }
-                Part("Words") { Words() }
-                Part("Services") { Services() }
-            }
-            .pantrixTextStyle(theme.typography.label)
-            .padding(theme.layout(for: window).margin)
-            .maxContentWidth(alignment: .center)
-        }
-        .foregroundStyle(theme.colors.textPrimary)
-        .background(theme.colors.background)
-    }
-}
-
-/// The theme's own settings, drawn with the system's controls until the library has its own.
-private struct Choices: View {
-    @Binding var isDark: Bool?
-    @Binding var density: PantrixDensity
-    @Binding var locale: PantrixLocale?
-
-    var body: some View {
-        VStack(alignment: .leading) {
-            Picker("Appearance", selection: $isDark) {
-                Text("System").tag(Bool?.none)
-                Text("Light").tag(Bool?.some(false))
-                Text("Dark").tag(Bool?.some(true))
-            }
-            .pantrixTestTag("Picker_appearance")
-            Picker("Density", selection: $density) {
-                Text("Compact").tag(PantrixDensity.compact)
-                Text("Comfortable").tag(PantrixDensity.comfortable)
-                Text("Spacious").tag(PantrixDensity.spacious)
-            }
-            .pantrixTestTag("Picker_density")
-            Picker("Language", selection: $locale) {
-                Text("System").tag(PantrixLocale?.none)
-                ForEach([PantrixLocale.english, .turkish, .arabic], id: \.self) {
-                    Text(verbatim: $0.languageTag.uppercased()).tag(Optional($0))
-                }
-            }
-            .pantrixTestTag("Picker_language")
-        }
-        .pickerStyle(.segmented)
-    }
-}
-
-/// A part of the page under its title.
-private struct Part<Content: View>: View {
-    @Environment(\.pantrixTheme) private var theme
-    private let title: LocalizedStringKey
-    private let content: Content
-
-    init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
-        self.title = title
-        self.content = content()
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: theme.spacing.md) {
-            Text(title).pantrixTextStyle(theme.typography.title).accessibilityAddTraits(.isHeader)
-            content
+        Page("Foundation") {
+            Part("Window") { WindowFacts() }
+            Part("Colours") { Colours() }
+            Part("Type") { TypeScale() }
+            Part("Icons") { Icons() }
+            Part("Shapes and shadows") { Surfaces() }
+            Part("Words") { Words() }
+            Part("Services") { Services() }
         }
     }
 }
@@ -153,8 +68,8 @@ private struct Icons: View {
     @Environment(\.pantrixTheme) private var theme
 
     private let icons: [PantrixVector] = [
-        PantrixIcons.check, PantrixIcons.search, PantrixIcons.chevronForward, PantrixIcons.info, PantrixIcons.copy,
-        PantrixIcons.warning, PantrixIcons.calendar
+        PantrixVector.check, PantrixVector.search, PantrixVector.chevronForward, PantrixVector.info, PantrixVector.copy,
+        PantrixVector.warning, PantrixVector.calendar
     ]
 
     var body: some View {

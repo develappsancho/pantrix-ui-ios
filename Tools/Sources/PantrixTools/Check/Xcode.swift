@@ -61,6 +61,18 @@ public struct Xcode: Sendable {
         return try run("tests", command)
     }
 
+    /// Draws the components and compares them with the pictures that are kept of them, or keeps them anew.
+    ///
+    /// - Parameters:
+    ///   - device: The simulator's name or its identifier.
+    ///   - records: Whether what is drawn is kept.
+    public func screenshots(on device: String, records: Bool) throws -> Outcome {
+        // Xcode hands what starts with this to the tests, without it.
+        setenv("TEST_RUNNER_PANTRIX_RECORD", records ? "1" : "0", 1)
+        defer { unsetenv("TEST_RUNNER_PANTRIX_RECORD") }
+        return try test(on: device, only: "ScreenshotTests")
+    }
+
     /// Runs the library's tests and keeps count of the lines they run through.
     ///
     /// - Parameter device: The simulator's name or its identifier.

@@ -31,12 +31,14 @@ public struct Check {
         let xcode = Xcode(repository: repository)
         async let library = Self.detached { try xcode.buildLibrary() }
         async let demo = Self.detached { try xcode.buildDemo() }
-        async let tests = Self.detached { try xcode.test(on: device) }
+        async let tests = Self.detached { try xcode.testWithCoverage(on: device) }
         let built = try await library
+        let tested = try await tests
         passed = report("Library", built) && passed
         passed = report("Demo", try await demo) && passed
-        passed = report("Tests", try await tests) && passed
+        passed = report("Tests", tested) && passed
         guard built.succeeded else { return false }
+        if tested.succeeded { passed = try reportMeasures(of: xcode) && passed }
 
         let symbols = try symbols(of: xcode)
         passed = try report("Public API", PublicAPI(repository: repository).findings(for: symbols)) && passed
@@ -55,10 +57,15 @@ public struct Check {
         async let tests = Self.detached { try xcode.testWithCoverage(on: device) }
         var passed = report("Library", try await library)
         passed = report("Tests", try await tests) && passed
-        guard passed else { return false }
-        try Measure(repository: repository).modules(products: xcode.released, tests: xcode.covered)
-            .forEach { say("  " + $0.description) }
-        return true
+        return try passed && reportMeasures(of: xcode)
+    }
+
+    /// Says each module's numbers and gives whether the tests run through enough of it.
+    private func reportMeasures(of xcode: Xcode) throws -> Bool {
+        let modules = try Measure(repository: repository).modules(products: xcode.released, tests: xcode.covered)
+        let passed = report("Coverage", Measure.findings(for: modules))
+        modules.filter { $0.lines > 0 }.forEach { say("  " + $0.description) }
+        return passed
     }
 
     /// Each module's public symbols, out of the graphs the library's build wrote.

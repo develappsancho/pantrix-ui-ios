@@ -8,6 +8,8 @@ struct KotlinReader {
     private var position = 0
     private var package = ""
     private var found: [KotlinDeclaration] = []
+    /// The types that say how they are made where they are named, or in a constructor that was read already.
+    private var made: Set<String> = []
 
     private static let modifiers: Set = [
         "abstract", "actual", "annotation", "companion", "const", "data", "enum", "expect", "external", "final",
@@ -120,6 +122,7 @@ struct KotlinReader {
         var parameters: [KotlinDeclaration.Parameter]?
         var properties: [String] = []
         if isAt("(") {
+            made.insert(name)
             let list = takeBrackets()
             let read = Self.parameters(in: list)
             if hasPublicConstructor { parameters = read.map(\.parameter) }
@@ -224,7 +227,12 @@ struct KotlinReader {
         guard isAt("("), let owner else { return }
         let parameters = Self.parameters(in: takeBrackets()).map(\.parameter)
         guard let index = found.lastIndex(where: { $0.name == owner && $0.kind == .type }) else { return }
-        if found[index].parameters == nil { found[index].parameters = parameters }
+        if made.insert(owner).inserted || found[index].parameters == nil {
+            found[index].parameters = parameters
+        } else {
+            // Another way to make the type, read as the function of its name that would be one.
+            found.append(.init(kind: .function, package: package, name: owner, parameters: parameters))
+        }
     }
 
     /// Takes a declaration's name and, before it, the type it extends: `PantrixColors.buttonColors`.

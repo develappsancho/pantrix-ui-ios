@@ -34,9 +34,10 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
 | :--- | :--- |
 | `Package.swift` | The package an app takes: three modules, no dependency |
 | `Sources/PantrixFoundation` | The theme and presets, the tokens, accessibility, the adaptive window, languages, dates, the platform's services |
-| `Sources/PantrixComponents` | The components, a folder for each group. Empty until step 13.4 |
+| `Sources/PantrixComponents` | The components, a folder for each group and in it one for each component: the view, its `…Style.swift` and its `…Previews.swift`. `Common` has what they share: what a component reads around it (`Surroundings`), how it is pressed (`Press`). Written so far: `Elements` and `Container/Surface` |
 | `Sources/PantrixTesting` | Helpers for an app's tests: the test theme, what stands in for the services, the tags |
-| `Tests` | The library's tests. `Support/HostedView.swift` shows a view on a screen, finds things in it by their tag and presses them; `Support/Ink.swift` looks at what a view draws |
+| `Tests` | The library's tests. `Support/HostedView.swift` shows a view on a screen, finds things in it by their tag and presses them; `Support/Ink.swift` looks at what a view draws. `Screenshots` has the scenes and lays each over the picture that is kept |
+| `Screenshots` | The pictures of every component, light and dark, a pixel a point |
 | `Demo/PantrixDemo.xcodeproj` | The demo (`PantrixDemo`, `com.pantrixui.ios.demo`, links `pantrixui-ios://page/<key>`), the app the tests run in (`PantrixTestHost`) and the tests (`PantrixTests`, the folder `Tests`). Its folders are synchronized: a new file needs no entry in the project |
 | `Tools` | A package of its own, so that swift-syntax never reaches an app: the Kotlin reader and the parity check (`Parity/`), the lint rules (`Lint/`), the dump of the public API (`API/`), the public content and the builds (`Check/`), with their tests |
 | `Parity` | `pin.json`, the commit that is followed; `api.json`, `tokens.json` and `words.json`, read out of it; `mapping.txt`, how Kotlin's names are written in Swift; `known-differences.txt` and `complete.txt` |
@@ -51,6 +52,9 @@ are on the main actor by default.
 
 - `./pantrix check`: everything a change has to pass, about half a minute once the tools are built. Its logs and reports are
   in `build/`, which git ignores: `parity.txt` lists what is still to be written.
+- `./pantrix screenshots` draws every component and lays it over the picture kept in `Screenshots/`, and over the Compose
+  Multiplatform library's where its checkout stands beside this one; `--record` keeps the ones that changed. What sets them
+  apart goes to `build/screenshots`.
 - `swift test --package-path Tools` when the tools changed.
 - `./pantrix api --update` when a change of the public API is meant, the new `API/` in the same change. It names the calls
   that would no longer compile.

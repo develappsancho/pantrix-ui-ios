@@ -1,0 +1,95 @@
+import PantrixFoundation
+import SwiftUI
+
+/// What a component reads of the screen around it: the theme, whether it can be used, and what it stands on.
+@MainActor
+struct Surroundings: DynamicProperty {
+    @Environment(\.pantrixTheme) var theme
+    @Environment(\.isEnabled) var isEnabled
+    @Environment(\.pantrixTestScope) var scope
+    @Environment(\.pantrixContentColor) var contentColor
+    @Environment(\.inkOnAFill) private var inkOnAFill
+
+    var colors: PantrixColors { theme.colors }
+
+    /// What is written on the fill the component stands on, or nil on the theme's own grounds.
+    ///
+    /// A fill says what is written on it with the content colour. A ground gives none, or one of the inks the theme
+    /// writes on its grounds with. Where what is written is such an ink the ground is still the theme's, unless the
+    /// component that gave it says that it stands on a fill of its own.
+    var written: Color? {
+        guard let contentColor else { return nil }
+        if let inkOnAFill, inkOnAFill.given == contentColor { return inkOnAFill.ink }
+        let inks = [colors.onSurface, colors.textPrimary, colors.textSecondary]
+        return inks.contains(contentColor) ? nil : contentColor
+    }
+
+    /// A line's colour where the component stands: the theme's `divider`, or on a fill a share of what is written
+    /// there.
+    var line: Color { written?.asLineOnAFill ?? colors.divider }
+
+    /// The focus ring's colour where the component stands.
+    var ring: Color { written ?? colors.focusRing }
+
+    /// A component's automation tag, or nil for one without a key: `Checkout.Button_save`.
+    ///
+    /// - Parameters:
+    ///   - component: The component's name without `Pantrix`.
+    ///   - key: The key the component was given.
+    func tag(_ component: String, _ key: String?) -> String? {
+        key.map { pantrixTestTagOf(component, tagKey: $0, scope: scope) }
+    }
+
+    /// The tag of a part of a control, inside the control's own where that has a key:
+    /// `ButtonGroup_clipboard.Button_copy`.
+    ///
+    /// - Parameters:
+    ///   - part: The part's name.
+    ///   - key: The part's own key, or nil.
+    ///   - position: The part's place, which stands in for a key it was not given.
+    ///   - control: The control's tag, or nil for one without a key.
+    func partTag(_ part: String, _ key: String?, at position: Int, in control: String?) -> String? {
+        guard let control else { return tag(part, key) }
+        return "\(control).\(pantrixTestTagOf(part, tagKey: key ?? "\(position)"))"
+    }
+
+    /// Tells the theme's analytics what a person did.
+    ///
+    /// - Parameters:
+    ///   - component: The component's name without `Pantrix`.
+    ///   - action: What was done with it.
+    ///   - tag: The component's tag.
+    ///   - props: What else there is to say of it.
+    func track(_ component: String, _ action: String, tag: String?, props: [String: String] = [:]) {
+        theme.analytics.track(
+            PantrixUIEvent(component: component, action: action, testTag: tag, screen: scope, props: props)
+        )
+    }
+}
+
+/// What is written on the fill of a component that gives what stands in it one of the theme's own inks, as a text field
+/// given a container of its own gives the icons in its slots.
+struct InkOnAFill: Hashable, Sendable {
+    /// The colour the component gives what stands in it. What stands on another fill inside is given another, and this
+    /// says nothing of it.
+    let given: Color
+    /// What is written on the fill.
+    let ink: Color
+}
+
+extension EnvironmentValues {
+    /// What the component around says of its own fill, or nil.
+    @Entry var inkOnAFill: InkOnAFill?
+}
+
+extension Color {
+    /// This colour, which is written on a fill, as a line there is drawn in: enough of it to be seen and no more.
+    var asLineOnAFill: Color { opacity(0.3) }
+
+    /// This colour, which is written on a fill, as a control that cannot be used is drawn in there: the theme's
+    /// disabled colours are for its own grounds.
+    var disabledOnAFill: Color { opacity(0.38) }
+
+    /// Whether nothing is drawn in the colour.
+    var isClear: Bool { ColorComponents(self).alpha == 0 }
+}
