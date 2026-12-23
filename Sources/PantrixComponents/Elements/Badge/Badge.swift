@@ -291,3 +291,20 @@ private struct BadgeOnItsCorner: Layout {
         subviews[0].dimensions(in: ProposedViewSize(bounds.size))[explicit: guide]
     }
 }
+
+/// The badge of an item: a tab, a destination, a row of a sidebar.
+struct ItemBadgeMark: View {
+    let badge: PantrixItemBadge
+
+    var body: some View {
+        PantrixBadge(
+            count: badge.count,
+            maxCount: badge.maxCount,
+            tone: badge.tone,
+            colors: badge.colors,
+            accessibilityLabel: badge.accessibilityLabel,
+            compact: badge.compact
+        )
+        .layoutPriority(1)
+    }
+}

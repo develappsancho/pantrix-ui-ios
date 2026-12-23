@@ -23,6 +23,12 @@ struct PantrixDemoApp: App {
                     Tab("Fields", systemImage: "character.cursor.ibeam") {
                         PantrixTestScope("Fields") { FieldsPage() }
                     }
+                    Tab("Containers", systemImage: "rectangle.3.group") {
+                        PantrixTestScope("Containers") { ContainersPage() }
+                    }
+                    Tab("Overlays", systemImage: "square.on.square") {
+                        PantrixTestScope("Overlays") { OverlaysPage() }
+                    }
                     Tab("Foundation", systemImage: "square.3.layers.3d") {
                         PantrixTestScope("Foundation") { FoundationPage() }
                     }

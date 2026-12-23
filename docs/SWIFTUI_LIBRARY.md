@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk iki aşaması, `elements` ve `inputs`, 2026-12-23'te tamamlandı. Sırada 3. aşama var: `container`, `navigation` ve `overlay`. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk üç aşaması, `elements`, `inputs` ve `container` ile `navigation` ve `overlay`, 2026-12-23'te tamamlandı. Sırada 4. aşama var: `date`. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
 
 ## 1. Ne İçin
 
@@ -75,7 +75,7 @@ Dosya sayısı `ui/components`'in ortak kodundandır, önizlemeler hariç. En d�
 | Metin girişi | 28 | `TextField(text:selection:)`, `SecureField`, çok satırda `TextEditor`; kod editöründe `UITextView` | 18 |
 | Animasyon | 27 | `Animation`, `Animatable` | 13 |
 | İşaretçi | 16 | `onContinuousHover`, `hoverEffect` (iPad) | 17 |
-| Açılan pencereler | 7 | Kendi katmanımız, temanın kökünde (6. bölüm) | 16.4 |
+| Açılan pencereler | 7 | Kendi katmanımız, uygulamanın penceresinde (6. bölüm) | 16.4 |
 | İç içe kaydırma | 5 | `onScrollGeometryChange` | 18 |
 | Sayfalı kaydırma | 1 | `scrollTargetBehavior(.paging)` | 17 |
 | Katlanma | iOS köprüsü | `onHingeChange`, `GeometryProxy.reservedRegions` | 27.1 |
@@ -105,7 +105,7 @@ Kararı belirleyen varsayımlar, depoya girmeyen bir deneme paketinde sınandı 
 | Erişilebilirlik ağacı bir testte | Uygulamasız paket testinde boş. Bir uygulamanın içinde, test açılırken özel bir sistem anahtarı çevrilince dolu; düğme etiketinden bulunup basıldı |
 | `LocalizedStringResource` alan bir parametre | Yazılan söz çeviri kataloğuna düşüyor, ama `String` bir değişken verilince derlenmiyor |
 
-Denenmeyenler: kendi açılan pencere katmanımız, sistem sayfalarının üstünde bir menü, uzun tablo ve kod editörünün hızı, VoiceOver ile dinlemek, menteşe hareketi, iOS 18'in kendisi (bu Mac'te simülatörü yok).
+Sonra denendi (2026-12-23, 13.4'ün 3. aşaması): kendi açılan pencere katmanımız, sistem sayfalarının üstünde de (6. bölüm). Denenmeyenler: uzun tablo ve kod editörünün hızı, VoiceOver ile dinlemek, menteşe hareketi, iOS 18'in kendisi (bu Mac'te simülatörü yok).
 
 ## 4. Proje
 
@@ -153,7 +153,11 @@ pantrix-ui-ios/
 | :--- | :--- |
 | `modifier` | Yok: SwiftUI'ın kendi değiştiricileri |
 | `enabled = false` | `.disabled(true)` |
-| `value` + `onValueChange`, `selected` + `onSelect` | Tek bir `Binding`: `text: $email`, `selected: $country` |
+| `value` + `onValueChange`, `selected` + `onSelect`, `visible` + `onDismissRequest` | Tek bir `Binding`: `text: $email`, `selected: $country`, `visible: $isOpen` |
+| `PantrixDialog(…)`, `PantrixModal`, `PantrixSheet`, `PantrixCommandPalette` | Değiştirici: `.pantrixDialog(visible: $isDeleting, …) { }` |
+| `padding`, `insets`, `windowInsets` | Yok: çubukların yeri güvenli alandır |
+| Yuvanın alıcısı (`SidebarSlotScope.collapsed`) | Yuvanın kapanışına verilen değer: `header: { isRail in }` |
+| `ToolbarItem.Button(…)`, `StatusBarScope.button(…)` | `.button(key: …)` |
 | `onClick` | `action`, sondaki kapanış |
 | `@Composable` yuva | `@ViewBuilder` kapanış, adıyla |
 | `keyboardOptions`, `contentType`, `onKeyboardAction` | `.keyboardType`, `.submitLabel`, `.textContentType`, `.onSubmit` |
@@ -326,7 +330,7 @@ PantrixLineChart(
 
 *   **Neden kendi çizimi:** token'lar ve preset'ler ancak böyle aynı sonucu verir. Sistemin denetimleri iOS 26'dan beri Liquid Glass'la çizilir ve her sürümde değişir.
 *   **Neden Swift Charts değil:** çizgi, çubuk, alan, nokta ve pasta için kurulu; radar, sankey, treemap, huni ve gösterge orada hazır yok. Ekseni, işareti, yakınlaştırması ve dışa aktarması da kendi görünüşünü taşır: iki ayrı grafik dili çıkar.
-*   **Açılan pencereler en riskli parçadır.** Menü, popover ve dialog temanın köküne konan bir katmanda çizilir; sistemin bir sayfası açıkken o katman altta kalır. Çözümü (her sayfanın kendi katmanı ya da ayrı bir `UIWindow`) 13.4'ün 3. aşamasının başında denenir; bu denenmedi.
+*   **Açılan pencereler en riskli parçaydı; çözüldü (2026-12-23).** Menü, popover, dialog ve sayfa uygulamanın kendi `UIWindow`'una, açıldıkları anda her şeyin üstüne konan bir görünümde çizilir. Sistemin açık bir sayfasının üstünde durur, sonradan açılan bir sistem sayfasının altında kalır. Temanın kökünde bir katman gerekmez.
 *   **UIKit** yalnızca SwiftUI'ın karşılığı olmadığı yerde: kod editörünün metni, dikey bar, sistemin paylaşma sayfası. Üçüncü taraf bir arayüz kütüphanesi yok (sahibinin 13. bölümdeki sınırı).
 
 ## 7. Eşitlik Denetimi
@@ -476,25 +480,43 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Boyut bütçesi** (sahibi, 2026-12-23): temel 1.200, bileşenler 1.600 KB kod; `check` tutar, bileşenlerinki her aşamanın sonunda yeniden konur.
 *   **Temanın değerleri tek bir yerde:** bütçe, metin alanları 2.086 KB'a çıkınca bunu gösterdi. Her bileşen temanın yüzlerce değerini kendi içinde taşıyor ve her çizimde kopyalıyordu. Artık hepsi aynı yeri gösteriyor: bileşenler alanlarla birlikte 1.314 KB. Aynı değerlere çıkan bir tema aynı tema sayılır ve onu okuyan görünümler boşuna yeniden çizilmez.
 
+**13.4, 3. aşamada yazılanlar (2026-12-23):**
+
+*   **32 bileşen:** 16 kapsayıcı (`Surface` 1. aşamadaydı): akordeon, uyarı, kart ve iskeleti, boş durum, durum çubuğu, sekmeler, araç çubuğu, üst bar, iki bölme, masada katlanan düzen, liste ve ayrıntı, yan bölme, sayfa (uzun listelisi de), iskelet, tanıtım iskeleti; 5 gezinme: alt bar, ray, yan menü ve onun rayı, sayfa yolu; 11 açılan pencere: dialog, modal, sayfa, popover, menü, ipucu, snackbar, seçim, çoklu seçim, komut paleti, tanılama penceresi.
+*   **Açılan pencerelerin katmanı çözüldü:** her biri, uygulamanın kendi `UIWindow`'una konan ayrı bir görünümde çizilir (`WindowLayer`). Ayrı bir `UIWindow` açılmadı. Simülatörde denendi: sistemin açık bir sayfasının üstünde bir popover ve bir dialog doğru yerde; sonradan açılan bir sistem sayfası ve paylaşma penceresi onların üstünde; iç içe iki katman, klavye ve döndürme de doğru. Tema ve ortam katmana olduğu gibi geçer.
+*   **Yeri olmayan pencere bir değiştiricidir:** `.pantrixDialog`, `.pantrixModal`, `.pantrixSheet`, `.pantrixCommandPalette`, SwiftUI'ın `.sheet`'i gibi. Bir düğmenin yanında duranlar (popover, menü, ipucu) görünümdür ve düğmeyi yuva olarak alır. `visible` ile `onDismissRequest` tek bir `Binding` oldu.
+*   **Çubukların yeri güvenli alandır:** Kotlin'in `padding` ve `insets` parametreleri yok. `PantrixScaffold`'un içindeki bir `ScrollView` çubukların arkasından kayar; klavye alt çubuğun üstüne gelir. Kapalı katlanan iPhone'da gezinme ve üst bar'ın düğmeleri sistemin dikey sütununa geçer.
+*   **Eşitlik:** üç grubun 33 paketi ve `foundation.adaptive` `Parity/complete.txt`'de; `OverlayWindow` da yazıldı, temelin bütün paketleri tamam. İzlenen commit `4950ae30`; `f282d57f`'den beri kütüphanenin kodunda değişen bir şey yok.
+*   **Görüntüler:** 38 sahne, 76 görüntü. İkisi henüz yalnız kendi kaydıyla karşılaştırılır: durum çubuğunun sahnesinde `PantrixTag`, modal'ınkinde `PantrixListItem` var, ikisi de 5. aşamada. Karşılaştırmaya bir ölçü daha eklendi: birinde bir şey olup ötekinde boş kalan kareler. Bir dialog'un eksik metni piksel payının içinde kalıyordu.
+*   **Görüntülerin yakaladıkları:** liste ve ayrıntının ayrıntı bölmesi kesiliyordu, bölmenin sayfası içeriğini doldurmuyordu, üst bar'ın büyük başlığı satırın üstüne biniyordu, ikonsuz uyarı 3 nokta alçaktı.
+*   **Cihazda yakalanan:** bir alana yazılırken kapanan palet ya da dialog klavyeyi açık bırakıyordu; katman artık giderken klavyeyi de indiriyor.
+*   **Testlerin yakaladıkları:** içi boş kalabilen bir yuva üst bar'ı düşürüyordu; etiketli bir kart içindekilerin etiketini eziyordu; kapalı bir gezinme öğesi ekran okuyucuya kapalı demiyordu.
+*   **iPad ve iPhone Duo'da yakalananlar:** iPad döndürülünce sayfanın durumu (seçim, açık ekran, yazılan metin) siliniyordu: `maxContentWidth`, liste ve ayrıntı, yan bölme ve büyük başlıklı sayfa, pencere genişleyince içeriklerini başka bir dala koyuyordu ve SwiftUI onları yeni sayıyordu. Artık hepsi aynı görünüm; `ResizeTests` tutar. Kapalı iPhone Duo'da çubuklar sistemin saatinden 18 nokta solda duruyordu, artık onunla aynı hizada.
+*   **Denendi (iOS 27.3 simülatörleri):** iPhone 18 Pro'da bütün bileşenler, açık ve koyu temada, Türkçe, İngilizce ve Arapça; iPhone Duo'da kapalı, açık ve yarı açık; iPad Pro 11"'te dik ve yatay. Öteki pencereler `PantrixWindowFrame` ile.
+*   **Denenmedi:** iPad'de bölünmüş ekran, masada duran iPhone Duo; bağlı bir klavyenin ok tuşları ve Esc'i; imlecin üstüne gelişi; VoiceOver'ın kendisiyle dinlemek. 13.5'te.
+*   **Boyut:** bileşenler 3.640 KB kod; bir bileşene ortalama 60 KB düşüyor. Sahibi aşamanın başında 2.600 KB demişti; tahmin düşüktü. Metin alanlarının ortak parçası tek yerde tutularak ve her görünümün okuduğu beş ortam değeri birleştirilerek 200 KB kazanıldı. Bütün bileşenlerin stillerini aynı yolla tutmak denendi: 68 dosyaya dokunup 180 KB daha kazandırıyordu, geri alındı.
+*   **Bir uygulamaya gelen:** dört bileşen kullanan boş bir uygulama 1,1 MB'tan 5,2 MB'a, hepsini kullanan demo 5,6 MB'a çıkıyor; sıkıştırılmış 0,5'ten 2,3 ve 2,4 MB'a. Bağlayıcı kullanılmayanı neredeyse hiç atmıyor: Swift, protokole uyan her tipi tutar. Yani bütçe, kütüphaneyi alan her uygulamanın ödediğidir.
+*   **Kapsama:** temel %89,6, bileşenler %90,6.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |
 | :--- | :--- | ---: | :--- |
 | 1 (tamamlandı, 2026-12-23) | `common`, `PantrixSurface`, `elements` | 27 | Basış, odak halkası, görüntülerin payı |
 | 2 (tamamlandı, 2026-12-23) | `inputs` | 8 | Maske, seçim, form |
-| 3 | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
+| 3 (tamamlandı, 2026-12-23) | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
 | 4 | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
 | 5 | `data` | 14 | Tablo, kod editörü, uzun ağaç |
 | 6 | `chart` | 20 | Yakınlaştırma, dışa aktarma |
 
 *   Her aşama bir teslimdir, tek bir commit mesajıyla.
 *   Android'de bileşenler Kotlin'den Kotlin'e yazılmıştı; burada dil, yerleşim ve test araçları da değişiyor. Bu yüzden her adım Android'deki karşılığından büyüktür.
-*   3. aşama en geniş ve en belirsiz olandır: açılan pencereler çözülmeden başlamaz.
+*   3. aşama en geniş ve en belirsiz olandı: açılan pencerelerin çözümüyle başladı.
 
 ## 15. Riskler
 
 *   **Hareket ve tuş testleri** Android'deki kadar sık olmayacak (9. bölüm). Karşılığı, hesabı görünümden ayırmak ve cihaz turlarıdır.
-*   **Açılan pencereler,** sistemin sayfalarıyla birlikte (6. bölüm).
+*   **Açılan pencereler** sistemin sayfalarıyla birlikte denendi (6. bölüm); iOS'un bir sürümü sayfalarını başka bir pencereye taşırsa katman yeniden bakılır.
 *   **Hız:** 37 parametreli bir tablo, binlerce satır ve uzun kod SwiftUI'da ölçülmedi. 5. aşama ölçümle başlar.
 *   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
 *   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Xcode 27.3 iOS 18'inkini indirmiyor. Sahibi daha eski bir simülatör istemedi (2026-12-23): en düşük sürüm derlenerek tutulur.

@@ -1,0 +1,101 @@
+import SwiftUI
+
+/// Something in a row that gives way as the room runs short: it is drawn in a narrower form where it has one, and goes
+/// into the row's menu after that.
+struct FoldEntry {
+    let key: String
+    /// How long it stays in the row: the one of the lowest priority gives way first, and of two that have the same the
+    /// one that stands last.
+    var priority = 0
+    /// How many forms it has, the widest first.
+    var forms = 1
+    /// Whether it is a line between two others, which stands only where something stands on both its sides.
+    var isDivider = false
+    /// Whether it stands in the menu alone.
+    var isAlwaysFolded = false
+    let content: (_ form: Int) -> AnyView
+}
+
+/// What of a row is shown, and in which form.
+struct FoldPlan: Equatable {
+    /// The form of each entry that is shown.
+    var forms: [String: Int]
+    /// The entries that are in the menu, in the row's order.
+    var folded: [String]
+    var hasMenu: Bool
+
+    /// Every way a row can be drawn, from the widest to the narrowest: at each step one entry gives way.
+    ///
+    /// - Parameters:
+    ///   - entries: The row's entries, in its order.
+    ///   - hasOwnMenu: Whether the row has a menu though nothing is folded.
+    static func all(_ entries: [FoldEntry], hasOwnMenu: Bool) -> [FoldPlan] {
+        var forms: [String: Int] = [:]
+        for entry in entries where !entry.isDivider && !entry.isAlwaysFolded { forms[entry.key] = 0 }
+        func plan() -> FoldPlan {
+            let folded = entries.filter { !$0.isDivider && forms[$0.key] == nil }.map(\.key)
+            return FoldPlan(forms: forms, folded: folded, hasMenu: hasOwnMenu || !folded.isEmpty)
+        }
+        var plans = [plan()]
+        let order = entries.enumerated()
+            .filter { forms[$0.element.key] != nil }
+            .sorted { ($0.element.priority, -$0.offset) < ($1.element.priority, -$1.offset) }
+            .map(\.element)
+        for entry in order {
+            for form in 1..<max(entry.forms, 1) + 1 {
+                forms[entry.key] = form < entry.forms ? form : nil
+                plans.append(plan())
+            }
+        }
+        return plans
+    }
+
+    /// The entries of a group that are drawn: a line only between two others that are.
+    func shown(of group: [FoldEntry]) -> [FoldEntry] {
+        var drawn: [FoldEntry] = []
+        for (index, entry) in group.enumerated() {
+            if entry.isDivider {
+                let isFollowed = group[(index + 1)...].contains { !$0.isDivider && forms[$0.key] != nil }
+                if let last = drawn.last, !last.isDivider, isFollowed { drawn.append(entry) }
+            } else if forms[entry.key] != nil {
+                drawn.append(entry)
+            }
+        }
+        return drawn
+    }
+}
+
+/// A row that shows as much of itself as there is room for, and has a menu for the rest.
+struct FoldingRow<More: View, Trailing: View>: View {
+    let start: [FoldEntry]
+    var end: [FoldEntry] = []
+    var gap: CGFloat = 0
+    /// Whether the menu is there though nothing is folded.
+    var hasOwnMenu = false
+    /// Whether the row fills the room it is given, its end at the room's.
+    var fills = true
+    @ViewBuilder let more: (_ folded: [String]) -> More
+    @ViewBuilder let trailing: () -> Trailing
+
+    var body: some View {
+        let plans = FoldPlan.all(start + end, hasOwnMenu: hasOwnMenu)
+        ViewThatFits(in: .horizontal) {
+            ForEach(plans.indices, id: \.self) { row(plans[$0]) }
+        }
+        .frame(maxWidth: fills ? .infinity : nil, alignment: .leading)
+    }
+
+    private func row(_ plan: FoldPlan) -> some View {
+        HStack(spacing: gap) {
+            entries(plan.shown(of: start), plan)
+            if !end.isEmpty, fills { Spacer(minLength: 0) }
+            entries(plan.shown(of: end), plan)
+            if plan.hasMenu { more(plan.folded) }
+            if Trailing.self != EmptyView.self { trailing() }
+        }
+    }
+
+    private func entries(_ shown: [FoldEntry], _ plan: FoldPlan) -> some View {
+        ForEach(shown, id: \.key) { $0.content(plan.forms[$0.key] ?? 0) }
+    }
+}

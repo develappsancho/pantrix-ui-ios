@@ -246,6 +246,10 @@ public struct PantrixWindowReader<Content: View>: View {
 /// The folds and the vertical bar of `window` are where they are from the frame's own corner.
 public struct PantrixWindowFrame<Content: View>: View {
     @Environment(\.pantrixWindow) private var around
+    @Environment(\.windowAround) private var windowAround
+    @Environment(\.framePlace) private var placeAround
+    @Environment(\.isInPantrixWindowFrame) private var isFramed
+    @State private var place = FramePlace()
     private let window: PantrixWindow?
     private let content: Content
 
@@ -260,18 +264,24 @@ public struct PantrixWindowFrame<Content: View>: View {
     public var body: some View {
         content
             .environment(\.pantrixWindow, window ?? around)
-            .transformEnvironment(\.isInPantrixWindowFrame) { [window] in if window != nil { $0 = true } }
-            .modifier(FrameSpace(isOn: window != nil))
+            .environment(\.windowAround, window ?? windowAround)
+            .environment(\.framePlace, window == nil ? placeAround : place)
+            .environment(\.isInPantrixWindowFrame, window != nil || isFramed)
+            .modifier(FrameSpace(place: window == nil ? nil : place))
     }
 }
 
 /// Names a frame's own space, where the frame stands in for a window: the nearest one of the name is what is measured
 /// in.
 private struct FrameSpace: ViewModifier {
-    let isOn: Bool
+    let place: FramePlace?
 
     func body(content: Content) -> some View {
-        if isOn { content.coordinateSpace(.named(FrameReader.space)) } else { content }
+        if let place {
+            content.coordinateSpace(.named(FrameReader.space)).modifier(FramePlaced(place: place))
+        } else {
+            content
+        }
     }
 }
 

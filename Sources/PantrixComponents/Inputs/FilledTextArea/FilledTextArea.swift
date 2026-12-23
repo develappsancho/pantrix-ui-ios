@@ -8,7 +8,7 @@ import SwiftUI
 /// PantrixFilledTextArea(text: $note, label: String(localized: "Note"), tagKey: "note")
 /// ```
 public struct PantrixFilledTextArea<Leading: View, Trailing: View>: View {
-    private let core: FieldCore<Leading, Trailing>
+    @Kept private var core: FieldCore<Leading, Trailing>
 
     /// - Parameters:
     ///   - text: The text, which is written as a person types.

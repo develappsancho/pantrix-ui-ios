@@ -36,6 +36,34 @@ struct StyleAndLayoutTests {
         check(PantrixFilledTextFieldStyle.self)
     }
 
+    @Test func `every style of a container, a bar and an overlay keeps what it is not given`() {
+        check(PantrixAccordionStyle.self)
+        check(PantrixAlertStyle.self)
+        check(PantrixBreadcrumbStyle.self)
+        check(PantrixCardStyle.self)
+        check(PantrixCommandPaletteStyle.self)
+        check(PantrixDialogStyle.self)
+        check(PantrixEmptyStateStyle.self)
+        check(PantrixListDetailScaffoldStyle.self)
+        check(PantrixMenuStyle.self)
+        check(PantrixNavigationBarStyle.self)
+        check(PantrixNavigationRailStyle.self)
+        check(PantrixPageScaffoldStyle.self)
+        check(PantrixPopoverStyle.self)
+        check(PantrixScaffoldStyle.self)
+        check(PantrixSelectStyle.self)
+        check(PantrixSheetStyle.self)
+        check(PantrixShowcaseScaffoldStyle.self)
+        check(PantrixSidebarStyle.self)
+        check(PantrixSnackbarStyle.self)
+        check(PantrixStatusBarStyle.self)
+        check(PantrixSupportingPaneScaffoldStyle.self)
+        check(PantrixTabsStyle.self)
+        check(PantrixToolbarStyle.self)
+        check(PantrixTooltipStyle.self)
+        check(PantrixTopBarStyle.self)
+    }
+
     /// Whether a brand's override at each of a style's paths changes the style.
     private func checkBrand<Style: PantrixStyleKey>(
         _ type: Style.Type,
@@ -118,6 +146,128 @@ struct StyleAndLayoutTests {
                 "strokeWidth", "thumbShadow", "thumbSizeOff", "thumbSizeOn", "thumbSizePressed", "trackHeight",
                 "trackWidth"
             ]
+        )
+    }
+
+    @Test func `a brand sets the sizes of containers, bars and overlays by their paths`() {
+        checkBrand(
+            PantrixAccordionStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "borderWidth", "contentPadding", "headerMinHeight", "horizontalPadding", "iconGap", "iconSize",
+                "sectionGap", "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixAlertStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "accentWidth", "borderWidth", "contentGap", "horizontalPadding", "iconSize", "padding",
+                "verticalPadding"
+            ]
+        )
+        checkBrand(PantrixBreadcrumbStyle.self, dimensions: ["iconSize", "itemGap", "minHeight", "separatorSize"])
+        checkBrand(PantrixCardStyle.self, shapes: ["shape"], dimensions: ["elevation"])
+        checkBrand(
+            PantrixCommandPaletteStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "elevation", "iconGap", "iconSize", "itemHeight", "itemHorizontalPadding", "margin", "maxHeight",
+                "maxWidth", "topSpace"
+            ]
+        )
+        checkBrand(
+            PantrixDialogStyle.self,
+            shapes: ["shape"],
+            dimensions: ["elevation", "iconSize", "margin", "maxWidth", "minWidth"]
+        )
+        checkBrand(
+            PantrixEmptyStateStyle.self,
+            shapes: ["iconShape"],
+            dimensions: ["actionGap", "iconContainerSize", "iconGap", "iconSize", "maxTextWidth", "padding", "textGap"]
+        )
+        checkBrand(
+            PantrixListDetailScaffoldStyle.self,
+            dimensions: [
+                "extraWidth", "gap", "handleHeight", "handleTarget", "handleWidth", "listWidth", "minDetailWidth",
+                "minListWidth"
+            ]
+        )
+        checkBrand(
+            PantrixMenuStyle.self,
+            shapes: ["itemShape", "shape"],
+            dimensions: [
+                "elevation", "gap", "horizontalPadding", "iconGap", "iconSize", "itemHeight", "itemHorizontalPadding",
+                "margin", "maxHeight", "maxWidth", "minWidth", "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixNavigationBarStyle.self,
+            dimensions: ["height", "iconSize", "indicatorHeight", "indicatorWidth", "labelGap", "uprightIndicatorWidth"]
+        )
+        checkBrand(
+            PantrixNavigationRailStyle.self,
+            dimensions: [
+                "headerGap", "iconSize", "indicatorHeight", "indicatorWidth", "itemMinHeight", "itemSpacing",
+                "labelGap", "verticalPadding", "width"
+            ]
+        )
+        checkBrand(
+            PantrixPopoverStyle.self,
+            shapes: ["shape"],
+            dimensions: ["elevation", "gap", "margin", "maxHeight", "maxWidth", "minWidth", "padding"]
+        )
+        checkBrand(PantrixScaffoldStyle.self, dimensions: ["sideNavigationMinWidth"])
+        checkBrand(
+            PantrixSelectStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "elevation", "gap", "horizontalPadding", "iconGap", "iconSize", "itemHeight", "margin", "maxHeight",
+                "minListWidth", "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixSheetStyle.self,
+            shapes: ["shape"],
+            dimensions: ["elevation", "handleHeight", "handlePadding", "handleWidth", "margin", "maxWidth", "sideWidth"]
+        )
+        checkBrand(
+            PantrixSidebarStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "childIndent", "childRowHeight", "collapsedIconSize", "collapsedWidth", "guideWidth",
+                "horizontalPadding", "iconGap", "iconSize", "markerSize", "rowHeight", "width"
+            ]
+        )
+        checkBrand(
+            PantrixSnackbarStyle.self,
+            shapes: ["shape"],
+            dimensions: ["elevation", "margin", "maxWidth", "minHeight"]
+        )
+        checkBrand(PantrixStatusBarStyle.self, dimensions: ["gap", "height", "horizontalPadding"])
+        checkBrand(
+            PantrixSupportingPaneScaffoldStyle.self,
+            dimensions: [
+                "gap", "handleHeight", "handleTarget", "handleWidth", "minMainWidth", "minSupportingWidth",
+                "supportingWidth"
+            ]
+        )
+        checkBrand(
+            PantrixTabsStyle.self,
+            dimensions: [
+                "dividerWidth", "edgePadding", "gap", "height", "horizontalPadding", "iconGap", "iconSize",
+                "indicatorHeight", "indicatorPadding", "minTabWidth"
+            ]
+        )
+        checkBrand(PantrixToolbarStyle.self, dimensions: ["dividerHeight", "gap"])
+        checkBrand(
+            PantrixTooltipStyle.self,
+            shapes: ["shape"],
+            dimensions: ["elevation", "gap", "horizontalPadding", "margin", "maxWidth", "verticalPadding"]
+        )
+        checkBrand(
+            PantrixTopBarStyle.self,
+            dimensions: ["expandedHeight", "height", "horizontalPadding", "titleGap", "titleInset"]
         )
     }
 

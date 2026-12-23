@@ -66,15 +66,17 @@ struct ScreenshotTests {
         let drawn = try #require(await scene.picture(dark: dark))
         let compose = try #require(Picture(at: Place.compose.appending(path: "\(name).png")))
         let far = drawn.share(from: compose, further: 64, reach: Self.drift)
+        let gaps = drawn.gaps(beside: compose, reach: Self.drift + 2)
         let isAlike =
-            drawn.width == compose.width && far <= scene.allowance
+            drawn.width == compose.width && far <= scene.allowance && gaps <= scene.gaps
             && abs(drawn.height - compose.height) <= Self.drift
         guard !isAlike else { return }
         try Place.write(drawn.beside(compose), name, in: Place.changed.appending(path: "compose"))
         Issue.record(
             """
             \(name) is \(drawn.width) x \(drawn.height), and \(compose.width) x \(compose.height) there; \
-            \(far.formatted(.percent.precision(.fractionLength(2)))) of it is drawn another way: \
+            \(far.formatted(.percent.precision(.fractionLength(2)))) of it is drawn another way, \
+            \(gaps) squares have something in one alone: \
             build/screenshots/compose/\(name).png
             """
         )

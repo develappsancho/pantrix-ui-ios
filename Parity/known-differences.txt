@@ -118,3 +118,9 @@ com.pantrixui.components.elements.segmentbutton/SegmentOption.trailing # Given t
 PantrixComponents/PantrixInputTransformation # Compose's InputTransformation
 PantrixComponents/PantrixOutputTransformation # Compose's OutputTransformation
 PantrixComponents/Pantrix*(selection) # Compose's TextFieldState holds it
+
+# What a component of SwiftUI's is told in another way.
+PantrixComponents/PantrixAlert(showIcon) # Kotlin's icon is null for none; nil is the tone's own here
+PantrixComponents/PantrixLazyPageScaffold(pinnedViews) # Kotlin's list has a sticky header of its own
+PantrixComponents/PantrixPageActionsAlignment # Compose's Alignment.Vertical
+PantrixComponents/PantrixTopBar(title) # The slot of the bar that is given its title drawn

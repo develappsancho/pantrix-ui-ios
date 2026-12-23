@@ -30,7 +30,8 @@ public enum PublicContent {
             messages.append("a path of one machine")
         }
         for match in line.matches(of: /[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[a-z]{2,})/)
-        where !examples.contains(String(match.output.1)) {
+        // `.example` is nobody's: it is set aside for examples (RFC 2606).
+        where !examples.contains(String(match.output.1)) && !match.output.1.hasSuffix(".example") {
             messages.append("an address: \(match.output.0)")
         }
         if line.contains(/DEVELOPMENT_TEAM\s*=\s*"?[A-Z0-9]{6,}/) {

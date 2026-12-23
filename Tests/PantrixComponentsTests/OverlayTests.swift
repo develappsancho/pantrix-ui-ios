@@ -1,0 +1,239 @@
+import PantrixFoundation
+import PantrixTesting
+import SwiftUI
+import Testing
+
+@testable import PantrixComponents
+
+struct OverlayTests {
+    @Test func `a dialog asks, is answered, and says that it was dismissed`() async throws {
+        let isOpen = Box(false)
+        let answer = Box("")
+        let stage = try await Stage {
+            PantrixButton("Delete", tagKey: "open") { isOpen.value = true }
+                .pantrixDialog(
+                    visible: Bindable(isOpen).value,
+                    title: "Delete this file?",
+                    message: "It cannot be brought back.",
+                    icon: .delete,
+                    tagKey: "delete"
+                ) {
+                    PantrixButton("Cancel", variant: .text, tagKey: "cancel") { isOpen.value = false }
+                    PantrixButton("Delete", tagKey: "confirm") {
+                        answer.value = "deleted"
+                        isOpen.value = false
+                    }
+                }
+        }
+        #expect(!stage.has("Dialog_delete"))
+        try await stage.activate("Button_open")
+        try await stage.view.settle { stage.has("Button_confirm") }
+        #expect(stage.said.contains("Delete this file?"))
+        #expect(stage.said.contains("It cannot be brought back."))
+        #expect(stage.told.contains("Dialog.open(Dialog_delete)"))
+        try await stage.activate("Button_confirm")
+        #expect(answer.value == "deleted")
+        try await stage.view.settle { !stage.has("Dialog_delete") }
+        #expect(!stage.told.contains("Dialog.dismiss(Dialog_delete)"), "an answer is no dismissal")
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a modal and a sheet hold what they are given`() async throws {
+        let isModal = Box(false)
+        let isSheet = Box(false)
+        let stage = try await Stage {
+            PantrixButton("Modal", tagKey: "modal") { isModal.value = true }
+                .pantrixModal(visible: Bindable(isModal).value, paneTitle: "Terms", tagKey: "terms") {
+                    PantrixButton("Accept", tagKey: "accept") { isModal.value = false }
+                }
+            PantrixButton("Sheet", tagKey: "sheet") { isSheet.value = true }
+                .pantrixSheet(visible: Bindable(isSheet).value, title: "Details", edge: .end, tagKey: "details") {
+                    PantrixText("Two items", tagKey: "items")
+                }
+        }
+        try await stage.activate("Button_modal")
+        try await stage.view.settle { stage.has("Button_accept") }
+        try await stage.activate("Button_accept")
+        try await stage.view.settle { !stage.has("Button_accept") }
+        try await stage.activate("Button_sheet")
+        try await stage.view.settle { stage.has("Text_items") }
+        #expect(stage.has("Sheet_details"))
+        #expect(stage.told.contains("Sheet.open(Sheet_details)"))
+        try await stage.activate("SheetClose_details")
+        #expect(!isSheet.value)
+        #expect(stage.told.last == "Sheet.dismiss(Sheet_details)")
+        try await stage.view.settle { !stage.has("Text_items") }
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a menu opens beside its button, and a choice in it closes it`() async throws {
+        let isOpen = Box(false)
+        let chosen = Box("")
+        let stage = try await Stage {
+            PantrixMenu(visible: Bindable(isOpen).value, tagKey: "file") {
+                PantrixButton("File", tagKey: "file") { isOpen.value = true }
+            } content: {
+                PantrixMenuItem("Rename", icon: .file, shortcut: "F2", tagKey: "rename") { chosen.value = "rename" }
+                PantrixMenuItem("Move", tagKey: "move") { chosen.value = "move" }.disabled(true)
+                PantrixMenuItem("Delete", destructive: true, supportingText: "For good", tagKey: "delete") {
+                    chosen.value = "delete"
+                }
+            }
+        }
+        try await stage.activate("Button_file")
+        try await stage.view.settle { stage.has("Menu_file.MenuItem_rename") }
+        #expect(try stage.element("Menu_file.MenuItem_rename").label.contains("Rename"))
+        #expect(try !stage.element("Menu_file.MenuItem_move").isEnabled)
+        try await stage.activate("Menu_file.MenuItem_delete")
+        #expect(chosen.value == "delete")
+        #expect(!isOpen.value)
+        #expect(stage.told.contains("Menu.open(Menu_file)"))
+        #expect(stage.told.contains("MenuItem.click(Menu_file.MenuItem_delete)"))
+        try await stage.view.settle { !stage.has("Menu_file.MenuItem_delete") }
+    }
+
+    @Test func `a popover stands beside its anchor, inside the window`() async throws {
+        let isOpen = Box(false)
+        let stage = try await Stage {
+            PantrixPopover(visible: Bindable(isOpen).value, title: "Delivery", tagKey: "delivery") {
+                PantrixButton("Details", tagKey: "details") { isOpen.value = true }
+            } content: {
+                PantrixText("Arrives on Tuesday", tagKey: "arrival")
+            }
+        }
+        try await stage.activate("Button_details")
+        try await stage.view.settle { stage.has("Text_arrival") }
+        #expect(stage.has("Popover_delivery"))
+        let window = CGRect(x: 0, y: 0, width: 402, height: 874)
+        #expect(window.contains(try stage.element("Text_arrival").frame))
+        isOpen.value = false
+        try await stage.view.settle { !stage.has("Text_arrival") }
+        #expect(stage.told == ["Button.click(Button_details)", "Popover.open(Popover_delivery)"])
+    }
+
+    @Test func `a tooltip is shown and put away by its state`() async throws {
+        let state = PantrixTooltipState()
+        let stage = try await Stage {
+            PantrixTooltip("Refresh", state: state, tagKey: "refresh") {
+                PantrixIconButton(.refresh, accessibilityLabel: "Refresh", tagKey: "refresh") {}
+            }
+        }
+        #expect(!stage.has("Tooltip_refresh"))
+        state.show()
+        #expect(state.visible)
+        state.toggle()
+        #expect(!state.visible)
+        state.show()
+        await stage.view.settle()
+        state.dismiss()
+        await stage.view.settle()
+        #expect(!stage.has("Tooltip_refresh"))
+    }
+
+    @Test func `a select shows what is chosen, and its list chooses`() async throws {
+        let plan = Box<String?>(nil)
+        let stage = try await Stage {
+            PantrixSelect(
+                options: [
+                    .init(value: "free", label: "Free", tagKey: "free"),
+                    .init(value: "pro", label: "Pro", icon: .star, tagKey: "pro"),
+                    .init(value: "old", label: "Old", enabled: false, tagKey: "old")
+                ],
+                selected: Bindable(plan).value,
+                label: "Plan",
+                placeholder: "Choose a plan",
+                tagKey: "plan"
+            )
+        }
+        #expect(try stage.element("Select_plan").label.contains("Plan"))
+        try await stage.activate("Select_plan")
+        try await stage.view.settle { stage.tags.contains { $0.hasSuffix("pro") } }
+        let pro = try #require(stage.tags.first { $0.hasSuffix("pro") })
+        try await stage.activate(pro)
+        #expect(plan.value == "pro")
+        #expect(try stage.element("Select_plan").value.contains("Pro"))
+        #expect(stage.told.first == "Select.open(Select_plan)")
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a select of several keeps its list open`() async throws {
+        let days = Box<Set<Int>>([1])
+        let stage = try await Stage {
+            PantrixMultiSelect(
+                options: (1..<4).map { .init(value: $0, label: "Day \($0)", tagKey: "day_\($0)") },
+                selected: Bindable(days).value,
+                label: "Days",
+                searchable: true,
+                tagKey: "days"
+            )
+        }
+        try await stage.activate("MultiSelect_days")
+        try await stage.view.settle { stage.tags.contains { $0.hasSuffix("day_3") } }
+        let (first, third) = (
+            try #require(stage.tags.first { $0.hasSuffix("day_1") }),
+            try #require(stage.tags.first { $0.hasSuffix("day_3") })
+        )
+        try await stage.activate(third)
+        #expect(days.value == [1, 3])
+        try await stage.activate(first)
+        #expect(days.value == [3])
+        #expect(try stage.element("MultiSelect_days").value.contains("Day 3"))
+    }
+
+    @Test func `a palette runs the command that is pressed and closes`() async throws {
+        let isOpen = Box(false)
+        let ran = Box("")
+        let stage = try await Stage {
+            PantrixButton("Commands", tagKey: "commands") { isOpen.value = true }
+                .pantrixCommandPalette(
+                    visible: Bindable(isOpen).value,
+                    commands: [
+                        PantrixCommand(key: "new", label: "New file", group: "File", icon: .plus),
+                        PantrixCommand(key: "zoom", label: "Zoom in", group: "View", supportingText: "By a step")
+                    ],
+                    tagKey: "all"
+                ) {
+                    ran.value = $0.key
+                    isOpen.value = false
+                }
+        }
+        try await stage.activate("Button_commands")
+        try await stage.view.settle { stage.tags.contains { $0.hasSuffix("Command_zoom") } }
+        let zoom = try #require(stage.tags.first { $0.hasSuffix("Command_zoom") })
+        try await stage.activate(zoom)
+        #expect(ran.value == "zoom")
+        #expect(stage.told.contains("CommandPalette.run(CommandPalette_all)"))
+        try await stage.view.settle { !stage.tags.contains { $0.hasSuffix("Command_zoom") } }
+    }
+
+    @Test func `a snackbar is answered on the screen`() async throws {
+        let state = PantrixSnackbarState()
+        let stage = try await Stage { PantrixSnackbarHost(state).frame(height: 200) }
+        let answer = Task { await state.show("Archived", actionLabel: "Undo", tone: .success, tagKey: "archived") }
+        try await stage.view.settle { stage.tags.contains { $0.hasPrefix("Snackbar") && $0.contains("ction") } }
+        let action = try #require(stage.tags.first { $0.hasPrefix("Snackbar") && $0.contains("ction") })
+        try await stage.activate(action)
+        #expect(await answer.value == .actionPerformed)
+        #expect(stage.told.contains("Snackbar.open(Snackbar_archived)"))
+        #expect(stage.told.contains("Snackbar.action(Snackbar_archived)"))
+    }
+
+    @Test func `the inspector lists what the checks found, and clears it`() async throws {
+        let findings = PantrixFindings()
+        findings.report(
+            PantrixFinding(check: .missingName, component: "IconButton", testTag: "IconButton_more", message: "No name")
+        )
+        let stage = try await Stage {
+            PantrixDiagnosticsInspector(findings: findings, tagKey: "inspector") {
+                PantrixText("A page").frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .frame(height: 300)
+        }
+        let button = try #require(stage.tags.first { $0.contains("inspector") && $0.contains("findings") })
+        try await stage.activate(button)
+        try await stage.view.settle { stage.said.contains { $0.contains("No name") } }
+        let clear = try #require(stage.tags.first { $0.contains("inspector") && $0.contains("clear") })
+        try await stage.activate(clear)
+        #expect(findings.all.isEmpty)
+    }
+}

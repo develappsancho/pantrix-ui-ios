@@ -123,13 +123,14 @@ private struct SwiftIndex {
         }
     }
 
-    /// The enum's case that stands for a type inside another, as Kotlin's sealed types have them.
+    /// The enum's case that stands for a type inside another, as Kotlin's sealed types have them, or the function of
+    /// the outer type that makes one: `.button(key:label:)`.
     ///
     /// - Parameter path: The path the type would have.
     func enumCase(for path: String) -> SwiftSymbol? {
         guard types[path] == nil, let (owner, name) = path.splitAtLastDot, let first = name.first else { return nil }
         let symbol = members["\(owner).\(first.lowercased())\(name.dropFirst())"]
-        return symbol?.kind == .enumCase ? symbol : nil
+        return symbol?.kind == .enumCase || symbol?.kind == .function ? symbol : nil
     }
 
     /// Whether an initializer takes each of the labels, those that are no closures in their order. One it takes without

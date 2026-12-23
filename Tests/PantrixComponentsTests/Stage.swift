@@ -41,6 +41,15 @@ final class Stage {
 
     func element(_ tag: String) throws -> HostedView.Element { try view.element(tagged: tag) }
 
+    /// Whether something with a tag is on the screen.
+    func has(_ tag: String) -> Bool { view.elements.contains { $0.tag == tag } }
+
+    /// The tags on the screen, in the order a screen reader comes to them.
+    var tags: [String] { view.elements.map(\.tag).filter { !$0.isEmpty } }
+
+    /// Everything a screen reader says on the screen.
+    var said: [String] { view.elements.map(\.label) }
+
     /// What the components told the analytics: `Button.click(tag)`.
     var told: [String] { analytics.events.map { "\($0.component).\($0.action)(\($0.testTag ?? ""))" } }
 }

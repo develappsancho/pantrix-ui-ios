@@ -11,7 +11,7 @@ import SwiftUI
 /// PantrixTextArea(text: $comment, label: String(localized: "Comment"), maxLength: 500, tagKey: "comment")
 /// ```
 public struct PantrixTextArea<Leading: View, Trailing: View>: View {
-    private let core: FieldCore<Leading, Trailing>
+    @Kept private var core: FieldCore<Leading, Trailing>
 
     /// - Parameters:
     ///   - text: The text, which is written as a person types.

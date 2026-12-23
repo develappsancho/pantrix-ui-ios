@@ -1,0 +1,141 @@
+import PantrixFoundation
+import PantrixTesting
+import SwiftUI
+import Testing
+
+@testable import PantrixComponents
+
+struct NavigationTests {
+    private let items: [PantrixNavigationItem] = [
+        .init(key: "home", label: "Home", icon: .inbox, badge: .init(accessibilityLabel: "3 new", count: 3)),
+        .init(key: "search", label: "Search", icon: .search),
+        .init(key: "old", label: "Old", icon: .history, enabled: false)
+    ]
+
+    @Test func `a destination is chosen, and asked for again`() async throws {
+        let destination = Box("home")
+        let stage = try await Stage { [items] in
+            PantrixNavigationBar(items: items, selected: Bindable(destination).value, tagKey: "main")
+            PantrixNavigationBar(
+                items: items,
+                selected: Bindable(destination).value,
+                orientation: .vertical,
+                tagKey: "upright"
+            )
+            PantrixNavigationRail(items: items, selected: Bindable(destination).value, tagKey: "rail") {
+                PantrixText("Header", tagKey: "header")
+            }
+        }
+        #expect(try stage.element("NavigationBar_main.Item_home").label.contains("Home"))
+        #expect(try stage.element("NavigationBar_main.Item_home").label.contains("3 new"))
+        #expect(try stage.element("NavigationBar_main.Item_home").traits.contains(.selected))
+        #expect(try stage.element("NavigationBar_upright.Item_search").label == "Search", "though it is not written")
+        try await stage.activate("NavigationBar_main.Item_search")
+        #expect(destination.value == "search")
+        try await stage.activate("NavigationBar_upright.Item_search")
+        try await stage.activate("NavigationRail_rail.Item_home")
+        #expect(destination.value == "home")
+        #expect(try !stage.element("NavigationRail_rail.Item_old").isEnabled)
+        #expect(stage.analytics.events.map { $0.props["reselected"] } == ["false", "true", "false"])
+        #expect(stage.has("Text_header"))
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a trail leads back, and has a menu for what does not fit`() async throws {
+        let opened = Box<[String]>([])
+        let pages = ["home", "library", "components", "navigation", "trail"]
+        let stage = try await Stage {
+            PantrixBreadcrumb(items: pages.map { .init(key: $0, label: $0.capitalized) }, maxItems: 3, tagKey: "path") {
+                opened.value.append($0)
+            }
+        }
+        #expect(!stage.has("Breadcrumb_path.Item_library"))
+        #expect(try stage.element("Breadcrumb_path.Item_home").traits.contains(.link))
+        #expect(try stage.element("Breadcrumb_path.Item_trail").value == PantrixStrings.english.currentPage)
+        try await stage.activate("Breadcrumb_path.Item_home")
+        try await stage.activate("Breadcrumb_path.More_pages")
+        try await stage.view.settle { stage.tags.contains { $0.hasSuffix("MenuItem_library") } }
+        try await stage.activate(try #require(stage.tags.first { $0.hasSuffix("MenuItem_library") }))
+        #expect(opened.value == ["home", "library"])
+        let told = stage.analytics.events.filter { $0.component == "Breadcrumb" }.map { $0.props["folded"] }
+        #expect(told == ["false", "true"])
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    private let groups: [PantrixSidebarGroup] = [
+        .init(.init(key: "home", label: "Home", icon: .inbox, badge: .init(accessibilityLabel: "3 new", count: 3))),
+        .init(
+            items: [
+                .init(
+                    key: "reports",
+                    label: "Reports",
+                    icon: .file,
+                    children: [.init(key: "sales", label: "Sales", detail: "4"), .init(key: "stock", label: "Stock")]
+                ),
+                .init(key: "people", label: "People", children: [.init(key: "team", label: "Team")])
+            ],
+            title: "Work"
+        )
+    ]
+
+    @Test func `a sidebar's section opens, and its page is chosen`() async throws {
+        let page = Box<String?>("home")
+        let open = Box<Set<String>>(["people"])
+        let stage = try await Stage { [groups] in
+            PantrixSidebar(
+                groups: groups,
+                selected: Bindable(page).value,
+                expanded: Bindable(open).value,
+                adaptive: false,
+                footerItems: [.init(key: "settings", label: "Settings", icon: .settings)],
+                tagKey: "main"
+            ) { isRail in
+                PantrixText(isRail ? "P" : "Pantrix", tagKey: "header")
+            }
+        }
+        #expect(stage.has("Sidebar_main.Item_team") && !stage.has("Sidebar_main.Item_sales"))
+        #expect(stage.said.contains("Work"), "a title is read as it is written, not letter by letter")
+        #expect(try stage.element("Text_header").label == "Pantrix")
+        try await stage.activate("Sidebar_main.Section_reports")
+        #expect(open.value == ["reports"])
+        try await stage.view.settle { stage.has("Sidebar_main.Item_sales") }
+        #expect(try stage.element("Sidebar_main.Section_reports").value == PantrixStrings.english.expanded)
+        try await stage.activate("Sidebar_main.Item_sales")
+        #expect(page.value == "sales")
+        #expect(try stage.element("Sidebar_main.Item_sales").traits.contains(.selected))
+        try await stage.activate("Sidebar_main.Section_reports")
+        #expect(open.value.isEmpty)
+        try await stage.activate("Sidebar_main.Item_settings")
+        #expect(page.value == "settings")
+        #expect(
+            stage.told == ["expand", "select", "collapse", "select"].map { "Sidebar.\($0)(Sidebar_main)" }
+        )
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a rail shows a section's pages in a card or in a column`() async throws {
+        for flyout in PantrixSidebarFlyout.allCases {
+            let page = Box<String?>("home")
+            let stage = try await Stage { [groups] in
+                PantrixSidebar(
+                    groups: groups,
+                    selected: Bindable(page).value,
+                    expanded: .constant([]),
+                    flyout: flyout,
+                    tagKey: "main"
+                ) { isRail in
+                    PantrixText(isRail ? "P" : "Pantrix", tagKey: "header")
+                }
+            }
+            #expect(try stage.element("Text_header").label == "P", "a phone has no room for the whole of it")
+            #expect(try stage.element("Sidebar_main.Item_home").label == "Home, 3 new")
+            try await stage.activate("Sidebar_main.Section_reports")
+            try await stage.view.settle { stage.has("Sidebar_main.Item_sales") }
+            #expect(stage.has(flyout == .panel ? "Sidebar_main.Panel_reports" : "Sidebar_main.Flyout_reports"))
+            try await stage.activate("Sidebar_main.Item_sales")
+            #expect(page.value == "sales")
+            try await stage.view.settle { !stage.has("Sidebar_main.Item_sales") }
+            #expect(stage.told == ["expand", "select"].map { "Sidebar.\($0)(Sidebar_main)" })
+        }
+    }
+}

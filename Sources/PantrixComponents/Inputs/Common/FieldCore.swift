@@ -67,7 +67,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
     var body: some View {
         let state = state
         let look = skin.look(in: around.theme, around: colorsAround, state: state, isOneLine: input.isOneLine)
-        decorated(look)
+        FieldShell(look: look, parts: parts, supportingText: supportingText, count: text.count) { box(look) }
             .animation(around.theme.motion.animation(around.theme.motion.fast), value: state)
             .checkName(component, name: parts.accessibilityLabel ?? parts.label ?? "")
             .checkContrast(component) { [parts, hasIcons = hasLeading || hasTrailing] in
@@ -102,98 +102,6 @@ struct FieldCore<Leading: View, Trailing: View>: View {
 
     private var isHidden: Bool { input.kind != .plain && !(isRevealed && showsReveal) }
     private var showsReveal: Bool { input.kind == .secure(showsReveal: true) && around.isEnabled }
-
-    // MARK: What is round the box
-
-    @ViewBuilder
-    private func decorated(_ look: FieldLook) -> some View {
-        let gap = around.theme.spacing.xs
-        if look.isFilled {
-            VStack(alignment: .leading, spacing: gap) {
-                box(look)
-                underTheBox(look, hasCount: true)
-            }
-            .fieldWidth(look.width)
-        } else if let column = look.labelColumn, let label = parts.label {
-            HStack(alignment: .top, spacing: look.labelGap) {
-                VStack(alignment: .leading, spacing: gap) {
-                    name(label, look)
-                    word(look)
-                    if look.isCountAtLabel { count(look) }
-                }
-                // In the middle of the box's first line, and no higher than its top where it is taller.
-                .frame(width: column, alignment: .leading)
-                .frame(minHeight: look.height)
-                VStack(alignment: .leading, spacing: gap) {
-                    box(look)
-                    underTheBox(look, hasCount: !look.isCountAtLabel)
-                }
-                .fieldWidth(look.width)
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 0) {
-                if let label = parts.label {
-                    HStack(alignment: .bottom, spacing: around.theme.spacing.sm) {
-                        name(label, look).frame(maxWidth: .infinity, alignment: .leading)
-                        word(look)
-                        if look.isCountAtLabel { count(look) }
-                    }
-                    .padding(.bottom, look.labelGap)
-                }
-                box(look)
-                underTheBox(look, hasCount: !look.isCountAtLabel || parts.label == nil).padding(.top, gap)
-            }
-            .fieldWidth(look.width)
-        }
-    }
-
-    /// The label for the eye: a screen reader hears it as the field's own name.
-    private func name(_ label: String, _ look: FieldLook) -> some View {
-        PantrixText(label, style: look.labelStyle, color: look.label, textAlign: .leading, role: .decorative)
-    }
-
-    @ViewBuilder
-    private func word(_ look: FieldLook) -> some View {
-        if let word = needed {
-            PantrixText(word, style: around.theme.typography.caption, color: look.count, role: .decorative)
-        }
-    }
-
-    /// Whether the field has to be filled in, in a word, or nil where nothing is said of it.
-    private var needed: String? {
-        let strings = around.theme.strings
-        return parts.isRequired ? strings.required : parts.isOptional ? strings.optional : nil
-    }
-
-    @ViewBuilder
-    private func underTheBox(_ look: FieldLook, hasCount: Bool) -> some View {
-        let countIsHere = hasCount && parts.countLimit != nil
-        if supportingText != nil || countIsHere {
-            HStack(alignment: .top, spacing: around.theme.spacing.sm) {
-                PantrixText(
-                    supportingText ?? "",
-                    style: look.supportingStyle,
-                    color: look.supporting,
-                    textAlign: .leading,
-                    role: .decorative
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if countIsHere { count(look) }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func count(_ look: FieldLook) -> some View {
-        if let limit = parts.countLimit {
-            CharacterCount(
-                count: text.count,
-                limit: limit,
-                isInWords: parts.countsInWords,
-                color: around.isEnabled && text.count > limit ? look.error : look.count
-            )
-        }
-    }
 
     // MARK: The box
 
@@ -359,7 +267,9 @@ struct FieldCore<Leading: View, Trailing: View>: View {
         let problem = isWrong || field?.error != nil ? supportingText : nil
         let strings = around.theme.strings
         let wrong = state.isInError ? problem ?? (isPastTheLimit ? strings.tooLong : strings.invalidInput) : nil
-        return [name, needed, wrong].compactMap(\.self).filter { !$0.isEmpty }.joined(separator: ", ")
+        return [name, parts.needed(in: strings), wrong].compactMap(\.self).filter { !$0.isEmpty }.joined(
+            separator: ", "
+        )
     }
 
     // MARK: The buttons
@@ -422,13 +332,6 @@ struct FieldCore<Leading: View, Trailing: View>: View {
     private func submitted() {
         if let onSubmit = input.onSubmit { onSubmit() } else { form?.requestSubmit() }
         around.track(component, "submit", tag: tag)
-    }
-}
-
-extension View {
-    /// Gives a field the width of its place, and its own where its place asks for none.
-    fileprivate func fieldWidth(_ width: CGFloat) -> some View {
-        frame(minWidth: 0, idealWidth: width, maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -516,38 +419,5 @@ private struct FloatingLabel: View, Animatable {
         PantrixText(text, style: style, color: color, textAlign: .leading, maxLines: 1, role: .decorative)
             .frame(height: 2 * (rest + (raised - rest) * progress))
             .allowsHitTesting(false)
-    }
-}
-
-/// How many of its characters a text has, and how far past its limit it is.
-private struct CharacterCount: View {
-    @Environment(\.pantrixTheme) private var theme
-    let count: Int
-    let limit: Int
-    let isInWords: Bool
-    let color: Color
-
-    var body: some View {
-        let strings = theme.strings
-        let over = count - limit
-        PantrixText(
-            isInWords && over > 0
-                ? strings.overLimit(over) : "\(strings.number(count))/\(strings.number(limit))",
-            style: theme.typography.footnote,
-            color: color,
-            maxLines: 1
-        )
-        .fixedSize()
-        .accessibilityLabel(said)
-        // Told at the limit alone, and once the typing pauses: a person who types hears each letter as well.
-        .task(id: count) {
-            guard count >= limit, (try? await Task.sleep(for: .seconds(1))) != nil else { return }
-            AccessibilityNotification.Announcement(said).post()
-        }
-    }
-
-    private var said: String {
-        isInWords && count > limit
-            ? theme.strings.overLimit(count - limit) : theme.strings.characterCount(count, max: limit)
     }
 }

@@ -122,6 +122,43 @@ nonisolated struct Picture {
         return Double(count) / Double(max(1, columns * rows))
     }
 
+    /// How many squares of a grid hold something here and nothing in another picture, or the other way round: a word or
+    /// an icon that is missing is a small share of a picture, and is all of its square.
+    ///
+    /// - Parameters:
+    ///   - other: The picture to lay it over.
+    ///   - reach: How far round the square the other is looked through, which leaves out what has only moved a little.
+    func gaps(beside other: Picture, reach: Int) -> Int {
+        let side = 16
+        var count = 0
+        for y in stride(from: 0, to: min(height, other.height) - side, by: side) {
+            for x in stride(from: 0, to: min(width, other.width) - side, by: side) {
+                let square = (x..<x + side, y..<y + side)
+                let around = (x - reach..<x + side + reach, y - reach..<y + side + reach)
+                let isMissingThere = contrast(square) > 96 && other.contrast(around) < 24
+                if isMissingThere || (other.contrast(square) > 96 && contrast(around) < 24) { count += 1 }
+            }
+        }
+        return count
+    }
+
+    /// The most that one of the three colours changes in a part of the picture.
+    private func contrast(_ part: (columns: Range<Int>, rows: Range<Int>)) -> Int {
+        var most = 0
+        let columns = part.columns.clamped(to: 0..<width)
+        for colour in 0..<3 {
+            var (least, greatest) = (UInt8.max, UInt8.min)
+            for y in part.rows.clamped(to: 0..<height) {
+                for x in columns {
+                    let value = bytes[(y * width + x) * 4 + colour]
+                    (least, greatest) = (min(least, value), max(greatest, value))
+                }
+            }
+            most = max(most, Int(greatest) - Int(least))
+        }
+        return most
+    }
+
     private func isFar(_ x: Int, _ y: Int, from other: Picture, _ column: Int, _ row: Int, _ least: Int) -> Bool {
         let (own, its) = ((y * width + x) * 4, (row * other.width + column) * 4)
         for colour in 0..<3 where abs(Int(bytes[own + colour]) - Int(other.bytes[its + colour])) > least { return true }

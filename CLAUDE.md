@@ -34,7 +34,7 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
 | :--- | :--- |
 | `Package.swift` | The package an app takes: three modules, no dependency |
 | `Sources/PantrixFoundation` | The theme and presets, the tokens, accessibility, the adaptive window, languages, dates, the platform's services |
-| `Sources/PantrixComponents` | The components, a folder for each group and in it one for each component: the view, its `…Style.swift` and its `…Previews.swift`. `Common` has what they share: what a component reads around it (`Surroundings`), how it is pressed (`Press`). Written so far: `Elements`, `Inputs` and `Container/Surface`. Every text field is a `FieldCore` (`Inputs/Common`) with parameters of its own |
+| `Sources/PantrixComponents` | The components, a folder for each group and in it one for each component: the view, its `…Style.swift` and its `…Previews.swift`. `Common` has what they share: what a component reads around it (`Surroundings`), how it is pressed (`Press`). Written so far: `Elements`, `Inputs`, `Container`, `Navigation` and `Overlay`. Every text field is a `FieldCore` (`Inputs/Common`) with parameters of its own. What opens over a screen is drawn in a layer put on the app's own window (`Overlay/Common`, on `WindowLayer` in the foundation), and a bar with too little room is a `FoldingRow` (`Container/Common`) |
 | `Sources/PantrixTesting` | Helpers for an app's tests: the test theme, what stands in for the services, the tags |
 | `Tests` | The library's tests. `Support/HostedView.swift` shows a view on a screen, finds things in it by their tag and presses them; `Support/Ink.swift` looks at what a view draws. `Screenshots` has the scenes and lays each over the picture that is kept |
 | `Screenshots` | The pictures of every component, light and dark, a pixel a point |
@@ -50,7 +50,7 @@ are on the main actor by default.
 
 ## Checks
 
-- `./pantrix check`: everything a change has to pass, each module's coverage and size among it (`Measure`), about half a minute once the tools are built. Its logs and reports are
+- `./pantrix check`: everything a change has to pass, each module's coverage and size among it (`Measure`), a few minutes with every picture drawn. Its logs and reports are
   in `build/`, which git ignores: `parity.txt` lists what is still to be written.
 - `./pantrix screenshots` draws every component and lays it over the picture kept in `Screenshots/`, and over the Compose
   Multiplatform library's where its checkout stands beside this one; `--record` keeps the ones that changed. What sets them

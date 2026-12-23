@@ -1,0 +1,49 @@
+import SwiftUI
+
+/// A frame that is as large as what it holds, within its bounds: SwiftUI's own is as large as it may be.
+///
+/// Its content is measured as tall as it likes to be first. Where that is more than there is room for it is told the
+/// room, and what scrolls in it gives way.
+struct HuggingFrame: Layout {
+    var minWidth: CGFloat = 0
+    var maxWidth: CGFloat = .infinity
+    var minHeight: CGFloat = 0
+    var maxHeight: CGFloat = .infinity
+    /// Whether it is only as wide as its content asks to be, for content that fills whatever it is given: rows that
+    /// are all as wide as the widest.
+    var takesIdealWidth = false
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let content = subviews.first else { return .zero }
+        var widest = min(proposal.width ?? .infinity, maxWidth)
+        if takesIdealWidth { widest = min(widest, max(minWidth, content.sizeThatFits(.unspecified).width)) }
+        let tallest = min(proposal.height ?? .infinity, maxHeight)
+        let width = widest == .infinity ? nil : widest
+        var size = content.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        if size.width < minWidth {
+            size = content.sizeThatFits(ProposedViewSize(width: min(minWidth, widest), height: nil))
+        }
+        if size.height > tallest {
+            size.height = content.sizeThatFits(ProposedViewSize(width: width, height: tallest)).height
+        }
+        return CGSize(
+            width: min(max(size.width, minWidth), max(minWidth, widest)),
+            height: min(max(size.height, minHeight), max(minHeight, tallest))
+        )
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+    }
+}
+
+/// A part that scrolls up and down, and is no taller than what it holds.
+struct HuggingScroll<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        HuggingFrame {
+            ScrollView(.vertical) { content }.scrollBounceBehavior(.basedOnSize)
+        }
+    }
+}

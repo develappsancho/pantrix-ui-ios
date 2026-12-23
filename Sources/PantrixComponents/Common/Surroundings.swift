@@ -4,11 +4,13 @@ import SwiftUI
 /// What a component reads of the screen around it: the theme, whether it can be used, and what it stands on.
 @MainActor
 struct Surroundings: DynamicProperty {
-    @Environment(\.pantrixTheme) var theme
-    @Environment(\.isEnabled) var isEnabled
-    @Environment(\.pantrixTestScope) var scope
-    @Environment(\.pantrixContentColor) var contentColor
-    @Environment(\.inkOnAFill) private var inkOnAFill
+    /// One value for all of it: each one a view holds by itself is code of its own to copy the view.
+    @Environment(\.surroundings) private var read
+
+    var theme: PantrixThemeValues { read.theme }
+    var isEnabled: Bool { read.isEnabled }
+    var scope: String? { read.scope }
+    var contentColor: Color? { read.contentColor }
 
     var colors: PantrixColors { theme.colors }
 
@@ -19,7 +21,7 @@ struct Surroundings: DynamicProperty {
     /// component that gave it says that it stands on a fill of its own.
     var written: Color? {
         guard let contentColor else { return nil }
-        if let inkOnAFill, inkOnAFill.given == contentColor { return inkOnAFill.ink }
+        if let ink = read.inkOnAFill, ink.given == contentColor { return ink.ink }
         let inks = [colors.onSurface, colors.textPrimary, colors.textSecondary]
         return inks.contains(contentColor) ? nil : contentColor
     }
@@ -77,7 +79,26 @@ struct InkOnAFill: Hashable, Sendable {
     let ink: Color
 }
 
+/// What `Surroundings` reads, as one value of the environment.
+private struct SurroundingValues {
+    let theme: PantrixThemeValues
+    let isEnabled: Bool
+    let scope: String?
+    let contentColor: Color?
+    let inkOnAFill: InkOnAFill?
+}
+
 extension EnvironmentValues {
+    fileprivate var surroundings: SurroundingValues {
+        SurroundingValues(
+            theme: pantrixTheme,
+            isEnabled: isEnabled,
+            scope: pantrixTestScope,
+            contentColor: pantrixContentColor,
+            inkOnAFill: inkOnAFill
+        )
+    }
+
     /// What the component around says of its own fill, or nil.
     @Entry var inkOnAFill: InkOnAFill?
 }

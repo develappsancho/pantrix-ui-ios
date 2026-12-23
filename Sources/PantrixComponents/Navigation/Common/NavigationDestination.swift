@@ -1,0 +1,177 @@
+import PantrixFoundation
+import SwiftUI
+
+/// A destination of a bar or a rail: where it leads, and how it is shown.
+public struct PantrixNavigationItem: Hashable, Sendable, Identifiable {
+    /// What the bar's `selected` holds for this destination, the same in every language.
+    public let key: String
+    /// The destination's name.
+    public let label: String
+    /// Its icon.
+    public let icon: PantrixVector
+    /// Its icon while it is shown, or nil for the same one.
+    public let selectedIcon: PantrixVector?
+    /// A count or a dot on the icon, or nil for none.
+    public let badge: PantrixItemBadge?
+    /// Whether it can be chosen.
+    public let enabled: Bool
+    /// Its automation key, where it is not `key`: it is `Item_<tagKey>` inside the tag of a bar that has a key.
+    public let tagKey: String?
+
+    /// The destination's key.
+    public var id: String { key }
+
+    /// - Parameters:
+    ///   - key: What the bar's `selected` holds for this destination.
+    ///   - label: The destination's name.
+    ///   - icon: Its icon.
+    ///   - selectedIcon: Its icon while it is shown, or nil for the same one.
+    ///   - badge: A count or a dot on the icon, or nil for none.
+    ///   - enabled: Whether it can be chosen.
+    ///   - tagKey: Its automation key, where it is not `key`.
+    public init(
+        key: String,
+        label: String,
+        icon: PantrixVector,
+        selectedIcon: PantrixVector? = nil,
+        badge: PantrixItemBadge? = nil,
+        enabled: Bool = true,
+        tagKey: String? = nil
+    ) {
+        self.key = key
+        self.label = label
+        self.icon = icon
+        self.selectedIcon = selectedIcon
+        self.badge = badge
+        self.enabled = enabled
+        self.tagKey = tagKey
+    }
+}
+
+/// What the destinations of a bar or a rail are drawn with.
+struct DestinationLook {
+    var pillSize: CGSize
+    var iconSize: CGFloat
+    var labelGap: CGFloat
+    var minHeight: CGFloat
+    /// The line under the current destination's label, or nil for none.
+    var underline: CGSize?
+    /// Whether a badge has its room beside the icon, for a bar that ends where its icons do.
+    var hasRoomForBadge = false
+    let paint: NavigationPaint
+    let labelStyle: PantrixTextStyle
+}
+
+/// One destination: its icon over its label, or its icon alone with its name in a tooltip.
+struct NavigationDestination: View {
+    let item: PantrixNavigationItem
+    let isCurrent: Bool
+    let look: DestinationLook
+    let tag: String?
+    var showsLabel = true
+    var tooltipSide = PantrixPopoverSide.top
+    /// The least it is wide, or nil for one that fills its place.
+    var minWidth: CGFloat?
+    let select: () -> Void
+    @Environment(\.pantrixTheme) private var theme
+
+    private var paint: DestinationPaint { look.paint.destination(isCurrent: isCurrent, isEnabled: item.enabled) }
+
+    var body: some View {
+        Button(action: select) { EmptyView() }
+            .buttonStyle(PressStyle { _, state in drawn(state) })
+            .accessibilityElement(children: .ignore)
+            // The name first, and what the badge on the icon says after it.
+            .accessibilityLabel([item.label, item.badge?.accessibilityLabel].compactMap(\.self).joined(separator: ", "))
+            .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
+            .accessibilityAction { if item.enabled { select() } }
+            .disabled(!item.enabled)
+            .modifier(TooltipModifier(text: item.label, side: tooltipSide, isEnabled: !showsLabel))
+            .checkName("NavigationItem", name: item.label)
+            .checkContrast("NavigationItem") { [paint, item, ground = look.paint.container, showsLabel] in
+                guard item.enabled else { return [] }
+                return [.init("icon on its fill", paint.icon, on: paint.pill ?? ground, need: .mark)]
+                    + (showsLabel ? [.init("label on container", paint.label, on: ground, need: .text)] : [])
+            }
+            .pantrixTestTag(tag)
+    }
+
+    private func drawn(_ state: PressState) -> some View {
+        VStack(spacing: look.labelGap) {
+            icon(state)
+            if showsLabel {
+                VStack(spacing: theme.spacing.xs) {
+                    PantrixText(item.label, style: look.labelStyle, color: paint.label, maxLines: 1, role: .label)
+                        .padding(.horizontal, theme.spacing.xs)
+                    if let line = look.underline {
+                        Capsule().fill(isCurrent ? paint.label : .clear).frame(width: line.width, height: line.height)
+                    }
+                }
+            }
+        }
+        .frame(
+            minWidth: minWidth,
+            maxWidth: minWidth == nil ? .infinity : nil,
+            minHeight: max(look.minHeight, theme.platform.minTouchTarget)
+        )
+        .contentShape(.rect)
+    }
+
+    private func icon(_ state: PressState) -> some View {
+        ZStack {
+            Capsule()
+                .fill(paint.pill ?? .clear)
+                .frame(width: look.pillSize.width, height: look.pillSize.height)
+                .overlay { PressCover(state: state, ink: paint.icon, shape: .capsule) }
+                .focusRing(
+                    state.isFocused,
+                    shape: .capsule,
+                    color: look.paint.ring,
+                    width: theme.platform.focusRingWidth
+                )
+            BadgedIcon(hasRoom: look.hasRoomForBadge) {
+                PantrixIcon(
+                    isCurrent ? item.selectedIcon ?? item.icon : item.icon,
+                    size: look.iconSize,
+                    tint: paint.icon
+                )
+                if let badge = item.badge { ItemBadgeMark(badge: badge) }
+            }
+        }
+    }
+}
+
+/// An icon with a badge on its top trailing corner, level with the icon's top.
+private struct BadgedIcon: Layout {
+    /// Whether the badge's room is the icon's as well, on both sides, so that the icon stays in the middle.
+    let hasRoom: Bool
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let icon = subviews[0].sizeThatFits(.unspecified)
+        guard hasRoom, subviews.count > 1 else { return icon }
+        let badge = subviews[1].sizeThatFits(.unspecified)
+        let reach = icon.width / 2 - inset(badge) + badge.width
+        return CGSize(width: max(icon.width, reach * 2), height: icon.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let icon = subviews[0].sizeThatFits(.unspecified)
+        subviews[0].place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: .unspecified)
+        guard subviews.count > 1 else { return }
+        let badge = subviews[1].sizeThatFits(.unspecified)
+        subviews[1].place(
+            at: CGPoint(x: bounds.midX + icon.width / 2 - inset(badge), y: bounds.midY - icon.height / 2),
+            proposal: .unspecified
+        )
+    }
+
+    /// The badge's rounded end stands on the icon's corner.
+    private func inset(_ badge: CGSize) -> CGFloat { min(badge.width, badge.height) / 2 }
+}
+
+extension Binding where Value == String? {
+    /// A choice that is never empty, as one that may be: what clears it is left out.
+    init(choice: Binding<String>) {
+        self.init(get: { choice.wrappedValue }, set: { if let key = $0 { choice.wrappedValue = key } })
+    }
+}

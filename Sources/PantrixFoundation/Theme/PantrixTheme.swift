@@ -226,6 +226,7 @@ private struct WindowTheme<Content: View>: View {
         content
             .environment(\.pantrixWindowRoot, root)
             .environment(\.pantrixWindow, window ?? root.reading)
+            .environment(\.windowAround, window ?? root.reading)
             .environment(\.pantrixFilePicker, filePicker ?? SystemFilePicker(root: root))
             .environment(\.pantrixFileSaver, fileSaver ?? SystemFileSaver(root: root))
             .environment(\.pantrixShareSheet, shareSheet ?? SystemShareSheet(root: root))

@@ -55,7 +55,9 @@ final class HostedView {
     }
 
     /// Everything a screen reader would find, in the order it would read it.
-    var elements: [Element] { window.rootViewController.map { Element.all(under: $0.view) } ?? [] }
+    ///
+    /// What an overlay shows is in it too: the library puts it on the window, over the view.
+    var elements: [Element] { window.subviews.flatMap { Element.all(under: $0) } }
 
     /// The text fields under SwiftUI's own, in the order they stand.
     var fields: [UITextField] {
@@ -89,6 +91,24 @@ final class HostedView {
         await settle()
     }
 
+    /// Makes an element that is adjusted, a handle or a slider, larger or smaller by a step.
+    ///
+    /// - Parameters:
+    ///   - tag: The automation tag of the element.
+    ///   - isLarger: Which way it is adjusted.
+    func adjust(_ tag: String, larger isLarger: Bool) async throws {
+        let object = try element(tagged: tag).object
+        if isLarger { object.accessibilityIncrement() } else { object.accessibilityDecrement() }
+        await settle()
+    }
+
+    /// Gives the window another size, as a device that is turned or opened does.
+    func resize(to size: CGSize) async {
+        window.frame = CGRect(origin: .zero, size: size)
+        window.layoutIfNeeded()
+        await settle()
+    }
+
     /// An element of the accessibility tree.
     struct Element {
         fileprivate let object: NSObject
@@ -97,6 +117,8 @@ final class HostedView {
         var value: String { object.accessibilityValue ?? "" }
         var traits: UIAccessibilityTraits { object.accessibilityTraits }
         var isEnabled: Bool { !traits.contains(.notEnabled) }
+        /// Where it is on the screen.
+        var frame: CGRect { object.accessibilityFrame }
 
         /// The automation tag. SwiftUI's elements have the property without being declared to.
         var tag: String {

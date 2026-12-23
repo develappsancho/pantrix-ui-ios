@@ -37,6 +37,22 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   four of them as a filled box, `PantrixFilledTextField`, `PantrixFilledSecureTextField`, `PantrixFilledTextArea` and
   `PantrixFilledAutoResizeTextField`. A `PantrixInputTransformation` says what is typed into one and a
   `PantrixOutputTransformation` how it is shown, and `pantrixTextFieldColors(_:)` colours every field of a screen.
+- The containers: `PantrixCard`, `PantrixCardSkeleton`, `PantrixAccordion`, `PantrixAlert`, `PantrixEmptyState`,
+  `PantrixTabs`, `PantrixToolbar`, `PantrixStatusBar`, and `PantrixTopBar`, whose title is large until the page scrolls where
+  it is given a `PantrixTopBarState`. A bar with too little room folds what is least needed into its menu.
+- The frames of an app's screens: `PantrixScaffold`, `PantrixPageScaffold`, `PantrixLazyPageScaffold`,
+  `PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold`, `PantrixShowcaseScaffold`, `PantrixTwoPane` and
+  `PantrixTabletopLayout`. Each lays itself out for a phone, an iPad and a folding iPhone, and keeps what it holds clear of a
+  fold.
+- The navigation: `PantrixNavigationBar`, `PantrixNavigationRail`, `PantrixSidebar`, which becomes a rail where there is little
+  room, and `PantrixBreadcrumb`.
+- What opens over a screen: `pantrixDialog`, `pantrixModal`, `pantrixSheet` and `pantrixCommandPalette` on any view, and
+  `PantrixPopover`, `PantrixMenu` and `PantrixTooltip` beside a control. They stand over a sheet of the system's as well.
+  `PantrixOverlayWindow` tells an overlay of an app's own where it is shown and where its folds are.
+- `PantrixSelect` and `PantrixMultiSelect` choose out of a list that can be searched.
+- `PantrixSnackbarState.show(_:)` shows a message and gives back whether its action was pressed, wherever a screen reads
+  `pantrixSnackbars`.
+- `PantrixDiagnosticsInspector` lists what the checks found on the running screen, and shows where.
 - `PantrixFormState` holds a form's fields and what is wrong with them. A control takes a field in place of its value, a
   `PantrixButton` given the form shows the first error and goes to it, and `PantrixRule` has the rules most forms ask for.
 - `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,

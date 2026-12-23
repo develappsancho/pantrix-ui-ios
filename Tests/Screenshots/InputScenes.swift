@@ -7,18 +7,20 @@ extension Scene {
     nonisolated static var inputs: [Scene] {
         [
             Scene("PantrixTextField", hasFields: true) { TextFieldScene() },
-            Scene("PantrixFilledTextField", hasFields: true) { FilledTextFieldScene() },
+            Scene("PantrixFilledTextField", hasFields: true, gaps: 6) { FilledTextFieldScene() },
             Scene("PantrixSecureTextField", hasFields: true) { SecureTextFieldScene() },
             Scene("PantrixFilledSecureTextField", hasFields: true) { FilledSecureTextFieldScene() },
             Scene("PantrixAutoResizeTextField", hasFields: true) { AutoResizeTextFieldScene() },
             Scene("PantrixFilledAutoResizeTextField", hasFields: true) { FilledAutoResizeTextFieldScene() },
             // Two of its texts are broken into lines at another word.
-            Scene("PantrixAutoResizeTextFieldLines", hasFields: true, allowance: 0.01) {
+            Scene("PantrixAutoResizeTextFieldLines", hasFields: true, allowance: 0.01, gaps: 2) {
                 AutoResizeTextFieldLinesScene()
             },
-            Scene("PantrixFilledAutoResizeTextFieldLines", hasFields: true) { FilledAutoResizeTextFieldLinesScene() },
-            Scene("PantrixTextArea", hasFields: true) { TextAreaScene() },
-            Scene("PantrixFilledTextArea", hasFields: true) { FilledTextAreaScene() }
+            Scene("PantrixFilledAutoResizeTextFieldLines", hasFields: true, gaps: 2) {
+                FilledAutoResizeTextFieldLinesScene()
+            },
+            Scene("PantrixTextArea", hasFields: true, gaps: 1) { TextAreaScene() },
+            Scene("PantrixFilledTextArea", hasFields: true, gaps: 8) { FilledTextAreaScene() }
         ]
     }
 }

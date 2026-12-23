@@ -13,6 +13,7 @@ package final class PantrixWindowRoot {
     let modalLayers = ModalLayers()
     let transients = Transients()
     let desk = DiagnosticsDesk()
+    package let presses = PressWatcher()
 
     /// The window itself, for what only UIKit does: showing the system's own sheets, putting the keyboard away.
     @ObservationIgnored package fileprivate(set) weak var window: UIWindow?
@@ -78,6 +79,7 @@ private struct WindowProbe: UIViewRepresentable {
         override func didMoveToWindow() {
             super.didMoveToWindow()
             root.window = window
+            root.presses.watch(window)
             // The window may change without this view: its scene tells of that.
             sceneChanges = window?.windowScene?.observe(\.effectiveGeometry) { [weak self] _, _ in
                 Task { @MainActor in self?.setNeedsLayout() }
@@ -98,6 +100,13 @@ private struct WindowProbe: UIViewRepresentable {
             if root.verticalBar != bar { root.verticalBar = bar }
         }
 
+        /// Where a bar of the system's own thickness stands: under the clock, in the middle of what is over it. A bar
+        /// as thick as the whole column would stand beside that.
+        @available(iOS 27.1, *)
+        private static func bar(onEdge edge: UIRectEdge) -> UIView.LayoutRegion {
+            if #available(iOS 27.2, *) { .bar(onEdge: edge) } else { .bar(onEdge: edge, extent: 48) }
+        }
+
         private func verticalBar(in window: UIWindow) -> PantrixWindowVerticalBar? {
             guard #available(iOS 27.1, *) else { return nil }
             let edge = window.traitCollection.verticalBarEdge
@@ -114,8 +123,7 @@ private struct WindowProbe: UIViewRepresentable {
                 height: bounds.height
             )
             // lint:allow FixedSide: The edge the system named is turned to a side of the screen above.
-            let region = UIView.LayoutRegion.bar(onEdge: isOnTheRight ? .right : .left, extent: width)
-            let bars = bounds.inset(by: window.edgeInsets(for: region))
+            let bars = bounds.inset(by: window.edgeInsets(for: Self.bar(onEdge: isOnTheRight ? .right : .left)))
             return PantrixWindowVerticalBar(bounds: column, barBounds: bars)
         }
     }

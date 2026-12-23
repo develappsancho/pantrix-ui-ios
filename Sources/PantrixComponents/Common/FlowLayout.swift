@@ -6,6 +6,8 @@ struct FlowLayout: Layout {
     var spacing: CGFloat
     /// The room between two lines.
     var lineSpacing: CGFloat
+    /// Where a line stands that is narrower than the room.
+    var alignment = HorizontalAlignment.leading
 
     private struct Line {
         var indices: Range<Int>
@@ -25,7 +27,8 @@ struct FlowLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var top = bounds.minY
         for line in lines(of: subviews, in: bounds.width) {
-            var start = bounds.minX
+            let rest = bounds.width - line.width
+            var start = bounds.minX + (alignment == .trailing ? rest : alignment == .center ? rest / 2 : 0)
             for (index, size) in zip(line.indices, line.sizes) {
                 let own = subviews[index].dimensions(in: ProposedViewSize(size))[.firstTextBaseline]
                 subviews[index].place(

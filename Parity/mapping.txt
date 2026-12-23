@@ -39,6 +39,9 @@ pair expanded onExpandedChange expanded
 pair sort onSortChange sort
 pair page onPageChange page
 pair open onOpenChange open
+pair visible onDismissRequest visible
+pair selectedIndex onSelect selectedIndex
+pair firstSize onFirstSizeChange firstSize
 
 # What an extension is called on, and types whose name Swift writes otherwise.
 receiver Modifier View
@@ -212,3 +215,61 @@ name com.pantrixui.components.inputs.textfield/TextFieldColors.scrollBar -
 name com.pantrixui.components.inputs.filledtextfield/FilledTextFieldColors.scrollBar -
 name com.pantrixui.components.inputs.textfield/LocalTextFieldColors View.pantrixTextFieldColors
 name com.pantrixui.components.inputs.textfield/ProvideTextFieldColors View.pantrixTextFieldColors
+
+# The containers. What the bars of the window take is the safe area, which SwiftUI hands down by itself.
+label com.pantrixui.components.container.*/Pantrix* insets - # the safe area
+label com.pantrixui.components.container.*/Pantrix* windowInsets - # the safe area
+label com.pantrixui.components.container.*/Pantrix* padding - # the safe area
+label com.pantrixui.components.navigation.*/Pantrix* insets - # the safe area
+name com.pantrixui.components.container.scaffold/LocalPantrixScaffoldPadding - # the safe area
+name com.pantrixui.components.container.page/PageScaffoldScope* - # the page's margins are its content's safe area
+name com.pantrixui.components.container.page/LazyPageScope* - # the page's margins are its content's safe area
+name com.pantrixui.components.container.showcase/ShowcaseBarScope* - # the slot is given `showcaseShown`
+name com.pantrixui.components.container.showcase/ShowcaseScaffoldScope* - # the slot is given `showcaseShown`
+name com.pantrixui.components.container.tabletop/TabletopScope* - # the slot is given the arrangement
+name com.pantrixui.components.navigation.sidebar/SidebarSlotScope* - # the slot is given `collapsed`
+name com.pantrixui.components.*/*State.Companion.Saver - # @State keeps it
+label com.pantrixui.components.container.page/PantrixPageScaffold title _
+label com.pantrixui.components.container.page/PantrixLazyPageScaffold title _
+label com.pantrixui.components.container.page/PantrixLazyPageScaffold state - # .scrollPosition(_:)
+label com.pantrixui.components.container.page/PantrixLazyPageScaffold verticalArrangement spacing
+label com.pantrixui.components.container.topbar/PantrixTopBar title _
+
+# What is no view says itself whether it can be pressed: `.disabled()` is not its own.
+label com.pantrixui.components.container.tab/TabItem enabled enabled
+label com.pantrixui.components.container.accordion/AccordionSection enabled enabled
+label com.pantrixui.components.container.page/PageAction enabled enabled
+label com.pantrixui.components.container.toolbar/ToolbarItem.* enabled enabled
+label com.pantrixui.components.container.toolbar/ToolbarMenuItem enabled enabled
+label com.pantrixui.components.container.statusbar/StatusBarScope.* enabled enabled
+label com.pantrixui.components.navigation.common/NavigationItem enabled enabled
+label com.pantrixui.components.navigation.sidebar/SidebarItem enabled enabled
+label com.pantrixui.components.overlay.commandpalette/PantrixCommand enabled enabled
+label com.pantrixui.components.overlay.select/SelectOption enabled enabled
+
+# What is drawn in a slot is the component's.
+name com.pantrixui.components.container.accordion/AccordionSection.content -
+name com.pantrixui.components.container.accordion/AccordionSection.trailing -
+name com.pantrixui.components.overlay.select/SelectOption.leading -
+name com.pantrixui.components.overlay.commandpalette/CommandGroup.noteLeading -
+name com.pantrixui.components.overlay.commandpalette/PantrixCommand.leading -
+name com.pantrixui.components.overlay.commandpalette/PantrixCommand.trailing -
+
+# The items of a bar are made by the type's own functions, so that a call reads `.button(key: …)`.
+name com.pantrixui.components.container.statusbar/StatusBarScope PantrixStatusBarItem
+name com.pantrixui.components.container.statusbar/StatusBarScope.* PantrixStatusBarItem.*
+name com.pantrixui.components.container.toolbar/ToolbarItem.key - # what an item is made of is the bar's
+name com.pantrixui.components.container.toolbar/ToolbarItem.priority -
+name com.pantrixui.components.container.toolbar/ToolbarItem.tagKey -
+
+# The navigation.
+label com.pantrixui.components.navigation.breadcrumb/BreadcrumbStyle linkUnderline - # iOS is used by touch, where a link is underlined always
+name com.pantrixui.components.navigation.breadcrumb/BreadcrumbStyle.linkUnderline -
+
+# What opens over the window and has no place of its own is a modifier, as SwiftUI's own sheet is.
+name com.pantrixui.components.overlay.dialog/PantrixDialog View.pantrixDialog
+name com.pantrixui.components.overlay.modal/PantrixModal View.pantrixModal
+name com.pantrixui.components.overlay.sheet/PantrixSheet View.pantrixSheet
+name com.pantrixui.components.overlay.commandpalette/PantrixCommandPalette View.pantrixCommandPalette
+label com.pantrixui.components.overlay.tooltip/PantrixTooltip enabled enabled # a control under a tooltip that is off is not off
+name com.pantrixui.foundation.adaptive/rememberOverlayWindow EnvironmentValues.pantrixOverlayWindow

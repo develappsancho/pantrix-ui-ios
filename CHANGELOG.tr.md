@@ -39,6 +39,22 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   kutuyla da: `PantrixFilledTextField`, `PantrixFilledSecureTextField`, `PantrixFilledTextArea` ve
   `PantrixFilledAutoResizeTextField`. Birine ne yazılacağını `PantrixInputTransformation`, nasıl gösterileceğini
   `PantrixOutputTransformation` söyler; `pantrixTextFieldColors(_:)` bir ekranın bütün alanlarını renklendirir.
+- Kapsayıcılar: `PantrixCard`, `PantrixCardSkeleton`, `PantrixAccordion`, `PantrixAlert`, `PantrixEmptyState`, `PantrixTabs`,
+  `PantrixToolbar`, `PantrixStatusBar` ve `PantrixTopBar`; bir `PantrixTopBarState` verilen üst bar'ın başlığı sayfa kayana
+  kadar büyüktür. Yeri yetmeyen bir çubuk en az gerekeni menüsüne katlar.
+- Bir uygulamanın ekranlarının iskeletleri: `PantrixScaffold`, `PantrixPageScaffold`, `PantrixLazyPageScaffold`,
+  `PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold`, `PantrixShowcaseScaffold`, `PantrixTwoPane` ve
+  `PantrixTabletopLayout`. Her biri telefona, iPad'e ve katlanan iPhone'a göre yerleşir ve içindekini katlanma çizgisinden
+  uzak tutar.
+- Gezinme: `PantrixNavigationBar`, `PantrixNavigationRail`, yeri azalınca raya dönen `PantrixSidebar` ve
+  `PantrixBreadcrumb`.
+- Bir ekranın üstünde açılanlar: her görünümde `pantrixDialog`, `pantrixModal`, `pantrixSheet` ve `pantrixCommandPalette`,
+  bir denetimin yanında `PantrixPopover`, `PantrixMenu` ve `PantrixTooltip`. Sistemin bir sayfasının üstünde de dururlar.
+  `PantrixOverlayWindow`, bir uygulamanın kendi açılan penceresine nerede gösterildiğini ve katlanma çizgilerini söyler.
+- `PantrixSelect` ve `PantrixMultiSelect`, içinde aranabilen bir listeden seçtirir.
+- `PantrixSnackbarState.show(_:)` bir ileti gösterir ve eylemine basılıp basılmadığını geri verir; bir ekran onu
+  `pantrixSnackbars`'tan okur.
+- `PantrixDiagnosticsInspector`, denetimlerin çalışan ekranda bulduklarını listeler ve yerlerini gösterir.
 - `PantrixFormState` bir formun alanlarını ve onlarda yanlış olanı tutar. Bir denetim değerinin yerine bir alan alır, form
   verilen bir `PantrixButton` ilk hatayı gösterip ona gider, `PantrixRule` çoğu formun istediği kuralları taşır.
 - `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,

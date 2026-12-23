@@ -22,6 +22,18 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Kapsamanın alt sınırı yok (2026-12-22).** Kapandı (2026-12-23): sahibi %88'i seçti; her modül için `check` tutar.
 *   [x] **Boyutun bütçesi yok (2026-12-22).** Kapandı (2026-12-23): sahibi `PantrixFoundation` için 1.200, `PantrixComponents`
     için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
+*   [ ] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).**
+    *   Nerede: `Tools/Sources/PantrixTools/Check/Measure.swift`, `budgets`.
+    *   Ne: 67 bileşen 3.640 KB kod, bütçe 2.600 KB. Bir bileşene ortalama 60 KB düşüyor; 2.600, 3. aşamadan önceki bir
+        tahmindi. Bu yüzden `./pantrix check` yalnız burada kırmızı.
+    *   Öneri: 3.700 KB. Karar sahibinin.
+*   [ ] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).**
+    *   Nerede: `Package.swift`: bileşenler tek bir modül.
+    *   Ne: ölçüldü (iOS, sürüm derlemesi, ayıklanmış): boş bir uygulama 1,1 MB; dört bileşenle 5,2 MB; hepsini kullanan demo
+        5,6 MB. Sıkıştırılmış 0,5, 2,3 ve 2,4 MB. Bağlayıcı kullanılmayan bir görünümü atmıyor, çünkü Swift protokole uyan her
+        tipi tutuyor. 41 bileşen daha geliyor, 20'si grafik.
+    *   Öneri: grafikler ayrı bir ürün olur (`PantrixCharts`), grafik çizmeyen uygulama onları taşımaz. 6. aşamadan önce
+        sahibine sorulur.
 *   [x] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).** Kapandı (2026-12-22,
     13.3): eskisi gibi çağrılamayan her bildirimi adıyla söyler. Durdurmaz: 1.0.0'dan önce kırıcı değişiklik serbest.
 *   [ ] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).**
@@ -39,7 +51,21 @@ yarım kalan ya da doğrulanamayan bir şey.
         yalnızca hesaplarıyla sınandı.
     *   Metin alanlarında (2026-12-23) denenmeyenler: harfleri birleştirerek yazılan diller (Japonca, Çince), dikte, iOS'un parola
         doldurması ve `⌘↩`. Bağlı klavyenin harfleri ve Enter'ı simülatörde denendi.
+    *   Kapsayıcılarda ve açılan pencerelerde (2026-12-23) denenmeyenler: ok tuşları, Esc, sekmeler arasında gezinme ve
+        imlecin üstüne gelişi (ipucu, yan menünün rayı) yalnızca hesaplarıyla sınandı.
     *   Öneri: 13.5'in turunda, iPad'de ve sahibinin telefonunda.
+*   [ ] **İskeletler iPad'de ve iPhone Duo'da yalnızca kısaca denendi (2026-12-23).**
+    *   Nerede: `PantrixScaffold`, `PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold`, `PantrixTwoPane`,
+        `PantrixTabletopLayout`, `PantrixShowcaseScaffold`, `PantrixSidebar`.
+    *   Ne: simülatörde bakılan: iPhone Duo kapalı, açık ve yarı açık (iskelet, liste ve ayrıntı); iPad Pro 11" dik ve yatay
+        (iskelet, seçim listesi, oynatıcı). Bakılmayan: iPad'de bölünmüş ekran ve pencereler, masada duran Duo, menteşede bir
+        katman, sağdan sola bir dilde sütunun yeri.
+    *   Öneri: 13.5'in turunda.
+*   [ ] **Yan bölme sayfaya geçince içindekini unutuyor (2026-12-23).**
+    *   Nerede: `PantrixSupportingPaneScaffold`'un yan bölmesi, `PantrixListDetailScaffold`'un üçüncü bölmesi.
+    *   Ne: pencere daralınca bölme bir sayfanın içine geçiyor ve SwiftUI onu yeni bir görünüm sayıyor; içinde yazılan bir metin
+        uygulamanın durumunda değilse silinir. Ana bölme, liste ve ayrıntı bunu yapmıyor.
+    *   Öneri: 13.5'te: sayfa, bölmenin yalnızca çerçevesi olur.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
@@ -60,6 +86,8 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Nerede: `PantrixKeycaps`; Compose Multiplatform kütüphanesinde de aynı.
     *   Ne: yazı tipimizin `⇧` harfi çok ince; `⌘` ve harflerin yanında soluk kalıyor.
     *   Öneri: iki kütüphanede birlikte: işaretler sistemin yazı tipiyle yazılır.
+    *   Not (2026-12-23): öteki kütüphane kendi yedek yazı tipindeki `⇧`'yi kalınlaştırarak çözdü. Burada işaret sistemin yazı
+        tipiyle yazılacak; o değişikliğin commit'i izlenince görüntülerle birlikte yapılır.
 *   [x] **Token'ları ve sözcükleri karşılaştıran testler yok (2026-12-22).** Kapandı (2026-12-22, 13.3): `TokenTests` ve
     `LanguageTests`, `Parity/`'deki iki dosyayla değer değer karşılaştırır.
 *   [ ] **`PantrixTimeWords`'ün sözcükleri `words.json`'da yok (2026-12-22).**
@@ -72,12 +100,12 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Test yardımcılarının üç alıcısının Swift'teki karşılığı belli değil (2026-12-22).** Kapandı (2026-12-22, 13.3):
     SwiftUI'da ekrandaki bir şeyi bulan XCUITest'tir. `hasPantrixTag` ona bir koşul verir, `pantrixTags` bir ekranın
     etiketlerini süzer, `PantrixFindings.settled()` bulguları okur; gerisi `Parity/known-differences.txt`'de.
-*   [ ] **`OverlayWindow` yazılmadı (2026-12-22).**
-    *   Nerede: `com.pantrixui.foundation.adaptive`, Kotlin'de altı bildirim.
-    *   Ne: açılan bir pencerenin durduğu yeri ve katlanma çizgisini söyler. Neye benzeyeceği, açılan pencerelerin SwiftUI'da
-        hangi katmanda çizileceğine bağlı, o da denenmedi.
-    *   Öneri: 13.4'ün 3. aşamasının başında, katmanla birlikte. O güne kadar `foundation.adaptive`,
-        `Parity/complete.txt`'de yok.
+*   [x] **`OverlayWindow` yazılmadı (2026-12-22).** Kapandı (2026-12-23, 13.4 3. aşama): `PantrixOverlayWindow`,
+    `@Environment(\.pantrixOverlayWindow)` ile okunur; `foundation.adaptive` `Parity/complete.txt`'de.
+*   [ ] **İki sahne Compose Multiplatform kütüphanesinin görüntüsüyle karşılaştırılmıyor (2026-12-23).**
+    *   Nerede: `Tests/Screenshots`, `PantrixStatusBar` ve `PantrixModal`.
+    *   Ne: oradaki sahnelerde `PantrixTag` ve `PantrixListItem` var; ikisi de 5. aşamanın bileşeni.
+    *   Öneri: 5. aşamada sahneler tamamlanır, `differs` kalkar.
 
 ## 3. Demo
 

@@ -158,7 +158,10 @@ struct ParityTests {
         #expect(throws: ParityMapping.Problem.self) { try ParityMapping("name a*/b* C.*") }
     }
 
-    @Test func `a sealed type's kinds are an enum's cases, and a type may look its members up in another`() throws {
+    @Test
+    func `a sealed type's kinds are an enum's cases or a type's functions, and members may stand in another type`()
+        throws
+    {
         func declared(_ kind: KotlinDeclaration.Kind, _ name: String, _ parameters: [String]? = nil)
             -> KotlinDeclaration
         {
@@ -169,13 +172,15 @@ struct ParityTests {
             declared(.interface, "Point"), declared(.object, "Point.Now"),
             declared(.type, "Point.Relative", ["amount"]),
             declared(.property, "Point.Relative.amount"), declared(.type, "Words"), declared(.property, "Words.close"),
+            declared(.type, "Item"), declared(.type, "Item.Button", ["key"]), declared(.property, "Item.Button.key"),
             declared(.function, "Window", ["size"]), declared(.type, "Window")
         ]
         let swift = [
             symbol(.type, "PantrixPoint"), symbol(.enumCase, "PantrixPoint", "now"),
             symbol(.enumCase, "PantrixPoint", "relative(_:)"), symbol(.type, "PantrixWords"),
             symbol(.type, "PantrixWords", "Pack"), symbol(.property, "PantrixWords", "Pack", "close"),
-            symbol(.type, "PantrixWindow"), symbol(.initializer, "PantrixWindow", "init(size:)")
+            symbol(.type, "PantrixWindow"), symbol(.initializer, "PantrixWindow", "init(size:)"),
+            symbol(.type, "PantrixItem"), symbol(.function, "PantrixItem", "button(key:)")
         ]
         let check = try ParityCheck(mapping: "lookup PantrixWords PantrixWords.Pack", known: "", complete: "")
         let outcome = check.compare(kotlin, with: swift)

@@ -5,6 +5,7 @@ EnvironmentValues.pantrixContentColor | var pantrixContentColor: Color? { get se
 EnvironmentValues.pantrixFilePicker | var pantrixFilePicker: (any PantrixFilePicker)? { get set }
 EnvironmentValues.pantrixFileSaver | var pantrixFileSaver: (any PantrixFileSaver)? { get set }
 EnvironmentValues.pantrixGround | var pantrixGround: Color? { get set }
+EnvironmentValues.pantrixOverlayWindow | @MainActor var pantrixOverlayWindow: PantrixOverlayWindow { get }
 EnvironmentValues.pantrixShareSheet | var pantrixShareSheet: (any PantrixShareSheet)? { get set }
 EnvironmentValues.pantrixTestScope | var pantrixTestScope: String? { get set }
 EnvironmentValues.pantrixTextStyle | var pantrixTextStyle: PantrixTextStyle { get set }
@@ -328,6 +329,12 @@ PantrixNoDiagnostics.report(_:) | @MainActor func report(_ finding: PantrixFindi
 PantrixNoHaptics | @MainActor struct PantrixNoHaptics
 PantrixNoHaptics.init() | nonisolated init()
 PantrixNoHaptics.perform(_:) | @MainActor func perform(_ type: PantrixHapticType)
+PantrixOverlayWindow | @MainActor struct PantrixOverlayWindow
+PantrixOverlayWindow.folds | @MainActor var folds: [PantrixWindowFold] { get }
+PantrixOverlayWindow.frame | @MainActor var frame: CGRect? { get }
+PantrixOverlayWindow.openedFrom() | @MainActor func openedFrom() -> CGPoint?
+PantrixOverlayWindow.scale | @MainActor var scale: CGFloat { get }
+PantrixOverlayWindow.window | @MainActor let window: PantrixWindow
 PantrixPalette | enum PantrixPalette
 PantrixPalette.all | static let all: KeyValuePairs<String, PantrixColorScale>
 PantrixPalette.amber | static let amber: PantrixColorScale

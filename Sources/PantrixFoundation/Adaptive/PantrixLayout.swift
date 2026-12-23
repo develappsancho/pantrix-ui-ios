@@ -119,10 +119,10 @@ private struct MaxContentWidth: ViewModifier {
     @Environment(\.pantrixWindow) private var window
 
     func body(content: Content) -> some View {
-        if let widest = theme.layout(for: window).maxContentWidth {
-            content.frame(maxWidth: widest, alignment: alignment).frame(maxWidth: .infinity, alignment: alignment)
-        } else {
-            content
-        }
+        // One view whether the window has a widest or not: one in a branch of its own would begin anew, and forget all
+        // it remembers, as an iPad is turned.
+        let widest = theme.layout(for: window).maxContentWidth
+        content.frame(maxWidth: widest, alignment: alignment)
+            .frame(maxWidth: widest == nil ? nil : .infinity, alignment: alignment)
     }
 }

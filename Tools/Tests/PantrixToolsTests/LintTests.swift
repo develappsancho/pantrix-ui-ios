@@ -139,6 +139,7 @@ struct PublicContentTests {
 
     @Test func `an example's address and a variable are let be`() {
         #expect(messages("name@company.com").isEmpty)
+        #expect(messages("ada@acme.example").isEmpty)
         #expect(messages("DEVELOPMENT_TEAM = $(TEAM)").isEmpty)
         #expect(messages("@Environment(\\.locale) private var locale").isEmpty)
     }

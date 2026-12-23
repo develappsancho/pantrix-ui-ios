@@ -12,7 +12,7 @@ import SwiftUI
 ///     .textContentType(.password)
 /// ```
 public struct PantrixSecureTextField<Leading: View, Trailing: View>: View {
-    private let core: FieldCore<Leading, Trailing>
+    @Kept private var core: FieldCore<Leading, Trailing>
 
     /// - Parameters:
     ///   - text: The text, which is written as a person types.
