@@ -206,7 +206,8 @@ struct TabsPaint: Hashable {
             ?? (isPill
                 ? theme.contentColor(on: own?.indicator, usual: primary.container, otherwise: primary.onContainer)
                 : written ?? primary.color)
-        unselectedContent = own?.unselectedContent ?? written?.opacity(0.6) ?? theme.textSecondary
+        unselectedContent =
+            own?.unselectedContent ?? written?.opacity(PantrixOpacity.quietOnFill) ?? theme.textSecondary
         indicator = own?.indicator ?? (isPill ? primary.container : written ?? primary.color)
         divider = own?.divider ?? around.line
     }

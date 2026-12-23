@@ -71,6 +71,15 @@ struct StyleTests {
         #expect(brand.iconSize("tag.iconSize") == nil)
     }
 
+    @Test func `a brand says yes and no and how long by their paths`() {
+        let brand = PantrixComponentTokenOverrides(flags: ["card.hairline": false], millis: ["tooltip.rest": 200])
+        #expect(brand.flag("card.hairline") == false)
+        #expect(brand.flag("card.other") == nil)
+        #expect(brand.millis("tooltip.rest") == 200)
+        #expect(brand.hasOverrides(for: "card") && brand.hasOverrides(for: "tooltip"))
+        #expect(!brand.hasOverrides(for: "chip"))
+    }
+
     @Test func `one instance's style goes over all others`() {
         var values = PantrixThemeValues.Values()
         values.styles = PantrixStyles(ProbeStyle(height: 60, padding: 2))

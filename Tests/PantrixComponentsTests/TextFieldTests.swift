@@ -33,6 +33,18 @@ struct TextFieldTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `how a text is corrected and written large is the caller's to say`() async throws {
+        let stage = try await Stage {
+            PantrixTextField(text: .constant(""), label: "Name")
+            PantrixTextField(text: .constant(""), label: "Code")
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+        }
+        let fields = stage.view.fields
+        #expect(fields.map(\.autocorrectionType) == [.default, .no])
+        #expect(fields.map(\.autocapitalizationType) == [.sentences, .none])
+    }
+
     @Test func `a limit and a transformation hold while typing`() async throws {
         let code = Box("")
         let stage = try await Stage {
@@ -77,6 +89,24 @@ struct TextFieldTests {
         #expect(input.typedText == "4212 3456 7890 1234")
         input.insertText("9")
         #expect(input.typedText == "4212 3456 7890 1234")
+    }
+
+    @Test(arguments: [PantrixLocale.english, .arabic])
+    func `a text starts on its form's side, whatever it is written in`(_ locale: PantrixLocale) async throws {
+        guard #available(iOS 26, *) else { return }
+        for text in ["12:30", "ada@example.com", "\u{0645}\u{0631}\u{062D}\u{0628}\u{0627}"] {
+            let stage = try await Stage(locale: locale) {
+                PantrixTextField(text: .constant(text), label: "A")
+                PantrixSecureTextField(text: .constant(text), label: "B")
+                PantrixTextArea(text: .constant(text), label: "C")
+            }
+            let inputs = stage.view.inputs
+            #expect(inputs.count == 3)
+            for input in inputs {
+                let side = (input as? UITextField)?.textAlignment ?? (input as? UITextView)?.textAlignment
+                #expect(side == (locale == .arabic ? .right : .left), "\(text)")
+            }
+        }
     }
 
     @Test func `a caller that keeps its text keeps what is shown`() async throws {

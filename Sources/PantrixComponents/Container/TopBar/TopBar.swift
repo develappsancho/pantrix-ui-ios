@@ -180,6 +180,7 @@ extension PantrixTopBar where Title == EmptyView {
     ///     bar of one height.
     ///   - style: This bar's own changes to the theme's `PantrixTopBarStyle`.
     ///   - colors: The bar's own colours, in place of the theme's.
+    ///   - expandedTitleStyle: What the large title of a collapsing bar is set in: the theme's `headline` unless given.
     ///   - tagKey: The bar's automation key: it is `TopBar_<tagKey>`, and the large title of a collapsing one
     ///     `TopBar_<tagKey>.Title_large`.
     ///   - navigationIcon: What stands before the title: a `PantrixBackButton`, or a button that opens a menu.
@@ -193,6 +194,7 @@ extension PantrixTopBar where Title == EmptyView {
         state: PantrixTopBarState? = nil,
         style: PantrixTopBarStyle? = nil,
         colors: PantrixTopBarColors? = nil,
+        expandedTitleStyle: PantrixTextStyle? = nil,
         tagKey: String? = nil,
         @ViewBuilder navigationIcon: () -> NavigationIcon = { EmptyView() },
         @ViewBuilder actions: () -> Actions = { EmptyView() }
@@ -201,7 +203,8 @@ extension PantrixTopBar where Title == EmptyView {
             title: title,
             subtitle: subtitle,
             titleStyle: titleStyle,
-            subtitleStyle: subtitleStyle
+            subtitleStyle: subtitleStyle,
+            expandedTitleStyle: expandedTitleStyle
         )
         self.title = EmptyView()
         self.scrolled = scrolled
@@ -222,6 +225,7 @@ private struct TopBarWords {
     let subtitle: String?
     let titleStyle: PantrixTextStyle?
     let subtitleStyle: PantrixTextStyle?
+    let expandedTitleStyle: PantrixTextStyle?
 }
 
 /// The large title of a collapsing bar, in a band that gives way as the content scrolls.
@@ -245,8 +249,8 @@ private struct TitleBand: View {
         VStack(alignment: .leading, spacing: 0) {
             PantrixText(
                 words.title,
-                style: theme.typography.headline,
-                color: words.titleStyle?.color ?? paint.title,
+                style: words.expandedTitleStyle ?? theme.typography.headline,
+                color: words.expandedTitleStyle?.color ?? words.titleStyle?.color ?? paint.title,
                 maxLines: 1
             )
             if let subtitle = words.subtitle {

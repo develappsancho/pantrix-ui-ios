@@ -94,7 +94,8 @@ public struct PantrixSidebarStyle: PantrixStyleKey {
             iconGap: overrides.dimension("sidebar.iconGap"),
             childIndent: overrides.dimension("sidebar.childIndent"),
             guideWidth: overrides.dimension("sidebar.guideWidth"),
-            markerSize: overrides.dimension("sidebar.markerSize")
+            markerSize: overrides.dimension("sidebar.markerSize"),
+            columnMarker: overrides.flag("sidebar.columnMarker")
         )
     }
 

@@ -41,6 +41,64 @@ struct NavigationTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `the room of a name is kept while only the page that is shown writes its own`() async throws {
+        let destination = Box("home")
+        let heights = Box<[String: CGFloat]>([:])
+        let stage = try await Stage { [items] in
+            ForEach(PantrixNavigationLabels.allCases, id: \.self) { labels in
+                PantrixNavigationBar(
+                    items: items,
+                    selected: Bindable(destination).value,
+                    labels: labels,
+                    tagKey: "\(labels)"
+                )
+                .sized { heights.value["\(labels)"] = $0.height }
+            }
+        }
+        #expect(heights.value["always"] == heights.value["selected"])
+        for labels in PantrixNavigationLabels.allCases {
+            #expect(
+                try stage.element("NavigationBar_\(labels).Item_search").label == "Search",
+                "a name is heard always"
+            )
+        }
+        #expect(PantrixNavigationLabels.selected.writes(true) && !PantrixNavigationLabels.selected.writes(false))
+        #expect(PantrixNavigationLabels.always.writes(false) && !PantrixNavigationLabels.never.writes(true))
+        try await stage.activate("NavigationBar_selected.Item_search")
+        #expect(destination.value == "search")
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test(arguments: [(VerticalAlignment.top, 0.0), (.center, 0.5), (.bottom, 1.0)])
+    func `a rail's pages stand where they are told between its header and its footer`(
+        _ alignment: VerticalAlignment,
+        _ share: CGFloat
+    ) async throws {
+        let stage = try await Stage { [items] in
+            PantrixNavigationRail(
+                items: items,
+                selected: .constant("home"),
+                alignment: alignment,
+                labels: .selected,
+                tagKey: "rail"
+            ) {
+                PantrixText("Header", tagKey: "header")
+            } footer: {
+                PantrixText("Footer", tagKey: "footer")
+            }
+            .frame(height: 700)
+        }
+        let (header, footer) = (try stage.element("Text_header").frame, try stage.element("Text_footer").frame)
+        let (first, last) = (
+            try stage.element("NavigationRail_rail.Item_home").frame,
+            try stage.element("NavigationRail_rail.Item_old").frame
+        )
+        let (above, below) = (first.minY - header.maxY, footer.minY - last.maxY)
+        #expect(above > 0 && below > 0, "\(header) \(first) \(last) \(footer)")
+        #expect(abs((above - below) / (above + below) - (2 * share - 1)) < 0.2, "\(above) over, \(below) under")
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
     @Test func `a trail leads back, and has a menu for what does not fit`() async throws {
         let opened = Box<[String]>([])
         let pages = ["home", "library", "components", "navigation", "trail"]

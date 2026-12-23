@@ -90,7 +90,7 @@ struct NavigationPaint: Hashable {
         // Colour alone marks the current destination where there is no pill.
         let tint = own?.selectedTint ?? (isTheThemes ? primary.color : content)
         container = fill
-        quiet = isTheThemes ? theme.textSecondary : hasPill ? content : content.opacity(0.6)
+        quiet = isTheThemes ? theme.textSecondary : hasPill ? content : content.opacity(PantrixOpacity.quietOnFill)
         pill = hasPill ? own?.selectedContainer ?? primary.container : nil
         selectedIcon = hasPill ? onPill : tint
         selectedLabel = hasPill ? content : tint

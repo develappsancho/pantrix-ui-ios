@@ -16,6 +16,14 @@ com.pantrixui.components.container.tabletop
 com.pantrixui.components.container.toolbar
 com.pantrixui.components.container.topbar
 com.pantrixui.components.container.twopane
+com.pantrixui.components.date.common
+com.pantrixui.components.date.datefilledtextfield
+com.pantrixui.components.date.datepicker
+com.pantrixui.components.date.datetextfield
+com.pantrixui.components.date.elasticdatepicker
+com.pantrixui.components.date.timefilledtextfield
+com.pantrixui.components.date.timepicker
+com.pantrixui.components.date.timetextfield
 com.pantrixui.components.elements.autotext
 com.pantrixui.components.elements.avatar
 com.pantrixui.components.elements.badge
@@ -86,6 +94,7 @@ com.pantrixui.foundation.token.density
 com.pantrixui.foundation.token.elevation
 com.pantrixui.foundation.token.iconsize
 com.pantrixui.foundation.token.motion
+com.pantrixui.foundation.token.opacity
 com.pantrixui.foundation.token.shadow
 com.pantrixui.foundation.token.shape
 com.pantrixui.foundation.token.spacing

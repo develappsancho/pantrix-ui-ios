@@ -132,19 +132,26 @@ public struct PantrixSheetColors: Hashable, Sendable {
     /// The dimming laid over the app behind the sheet, with its own opacity: the theme's `scrim`.
     public var scrim: Color?
 
-    /// Colours that set what they are given of `container`, `title`, `handle`, `closeIcon` and `scrim`.
+    /// What the sheet holds is written in, where it gives no colour of its own. On the theme's own grounds each thing
+    /// in it keeps the theme's default; on a fill, the colour the theme pairs with it, and the `title`'s where no role
+    /// has that fill.
+    public var content: Color?
+
+    /// Colours that set what they are given of `container`, `title`, `handle`, `closeIcon`, `scrim` and `content`.
     public init(
         container: Color? = nil,
         title: Color? = nil,
         handle: Color? = nil,
         closeIcon: Color? = nil,
-        scrim: Color? = nil
+        scrim: Color? = nil,
+        content: Color? = nil
     ) {
         self.container = container
         self.title = title
         self.handle = handle
         self.closeIcon = closeIcon
         self.scrim = scrim
+        self.content = content
     }
 }
 
@@ -155,6 +162,8 @@ struct SheetPaint: Hashable {
     let handle: Color
     let closeIcon: Color
     let scrim: Color
+    /// What the sheet holds is written in, or nil where each thing has the theme's default.
+    let content: Color?
 
     init(_ own: PantrixSheetColors?, in theme: PantrixColors) {
         let onGiven = own?.container.flatMap(theme.contentColor(for:))
@@ -163,5 +172,6 @@ struct SheetPaint: Hashable {
         handle = own?.handle ?? (onGiven ?? theme.textSecondary).opacity(0.4)
         closeIcon = own?.closeIcon ?? onGiven ?? theme.onSurface
         scrim = own?.scrim ?? theme.scrim
+        content = own?.content ?? theme.written(on: own?.container, otherwise: title)
     }
 }

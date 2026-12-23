@@ -299,7 +299,7 @@ private struct SegmentLabel<Value: Hashable>: View {
         let iconSize = theme.iconSize(style.iconSize ?? .medium)
         HStack(spacing: style.iconGap) {
             if let leading = option.leading {
-                leading.frame(maxWidth: iconSize, maxHeight: iconSize)
+                leading.inPlaceOfAnIcon(iconSize)
             } else if let icon = option.icon {
                 PantrixIcon(icon, size: iconSize, tint: ink)
             }

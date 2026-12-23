@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk üç aşaması, `elements`, `inputs` ve `container` ile `navigation` ve `overlay`, 2026-12-23'te tamamlandı. Sırada 4. aşama var: `date`. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te tamamlandı. Sırada 5. aşama var: `data`. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
 
 ## 1. Ne İçin
 
@@ -498,6 +498,22 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Bir uygulamaya gelen:** dört bileşen kullanan boş bir uygulama 1,1 MB'tan 5,2 MB'a, hepsini kullanan demo 5,6 MB'a çıkıyor; sıkıştırılmış 0,5'ten 2,3 ve 2,4 MB'a. Bağlayıcı kullanılmayanı neredeyse hiç atmıyor: Swift, protokole uyan her tipi tutar. Yani bütçe, kütüphaneyi alan her uygulamanın ödediğidir.
 *   **Kapsama:** temel %89,6, bileşenler %90,6.
 
+**13.4, 4. aşamada yazılanlar (2026-12-23):**
+
+*   **7 bileşen:** `PantrixDatePicker` (tek gün ve aralık), `PantrixTimePicker`, tarih ve saat alanlarının çizgili ve dolgulu dördü, `PantrixElasticDatePicker`.
+*   **Alanlar yazılarak dolar:** kişi yalnızca rakamları yazar, ayraçları alan koyar; sıra dilin sırasıdır. Rakamlar yalnızca alanın değeriyle aynı şeyi söyledikleri sürece geçerlidir (`PickerTyping`): dışarıdan konan bir değer onların yerine yazılır, sınırın dışında kalan bir gün ise metin olarak kalır, değeri boş olur ve alan hatasını söyler.
+*   **Takvim ve saat sütunları tek bir odaktır:** bağlı klavyede ok tuşları gün gün, Page Up ve Page Down ay ay, Home ve End haftanın başına ve sonuna gezer. Her gün ayrı bir odak olsaydı takvimden çıkmak kırk iki basış sürerdi.
+*   **Elastic seçici tek bir nesneyi paylaşır** (`ElasticModel`): alan, hızlı menü ve iki ucun paneli onu gösterir. Panelleri basışı geçiren popover'lardır; bir uçtan ötekine tek basışla geçilir.
+*   **Kütüphanenin değişiklikleri izlendi:** izlenen commit `4950ae30`'dan `6d145020`'ye geçti. Gelenler: `PantrixOpacity`; preset'lerde evet/hayır ve milisaniye; 12 simge; yerel saatle yazılmış tarih matematiği; `PantrixNavigationLabels` (`showLabels`'ın yerine); rayın altı ve hedeflerin yeri; sekmelerin iki yuvası; üst bar'ın büyük başlığının yazısı; dialog, sayfa ve popover'ın içerik rengi; `passesPresses`; tuşların işaretleri sistemin yazı tipiyle; tanılama düğmesi katlanan iPhone'un dikey sütununun dışında.
+*   **Swift'in kendi yolu:** `PantrixText` bağlantılarının altını kendisi çizer, `pantrixTextLinkStyles` bu yüzden yok. Gezinme çubuğunda ok tuşlarıyla gezmeyi iOS'un Tam Klavye Erişimi yapar. Hızlı menünün parçaları bir değerin üyeleridir: `menu.commonlyUsed`, `menu.panel("…") { … }`.
+*   **Eşitlik:** `date`'in sekiz paketi ve `foundation.token.opacity` `Parity/complete.txt`'de. Yazılacak yalnızca `data` ve `chart` kaldı.
+*   **Görüntüler:** 7 yeni sahne, 14 görüntü; hepsi ilk çizimde Compose Multiplatform kütüphanesininkiyle payın içinde. Tuşlar ile komut paletinin görüntüsü `⇧` için yeniden kaydedildi.
+*   **Yakalananlar:** sade bir metin alanı uygulamanın kendi düzeltme ve büyük harf ayarını eziyordu (2. aşamadan). Arapça bir formda rakam ya da Latin harf taşıyan bir alanın metni soldan başlıyordu (2. aşamadan): sistemin alanı yazının yönünü izler, artık ekranınkini izliyor (iOS 26'dan başlayarak). Art arda basılan iki ok takvimde bir gün ilerletiyordu.
+*   **Denendi (iOS 27.3 simülatörleri):** iPhone 18 Pro'da Türkçe, İngilizce ve Arapça, açık ve koyu temada: takvim, saat, alanlara yazmak, popover, sayfa ve dialog, hızlı menü, iki uç, kendiliğinden yenileme; iPad mini'de popover'lar. Bağlı klavyenin okları, Page Down ve Enter simülatörden gönderildi.
+*   **Denenmedi:** iPhone Duo'da takvim; VoiceOver'ın kendisiyle dinlemek; imlecin üstüne gelişi.
+*   **Boyut:** bileşenler 4.524 KB kod; sahibi aşamanın başında 4.200 KB demişti. Aşama 400–500 KB sanılıyordu, 884 KB geldi: Elastic seçici 290, dört alan 113, takvim 105, saat seçici 63 KB; gerisi tiplerin tanımları ve ortak parçalar. İzlenen değişiklikler 33 KB. Elastic seçicinin parçaları tek bir nesneyi paylaşınca 170 KB azaldı. Bütçe yeniden sahibine soruldu.
+*   **Kapsama:** temel %89,9, bileşenler %91,2. 376 test.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |
@@ -505,7 +521,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 1 (tamamlandı, 2026-12-23) | `common`, `PantrixSurface`, `elements` | 27 | Basış, odak halkası, görüntülerin payı |
 | 2 (tamamlandı, 2026-12-23) | `inputs` | 8 | Maske, seçim, form |
 | 3 (tamamlandı, 2026-12-23) | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
-| 4 | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
+| 4 (tamamlandı, 2026-12-23) | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
 | 5 | `data` | 14 | Tablo, kod editörü, uzun ağaç |
 | 6 | `chart` | 20 | Yakınlaştırma, dışa aktarma |
 

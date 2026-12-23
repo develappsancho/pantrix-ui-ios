@@ -71,6 +71,7 @@ public struct PantrixNavigationBarStyle: PantrixStyleKey {
             indicatorHeight: overrides.dimension("navigationBar.indicatorHeight"),
             iconSize: overrides.iconSize("navigationBar.iconSize"),
             labelGap: overrides.dimension("navigationBar.labelGap"),
+            divider: overrides.flag("navigationBar.divider"),
             uprightIndicatorWidth: overrides.dimension("navigationBar.uprightIndicatorWidth")
         )
     }

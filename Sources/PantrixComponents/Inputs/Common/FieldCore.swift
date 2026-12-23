@@ -20,7 +20,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
 
     private let component: String
     @Binding private var text: String
-    private let field: PantrixFormField<String>?
+    private let field: (any AnyFormField)?
     private let form: PantrixFormState?
     private let isWrong: Bool
     private let parts: FieldParts
@@ -33,13 +33,13 @@ struct FieldCore<Leading: View, Trailing: View>: View {
     /// - Parameters:
     ///   - component: The component's name without `Pantrix`.
     ///   - text: The text.
-    ///   - field: The form's field the text is, or nil.
+    ///   - field: The form's field the text is, or what is made of the text, or nil.
     ///   - form: The form the return key submits, or nil.
     ///   - error: Whether the text is wrong, for a field that is no form's.
     init(
         _ component: String,
         text: Binding<String>,
-        field: PantrixFormField<String>? = nil,
+        field: (any AnyFormField)? = nil,
         form: PantrixFormState? = nil,
         error: Bool = false,
         parts: FieldParts,
@@ -78,7 +78,13 @@ struct FieldCore<Leading: View, Trailing: View>: View {
                 if focus != nil { place.show() }
             }
             .onChange(of: focus) { before, after in heard(focus: after, before: before) }
-            .modifier(SoftLimit(field: field, limit: input.softLimit, message: around.theme.strings.tooLong))
+            .modifier(
+                SoftLimit(
+                    field: field as? PantrixFormField<String>,
+                    limit: input.softLimit,
+                    message: around.theme.strings.tooLong
+                )
+            )
     }
 
     private var tag: String? { around.tag(component, tagKey) }
@@ -127,12 +133,14 @@ struct FieldCore<Leading: View, Trailing: View>: View {
         }
         .edge(look.edge, width: look.edgeWidth, in: look.shape)
         .onHover { isHovered = $0 }
+        .modifier(OpensPicker(picker: input.picker, isReadOnly: input.isReadOnly, isFocused: focus != nil))
     }
 
     private func slot(_ look: FieldLook, @ViewBuilder _ content: () -> some View) -> some View {
         content()
             .environment(\.pantrixContentColor, look.icon)
             .environment(\.inkOnAFill, look.inkOnTheFill.map { InkOnAFill(given: look.icon, ink: $0) })
+            .environment(\.fieldLook, Kept(wrappedValue: look))
             // In the middle of the box, or of its first line's room.
             .frame(minWidth: look.slot, minHeight: input.isOneLine ? look.slot : look.height)
     }
@@ -203,7 +211,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
                     isHidden: isHidden,
                     name: spoken,
                     hint: state.isInError ? "" : supportingText ?? "",
-                    placeholder: placeholder == parts.accessibilityLabel ? nil : placeholder,
+                    placeholder: placeholder == parts.accessibilityLabel ? nil : parts.placeholderSaid ?? placeholder,
                     cursor: isUnderModal ? .clear : look.cursor,
                     tag: tag,
                     focus: $focus,
@@ -316,6 +324,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
             if after != nil { isTurning = false }
             return
         }
+        input.picker?.onFocusChange(after != nil)
         if before == nil, after != nil {
             around.track(component, "focus", tag: tag)
             // SwiftUI brings the line that is typed into view, and the keyboard covers what is under it: the box's
@@ -324,7 +333,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
                 try? await Task.sleep(for: .milliseconds(350))
                 if focus != nil { place.show() }
             }
-        } else if before != nil, after == nil {
+        } else if before != nil, after == nil, input.picker == nil {
             field?.onFocusLost()
         }
     }
@@ -363,8 +372,37 @@ private struct SoftLimit: ViewModifier {
     }
 }
 
+/// Opens the picker of a field that has one, and tells where the field's box stands.
+private struct OpensPicker: ViewModifier {
+    let picker: FieldInput.Picker?
+    let isReadOnly: Bool
+    let isFocused: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content
+            .tellingItsPlace(to: picker?.place)
+            .simultaneousGesture(
+                TapGesture().onEnded { picker?.open() },
+                isEnabled: isEnabled && isReadOnly && picker != nil
+            )
+            .background {
+                if let picker {
+                    Color.clear.onShortcut(PantrixShortcut(.downArrow, alt: true), enabled: isEnabled && isFocused) {
+                        picker.open()
+                    }
+                }
+            }
+    }
+}
+
+extension EnvironmentValues {
+    /// What the field around is drawn with, for a button in one of its slots.
+    @Entry var fieldLook = Kept(wrappedValue: FieldLook())
+}
+
 /// A small button in a field's slot.
-private struct FieldButton: View {
+struct FieldButton: View {
     @Environment(\.pantrixTheme) private var theme
     let icon: PantrixVector
     let name: String

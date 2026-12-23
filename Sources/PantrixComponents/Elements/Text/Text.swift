@@ -86,6 +86,9 @@ public struct PantrixText: View {
 
     /// Makes a text whose parts have a look of their own, and links that open.
     ///
+    /// A link is in the theme's colour for one and underlined, unless its own attributes say otherwise: told apart by
+    /// its colour alone, it would be lost on whoever cannot tell the two colours apart.
+    ///
     /// - Parameters:
     ///   - text: The text, with its attributes and links.
     ///   - style: The style of what has none of its own: the base text unless given.
@@ -111,7 +114,7 @@ public struct PantrixText: View {
         selectable: Bool = false,
         tagKey: String? = nil
     ) {
-        words = .attributed(text)
+        words = .attributed(text.withLinesUnderLinks)
         self.style = style
         self.color = color
         self.textAlign = textAlign
@@ -148,6 +151,15 @@ public struct PantrixText: View {
         // On a fill the primary text colour would not read, so the content colour stands before it.
         style.color = color ?? self.style?.color ?? base.color ?? around.contentColor ?? around.colors.textPrimary
         return style
+    }
+}
+
+extension AttributedString {
+    /// This text with a line under each of its links that has none of its own.
+    fileprivate var withLinesUnderLinks: AttributedString {
+        var text = self
+        for run in runs where run.link != nil && run.underlineStyle == nil { text[run.range].underlineStyle = .single }
+        return text
     }
 }
 

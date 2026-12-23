@@ -123,12 +123,11 @@ public struct PantrixFileDrop: View {
         }
         .accessibilityValue(error ? supportingText ?? theme.strings.invalidInput : "")
         .checkName("FileDrop", name: words.label)
-        .checkContrast("FileDrop") { [isEnabled = around.isEnabled, paint = paint(PressState())] in
+        .checkContrast("FileDrop") { [isEnabled = around.isEnabled, isOver, paint = paint(PressState())] in
             guard isEnabled else { return [] }
-            return [
-                .init("content on container", paint.content, on: paint.fill, need: .text),
-                .init("action on container", paint.action, on: paint.fill, need: .text)
-            ]
+            // While something is over the zone its action keeps its place and is not seen.
+            return [.init("content on container", paint.content, on: paint.fill, need: .text)]
+                + (isOver ? [] : [.init("action on container", paint.action, on: paint.fill, need: .text)])
         }
         .pantrixTestTag(tag)
     }
@@ -195,6 +194,7 @@ public struct PantrixFileDrop: View {
         let news = [
             taken > 0 ? strings.filesAdded(taken) : nil, refused > 0 ? strings.filesRejected(refused) : nil
         ]
-        AccessibilityNotification.Announcement(news.compactMap(\.self).joined(separator: ". ")).post()
+        AccessibilityNotification.Announcement(news.compactMap(\.self).joined(separator: strings.sentenceSeparator))
+            .post()
     }
 }

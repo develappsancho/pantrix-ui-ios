@@ -81,7 +81,8 @@ extension PantrixStrings.Words {
             (billionsTemplate, ["number"]), (trillionsTemplate, ["number"]), (twelveHourTemplate, ["time", "period"]),
             (dateFormatTemplate, ["pattern"]), (dateBetweenTemplate, ["start", "end"]), (dateFromTemplate, ["start"]),
             (dateUntilTemplate, ["end"]), (timeFormatTemplate, ["pattern"]), (timeBetweenTemplate, ["start", "end"]),
-            (timeFromTemplate, ["start"]), (timeUntilTemplate, ["end"])
+            (timeFromTemplate, ["start"]), (timeUntilTemplate, ["end"]), (namedTemplate, ["label", "value"]),
+            (valueRangeTemplate, ["first", "last"])
         ]
         for (template, places) in needed {
             for place in places {
@@ -360,6 +361,24 @@ extension PantrixStrings {
     ///   - last: What it ends at.
     public func range(_ first: String, _ last: String) -> String {
         filled(self.rangeTemplate, ["first": first, "last": last])
+    }
+
+    /// The two ends of what goes from one value to another, as they are written: `200 – 300`.
+    ///
+    /// - Parameters:
+    ///   - first: What it starts at.
+    ///   - last: What it ends at.
+    public func valueRange(_ first: String, _ last: String) -> String {
+        filled(self.valueRangeTemplate, ["first": first, "last": last])
+    }
+
+    /// What something called by a name comes to, or is: `Mar: 237`.
+    ///
+    /// - Parameters:
+    ///   - label: The name.
+    ///   - value: What it comes to, as it is written.
+    public func named(_ label: String, _ value: String) -> String {
+        filled(self.namedTemplate, ["label": label, "value": value])
     }
 
     /// The names of a list in a sentence: `a and b`, `a, b, and c`.

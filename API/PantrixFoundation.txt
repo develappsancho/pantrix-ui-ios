@@ -102,9 +102,13 @@ PantrixColors.warning | var warning: PantrixColor
 PantrixComponentTokenOverrides | struct PantrixComponentTokenOverrides
 PantrixComponentTokenOverrides.dimension(_:) | func dimension(_ path: String) -> CGFloat?
 PantrixComponentTokenOverrides.dimensions | var dimensions: [String : CGFloat]
+PantrixComponentTokenOverrides.flag(_:) | func flag(_ path: String) -> Bool?
+PantrixComponentTokenOverrides.flags | var flags: [String : Bool]
 PantrixComponentTokenOverrides.hasOverrides(for:) | func hasOverrides(for component: String) -> Bool
 PantrixComponentTokenOverrides.iconSize(_:) | func iconSize(_ path: String) -> PantrixIconSizeSpec?
-PantrixComponentTokenOverrides.init(shapes:dimensions:) | init(shapes: [String : PantrixShapeRole] = [:], dimensions: [String : CGFloat] = [:])
+PantrixComponentTokenOverrides.init(shapes:dimensions:flags:millis:) | init(shapes: [String : PantrixShapeRole] = [:], dimensions: [String : CGFloat] = [:], flags: [String : Bool] = [:], millis: [String : Int] = [:])
+PantrixComponentTokenOverrides.millis | var millis: [String : Int]
+PantrixComponentTokenOverrides.millis(_:) | func millis(_ path: String) -> Int?
 PantrixComponentTokenOverrides.none | static let none: PantrixComponentTokenOverrides
 PantrixComponentTokenOverrides.shape(_:) | func shape(_ path: String) -> PantrixShapeSpec?
 PantrixComponentTokenOverrides.shapes | var shapes: [String : PantrixShapeRole]
@@ -329,6 +333,13 @@ PantrixNoDiagnostics.report(_:) | @MainActor func report(_ finding: PantrixFindi
 PantrixNoHaptics | @MainActor struct PantrixNoHaptics
 PantrixNoHaptics.init() | nonisolated init()
 PantrixNoHaptics.perform(_:) | @MainActor func perform(_ type: PantrixHapticType)
+PantrixOpacity | enum PantrixOpacity
+PantrixOpacity.disabledOnFill | static let disabledOnFill: CGFloat
+PantrixOpacity.hover | static let hover: CGFloat
+PantrixOpacity.lineOnFill | static let lineOnFill: CGFloat
+PantrixOpacity.press | static let press: CGFloat
+PantrixOpacity.quietOnFill | static let quietOnFill: CGFloat
+PantrixOpacity.switchOff | static let switchOff: CGFloat
 PantrixOverlayWindow | @MainActor struct PantrixOverlayWindow
 PantrixOverlayWindow.folds | @MainActor var folds: [PantrixWindowFold] { get }
 PantrixOverlayWindow.frame | @MainActor var frame: CGRect? { get }
@@ -571,6 +582,7 @@ PantrixStrings.Words.monthToDate | var monthToDate: String
 PantrixStrings.Words.monthYearTemplate | var monthYearTemplate: String
 PantrixStrings.Words.moreActions | var moreActions: String
 PantrixStrings.Words.moreTemplate | var moreTemplate: String
+PantrixStrings.Words.namedTemplate | var namedTemplate: String
 PantrixStrings.Words.needsUpdating | var needsUpdating: String
 PantrixStrings.Words.nextMatch | var nextMatch: String
 PantrixStrings.Words.nextMonth | var nextMonth: String
@@ -641,6 +653,7 @@ PantrixStrings.Words.selectAllRows | var selectAllRows: String
 PantrixStrings.Words.selectRow | var selectRow: String
 PantrixStrings.Words.selectRowTemplate | var selectRowTemplate: String
 PantrixStrings.Words.selectedCountTemplate | var selectedCountTemplate: String
+PantrixStrings.Words.sentenceSeparator | var sentenceSeparator: String
 PantrixStrings.Words.setEndToNow | var setEndToNow: String
 PantrixStrings.Words.setStartToNow | var setStartToNow: String
 PantrixStrings.Words.shareOfFirstTemplate | var shareOfFirstTemplate: String
@@ -677,6 +690,7 @@ PantrixStrings.Words.twelveHourTemplate | var twelveHourTemplate: String
 PantrixStrings.Words.undo | var undo: String
 PantrixStrings.Words.unsaved | var unsaved: String
 PantrixStrings.Words.update | var update: String
+PantrixStrings.Words.valueRangeTemplate | var valueRangeTemplate: String
 PantrixStrings.Words.weekToDate | var weekToDate: String
 PantrixStrings.Words.weekdayNames | var weekdayNames: [String]
 PantrixStrings.Words.wholeWord | var wholeWord: String
@@ -728,6 +742,7 @@ PantrixStrings.matchPosition(_:count:) | func matchPosition(_ position: Int, cou
 PantrixStrings.month(_:) | func month(_ month: Int) -> String
 PantrixStrings.monthYear(month:year:) | func monthYear(month: Int, year: Int) -> String
 PantrixStrings.more(_:) | func more(_ count: Int) -> String
+PantrixStrings.named(_:_:) | func named(_ label: String, _ value: String) -> String
 PantrixStrings.number(_:) | func number(_ value: Int) -> String
 PantrixStrings.overLimit(_:) | func overLimit(_ count: Int) -> String
 PantrixStrings.page(_:) | func page(_ page: Int) -> String
@@ -751,6 +766,7 @@ PantrixStrings.timeFormat(_:) | func timeFormat(_ pattern: String) -> String
 PantrixStrings.timeFrom(_:) | func timeFrom(_ start: String) -> String
 PantrixStrings.timeUntil(_:) | func timeUntil(_ end: String) -> String
 PantrixStrings.turkish | static let turkish: PantrixStrings
+PantrixStrings.valueRange(_:_:) | func valueRange(_ first: String, _ last: String) -> String
 PantrixStrings.weekday(_:) | func weekday(_ dayOfWeek: Int) -> String
 PantrixStrings.words | var words: Words { get }
 PantrixStyle | protocol PantrixStyle : Hashable, Sendable
@@ -833,7 +849,7 @@ PantrixTime.secondOfDay | var secondOfDay: Int { get }
 PantrixTimePoint | enum PantrixTimePoint
 PantrixTimePoint.absolute(_:) | case absolute(Date)
 PantrixTimePoint.now | case now
-PantrixTimePoint.parseDateMath(_:) | static func parseDateMath(_ text: String) -> PantrixTimePoint?
+PantrixTimePoint.parseDateMath(_:offsetAt:) | static func parseDateMath(_ text: String, offsetAt: PantrixUTCOffset = PantrixClock.systemUTCOffset) -> PantrixTimePoint?
 PantrixTimePoint.relative(_:_:roundTo:) | case relative(Int, PantrixTimeUnit, roundTo: PantrixTimeUnit? = nil)
 PantrixTimePoint.resolve(now:asEnd:firstDayOfWeek:offsetAt:) | func resolve(now: Date = Date(), asEnd: Bool = false, firstDayOfWeek: Int = 1, offsetAt: @escaping PantrixUTCOffset = PantrixClock.systemUTCOffset) -> Date
 PantrixTimePoint.toDateMath(offsetAt:) | func toDateMath(offsetAt: PantrixUTCOffset = PantrixClock.systemUTCOffset) -> String
@@ -904,9 +920,13 @@ PantrixUIEvent.screen | var screen: String?
 PantrixUIEvent.testTag | var testTag: String?
 PantrixUTCOffset | typealias PantrixUTCOffset = @Sendable (Date) -> TimeInterval
 PantrixVector | struct PantrixVector
+PantrixVector.all | static let all: [PantrixVector]
 PantrixVector.arrowBack | static let arrowBack: PantrixVector
 PantrixVector.arrowForward | static let arrowForward: PantrixVector
+PantrixVector.bell | static let bell: PantrixVector
+PantrixVector.bellFilled | static let bellFilled: PantrixVector
 PantrixVector.calendar | static let calendar: PantrixVector
+PantrixVector.calendarFilled | static let calendarFilled: PantrixVector
 PantrixVector.check | static let check: PantrixVector
 PantrixVector.chevronBack | static let chevronBack: PantrixVector
 PantrixVector.chevronDown | static let chevronDown: PantrixVector
@@ -927,9 +947,15 @@ PantrixVector.file | static let file: PantrixVector
 PantrixVector.firstPage | static let firstPage: PantrixVector
 PantrixVector.fitScreen | static let fitScreen: PantrixVector
 PantrixVector.folder | static let folder: PantrixVector
+PantrixVector.folderFilled | static let folderFilled: PantrixVector
+PantrixVector.grid | static let grid: PantrixVector
+PantrixVector.gridFilled | static let gridFilled: PantrixVector
 PantrixVector.history | static let history: PantrixVector
+PantrixVector.home | static let home: PantrixVector
+PantrixVector.homeFilled | static let homeFilled: PantrixVector
 PantrixVector.image | static let image: PantrixVector
 PantrixVector.inbox | static let inbox: PantrixVector
+PantrixVector.inboxFilled | static let inboxFilled: PantrixVector
 PantrixVector.info | static let info: PantrixVector
 PantrixVector.isMirrored | let isMirrored: Bool
 PantrixVector.lastPage | static let lastPage: PantrixVector
@@ -942,13 +968,16 @@ PantrixVector.name | let name: String
 PantrixVector.path(in:) | func path(in rect: CGRect) -> Path
 PantrixVector.pause | static let pause: PantrixVector
 PantrixVector.person | static let person: PantrixVector
+PantrixVector.personFilled | static let personFilled: PantrixVector
 PantrixVector.play | static let play: PantrixVector
 PantrixVector.plus | static let plus: PantrixVector
 PantrixVector.refresh | static let refresh: PantrixVector
 PantrixVector.search | static let search: PantrixVector
 PantrixVector.settings | static let settings: PantrixVector
+PantrixVector.settingsFilled | static let settingsFilled: PantrixVector
 PantrixVector.share | static let share: PantrixVector
 PantrixVector.star | static let star: PantrixVector
+PantrixVector.starFilled | static let starFilled: PantrixVector
 PantrixVector.success | static let success: PantrixVector
 PantrixVector.sun | static let sun: PantrixVector
 PantrixVector.upload | static let upload: PantrixVector

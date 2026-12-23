@@ -16,6 +16,7 @@ public struct PantrixLink: View {
     private let text: String
     private let style: PantrixTextStyle?
     private let color: Color?
+    private var rowHeight: CGFloat?
     private let tagKey: String?
     private let url: URL?
     private let action: () -> Void
@@ -67,6 +68,13 @@ public struct PantrixLink: View {
         action = {}
     }
 
+    /// This link in a list of them whose rows are lower than a finger's target.
+    func inARow(of height: CGFloat) -> PantrixLink {
+        var link = self
+        link.rowHeight = height
+        return link
+    }
+
     public var body: some View {
         let theme = around.theme
         let ink = color ?? theme.colors.primary.color
@@ -89,7 +97,7 @@ public struct PantrixLink: View {
                 label
                     .background { Highlight(state: state, ink: ink, ring: around.ring) }
                     // The target's height alone is kept: a link starts where a text over it starts.
-                    .frame(minHeight: theme.platform.minTouchTarget)
+                    .frame(minHeight: rowHeight ?? theme.platform.minTouchTarget)
                     .contentShape(.rect)
             }
         )

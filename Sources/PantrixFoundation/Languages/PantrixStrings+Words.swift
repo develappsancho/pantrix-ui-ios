@@ -769,6 +769,17 @@ extension PantrixStrings {
         /// What stands before a quantity below nought: `-`, and in Arabic one that keeps its place before the digits
         /// where the words around the number run the other way.
         public var minusSign: String = "-"
+
+        /// What something comes to after its name, with `{label}` and `{value}`: what a chart says a place, a slice or
+        /// a mark is, and what it writes beside a name in its legend. `named` fills it in.
+        public var namedTemplate: String = "{label}: {value}"
+
+        /// The two ends of what goes from one value to another, with `{first}` and `{last}`: a chart's band and a
+        /// task's start and end are written so. `valueRange` fills it in.
+        public var valueRangeTemplate: String = "{first} – {last}"
+
+        /// What stands between two things a screen reader is told one after the other, each a sentence of its own.
+        public var sentenceSeparator: String = ". "
     }
 }
 

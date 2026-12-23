@@ -128,6 +128,24 @@ struct ElementTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `the caps of a shortcut are as tall as each other`() throws {
+        let ink = try #require(
+            Ink {
+                PantrixKeycaps(
+                    shortcut: PantrixShortcut("k", command: true),
+                    colors: .init(container: .black, border: .black, content: .black)
+                )
+                .padding(4)
+            }
+        )
+        let middle = Int(ink.bounds.midX)
+        func rows(_ columns: Range<Int>) -> [Int] {
+            (0..<ink.height).filter { y in columns.contains { x in ink.isDark(x, y) } }
+        }
+        let (sign, letter) = (rows(0..<middle), rows(middle..<ink.width))
+        #expect(sign.first == letter.first && sign.last == letter.last, "\(sign) \(letter)")
+    }
+
     @Test func `a skeleton says that something loads, once for all its lines`() async throws {
         let height = Box(CGFloat.zero)
         let stage = try await Stage {

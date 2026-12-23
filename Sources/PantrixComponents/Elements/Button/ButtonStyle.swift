@@ -85,7 +85,7 @@ extension PantrixButtonVariant {
             PantrixButtonColors(
                 container: primary.container,
                 content: primary.onContainer,
-                border: primary.onContainer.opacity(0.3)
+                border: primary.onContainer.opacity(PantrixOpacity.lineOnFill)
             )
         case .text: PantrixButtonColors(container: .clear, content: written ?? primary.color)
         case .destructive: PantrixButtonColors(container: theme.danger.color, content: theme.danger.onColor)

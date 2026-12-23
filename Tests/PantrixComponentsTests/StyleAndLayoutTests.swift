@@ -68,7 +68,8 @@ struct StyleAndLayoutTests {
     private func checkBrand<Style: PantrixStyleKey>(
         _ type: Style.Type,
         shapes: [String] = [],
-        dimensions: [String] = []
+        dimensions: [String] = [],
+        flags: [String] = []
     ) {
         let start = Style.name + "."
         for path in shapes {
@@ -79,7 +80,45 @@ struct StyleAndLayoutTests {
             let brand = Style.brandOverride(PantrixComponentTokenOverrides(dimensions: [start + path: 333]))
             #expect(brand != nil && Style.preset.merged(with: brand) != Style.preset, "\(start + path)")
         }
+        for path in flags {
+            let brands = [true, false].map {
+                Style.brandOverride(PantrixComponentTokenOverrides(flags: [start + path: $0]))
+            }
+            #expect(brands[0] != nil && brands[0] != brands[1], "\(start + path)")
+        }
         #expect(Style.preset.scaled(by: 0.5).merged(with: Style.preset) == Style.preset)
+    }
+
+    @Test func `a brand says by their paths what a component does`() {
+        checkBrand(PantrixCardStyle.self, flags: ["hairline"])
+        checkBrand(PantrixChipStyle.self, flags: ["reservesTouchTarget"])
+        checkBrand(PantrixElasticDatePickerStyle.self, flags: ["fillsWidth"])
+        checkBrand(PantrixMenuStyle.self, flags: ["checksSelected"])
+        checkBrand(PantrixNavigationBarStyle.self, flags: ["divider"])
+        checkBrand(PantrixNavigationRailStyle.self, flags: ["divider"])
+        checkBrand(PantrixSidebarStyle.self, flags: ["columnMarker"])
+        checkBrand(PantrixSwitchStyle.self, flags: ["thumbAlwaysLight"])
+        let rest = PantrixComponentTokenOverrides(millis: ["tooltip.pointerRestMillis": 200])
+        #expect(PantrixTooltipStyle.brandOverride(rest)?.pointerRestMillis == 200)
+    }
+
+    @Test func `the date pickers' styles keep what they are not given, and take a brand's sizes`() {
+        check(PantrixDatePickerStyle.self)
+        check(PantrixTimePickerStyle.self)
+        check(PantrixElasticDatePickerStyle.self)
+        checkBrand(
+            PantrixDatePickerStyle.self,
+            dimensions: ["cellSize", "daySize", "gap", "maxCellWidth", "padding"]
+        )
+        checkBrand(
+            PantrixTimePickerStyle.self,
+            dimensions: ["cellSize", "columnWidth", "gap", "markHeight", "padding"]
+        )
+        checkBrand(
+            PantrixElasticDatePickerStyle.self,
+            shapes: ["shape"],
+            dimensions: ["gap", "height", "maxWidth", "padding"]
+        )
     }
 
     @Test func `a brand sets each of a style's sizes by its path`() {
@@ -291,6 +330,16 @@ struct StyleAndLayoutTests {
         }
         #expect(heights[0].count == 5)
         for (name, height) in heights[0] { #expect(heights[1][name] ?? 0 > height, "\(name)") }
+    }
+
+    @Test func `what stands in place of an icon is as large as it is, and no larger than the icon`() async throws {
+        let sizes = Box<[String: CGSize]>([:])
+        _ = try await Stage {
+            Color.red.inPlaceOfAnIcon(24).sized { sizes.value["fills"] = $0 }
+            Color.red.frame(width: 8, height: 8).inPlaceOfAnIcon(24).sized { sizes.value["dot"] = $0 }
+        }
+        #expect(sizes.value["fills"] == CGSize(width: 24, height: 24))
+        #expect(sizes.value["dot"] == CGSize(width: 8, height: 8))
     }
 
     @Test func `the texts of a line stand on one baseline, and a long one goes under`() async throws {

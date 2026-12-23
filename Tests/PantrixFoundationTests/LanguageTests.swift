@@ -95,6 +95,8 @@ struct LanguageTests {
             ]
             for sentence in named { #expect(sentence.contains("N") && !sentence.contains("{"), "\(sentence)") }
             for sentence in named.suffix(3) { #expect(sentence.contains("Z"), "\(sentence)") }
+            #expect(pack.named("Mar", "237") == "Mar: 237")
+            #expect(pack.valueRange("200", "300") == "200 – 300")
             let seven = pack.number(7)
             let counted = [
                 pack.diffAdded(7), pack.diffRemoved(7), pack.diffUnchangedLines(7), pack.filesAdded(7),

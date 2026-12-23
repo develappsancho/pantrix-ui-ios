@@ -100,6 +100,7 @@ struct SheetPanel<Trailing: View, Content: View>: View {
         let spacing = theme.spacing
         let column = VStack(alignment: .leading, spacing: 0) { content() }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .written(in: paint.content, on: paint.container, theme.colors)
         if sheet.scrolls {
             HuggingScroll { column.padding(.bottom, spacing.lg) }.padding(.top, spacing.sm)
         } else {

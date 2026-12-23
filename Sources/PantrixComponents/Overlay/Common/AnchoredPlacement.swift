@@ -11,6 +11,9 @@ struct AnchoredPlacement: Equatable {
     var margin: CGFloat = 0
     /// Whether the overlay keeps the side it was given, with less room there than it would take.
     var keepsItsSide = false
+    /// How tall an overlay gets while it is open that opens lower, or nought for one that stays as tall: it opens on
+    /// the side that has the room for that, and does not go to the other as it grows.
+    var tallest: CGFloat = 0
 
     /// Where the overlay stands: beside the anchor on its side, or on the other one where only that has the room, and
     /// in the room as a whole wherever that is.
@@ -28,7 +31,7 @@ struct AnchoredPlacement: Equatable {
         case .top, .bottom:
             let below = anchor.maxY + gap
             let above = anchor.minY - gap - size.height
-            let isUnder = side == .bottom
+            let isUnder = (side == .bottom) != isBetterTurned(anchor, down)
             return CGPoint(
                 x: aligned(Span(from: anchor.minX, to: anchor.maxX), size.width, across, towardsEnd: isLeftToRight),
                 y: placed(isUnder ? below : above, or: isUnder ? above : below, size.height, down)
@@ -53,6 +56,15 @@ struct AnchoredPlacement: Equatable {
         if fits(preferred, size, room) { return preferred }
         if !keepsItsSide, fits(other, size, room) { return other }
         return inside(preferred, size, room)
+    }
+
+    /// Whether the overlay is to open on the other side of its anchor for the height it gets.
+    private func isBetterTurned(_ anchor: CGRect, _ down: Span) -> Bool {
+        guard tallest > 0, !keepsItsSide else { return false }
+        let under = down.to - margin - anchor.maxY - gap
+        let over = anchor.minY - gap - down.from - margin
+        let (asked, other) = side == .bottom ? (under, over) : (over, under)
+        return asked < tallest && other >= tallest
     }
 
     private func fits(_ place: CGFloat, _ size: CGFloat, _ room: Span) -> Bool {

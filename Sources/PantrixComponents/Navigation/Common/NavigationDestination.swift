@@ -68,7 +68,7 @@ struct NavigationDestination: View {
     let isCurrent: Bool
     let look: DestinationLook
     let tag: String?
-    var showsLabel = true
+    var labels = PantrixNavigationLabels.always
     var tooltipSide = PantrixPopoverSide.top
     /// The least it is wide, or nil for one that fills its place.
     var minWidth: CGFloat?
@@ -86,20 +86,22 @@ struct NavigationDestination: View {
             .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction { if item.enabled { select() } }
             .disabled(!item.enabled)
-            .modifier(TooltipModifier(text: item.label, side: tooltipSide, isEnabled: !showsLabel))
+            .modifier(TooltipModifier(text: item.label, side: tooltipSide, isEnabled: !labels.writes(isCurrent)))
             .checkName("NavigationItem", name: item.label)
-            .checkContrast("NavigationItem") { [paint, item, ground = look.paint.container, showsLabel] in
+            .checkContrast("NavigationItem") {
+                [paint, item, ground = look.paint.container, writes = labels.writes(isCurrent)] in
                 guard item.enabled else { return [] }
                 return [.init("icon on its fill", paint.icon, on: paint.pill ?? ground, need: .mark)]
-                    + (showsLabel ? [.init("label on container", paint.label, on: ground, need: .text)] : [])
+                    + (writes ? [.init("label on container", paint.label, on: ground, need: .text)] : [])
             }
             .pantrixTestTag(tag)
     }
 
     private func drawn(_ state: PressState) -> some View {
-        VStack(spacing: look.labelGap) {
+        let shown: CGFloat = labels.writes(isCurrent) ? 1 : 0
+        return IconOverLabel(gap: look.labelGap, shown: shown) {
             icon(state)
-            if showsLabel {
+            if labels != .never {
                 VStack(spacing: theme.spacing.xs) {
                     PantrixText(item.label, style: look.labelStyle, color: paint.label, maxLines: 1, role: .label)
                         .padding(.horizontal, theme.spacing.xs)
@@ -107,8 +109,10 @@ struct NavigationDestination: View {
                         Capsule().fill(isCurrent ? paint.label : .clear).frame(width: line.width, height: line.height)
                     }
                 }
+                .opacity(shown)
             }
         }
+        .animation(theme.motion.animation(theme.motion.normal), value: shown)
         .frame(
             minWidth: minWidth,
             maxWidth: minWidth == nil ? .infinity : nil,
@@ -138,6 +142,45 @@ struct NavigationDestination: View {
                 if let badge = item.badge { ItemBadgeMark(badge: badge) }
             }
         }
+    }
+}
+
+/// An icon over its label, both in the middle of the room they are given. As much of the label as is shown moves the
+/// icon up from the middle; the room is the whole label's all the while.
+private struct IconOverLabel: Layout {
+    let gap: CGFloat
+    /// How much of the label is shown, from 0 to 1.
+    var shown: CGFloat
+
+    var animatableData: CGFloat {
+        get { shown }
+        set { shown = newValue }
+    }
+
+    private func sizes(_ subviews: Subviews, _ width: CGFloat?) -> (icon: CGSize, label: CGSize) {
+        let room = ProposedViewSize(width: width, height: nil)
+        return (subviews[0].sizeThatFits(room), subviews.count > 1 ? subviews[1].sizeThatFits(room) : .zero)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let (icon, label) = sizes(subviews, proposal.width)
+        return CGSize(
+            width: max(icon.width, label.width),
+            height: icon.height + (subviews.count > 1 ? gap + label.height : 0)
+        )
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let (icon, label) = sizes(subviews, bounds.width)
+        let under = subviews.count > 1 ? gap + label.height : 0
+        let top = bounds.midY - (icon.height + under * shown) / 2
+        subviews[0].place(at: CGPoint(x: bounds.midX, y: top), anchor: .top, proposal: ProposedViewSize(icon))
+        guard subviews.count > 1 else { return }
+        subviews[1].place(
+            at: CGPoint(x: bounds.midX, y: top + icon.height + gap),
+            anchor: .top,
+            proposal: ProposedViewSize(label)
+        )
     }
 }
 

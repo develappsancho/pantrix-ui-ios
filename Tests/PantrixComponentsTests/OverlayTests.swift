@@ -111,6 +111,37 @@ struct OverlayTests {
         #expect(stage.told == ["Button.click(Button_details)", "Popover.open(Popover_delivery)"])
     }
 
+    @Test func `what stands in a filled overlay is written in what reads on it`() {
+        let theme = PantrixColors.light
+        let (fill, ink) = (theme.primary.color, theme.primary.onColor)
+        #expect(PopoverPaint(nil, in: theme).content == nil, "on a ground each thing has its own")
+        #expect(DialogPaint(nil, in: theme).content == nil)
+        #expect(SheetPaint(nil, in: theme).content == nil)
+        #expect(PopoverPaint(PantrixPopoverColors(container: fill), in: theme).content == ink)
+        #expect(DialogPaint(PantrixDialogColors(container: fill), in: theme).content == ink)
+        #expect(SheetPaint(PantrixSheetColors(container: fill), in: theme).content == ink)
+        #expect(SheetPaint(PantrixSheetColors(container: .purple, title: .yellow), in: theme).content == .yellow)
+        #expect(DialogPaint(PantrixDialogColors(container: fill, content: .black), in: theme).content == .black)
+        #expect(PopoverPaint(PantrixPopoverColors(container: .purple, content: .white), in: theme).title == .white)
+    }
+
+    @Test func `a sheet's own colour is written in by what it holds`() async throws {
+        let seen = Heard<Color?>()
+        let stage = try await Stage {
+            Color.clear.pantrixSheet(
+                visible: .constant(true),
+                title: "Filter",
+                colors: PantrixSheetColors(container: PantrixColors.light.primary.color),
+                tagKey: "filter"
+            ) {
+                Probe { seen.append($0.pantrixContentColor) }.frame(height: 20)
+                PantrixText("Open", tagKey: "open")
+            }
+        }
+        try await stage.view.settle { stage.has("Text_open") }
+        #expect(seen.last == PantrixColors.light.primary.onColor)
+    }
+
     @Test func `a tooltip is shown and put away by its state`() async throws {
         let state = PantrixTooltipState()
         let stage = try await Stage {
@@ -178,6 +209,22 @@ struct OverlayTests {
         try await stage.activate(first)
         #expect(days.value == [3])
         #expect(try stage.element("MultiSelect_days").value.contains("Day 3"))
+    }
+
+    @Test func `what a multi-select has is joined as its language joins a list`() async throws {
+        let stage = try await Stage(locale: .arabic) {
+            PantrixMultiSelect(
+                options: [.init(value: 1, label: "A"), .init(value: 2, label: "B")],
+                selected: .constant([1, 2]),
+                label: "L",
+                tagKey: "letters"
+            )
+        }
+        let element = try stage.element("MultiSelect_letters")
+        #expect(
+            (element.label + element.value).contains("A\(PantrixStrings.arabic.listSeparator)B"),
+            "\(element.value)"
+        )
     }
 
     @Test func `a palette runs the command that is pressed and closes`() async throws {

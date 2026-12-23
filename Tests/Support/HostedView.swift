@@ -102,6 +102,12 @@ final class HostedView {
         await settle()
     }
 
+    /// Does what a screen reader's own way out does: closes what stands over the view last.
+    func escape() async throws {
+        guard window.subviews.last?.accessibilityPerformEscape() == true else { throw Missing.change }
+        await settle()
+    }
+
     /// Gives the window another size, as a device that is turned or opened does.
     func resize(to size: CGSize) async {
         window.frame = CGRect(origin: .zero, size: size)

@@ -30,15 +30,32 @@ extension View {
     /// - Parameters:
     ///   - isShown: Whether it is open.
     ///   - traits: What it is, and where it goes.
+    ///   - place: Where the part of the view stands that the overlay goes beside, or nil for the view itself. That part
+    ///     tells it with `tellingItsPlace(to:)`.
     ///   - onDismiss: Asks for it to be closed.
     ///   - content: What it holds, by whether it stands under the view or over it.
     func anchoredOverlay(
         isShown: Bool,
         traits: AnchoredTraits,
+        place: AnchorPlace? = nil,
         onDismiss: @escaping () -> Void,
         @ViewBuilder content: @escaping (_ isAbove: Bool) -> some View
     ) -> some View {
-        modifier(AnchoredOverlay(isShown: isShown, traits: traits, onDismiss: onDismiss, overlay: content))
+        modifier(
+            AnchoredOverlay(isShown: isShown, traits: traits, place: place, onDismiss: onDismiss, overlay: content)
+        )
+    }
+
+    /// Tells where the view stands in the window to what is opened beside it.
+    func tellingItsPlace(to anchor: AnchorPlace?) -> some View {
+        onGeometryChange(for: AnchorReading.self) { place in
+            let own = CGRect(origin: .zero, size: place.size)
+            let seen = place.bounds(of: .scrollView).map { !$0.intersection(own).isEmpty } ?? true
+            return AnchorReading(bounds: place.frame(in: .global), isInView: seen || own.isEmpty)
+        } action: {
+            anchor?.bounds = $0.bounds
+            anchor?.isInView = $0.isInView
+        }
     }
 }
 
@@ -86,10 +103,13 @@ private struct AnchorReading: Equatable {
 private struct AnchoredOverlay<Overlay: View>: ViewModifier {
     let isShown: Bool
     let traits: AnchoredTraits
+    let place: AnchorPlace?
     let onDismiss: () -> Void
     @ViewBuilder let overlay: (Bool) -> Overlay
-    @State private var anchor = AnchorPlace()
+    @State private var own = AnchorPlace()
     @Environment(\.pantrixTheme) private var theme
+
+    private var anchor: AnchorPlace { place ?? own }
 
     func body(content: Content) -> some View {
         content
@@ -99,14 +119,7 @@ private struct AnchoredOverlay<Overlay: View>: ViewModifier {
                     AnchorMark(anchor: anchor).frame(width: 0).accessibilityHidden(true).allowsHitTesting(false)
                 }
             }
-            .onGeometryChange(for: AnchorReading.self) { place in
-                let own = CGRect(origin: .zero, size: place.size)
-                let seen = place.bounds(of: .scrollView).map { !$0.intersection(own).isEmpty } ?? true
-                return AnchorReading(bounds: place.frame(in: .global), isInView: seen || own.isEmpty)
-            } action: {
-                anchor.bounds = $0.bounds
-                anchor.isInView = $0.isInView
-            }
+            .tellingItsPlace(to: place == nil ? own : nil)
             .overlayLayer(
                 isShown: isShown,
                 leaving: theme.motion.duration(theme.motion.fast),

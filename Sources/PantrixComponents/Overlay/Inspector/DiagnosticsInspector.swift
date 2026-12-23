@@ -23,6 +23,7 @@ public struct PantrixDiagnosticsInspector<Content: View>: View {
     private let alignment: Alignment
     private let tagKey: String?
     private let content: Content
+    @Environment(\.layoutDirection) private var direction
 
     /// - Parameters:
     ///   - findings: What the theme's diagnostics have found: the `diagnostics` of the theme around `content`.
@@ -50,19 +51,26 @@ public struct PantrixDiagnosticsInspector<Content: View>: View {
         let strings = around.theme.strings
         ZStack(alignment: alignment) {
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
-            if count > 0 {
-                PantrixButton(
-                    strings.number(count),
-                    size: .small,
-                    colors: PantrixButtonColors(container: danger.color, content: danger.onColor),
-                    accessibilityLabel: strings.findingCount(count),
-                    tagKey: derivedTagKey(key, part: "findings")
-                ) {
-                    isListed = true
-                } leadingIcon: {
-                    PantrixIcon(.warning)
+            // Out of the column the system keeps for its bars on the outer screen of a folding iPhone.
+            PantrixVerticalBarReader { bar in
+                ZStack(alignment: alignment) {
+                    Color.clear.allowsHitTesting(false)
+                    if count > 0 {
+                        PantrixButton(
+                            strings.number(count),
+                            size: .small,
+                            colors: PantrixButtonColors(container: danger.color, content: danger.onColor),
+                            accessibilityLabel: strings.findingCount(count),
+                            tagKey: derivedTagKey(key, part: "findings")
+                        ) {
+                            isListed = true
+                        } leadingIcon: {
+                            PantrixIcon(.warning)
+                        }
+                        .padding(around.theme.spacing.md)
+                    }
                 }
-                .padding(around.theme.spacing.md)
+                .padding(clear(of: bar))
             }
         }
         .overlay { outline(danger.color) }
@@ -75,6 +83,18 @@ public struct PantrixDiagnosticsInspector<Content: View>: View {
                 isListed = false
             }
         }
+    }
+
+    /// What keeps the button out of the system's column, on the side that is on.
+    private func clear(of bar: PantrixWindowVerticalBar?) -> EdgeInsets {
+        guard let bar else { return EdgeInsets() }
+        let isAtTheStart = (bar.bounds.minX <= 0) == (direction == .leftToRight)
+        return EdgeInsets(
+            top: 0,
+            leading: isAtTheStart ? bar.bounds.width : 0,
+            bottom: 0,
+            trailing: isAtTheStart ? 0 : bar.bounds.width
+        )
     }
 
     @ViewBuilder

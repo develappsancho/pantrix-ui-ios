@@ -29,7 +29,7 @@ public struct PantrixNavigationBar: View {
     @Binding private var selected: String?
     private let items: [PantrixNavigationItem]
     private let orientation: PantrixNavigationBarOrientation
-    private let showLabels: Bool?
+    private let givenLabels: PantrixNavigationLabels?
     private let labelStyle: PantrixTextStyle?
     private let style: PantrixNavigationBarStyle?
     private let colors: PantrixNavigationColors?
@@ -39,7 +39,7 @@ public struct PantrixNavigationBar: View {
     ///   - items: The destinations, in order.
     ///   - selected: The key of the destination that is shown, or nil while none of them is.
     ///   - orientation: Which way the bar runs.
-    ///   - showLabels: Whether the destinations' names are written: along the bottom they are and upright they are not,
+    ///   - labels: Which destinations write their name under their icon: along the bottom every one and upright none,
     ///     unless given. A name that is not written is in a tooltip.
     ///   - labelStyle: What the names are set in: the theme's `footnote` unless given.
     ///   - style: This bar's own changes to the theme's `PantrixNavigationBarStyle`.
@@ -50,7 +50,7 @@ public struct PantrixNavigationBar: View {
         items: [PantrixNavigationItem],
         selected: Binding<String?>,
         orientation: PantrixNavigationBarOrientation = .horizontal,
-        showLabels: Bool? = nil,
+        labels: PantrixNavigationLabels? = nil,
         labelStyle: PantrixTextStyle? = nil,
         style: PantrixNavigationBarStyle? = nil,
         colors: PantrixNavigationColors? = nil,
@@ -60,7 +60,7 @@ public struct PantrixNavigationBar: View {
         self.items = items
         _selected = selected
         self.orientation = orientation
-        self.showLabels = showLabels
+        givenLabels = labels
         self.labelStyle = labelStyle
         self.style = style
         self.colors = colors
@@ -73,7 +73,7 @@ public struct PantrixNavigationBar: View {
     ///   - items: The destinations, in order.
     ///   - selected: The key of the destination that is shown.
     ///   - orientation: Which way the bar runs.
-    ///   - showLabels: Whether the destinations' names are written.
+    ///   - labels: Which destinations write their name under their icon.
     ///   - labelStyle: What the names are set in: the theme's `footnote` unless given.
     ///   - style: This bar's own changes to the theme's `PantrixNavigationBarStyle`.
     ///   - colors: The bar's own colours, in place of the theme's.
@@ -83,7 +83,7 @@ public struct PantrixNavigationBar: View {
         items: [PantrixNavigationItem],
         selected: Binding<String>,
         orientation: PantrixNavigationBarOrientation = .horizontal,
-        showLabels: Bool? = nil,
+        labels: PantrixNavigationLabels? = nil,
         labelStyle: PantrixTextStyle? = nil,
         style: PantrixNavigationBarStyle? = nil,
         colors: PantrixNavigationColors? = nil,
@@ -93,7 +93,7 @@ public struct PantrixNavigationBar: View {
             items: items,
             selected: Binding<String?>(choice: selected),
             orientation: orientation,
-            showLabels: showLabels,
+            labels: labels,
             labelStyle: labelStyle,
             style: style,
             colors: colors,
@@ -125,7 +125,9 @@ public struct PantrixNavigationBar: View {
         .pantrixTestTag(tag)
     }
 
-    private var hasLabels: Bool { showLabels ?? (orientation == .horizontal) }
+    private var labels: PantrixNavigationLabels { givenLabels ?? (orientation == .horizontal ? .always : .never) }
+
+    private var hasLabels: Bool { labels != .never }
 
     private func upright(
         _ style: PantrixNavigationBarStyle,
@@ -169,7 +171,7 @@ public struct PantrixNavigationBar: View {
                 isCurrent: item.key == selected,
                 look: look,
                 tag: around.partTag("Item", item.tagKey ?? item.key, at: 0, in: tag),
-                showsLabel: hasLabels,
+                labels: labels,
                 tooltipSide: isUpright ? .start : .top,
                 minWidth: isUpright ? style.uprightIndicatorWidth : nil
             ) {

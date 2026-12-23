@@ -127,14 +127,21 @@ public struct PantrixDialogColors: Hashable, Sendable {
     /// The tile under the icon, where the style gives one: the primary role's `container`.
     public var iconContainer: Color?
 
-    /// Colours that set what they are given of `container`, `title`, `message`, `icon`, `scrim` and `iconContainer`.
+    /// What the dialog holds is written in, where it gives no colour of its own. On the theme's own grounds each thing
+    /// in it keeps the theme's default; on a fill, the colour the theme pairs with it, and the `title`'s where no role
+    /// has that fill.
+    public var content: Color?
+
+    /// Colours that set what they are given of `container`, `title`, `message`, `icon`, `scrim`, `iconContainer` and
+    /// `content`.
     public init(
         container: Color? = nil,
         title: Color? = nil,
         message: Color? = nil,
         icon: Color? = nil,
         scrim: Color? = nil,
-        iconContainer: Color? = nil
+        iconContainer: Color? = nil,
+        content: Color? = nil
     ) {
         self.container = container
         self.title = title
@@ -142,6 +149,7 @@ public struct PantrixDialogColors: Hashable, Sendable {
         self.icon = icon
         self.scrim = scrim
         self.iconContainer = iconContainer
+        self.content = content
     }
 }
 
@@ -153,6 +161,8 @@ struct DialogPaint: Hashable {
     let icon: Color
     let scrim: Color
     let iconContainer: Color
+    /// What the dialog holds is written in, or nil where each thing has the theme's default.
+    let content: Color?
 
     init(_ own: PantrixDialogColors?, in theme: PantrixColors) {
         let onGiven = own?.container.flatMap(theme.contentColor(for:))
@@ -162,5 +172,6 @@ struct DialogPaint: Hashable {
         icon = own?.icon ?? onGiven ?? theme.primary.color
         scrim = own?.scrim ?? theme.scrim
         iconContainer = own?.iconContainer ?? theme.primary.container
+        content = own?.content ?? theme.written(on: own?.container, otherwise: title)
     }
 }

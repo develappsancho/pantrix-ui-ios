@@ -43,7 +43,7 @@ struct PressCover: View {
     @Environment(\.pantrixTheme) private var theme
 
     var body: some View {
-        let share = (state.isHovered ? 0.08 : 0) + (state.isPressed ? 0.1 : 0)
+        let share = (state.isHovered ? PantrixOpacity.hover : 0) + (state.isPressed ? PantrixOpacity.press : 0)
         shape.fill(ink)
             .opacity(share)
             .animation(theme.motion.animation(theme.motion.fast), value: share)

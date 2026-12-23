@@ -70,7 +70,7 @@ private struct NavigationBarUprightScene: View {
                     items: three,
                     selected: .constant("starred"),
                     orientation: .vertical,
-                    showLabels: true
+                    labels: .always
                 )
                 PantrixNavigationBar(
                     items: three,

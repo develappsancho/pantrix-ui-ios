@@ -92,6 +92,15 @@ struct TokenTests {
             "icon-size",
             ["xs": icons.xs, "sm": icons.sm, "md": icons.md, "lg": icons.lg, "xl": icons.xl]
         )
+        check(
+            tokens.opacity,
+            "opacity",
+            [
+                "hover": PantrixOpacity.hover, "press": PantrixOpacity.press, "switch-off": PantrixOpacity.switchOff,
+                "line-on-fill": PantrixOpacity.lineOnFill, "disabled-on-fill": PantrixOpacity.disabledOnFill,
+                "quiet-on-fill": PantrixOpacity.quietOnFill
+            ]
+        )
         let motion = PantrixMotion()
         check(
             tokens.duration,
@@ -299,6 +308,31 @@ struct IconTests {
             #expect(room.insetBy(dx: -0.01, dy: -0.01).contains(drawn), "\(icon.name)")
             let larger = icon.path(in: CGRect(x: 0, y: 0, width: 48, height: 48)).boundingRect
             #expect(abs(larger.width - drawn.width * 2) < 0.01, "\(icon.name)")
+        }
+    }
+
+    @Test func `a filled icon has the outline of the one it stands for, and a hole where that one has a mark`() throws {
+        let pairs: [(PantrixVector, PantrixVector)] = [
+            (.home, .homeFilled), (.bell, .bellFilled), (.grid, .gridFilled), (.inbox, .inboxFilled),
+            (.star, .starFilled), (.folder, .folderFilled), (.person, .personFilled), (.calendar, .calendarFilled),
+            (.settings, .settingsFilled)
+        ]
+        for (line, filled) in pairs {
+            let inks = try [line, filled].map { icon in
+                try #require(
+                    Ink { icon.path(in: CGRect(x: 2, y: 2, width: 96, height: 96)).frame(width: 100, height: 100) }
+                )
+            }
+            let (outline, solid) = (inks[0].bounds, inks[1].bounds)
+            for (one, other) in [
+                (outline.minX, solid.minX), (outline.minY, solid.minY), (outline.maxX, solid.maxX),
+                (outline.maxY, solid.maxY)
+            ] { #expect(abs(one - other) <= 8, "\(filled.name): \(outline) \(solid)") }
+            func share(_ ink: Ink) -> Int {
+                (0..<ink.height).reduce(0) { sum, y in sum + (0..<ink.width).count { ink.isDark($0, y) } }
+            }
+            #expect(share(inks[1]) > share(inks[0]), "\(filled.name) is filled")
+            #expect(share(inks[1]) < Int(solid.width * solid.height), "\(filled.name) is no block")
         }
     }
 }

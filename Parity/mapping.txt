@@ -251,6 +251,9 @@ label com.pantrixui.components.overlay.select/SelectOption enabled enabled
 name com.pantrixui.components.container.accordion/AccordionSection.content -
 name com.pantrixui.components.container.accordion/AccordionSection.trailing -
 name com.pantrixui.components.overlay.select/SelectOption.leading -
+name com.pantrixui.components.container.tab/TabItem.leading -
+name com.pantrixui.components.container.tab/TabItem.trailing -
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickPanel.content -
 name com.pantrixui.components.overlay.commandpalette/CommandGroup.noteLeading -
 name com.pantrixui.components.overlay.commandpalette/PantrixCommand.leading -
 name com.pantrixui.components.overlay.commandpalette/PantrixCommand.trailing -
@@ -273,3 +276,14 @@ name com.pantrixui.components.overlay.sheet/PantrixSheet View.pantrixSheet
 name com.pantrixui.components.overlay.commandpalette/PantrixCommandPalette View.pantrixCommandPalette
 label com.pantrixui.components.overlay.tooltip/PantrixTooltip enabled enabled # a control under a tooltip that is off is not off
 name com.pantrixui.foundation.adaptive/rememberOverlayWindow EnvironmentValues.pantrixOverlayWindow
+
+# The date pickers. A range and its callback are one binding.
+pair selectedRange onRangeSelect selectedRange
+pair range onRangeChange range
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope PantrixElasticQuickMenu
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.AutoRefresh PantrixElasticQuickMenu.autoRefresh
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.CommonlyUsed PantrixElasticQuickMenu.commonlyUsed
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.CustomPanels PantrixElasticQuickMenu.customPanels
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.Panel PantrixElasticQuickMenu.panel
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.QuickSelect PantrixElasticQuickMenu.quickSelect
+name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.RecentlyUsed PantrixElasticQuickMenu.recentlyUsed

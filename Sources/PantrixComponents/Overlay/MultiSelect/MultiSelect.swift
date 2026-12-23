@@ -22,6 +22,7 @@ public struct PantrixMultiSelect<Value: Hashable, Footer: View, Empty: View>: Vi
     private let valueText: String?
     private let words: SelectWords
     private let traits: SelectTraits
+    @Environment(\.pantrixTheme) private var theme
     private let footer: () -> Footer
     private let empty: (String) -> Empty
 
@@ -179,7 +180,7 @@ public struct PantrixMultiSelect<Value: Hashable, Footer: View, Empty: View>: Vi
             options: options.map(\.row),
             chosen: Set(chosen),
             // In the options' own order, whichever was ticked first.
-            valueText: chosen.isEmpty ? nil : valueText ?? chosen.map { options[$0].label }.joined(separator: ", "),
+            valueText: chosen.isEmpty ? nil : valueText ?? labels(of: chosen),
             words: words,
             traits: traits,
             field: field,
@@ -188,5 +189,9 @@ public struct PantrixMultiSelect<Value: Hashable, Footer: View, Empty: View>: Vi
         ) { index in
             onSelectionChange(selected.symmetricDifference([options[index].value]))
         }
+    }
+
+    private func labels(of chosen: [Int]) -> String {
+        chosen.map { options[$0].label }.joined(separator: theme.strings.listSeparator)
     }
 }

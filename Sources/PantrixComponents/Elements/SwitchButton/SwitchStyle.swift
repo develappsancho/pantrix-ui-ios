@@ -68,6 +68,7 @@ public struct PantrixSwitchStyle: PantrixStyleKey {
             thumbSizeOn: overrides.dimension("switch.thumbSizeOn"),
             thumbSizePressed: overrides.dimension("switch.thumbSizePressed"),
             strokeWidth: overrides.dimension("switch.strokeWidth"),
+            thumbAlwaysLight: overrides.flag("switch.thumbAlwaysLight"),
             thumbShadow: overrides.dimension("switch.thumbShadow")
         )
     }
@@ -148,7 +149,7 @@ struct SwitchPaint: Hashable {
         }
         // The strong edge, and not a box's soft one: a switch that is off has to be seen before it is turned on.
         let mark = theme.borderStrong
-        let tint = mark.opacity(0.18)
+        let tint = mark.opacity(PantrixOpacity.switchOff)
         let light = isLight ? PantrixSwitchStyle.light : nil
         on = own?.checkedTrack ?? theme.primary.color
         off = own?.uncheckedTrack ?? tint

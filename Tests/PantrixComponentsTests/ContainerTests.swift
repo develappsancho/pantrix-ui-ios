@@ -111,6 +111,64 @@ struct ContainerTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `a tab's slots stand beside its label, in its colour and its type`() async throws {
+        let theme = EnvironmentValues().pantrixTheme
+        let seen = Heard<(ink: Color?, type: PantrixTextStyle)>()
+        let dot = Box(CGSize.zero)
+        let stage = try await Stage {
+            PantrixTabs(
+                tabs: [
+                    PantrixTabItem(
+                        label: "All",
+                        icon: .inbox,
+                        tagKey: "all",
+                        leading: { Color.red.sized { dot.value = $0 } },
+                        trailing: {
+                            Probe { seen.append(($0.pantrixContentColor, $0.pantrixTextStyle)) }
+                                .frame(width: 6, height: 6)
+                        }
+                    )
+                ],
+                selectedIndex: .constant(0),
+                tagKey: "orders"
+            )
+        }
+        let icon = theme.iconSize(theme.style(PantrixTabsStyle.self).iconSize ?? .extraLarge)
+        #expect(abs(dot.value.width - icon) < 0.1 && abs(dot.value.height - icon) < 0.1, "\(dot.value)")
+        #expect(seen.last?.ink == theme.colors.primary.color)
+        #expect(
+            seen.last?.type.weight
+                == theme.style(PantrixTabsStyle.self).label(isSelected: true, in: theme.typography).weight
+        )
+        #expect(stage.has("Tabs_orders.Tab_all"))
+    }
+
+    @Test func `what a filled card holds is told that it stands on a fill`() {
+        let theme = PantrixColors.light
+        func paint(_ container: Color?, _ variant: PantrixCardVariant = .filled) -> CardPaint {
+            CardPaint(container.map { PantrixCardColors(container: $0) }, variant, hasHairline: false, in: theme)
+        }
+        #expect(paint(theme.primary.color).content == theme.primary.onColor)
+        #expect(paint(.purple).content == theme.neutral.onContainer, "a fill no role has")
+        #expect(theme.written(on: theme.surface, otherwise: .red) == nil)
+        #expect(theme.written(on: nil, otherwise: .red) == nil)
+        #expect(theme.written(on: .purple, otherwise: .red) == .red)
+        #expect(theme.written(on: theme.primary.color, otherwise: .red) == theme.primary.onColor)
+    }
+
+    @Test func `the large title of a collapsing bar is set in what it is given`() async throws {
+        func height(_ style: PantrixTextStyle?) async throws -> CGFloat {
+            let state = PantrixTopBarState()
+            let stage = try await Stage {
+                PantrixTopBar("Orders", state: state, expandedTitleStyle: style, tagKey: "orders")
+            }
+            await stage.view.settle()
+            return state.collapseRange
+        }
+        let (usual, tall) = (try await height(nil), try await height(PantrixTextStyle(size: 60, lineHeight: 90)))
+        #expect(usual > 0 && tall > usual, "\(usual) \(tall)")
+    }
+
     /// Where a row of nine tabs has its fifth, in a window as wide as three.
     private func placeOfTheChosen(_ index: Int, _ locale: PantrixLocale) async throws -> CGRect {
         let stage = try await Stage(locale: locale) {

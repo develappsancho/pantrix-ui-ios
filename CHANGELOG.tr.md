@@ -19,7 +19,7 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   yoğunluğunu, dilini ve sözcüklerini verir; `@Environment(\.pantrixTheme)` ile okunur. `PantrixDesignPreset` bir markanın
   görünüşünü tek bir değerde tutar, `PantrixPreviewTheme` bir ekranı Xcode'un önizlemelerinde gösterir.
 - Token'lar: `PantrixColors`, `PantrixPalette`, Plus Jakarta Sans ile `PantrixTypography`, `PantrixShapes`, `PantrixShadows`,
-  `PantrixSpacing`, `PantrixElevation`, `PantrixIconSizes`, `PantrixMotion` ve `PantrixDensity`.
+  `PantrixSpacing`, `PantrixElevation`, `PantrixIconSizes`, `PantrixMotion`, `PantrixOpacity` ve `PantrixDensity`.
 - `PantrixStrings`, kütüphanenin sözcüklerini İngilizce, Türkçe ve Arapça taşır; sayıları, tarihleri, saatleri, dosya
   boyutlarını ve listeleri her dilin yazdığı gibi yazar. `PantrixLocale` metinleri bir dilin kendi harfleriyle küçültür,
   arar ve sıralar.
@@ -28,7 +28,7 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 - `PantrixWindow` bir pencerenin ne kadar geniş, ne kadar yüksek ve nasıl katlı olduğunu söyler; `PantrixWindowReader`,
   `PantrixFoldsReader`, `PantrixVerticalBarReader` ve `keepClearOfFolds()` ekranı ona göre yerleştirir, katlanan iPhone'da
   da.
-- `PantrixVector`, şekil olarak bir simgedir ve 47 simge taşır: `PantrixIcon(.check)`.
+- `PantrixVector`, şekil olarak bir simgedir ve 59 simge taşır: `PantrixIcon(.check)`.
 - İlk bileşenler: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
   `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
   `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,
@@ -47,7 +47,12 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   `PantrixTabletopLayout`. Her biri telefona, iPad'e ve katlanan iPhone'a göre yerleşir ve içindekini katlanma çizgisinden
   uzak tutar.
 - Gezinme: `PantrixNavigationBar`, `PantrixNavigationRail`, yeri azalınca raya dönen `PantrixSidebar` ve
-  `PantrixBreadcrumb`.
+  `PantrixBreadcrumb`. Hangi hedefin adını yazacağını `PantrixNavigationLabels` söyler: hepsi, yalnız açık olan ya da hiçbiri.
+- Tarihler ve saatler: `PantrixDatePicker` bir takvimden bir günü ya da bir gün aralığını, `PantrixTimePicker` sütunlardan bir
+  saati seçtirir. `PantrixDateTextField` ve `PantrixTimeTextField`, dolgulu kutularıyla birlikte, dilin kendi sırasıyla yazılır
+  ve aynı seçicileri popover, sayfa ya da dialog olarak açar.
+- `PantrixElasticDatePicker`, bir panonun süzüldüğü gibi, saatle birlikte ilerleyen bir zaman aralığı seçtirir: son 15 dakika,
+  bu hafta ya da bir andan ötekine. Son kullanılan aralıkları taşır, istenirse kendiliğinden yeniler.
 - Bir ekranın üstünde açılanlar: her görünümde `pantrixDialog`, `pantrixModal`, `pantrixSheet` ve `pantrixCommandPalette`,
   bir denetimin yanında `PantrixPopover`, `PantrixMenu` ve `PantrixTooltip`. Sistemin bir sayfasının üstünde de dururlar.
   `PantrixOverlayWindow`, bir uygulamanın kendi açılan penceresine nerede gösterildiğini ve katlanma çizgilerini söyler.

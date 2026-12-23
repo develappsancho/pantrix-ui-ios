@@ -35,7 +35,7 @@ public struct Measure {
 
     /// The most code and data a module is to have, in kilobytes, before an app's linker leaves out what it does not
     /// use. The owner sets it: the components' grows with each stage of the plan.
-    static let budgets = ["PantrixFoundation": 1200, "PantrixComponents": 2600]
+    static let budgets = ["PantrixFoundation": 1200, "PantrixComponents": 4200]
 
     let repository: Repository
 

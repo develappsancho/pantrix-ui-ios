@@ -9,7 +9,8 @@ import SwiftUI
 /// bars or the keyboard than the style's margin. What it holds wraps, and scrolls under the title.
 ///
 /// A press outside it and Escape close it unless `dismissible` is false. The first press outside does only that: what
-/// is under it is not pressed, so a press on the anchor closes the popover and does not open it again.
+/// is under it is not pressed, so a press on the anchor closes the popover and does not open it again. With
+/// `passesPresses` it is what it lands on's as well.
 ///
 /// ```swift
 /// PantrixPopover(visible: $isExplained, title: String(localized: "Awaiting payment"), tagKey: "status") {
@@ -37,6 +38,8 @@ public struct PantrixPopover<Anchor: View, Content: View>: View {
     ///   - colors: The popover's own colours, in place of the theme's.
     ///   - presentation: How the popover is shown: beside its anchor, as a sheet from the bottom of the window, or the
     ///     one in a narrow window and the other in a wider one.
+    ///   - passesPresses: Whether a press outside the popover goes on to what it lands on as well as closing it: with
+    ///     several popovers side by side, a filter bar's, one press goes from one to the next. A sheet passes none.
     ///   - tagKey: The popover's automation key: it is `Popover_<tagKey>`. Without one it has no tag.
     ///   - anchor: What the popover stands beside: the control that opens it.
     ///   - content: What the popover holds, one under the other.
@@ -49,6 +52,7 @@ public struct PantrixPopover<Anchor: View, Content: View>: View {
         style: PantrixPopoverStyle? = nil,
         colors: PantrixPopoverColors? = nil,
         presentation: PantrixOverlayPresentation = .popover,
+        passesPresses: Bool = false,
         tagKey: String? = nil,
         @ViewBuilder anchor: () -> Anchor,
         @ViewBuilder content: @escaping () -> Content
@@ -62,7 +66,8 @@ public struct PantrixPopover<Anchor: View, Content: View>: View {
             style: style,
             colors: colors,
             presentation: presentation,
-            tagKey: tagKey
+            tagKey: tagKey,
+            passesPresses: passesPresses
         )
         self.anchor = anchor()
         self.content = content
@@ -87,6 +92,8 @@ struct PopoverTraits {
     var passesPresses = false
     /// The room inside the popover's edge, or nil for the style's.
     var padding: CGFloat?
+    /// How tall it gets while it is open, where it opens lower.
+    var tallest: CGFloat = 0
 }
 
 /// A popover on its anchor, for the library's own ones as well.
@@ -113,7 +120,8 @@ struct PopoverModifier<Popover: View>: ViewModifier {
                         side: traits.side,
                         alignment: traits.alignment,
                         gap: style.gap ?? 0,
-                        margin: style.margin ?? 0
+                        margin: style.margin ?? 0,
+                        tallest: traits.tallest
                     ),
                     isDismissible: traits.isDismissible,
                     passesPresses: traits.passesPresses,
@@ -130,7 +138,7 @@ struct PopoverModifier<Popover: View>: ViewModifier {
                 sheet: SheetTraits(
                     title: traits.title,
                     isDismissible: traits.isDismissible,
-                    colors: PantrixSheetColors(container: paint.container, title: paint.title),
+                    colors: PantrixSheetColors(container: paint.container, title: paint.title, content: paint.content),
                     tag: tag
                 ),
                 onDismiss: { _ in dismiss(tag) }
@@ -179,7 +187,9 @@ struct PopoverSurface<Content: View>: View {
                         )
                         .padding(.bottom, theme.spacing.sm)
                     }
-                    HuggingScroll { PopoverContent(content: content) }.layoutPriority(-1)
+                    HuggingScroll { PopoverContent(content: content) }
+                        .written(in: paint.content, on: paint.container, theme.colors)
+                        .layoutPriority(-1)
                 }
                 .padding(padding)
             }

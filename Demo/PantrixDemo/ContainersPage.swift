@@ -163,6 +163,8 @@ private struct Bars: View {
             tagKey: "editor"
         )
         PantrixNavigationBar(items: destinations, selected: $destination, tagKey: "main").clipShape(theme.shapes.lg)
+        PantrixNavigationBar(items: destinations, selected: $destination, labels: .selected, tagKey: "quiet")
+            .clipShape(theme.shapes.lg)
         HStack(alignment: .top) {
             PantrixNavigationBar(
                 items: destinations,
@@ -170,7 +172,18 @@ private struct Bars: View {
                 orientation: .vertical,
                 tagKey: "upright"
             )
-            PantrixNavigationRail(items: destinations, selected: $destination, tagKey: "rail").frame(height: 260)
+            PantrixNavigationRail(
+                items: destinations,
+                selected: $destination,
+                alignment: .center,
+                labels: .selected,
+                tagKey: "rail"
+            ) {
+                PantrixIconButton(.plus, accessibilityLabel: String(localized: "New order"), variant: .solid) {}
+            } footer: {
+                PantrixAvatar(accessibilityLabel: "Ada Lovelace", initials: "AL")
+            }
+            .frame(height: 380)
         }
     }
 }
@@ -215,8 +228,13 @@ var threeNew: PantrixItemBadge { .init(accessibilityLabel: String(localized: "3 
 /// The app's destinations, for a bar and for a rail.
 var destinations: [PantrixNavigationItem] {
     [
-        .init(key: "home", label: String(localized: "Home"), icon: .inbox, badge: threeNew),
+        .init(key: "home", label: String(localized: "Home"), icon: .home, selectedIcon: .homeFilled, badge: threeNew),
         .init(key: "search", label: String(localized: "Search"), icon: .search),
-        .init(key: "settings", label: String(localized: "Settings"), icon: .settings)
+        .init(
+            key: "settings",
+            label: String(localized: "Settings"),
+            icon: .settings,
+            selectedIcon: .settingsFilled
+        )
     ]
 }

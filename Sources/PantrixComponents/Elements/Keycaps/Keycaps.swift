@@ -72,11 +72,15 @@ struct KeycapRow: View {
         let resolved = theme.style(PantrixKeycapsStyle.self, override: style)
         let room = size == .small ? resolved.small : resolved.medium
         let shape = theme.shape(resolved.shape ?? .small)
+        let type = size == .small ? theme.typography.caption : theme.typography.footnote
+        // Two faces round their lines differently: the caps of a shortcut are all as tall as its tallest.
         HStack(spacing: resolved.gap) {
             ForEach(keys.indices, id: \.self) { index in
                 PantrixText(
                     keys[index],
-                    style: size == .small ? theme.typography.caption : theme.typography.footnote,
+                    // The system's own face draws the signs all of one weight. The theme's has none of them, and what
+                    // the system picks for each by itself does not draw them alike.
+                    style: isSign(keys[index]) ? type.merged(with: PantrixTextStyle(family: .system)) : type,
                     color: content,
                     maxLines: 1,
                     role: .decorative
@@ -84,10 +88,14 @@ struct KeycapRow: View {
                 .fixedSize()
                 .padding(.horizontal, room.horizontalPadding ?? 0)
                 .padding(.vertical, room.verticalPadding ?? 0)
-                .frame(minWidth: room.minWidth)
+                .frame(minWidth: room.minWidth, maxHeight: .infinity)
                 .background(container, in: shape)
                 .edge(border, width: resolved.borderWidth ?? 0, in: shape)
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
+
+    /// Whether a key is written with a sign, `⌘` or `⇧`, and not with its letter or its name.
+    private func isSign(_ key: String) -> Bool { key.allSatisfy { !$0.isASCII } }
 }

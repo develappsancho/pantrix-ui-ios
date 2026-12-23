@@ -76,6 +76,16 @@ PantrixAlertVariant | enum PantrixAlertVariant
 PantrixAlertVariant.accent | case accent
 PantrixAlertVariant.outline | case outline
 PantrixAlertVariant.soft | case soft
+PantrixAutoRefresh | struct PantrixAutoRefresh
+PantrixAutoRefresh.every | var every: Int
+PantrixAutoRefresh.init(every:unit:paused:) | init(every: Int, unit: PantrixAutoRefreshUnit = .seconds, paused: Bool = true)
+PantrixAutoRefresh.interval | var interval: Duration { get }
+PantrixAutoRefresh.paused | var paused: Bool
+PantrixAutoRefresh.unit | var unit: PantrixAutoRefreshUnit
+PantrixAutoRefreshUnit | enum PantrixAutoRefreshUnit
+PantrixAutoRefreshUnit.hours | case hours
+PantrixAutoRefreshUnit.minutes | case minutes
+PantrixAutoRefreshUnit.seconds | case seconds
 PantrixAutoResizeTextField | @MainActor struct PantrixAutoResizeTextField<Leading, Trailing> where Leading : View, Trailing : View
 PantrixAutoResizeTextField.body | @MainActor var body: some View { get }
 PantrixAutoResizeTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:maxLength:showCharacterCount:textStyle:minFontSize:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, textStyle: PantrixTextStyle? = nil, minFontSize: CGFloat? = nil, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
@@ -382,14 +392,75 @@ PantrixCommandPaletteStyle.topSpace | var topSpace: CGFloat?
 PantrixControlPosition | enum PantrixControlPosition
 PantrixControlPosition.end | case end
 PantrixControlPosition.start | case start
+PantrixDateFieldFormat | struct PantrixDateFieldFormat
+PantrixDateFieldFormat.dayMonthYearDots | static let dayMonthYearDots: PantrixDateFieldFormat
+PantrixDateFieldFormat.dayMonthYearSlashes | static let dayMonthYearSlashes: PantrixDateFieldFormat
+PantrixDateFieldFormat.init(order:separator:) | init(order: PantrixDateFieldOrder, separator: Character)
+PantrixDateFieldFormat.iso | static let iso: PantrixDateFieldFormat
+PantrixDateFieldFormat.monthDayYearSlashes | static let monthDayYearSlashes: PantrixDateFieldFormat
+PantrixDateFieldFormat.of(_:) | static func of(_ locale: PantrixLocale) -> PantrixDateFieldFormat
+PantrixDateFieldFormat.order | let order: PantrixDateFieldOrder
+PantrixDateFieldFormat.separator | let separator: Character
+PantrixDateFieldOrder | enum PantrixDateFieldOrder
+PantrixDateFieldOrder.dayMonthYear | case dayMonthYear
+PantrixDateFieldOrder.monthDayYear | case monthDayYear
+PantrixDateFieldOrder.yearMonthDay | case yearMonthDay
+PantrixDateFilledTextField | @MainActor struct PantrixDateFilledTextField<Leading> where Leading : View
+PantrixDateFilledTextField.body | @MainActor var body: some View { get }
+PantrixDateFilledTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:format:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:leadingIcon:) | @MainActor init(field: PantrixFormField<PantrixDate?>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, format: PantrixDateFieldFormat? = nil, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, pickerStyle: PantrixDatePickerStyle? = nil, pickerColors: PantrixDatePickerColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixDateFilledTextField.init(state:readOnly:label:placeholder:supportingText:error:showClearButton:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:format:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(state: PantrixDateTextFieldState, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, format: PantrixDateFieldFormat? = nil, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, pickerStyle: PantrixDatePickerStyle? = nil, pickerColors: PantrixDatePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixDateFilledTextField.init(value:readOnly:label:placeholder:supportingText:error:showClearButton:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:format:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(value: Binding<PantrixDate?>, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, format: PantrixDateFieldFormat? = nil, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, pickerStyle: PantrixDatePickerStyle? = nil, pickerColors: PantrixDatePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixDatePicker | @MainActor struct PantrixDatePicker
+PantrixDatePicker.body | @MainActor var body: some View { get }
+PantrixDatePicker.init(selected:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:style:colors:tagKey:) | @MainActor init(selected: Binding<PantrixDate?>, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, style: PantrixDatePickerStyle? = nil, colors: PantrixDatePickerColors? = nil, tagKey: String? = nil)
+PantrixDatePicker.init(selectedRange:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:style:colors:tagKey:) | @MainActor init(selectedRange: Binding<PantrixDateRange?>, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, style: PantrixDatePickerStyle? = nil, colors: PantrixDatePickerColors? = nil, tagKey: String? = nil)
+PantrixDatePickerColors | struct PantrixDatePickerColors
+PantrixDatePickerColors.content | var content: Color?
+PantrixDatePickerColors.disabled | var disabled: Color?
+PantrixDatePickerColors.hover | var hover: Color?
+PantrixDatePickerColors.init(content:weekday:selectedContainer:selectedContent:rangeContainer:rangeContent:today:hover:disabled:) | init(content: Color? = nil, weekday: Color? = nil, selectedContainer: Color? = nil, selectedContent: Color? = nil, rangeContainer: Color? = nil, rangeContent: Color? = nil, today: Color? = nil, hover: Color? = nil, disabled: Color? = nil)
+PantrixDatePickerColors.rangeContainer | var rangeContainer: Color?
+PantrixDatePickerColors.rangeContent | var rangeContent: Color?
+PantrixDatePickerColors.selectedContainer | var selectedContainer: Color?
+PantrixDatePickerColors.selectedContent | var selectedContent: Color?
+PantrixDatePickerColors.today | var today: Color?
+PantrixDatePickerColors.weekday | var weekday: Color?
+PantrixDatePickerPresentation | enum PantrixDatePickerPresentation
+PantrixDatePickerPresentation.adaptive | case adaptive
+PantrixDatePickerPresentation.dialog | case dialog
+PantrixDatePickerPresentation.popover | case popover
+PantrixDatePickerPresentation.sheet | case sheet
+PantrixDatePickerStyle | struct PantrixDatePickerStyle
+PantrixDatePickerStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixDatePickerStyle?
+PantrixDatePickerStyle.cellSize | var cellSize: CGFloat?
+PantrixDatePickerStyle.daySize | var daySize: CGFloat?
+PantrixDatePickerStyle.gap | var gap: CGFloat?
+PantrixDatePickerStyle.init(cellSize:daySize:padding:gap:maxCellWidth:) | init(cellSize: CGFloat? = nil, daySize: CGFloat? = nil, padding: CGFloat? = nil, gap: CGFloat? = nil, maxCellWidth: CGFloat? = nil)
+PantrixDatePickerStyle.maxCellWidth | var maxCellWidth: CGFloat?
+PantrixDatePickerStyle.merged(with:) | func merged(with other: PantrixDatePickerStyle?) -> PantrixDatePickerStyle
+PantrixDatePickerStyle.name | static let name: String
+PantrixDatePickerStyle.padding | var padding: CGFloat?
+PantrixDatePickerStyle.preset | static let preset: PantrixDatePickerStyle
+PantrixDatePickerStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixDatePickerStyle
+PantrixDateTextField | @MainActor struct PantrixDateTextField<Leading> where Leading : View
+PantrixDateTextField.body | @MainActor var body: some View { get }
+PantrixDateTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:format:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:leadingIcon:) | @MainActor init(field: PantrixFormField<PantrixDate?>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, format: PantrixDateFieldFormat? = nil, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, pickerStyle: PantrixDatePickerStyle? = nil, pickerColors: PantrixDatePickerColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixDateTextField.init(state:readOnly:label:placeholder:supportingText:error:showClearButton:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:format:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(state: PantrixDateTextFieldState, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, format: PantrixDateFieldFormat? = nil, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, pickerStyle: PantrixDatePickerStyle? = nil, pickerColors: PantrixDatePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixDateTextField.init(value:readOnly:label:placeholder:supportingText:error:showClearButton:minDate:maxDate:isDateEnabled:firstDayOfWeek:today:format:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(value: Binding<PantrixDate?>, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, isDateEnabled: ((PantrixDate) -> Bool)? = nil, firstDayOfWeek: Int? = nil, today: PantrixDate? = nil, format: PantrixDateFieldFormat? = nil, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, pickerStyle: PantrixDatePickerStyle? = nil, pickerColors: PantrixDatePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixDateTextFieldState | @MainActor final class PantrixDateTextFieldState
+PantrixDateTextFieldState.clear() | @MainActor func clear()
+PantrixDateTextFieldState.date | @MainActor var date: PantrixDate? { get set }
+PantrixDateTextFieldState.init(initial:) | @MainActor init(initial: PantrixDate? = nil)
+PantrixDateTextFieldState.text | @MainActor var text: String { get }
 PantrixDiagnosticsInspector | @MainActor struct PantrixDiagnosticsInspector<Content> where Content : View
 PantrixDiagnosticsInspector.body | @MainActor var body: some View { get }
 PantrixDiagnosticsInspector.init(findings:alignment:tagKey:content:) | @MainActor init(findings: PantrixFindings, alignment: Alignment = .bottomTrailing, tagKey: String? = nil, @ViewBuilder content: () -> Content)
 PantrixDialogColors | struct PantrixDialogColors
 PantrixDialogColors.container | var container: Color?
+PantrixDialogColors.content | var content: Color?
 PantrixDialogColors.icon | var icon: Color?
 PantrixDialogColors.iconContainer | var iconContainer: Color?
-PantrixDialogColors.init(container:title:message:icon:scrim:iconContainer:) | init(container: Color? = nil, title: Color? = nil, message: Color? = nil, icon: Color? = nil, scrim: Color? = nil, iconContainer: Color? = nil)
+PantrixDialogColors.init(container:title:message:icon:scrim:iconContainer:content:) | init(container: Color? = nil, title: Color? = nil, message: Color? = nil, icon: Color? = nil, scrim: Color? = nil, iconContainer: Color? = nil, content: Color? = nil)
 PantrixDialogColors.message | var message: Color?
 PantrixDialogColors.scrim | var scrim: Color?
 PantrixDialogColors.title | var title: Color?
@@ -425,6 +496,58 @@ PantrixDividerDash.init(_:gap:) | init(_ dash: CGFloat, gap: CGFloat? = nil)
 PantrixDividerOrientation | enum PantrixDividerOrientation
 PantrixDividerOrientation.horizontal | case horizontal
 PantrixDividerOrientation.vertical | case vertical
+PantrixElasticDatePicker | @MainActor struct PantrixElasticDatePicker<Menu> where Menu : View
+PantrixElasticDatePicker.body | @MainActor var body: some View { get }
+PantrixElasticDatePicker.init(range:commonlyUsed:recentlyUsed:updateButton:presentation:loading:minDate:maxDate:onRefresh:roundRelativeUnits:firstDayOfWeek:is24Hour:style:colors:autoRefresh:onAutoRefreshChange:minAutoRefresh:layout:timeWindowButtons:customQuickPanels:timeZoneName:utcOffset:disabledText:tagKey:quickMenu:) | @MainActor init(range: Binding<PantrixTimeRange>, commonlyUsed: [PantrixQuickRange]? = nil, recentlyUsed: PantrixRecentRanges? = nil, updateButton: PantrixElasticDatePickerUpdateButton = .text, presentation: PantrixDatePickerPresentation = .adaptive, loading: Bool = false, minDate: PantrixDate? = nil, maxDate: PantrixDate? = nil, onRefresh: (() async throws -> Void)? = nil, roundRelativeUnits: Bool = true, firstDayOfWeek: Int? = nil, is24Hour: Bool = true, style: PantrixElasticDatePickerStyle? = nil, colors: PantrixElasticDatePickerColors? = nil, autoRefresh: PantrixAutoRefresh? = nil, onAutoRefreshChange: ((PantrixAutoRefresh) -> Void)? = nil, minAutoRefresh: Duration = .zero, layout: PantrixElasticDatePickerLayout = .full, timeWindowButtons: PantrixElasticTimeWindowButtons? = nil, customQuickPanels: [PantrixElasticQuickPanel] = [], timeZoneName: String? = nil, utcOffset: PantrixUTCOffset? = nil, disabledText: String? = nil, tagKey: String? = nil, @ViewBuilder quickMenu: @escaping (_ menu: PantrixElasticQuickMenu) -> Menu = { emptySlot($0) })
+PantrixElasticDatePickerColors | struct PantrixElasticDatePickerColors
+PantrixElasticDatePickerColors.active | var active: Color?
+PantrixElasticDatePickerColors.border | var border: Color?
+PantrixElasticDatePickerColors.container | var container: Color?
+PantrixElasticDatePickerColors.content | var content: Color?
+PantrixElasticDatePickerColors.disabled | var disabled: Color?
+PantrixElasticDatePickerColors.icon | var icon: Color?
+PantrixElasticDatePickerColors.init(container:border:content:icon:active:pendingContainer:pendingContent:invalidContainer:invalidContent:disabled:) | init(container: Color? = nil, border: Color? = nil, content: Color? = nil, icon: Color? = nil, active: Color? = nil, pendingContainer: Color? = nil, pendingContent: Color? = nil, invalidContainer: Color? = nil, invalidContent: Color? = nil, disabled: Color? = nil)
+PantrixElasticDatePickerColors.invalidContainer | var invalidContainer: Color?
+PantrixElasticDatePickerColors.invalidContent | var invalidContent: Color?
+PantrixElasticDatePickerColors.pendingContainer | var pendingContainer: Color?
+PantrixElasticDatePickerColors.pendingContent | var pendingContent: Color?
+PantrixElasticDatePickerLayout | enum PantrixElasticDatePickerLayout
+PantrixElasticDatePickerLayout.autoRefreshOnly | case autoRefreshOnly
+PantrixElasticDatePickerLayout.full | case full
+PantrixElasticDatePickerLayout.quickSelectOnly | case quickSelectOnly
+PantrixElasticDatePickerStyle | struct PantrixElasticDatePickerStyle
+PantrixElasticDatePickerStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixElasticDatePickerStyle?
+PantrixElasticDatePickerStyle.fillsWidth | var fillsWidth: Bool?
+PantrixElasticDatePickerStyle.gap | var gap: CGFloat?
+PantrixElasticDatePickerStyle.height | var height: CGFloat?
+PantrixElasticDatePickerStyle.init(height:shape:padding:gap:maxWidth:fillsWidth:) | init(height: CGFloat? = nil, shape: PantrixShapeSpec? = nil, padding: CGFloat? = nil, gap: CGFloat? = nil, maxWidth: CGFloat? = nil, fillsWidth: Bool? = nil)
+PantrixElasticDatePickerStyle.maxWidth | var maxWidth: CGFloat?
+PantrixElasticDatePickerStyle.merged(with:) | func merged(with other: PantrixElasticDatePickerStyle?) -> PantrixElasticDatePickerStyle
+PantrixElasticDatePickerStyle.name | static let name: String
+PantrixElasticDatePickerStyle.padding | var padding: CGFloat?
+PantrixElasticDatePickerStyle.preset | static let preset: PantrixElasticDatePickerStyle
+PantrixElasticDatePickerStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixElasticDatePickerStyle
+PantrixElasticDatePickerStyle.shape | var shape: PantrixShapeSpec?
+PantrixElasticDatePickerUpdateButton | enum PantrixElasticDatePickerUpdateButton
+PantrixElasticDatePickerUpdateButton.icon | case icon
+PantrixElasticDatePickerUpdateButton.none | case none
+PantrixElasticDatePickerUpdateButton.text | case text
+PantrixElasticQuickMenu | @MainActor struct PantrixElasticQuickMenu
+PantrixElasticQuickMenu.autoRefresh | @ViewBuilder @MainActor var autoRefresh: some View { get }
+PantrixElasticQuickMenu.commonlyUsed | @ViewBuilder @MainActor var commonlyUsed: some View { get }
+PantrixElasticQuickMenu.customPanels | @MainActor var customPanels: some View { get }
+PantrixElasticQuickMenu.panel(_:content:) | @MainActor func panel(_ title: String, @ViewBuilder content: @escaping () -> some View) -> some View
+PantrixElasticQuickMenu.quickSelect | @MainActor var quickSelect: some View { get }
+PantrixElasticQuickMenu.recentlyUsed | @ViewBuilder @MainActor var recentlyUsed: some View { get }
+PantrixElasticQuickPanel | struct PantrixElasticQuickPanel
+PantrixElasticQuickPanel.init(title:content:) | init(title: String, @ViewBuilder content: @escaping @MainActor () -> some View)
+PantrixElasticQuickPanel.title | let title: String
+PantrixElasticTimeWindowButtons | struct PantrixElasticTimeWindowButtons
+PantrixElasticTimeWindowButtons.init(shift:zoomOut:zoomIn:zoomFactor:) | init(shift: Bool = true, zoomOut: Bool = true, zoomIn: Bool = false, zoomFactor: Double = 0.5)
+PantrixElasticTimeWindowButtons.shift | var shift: Bool
+PantrixElasticTimeWindowButtons.zoomFactor | var zoomFactor: Double
+PantrixElasticTimeWindowButtons.zoomIn | var zoomIn: Bool
+PantrixElasticTimeWindowButtons.zoomOut | var zoomOut: Bool
 PantrixEmptyState | @MainActor struct PantrixEmptyState<Action> where Action : View
 PantrixEmptyState.body | @MainActor var body: some View { get }
 PantrixEmptyState.init(_:description:icon:style:colors:tagKey:action:) | @MainActor init(_ title: String, description: String? = nil, icon: PantrixVector? = nil, style: PantrixEmptyStateStyle? = nil, colors: PantrixEmptyStateColors? = nil, tagKey: String? = nil, @ViewBuilder action: () -> Action = { EmptyView() })
@@ -755,8 +878,8 @@ PantrixMultiSelect.init(field:options:label:placeholder:supportingText:valueText
 PantrixMultiSelect.init(options:selected:label:placeholder:supportingText:error:valueText:searchable:searchPlaceholder:style:fieldStyle:colors:fieldColors:accessibilityLabel:presentation:loading:sheetTitle:tagKey:footer:empty:) | @MainActor init(options: [PantrixSelectOption<Value>], selected: Binding<Set<Value>>, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, valueText: String? = nil, searchable: Bool = false, searchPlaceholder: String? = nil, style: PantrixSelectStyle? = nil, fieldStyle: PantrixTextFieldStyle? = nil, colors: PantrixSelectColors? = nil, fieldColors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, presentation: PantrixOverlayPresentation = .popover, loading: Bool = false, sheetTitle: String? = nil, tagKey: String? = nil, @ViewBuilder footer: @escaping () -> Footer = { EmptyView() }, @ViewBuilder empty: @escaping (_ query: String) -> Empty = emptySlot)
 PantrixNavigationBar | @MainActor struct PantrixNavigationBar
 PantrixNavigationBar.body | @MainActor var body: some View { get }
-PantrixNavigationBar.init(items:selected:orientation:showLabels:labelStyle:style:colors:tagKey:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String>, orientation: PantrixNavigationBarOrientation = .horizontal, showLabels: Bool? = nil, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationBarStyle? = nil, colors: PantrixNavigationColors? = nil, tagKey: String? = nil)
-PantrixNavigationBar.init(items:selected:orientation:showLabels:labelStyle:style:colors:tagKey:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String?>, orientation: PantrixNavigationBarOrientation = .horizontal, showLabels: Bool? = nil, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationBarStyle? = nil, colors: PantrixNavigationColors? = nil, tagKey: String? = nil)
+PantrixNavigationBar.init(items:selected:orientation:labels:labelStyle:style:colors:tagKey:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String>, orientation: PantrixNavigationBarOrientation = .horizontal, labels: PantrixNavigationLabels? = nil, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationBarStyle? = nil, colors: PantrixNavigationColors? = nil, tagKey: String? = nil)
+PantrixNavigationBar.init(items:selected:orientation:labels:labelStyle:style:colors:tagKey:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String?>, orientation: PantrixNavigationBarOrientation = .horizontal, labels: PantrixNavigationLabels? = nil, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationBarStyle? = nil, colors: PantrixNavigationColors? = nil, tagKey: String? = nil)
 PantrixNavigationBarOrientation | enum PantrixNavigationBarOrientation
 PantrixNavigationBarOrientation.horizontal | case horizontal
 PantrixNavigationBarOrientation.vertical | case vertical
@@ -799,10 +922,14 @@ PantrixNavigationItem.key | let key: String
 PantrixNavigationItem.label | let label: String
 PantrixNavigationItem.selectedIcon | let selectedIcon: PantrixVector?
 PantrixNavigationItem.tagKey | let tagKey: String?
-PantrixNavigationRail | @MainActor struct PantrixNavigationRail<Header> where Header : View
+PantrixNavigationLabels | enum PantrixNavigationLabels
+PantrixNavigationLabels.always | case always
+PantrixNavigationLabels.never | case never
+PantrixNavigationLabels.selected | case selected
+PantrixNavigationRail | @MainActor struct PantrixNavigationRail<Header, Footer> where Header : View, Footer : View
 PantrixNavigationRail.body | @MainActor var body: some View { get }
-PantrixNavigationRail.init(items:selected:labelStyle:style:colors:tagKey:header:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String>, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationRailStyle? = nil, colors: PantrixNavigationColors? = nil, tagKey: String? = nil, @ViewBuilder header: () -> Header = { EmptyView() })
-PantrixNavigationRail.init(items:selected:labelStyle:style:colors:tagKey:header:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String?>, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationRailStyle? = nil, colors: PantrixNavigationColors? = nil, tagKey: String? = nil, @ViewBuilder header: () -> Header = { EmptyView() })
+PantrixNavigationRail.init(items:selected:labelStyle:style:colors:alignment:labels:tagKey:header:footer:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String>, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationRailStyle? = nil, colors: PantrixNavigationColors? = nil, alignment: VerticalAlignment = .top, labels: PantrixNavigationLabels = .always, tagKey: String? = nil, @ViewBuilder header: () -> Header = { EmptyView() }, @ViewBuilder footer: () -> Footer = { EmptyView() })
+PantrixNavigationRail.init(items:selected:labelStyle:style:colors:alignment:labels:tagKey:header:footer:) | @MainActor init(items: [PantrixNavigationItem], selected: Binding<String?>, labelStyle: PantrixTextStyle? = nil, style: PantrixNavigationRailStyle? = nil, colors: PantrixNavigationColors? = nil, alignment: VerticalAlignment = .top, labels: PantrixNavigationLabels = .always, tagKey: String? = nil, @ViewBuilder header: () -> Header = { EmptyView() }, @ViewBuilder footer: () -> Footer = { EmptyView() })
 PantrixNavigationRailStyle | struct PantrixNavigationRailStyle
 PantrixNavigationRailStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixNavigationRailStyle?
 PantrixNavigationRailStyle.divider | var divider: Bool?
@@ -883,7 +1010,7 @@ PantrixPaneSize.fixed(_:) | case fixed(CGFloat)
 PantrixPaneSize.fraction(_:) | case fraction(CGFloat)
 PantrixPopover | @MainActor struct PantrixPopover<Anchor, Content> where Anchor : View, Content : View
 PantrixPopover.body | @MainActor var body: some View { get }
-PantrixPopover.init(visible:side:alignment:title:dismissible:style:colors:presentation:tagKey:anchor:content:) | @MainActor init(visible: Binding<Bool>, side: PantrixPopoverSide = .bottom, alignment: PantrixPopoverAlignment = .center, title: String? = nil, dismissible: Bool = true, style: PantrixPopoverStyle? = nil, colors: PantrixPopoverColors? = nil, presentation: PantrixOverlayPresentation = .popover, tagKey: String? = nil, @ViewBuilder anchor: () -> Anchor, @ViewBuilder content: @escaping () -> Content)
+PantrixPopover.init(visible:side:alignment:title:dismissible:style:colors:presentation:passesPresses:tagKey:anchor:content:) | @MainActor init(visible: Binding<Bool>, side: PantrixPopoverSide = .bottom, alignment: PantrixPopoverAlignment = .center, title: String? = nil, dismissible: Bool = true, style: PantrixPopoverStyle? = nil, colors: PantrixPopoverColors? = nil, presentation: PantrixOverlayPresentation = .popover, passesPresses: Bool = false, tagKey: String? = nil, @ViewBuilder anchor: () -> Anchor, @ViewBuilder content: @escaping () -> Content)
 PantrixPopoverAlignment | enum PantrixPopoverAlignment
 PantrixPopoverAlignment.center | case center
 PantrixPopoverAlignment.end | case end
@@ -891,7 +1018,8 @@ PantrixPopoverAlignment.start | case start
 PantrixPopoverColors | struct PantrixPopoverColors
 PantrixPopoverColors.border | var border: Color?
 PantrixPopoverColors.container | var container: Color?
-PantrixPopoverColors.init(container:title:border:) | init(container: Color? = nil, title: Color? = nil, border: Color? = nil)
+PantrixPopoverColors.content | var content: Color?
+PantrixPopoverColors.init(container:title:border:content:) | init(container: Color? = nil, title: Color? = nil, border: Color? = nil, content: Color? = nil)
 PantrixPopoverColors.title | var title: Color?
 PantrixPopoverSide | enum PantrixPopoverSide
 PantrixPopoverSide.bottom | case bottom
@@ -926,6 +1054,12 @@ PantrixProgressCircleStyle.preset | static let preset: PantrixProgressCircleStyl
 PantrixProgressCircleStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixProgressCircleStyle
 PantrixProgressCircleStyle.size | var size: CGFloat?
 PantrixProgressCircleStyle.strokeWidth | var strokeWidth: CGFloat?
+PantrixQuickRange | struct PantrixQuickRange
+PantrixQuickRange.commonlyUsed(_:) | static func commonlyUsed(_ strings: PantrixStrings) -> [PantrixQuickRange]
+PantrixQuickRange.description | var description: String { get }
+PantrixQuickRange.init(label:range:) | init(label: String, range: PantrixTimeRange)
+PantrixQuickRange.label | let label: String
+PantrixQuickRange.range | let range: PantrixTimeRange
 PantrixRadioButton | @MainActor struct PantrixRadioButton
 PantrixRadioButton.body | @MainActor var body: some View { get }
 PantrixRadioButton.init(selected:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:labelStyle:supportingTextStyle:tagKey:action:) | @MainActor init(selected: Bool, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixRadioStyle? = nil, colors: PantrixRadioColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, labelStyle: PantrixTextStyle? = nil, supportingTextStyle: PantrixTextStyle? = nil, tagKey: String? = nil, action: @escaping () -> Void)
@@ -956,6 +1090,12 @@ PantrixRadioStyle.preset | static let preset: PantrixRadioStyle
 PantrixRadioStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixRadioStyle
 PantrixRadioStyle.size | var size: CGFloat?
 PantrixRadioStyle.strokeWidth | var strokeWidth: CGFloat?
+PantrixRecentRanges | @MainActor final class PantrixRecentRanges
+PantrixRecentRanges.clear() | @MainActor func clear()
+PantrixRecentRanges.init(initial:max:) | @MainActor init(initial: [PantrixTimeRange] = [], max: Int = 10)
+PantrixRecentRanges.max | @MainActor let max: Int
+PantrixRecentRanges.ranges | @MainActor var ranges: [PantrixTimeRange] { get set }
+PantrixRecentRanges.record(_:) | @MainActor func record(_ range: PantrixTimeRange)
 PantrixRejectedFile | struct PantrixRejectedFile
 PantrixRejectedFile.file | let file: PantrixFile
 PantrixRejectedFile.init(_:reason:) | init(_ file: PantrixFile, reason: PantrixFileRejection)
@@ -1071,8 +1211,9 @@ PantrixSelectStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixSheetColors | struct PantrixSheetColors
 PantrixSheetColors.closeIcon | var closeIcon: Color?
 PantrixSheetColors.container | var container: Color?
+PantrixSheetColors.content | var content: Color?
 PantrixSheetColors.handle | var handle: Color?
-PantrixSheetColors.init(container:title:handle:closeIcon:scrim:) | init(container: Color? = nil, title: Color? = nil, handle: Color? = nil, closeIcon: Color? = nil, scrim: Color? = nil)
+PantrixSheetColors.init(container:title:handle:closeIcon:scrim:content:) | init(container: Color? = nil, title: Color? = nil, handle: Color? = nil, closeIcon: Color? = nil, scrim: Color? = nil, content: Color? = nil)
 PantrixSheetColors.scrim | var scrim: Color?
 PantrixSheetColors.title | var title: Color?
 PantrixSheetEdge | enum PantrixSheetEdge
@@ -1365,7 +1506,7 @@ PantrixTabItem | struct PantrixTabItem
 PantrixTabItem.badge | let badge: PantrixItemBadge?
 PantrixTabItem.enabled | let enabled: Bool
 PantrixTabItem.icon | let icon: PantrixVector?
-PantrixTabItem.init(label:icon:enabled:badge:unsaved:tagKey:onClose:) | init(label: String, icon: PantrixVector? = nil, enabled: Bool = true, badge: PantrixItemBadge? = nil, unsaved: Bool = false, tagKey: String? = nil, onClose: (@MainActor () -> Void)? = nil)
+PantrixTabItem.init(label:icon:enabled:badge:unsaved:tagKey:onClose:leading:trailing:) | init<Leading, Trailing>(label: String, icon: PantrixVector? = nil, enabled: Bool = true, badge: PantrixItemBadge? = nil, unsaved: Bool = false, tagKey: String? = nil, onClose: (@MainActor () -> Void)? = nil, @ViewBuilder leading: @escaping @MainActor () -> Leading = { EmptyView() }, @ViewBuilder trailing: @escaping @MainActor () -> Trailing = { EmptyView() }) where Leading : View, Trailing : View
 PantrixTabItem.label | let label: String
 PantrixTabItem.onClose | let onClose: (@MainActor () -> Void)?
 PantrixTabItem.tagKey | let tagKey: String?
@@ -1471,6 +1612,44 @@ PantrixTextRole.decorative | case decorative
 PantrixTextRole.heading(level:) | case heading(level: Int)
 PantrixTextRole.label | case label
 PantrixTextRole.paragraph | case paragraph
+PantrixTimeFilledTextField | @MainActor struct PantrixTimeFilledTextField<Leading> where Leading : View
+PantrixTimeFilledTextField.body | @MainActor var body: some View { get }
+PantrixTimeFilledTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:minTime:maxTime:minuteStep:is24Hour:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:leadingIcon:) | @MainActor init(field: PantrixFormField<PantrixTime?>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, pickerStyle: PantrixTimePickerStyle? = nil, pickerColors: PantrixTimePickerColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixTimeFilledTextField.init(state:readOnly:label:placeholder:supportingText:error:showClearButton:minTime:maxTime:minuteStep:is24Hour:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(state: PantrixTimeTextFieldState, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, pickerStyle: PantrixTimePickerStyle? = nil, pickerColors: PantrixTimePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixTimeFilledTextField.init(value:readOnly:label:placeholder:supportingText:error:showClearButton:minTime:maxTime:minuteStep:is24Hour:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(value: Binding<PantrixTime?>, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, pickerStyle: PantrixTimePickerStyle? = nil, pickerColors: PantrixTimePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixTimePicker | @MainActor struct PantrixTimePicker
+PantrixTimePicker.body | @MainActor var body: some View { get }
+PantrixTimePicker.init(selected:minTime:maxTime:minuteStep:is24Hour:style:colors:tagKey:) | @MainActor init(selected: Binding<PantrixTime?>, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, style: PantrixTimePickerStyle? = nil, colors: PantrixTimePickerColors? = nil, tagKey: String? = nil)
+PantrixTimePickerColors | struct PantrixTimePickerColors
+PantrixTimePickerColors.content | var content: Color?
+PantrixTimePickerColors.disabled | var disabled: Color?
+PantrixTimePickerColors.heading | var heading: Color?
+PantrixTimePickerColors.hover | var hover: Color?
+PantrixTimePickerColors.init(content:heading:selectedContainer:selectedContent:hover:disabled:) | init(content: Color? = nil, heading: Color? = nil, selectedContainer: Color? = nil, selectedContent: Color? = nil, hover: Color? = nil, disabled: Color? = nil)
+PantrixTimePickerColors.selectedContainer | var selectedContainer: Color?
+PantrixTimePickerColors.selectedContent | var selectedContent: Color?
+PantrixTimePickerStyle | struct PantrixTimePickerStyle
+PantrixTimePickerStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixTimePickerStyle?
+PantrixTimePickerStyle.cellSize | var cellSize: CGFloat?
+PantrixTimePickerStyle.columnWidth | var columnWidth: CGFloat?
+PantrixTimePickerStyle.gap | var gap: CGFloat?
+PantrixTimePickerStyle.init(cellSize:markHeight:columnWidth:padding:gap:) | init(cellSize: CGFloat? = nil, markHeight: CGFloat? = nil, columnWidth: CGFloat? = nil, padding: CGFloat? = nil, gap: CGFloat? = nil)
+PantrixTimePickerStyle.markHeight | var markHeight: CGFloat?
+PantrixTimePickerStyle.merged(with:) | func merged(with other: PantrixTimePickerStyle?) -> PantrixTimePickerStyle
+PantrixTimePickerStyle.name | static let name: String
+PantrixTimePickerStyle.padding | var padding: CGFloat?
+PantrixTimePickerStyle.preset | static let preset: PantrixTimePickerStyle
+PantrixTimePickerStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTimePickerStyle
+PantrixTimeTextField | @MainActor struct PantrixTimeTextField<Leading> where Leading : View
+PantrixTimeTextField.body | @MainActor var body: some View { get }
+PantrixTimeTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:minTime:maxTime:minuteStep:is24Hour:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:leadingIcon:) | @MainActor init(field: PantrixFormField<PantrixTime?>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, pickerStyle: PantrixTimePickerStyle? = nil, pickerColors: PantrixTimePickerColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixTimeTextField.init(state:readOnly:label:placeholder:supportingText:error:showClearButton:minTime:maxTime:minuteStep:is24Hour:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(state: PantrixTimeTextFieldState, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, pickerStyle: PantrixTimePickerStyle? = nil, pickerColors: PantrixTimePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixTimeTextField.init(value:readOnly:label:placeholder:supportingText:error:showClearButton:minTime:maxTime:minuteStep:is24Hour:presentation:style:colors:pickerStyle:pickerColors:accessibilityLabel:tagKey:leadingIcon:) | @MainActor init(value: Binding<PantrixTime?>, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minTime: PantrixTime? = nil, maxTime: PantrixTime? = nil, minuteStep: Int = 1, is24Hour: Bool = true, presentation: PantrixDatePickerPresentation = .adaptive, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, pickerStyle: PantrixTimePickerStyle? = nil, pickerColors: PantrixTimePickerColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() })
+PantrixTimeTextFieldState | @MainActor final class PantrixTimeTextFieldState
+PantrixTimeTextFieldState.clear() | @MainActor func clear()
+PantrixTimeTextFieldState.init(initial:) | @MainActor init(initial: PantrixTime? = nil)
+PantrixTimeTextFieldState.text | @MainActor var text: String { get }
+PantrixTimeTextFieldState.time | @MainActor var time: PantrixTime? { get set }
 PantrixToolbar | @MainActor struct PantrixToolbar
 PantrixToolbar.body | @MainActor var body: some View { get }
 PantrixToolbar.init(start:end:menuItems:buttonSize:accessibilityLabel:style:colors:tagKey:) | @MainActor init(start: [PantrixToolbarItem], end: [PantrixToolbarItem] = [], menuItems: [PantrixToolbarMenuItem] = [], buttonSize: PantrixButtonSize = .medium, accessibilityLabel: String? = nil, style: PantrixToolbarStyle? = nil, colors: PantrixToolbarColors? = nil, tagKey: String? = nil)
@@ -1531,7 +1710,7 @@ PantrixTooltipStyle.shape | var shape: PantrixShapeSpec?
 PantrixTooltipStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixTopBar | @MainActor struct PantrixTopBar<Title, NavigationIcon, Actions> where Title : View, NavigationIcon : View, Actions : View
 PantrixTopBar.body | @MainActor var body: some View { get }
-PantrixTopBar.init(_:subtitle:titleStyle:subtitleStyle:scrolled:state:style:colors:tagKey:navigationIcon:actions:) | @MainActor init(_ title: String, subtitle: String? = nil, titleStyle: PantrixTextStyle? = nil, subtitleStyle: PantrixTextStyle? = nil, scrolled: Bool = false, state: PantrixTopBarState? = nil, style: PantrixTopBarStyle? = nil, colors: PantrixTopBarColors? = nil, tagKey: String? = nil, @ViewBuilder navigationIcon: () -> NavigationIcon = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() })
+PantrixTopBar.init(_:subtitle:titleStyle:subtitleStyle:scrolled:state:style:colors:expandedTitleStyle:tagKey:navigationIcon:actions:) | @MainActor init(_ title: String, subtitle: String? = nil, titleStyle: PantrixTextStyle? = nil, subtitleStyle: PantrixTextStyle? = nil, scrolled: Bool = false, state: PantrixTopBarState? = nil, style: PantrixTopBarStyle? = nil, colors: PantrixTopBarColors? = nil, expandedTitleStyle: PantrixTextStyle? = nil, tagKey: String? = nil, @ViewBuilder navigationIcon: () -> NavigationIcon = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() })
 PantrixTopBar.init(scrolled:style:colors:tagKey:title:navigationIcon:actions:) | @MainActor init(scrolled: Bool = false, style: PantrixTopBarStyle? = nil, colors: PantrixTopBarColors? = nil, tagKey: String? = nil, @ViewBuilder title: () -> Title, @ViewBuilder navigationIcon: () -> NavigationIcon = { EmptyView() }, @ViewBuilder actions: () -> Actions = { EmptyView() })
 PantrixTopBarColors | struct PantrixTopBarColors
 PantrixTopBarColors.container | var container: Color?

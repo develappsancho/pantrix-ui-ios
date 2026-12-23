@@ -1,5 +1,12 @@
 import SwiftUI
 
+extension View {
+    /// What an app puts in place of an icon: as large as it is, and no larger than the icon would be.
+    func inPlaceOfAnIcon(_ size: CGFloat) -> some View {
+        HuggingFrame(maxWidth: size, maxHeight: size, fillsHeight: true) { self }
+    }
+}
+
 /// A frame that is as large as what it holds, within its bounds: SwiftUI's own is as large as it may be.
 ///
 /// Its content is measured as tall as it likes to be first. Where that is more than there is room for it is told the
@@ -12,6 +19,8 @@ struct HuggingFrame: Layout {
     /// Whether it is only as wide as its content asks to be, for content that fills whatever it is given: rows that
     /// are all as wide as the widest.
     var takesIdealWidth = false
+    /// Whether content that fills whatever it is given fills the height as well, up to `maxHeight`.
+    var fillsHeight = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let content = subviews.first else { return .zero }
@@ -19,7 +28,8 @@ struct HuggingFrame: Layout {
         if takesIdealWidth { widest = min(widest, max(minWidth, content.sizeThatFits(.unspecified).width)) }
         let tallest = min(proposal.height ?? .infinity, maxHeight)
         let width = widest == .infinity ? nil : widest
-        var size = content.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let height = fillsHeight && tallest < .infinity ? tallest : nil
+        var size = content.sizeThatFits(ProposedViewSize(width: width, height: height))
         if size.width < minWidth {
             size = content.sizeThatFits(ProposedViewSize(width: min(minWidth, widest), height: nil))
         }

@@ -63,6 +63,10 @@ extension View {
         }
     }
 
+    /// Has the Escape key and a screen reader's own way out do something else first while this view is there, in a
+    /// layer that they close: a list in it goes away before the layer does.
+    package func onLayerEscape(perform: @escaping () -> Void) -> some View { modifier(LayerEscape(perform: perform)) }
+
     /// Tells the layer around that this part of it takes the presses that land on it.
     package func takingPresses() -> some View { modifier(TakingPresses()) }
 }
@@ -75,8 +79,29 @@ final class LayerSurfaces {
     func holds(_ point: CGPoint) -> Bool { frames.values.contains { $0.contains(point) } }
 }
 
+/// What the Escape key does in a layer before it closes it: the last one that came is the first.
+@MainActor
+final class LayerEscapes {
+    fileprivate var actions: [(name: ObjectIdentifier, perform: () -> Void)] = []
+}
+
 extension EnvironmentValues {
     @Entry fileprivate var layerSurfaces: LayerSurfaces?
+    @Entry fileprivate var layerEscapes: LayerEscapes?
+}
+
+private struct LayerEscape: ViewModifier {
+    private final class Name {}
+
+    let perform: () -> Void
+    @Environment(\.layerEscapes) private var escapes
+    @State private var name = Name()
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { escapes?.actions.append((ObjectIdentifier(name), perform)) }
+            .onDisappear { escapes?.actions.removeAll { $0.name == ObjectIdentifier(name) } }
+    }
 }
 
 private struct TakingPresses: ViewModifier {
@@ -119,6 +144,7 @@ private struct LayerOpening: UIViewRepresentable {
             // What is under a layer may be turned off. The layer is another place.
             .environment(\.isEnabled, true)
             .environment(\.layerSurfaces, layer.stage.surfaces)
+            .environment(\.layerEscapes, layer.stage.escapes)
             .environment(\.self, context.environment)
         withTransaction(context.transaction) { layer.host.rootView = AnyView(content) }
     }
@@ -217,6 +243,7 @@ private final class LayerController {
 /// The view a layer's content stands in, as large as the window.
 final class LayerStage: UIView {
     let surfaces = LayerSurfaces()
+    let escapes = LayerEscapes()
     var presses = LayerPresses.all
     var onSafeArea: () -> Void = {}
     var onEscape: (() -> Void)?
@@ -234,18 +261,21 @@ final class LayerStage: UIView {
 
     override var canBecomeFirstResponder: Bool { true }
 
+    /// What Escape does now.
+    private var escaping: (() -> Void)? { escapes.actions.last?.perform ?? onEscape }
+
     override var keyCommands: [UIKeyCommand]? {
-        guard onEscape != nil else { return nil }
+        guard escaping != nil else { return nil }
         let command = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(escape))
         command.wantsPriorityOverSystemBehavior = true
         return [command]
     }
 
-    @objc func escape() { onEscape?() }
+    @objc func escape() { escaping?() }
 
     override func accessibilityPerformEscape() -> Bool {
-        guard let onEscape else { return false }
-        onEscape()
+        guard let escaping else { return false }
+        escaping()
         return true
     }
 

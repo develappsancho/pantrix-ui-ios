@@ -135,11 +135,22 @@ public struct PantrixPopoverColors: Hashable, Sendable {
     /// draws none.
     public var border: Color?
 
-    /// Colours that set what they are given of `container`, `title` and `border`.
-    public init(container: Color? = nil, title: Color? = nil, border: Color? = nil) {
+    /// What the popover holds is written in, where it gives no colour of its own. On the theme's own grounds each thing
+    /// in it keeps the theme's default; on a fill, the colour the theme pairs with it, and the `title`'s where no role
+    /// has that fill.
+    public var content: Color?
+
+    /// Colours that set what they are given of `container`, `title`, `border` and `content`.
+    public init(
+        container: Color? = nil,
+        title: Color? = nil,
+        border: Color? = nil,
+        content: Color? = nil
+    ) {
         self.container = container
         self.title = title
         self.border = border
+        self.content = content
     }
 }
 
@@ -148,11 +159,15 @@ struct PopoverPaint: Hashable {
     let container: Color
     let title: Color
     let border: Color
+    /// What the popover holds is written in, or nil where each thing has the theme's default.
+    let content: Color?
 
     init(_ own: PantrixPopoverColors?, in theme: PantrixColors) {
         container = own?.container ?? theme.surface
         title =
-            own?.title ?? theme.contentColor(on: own?.container, usual: theme.surface, otherwise: theme.textPrimary)
+            own?.title ?? own?.content
+            ?? theme.contentColor(on: own?.container, usual: theme.surface, otherwise: theme.textPrimary)
         border = own?.border ?? (theme.isGround(container) ? theme.divider : title.asLineOnAFill)
+        content = own?.content ?? theme.written(on: own?.container, otherwise: title)
     }
 }

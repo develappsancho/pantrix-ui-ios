@@ -58,7 +58,7 @@ struct FieldText: View {
     var body: some View {
         field
             .textFieldStyle(.plain)
-            .multilineTextAlignment(.leading)
+            .modifier(StartOfTheLayout())
             .tint(cursor)
             .accessibilityLabel(name)
             .accessibilityHint(hint)
@@ -85,11 +85,14 @@ struct FieldText: View {
             .accessibilityAddTraits(.isStaticText)
         } else if isHidden {
             SecureField(name, text: $shown, prompt: prompt).focused(focus, equals: .hidden)
+        } else if input.kind == .plain {
+            // How it is corrected and what is written large in it is for the caller's own modifiers to say.
+            typedInto(prompt).focused(focus, equals: .shown)
         } else {
             typedInto(prompt)
                 // A password that is shown is still no word to correct or to learn.
-                .autocorrectionDisabled(input.kind != .plain)
-                .textInputAutocapitalization(input.kind == .plain ? nil : .never)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
                 .focused(focus, equals: .shown)
         }
     }
@@ -138,7 +141,7 @@ struct FieldText: View {
             field.markedTextRange == nil
         else { return }
         let typed = field.content
-        let edit = FieldEdit(of: text, typed: typed, rules: input.rules)
+        let edit = FieldEdit(of: text, typed: typed, typedCaret: field.caret, rules: input.rules)
         if edit.text != text { text = edit.text }
         // What the caller kept of it.
         let next = input.rules.shown(text)
@@ -178,6 +181,12 @@ private protocol CorrectedField: UIView, UITextInput {
 }
 
 extension CorrectedField {
+    /// How many characters stand before the caret, or nil while there is none.
+    fileprivate var caret: Int? {
+        guard let selected = selectedTextRange else { return nil }
+        return text(in: textRange(from: beginningOfDocument, to: selected.end) ?? selected)?.count
+    }
+
     fileprivate func putCaret(at offset: Int) {
         guard let place = position(from: beginningOfDocument, offset: offset) else { return }
         selectedTextRange = textRange(from: place, to: place)
@@ -202,6 +211,16 @@ extension UITextView: CorrectedField {
         textStorage.replaceCharacters(in: NSRange(location: 0, length: textStorage.length), with: text)
         putCaret(at: caret)
         delegate?.textViewDidChange?(self)
+    }
+}
+
+/// Has a field start where the screen's lines do, in whichever direction its own text is written: an e-mail address in
+/// an Arabic form stands at the right, under its label. The system's field would follow the text, and does before iOS
+/// 26.
+private struct StartOfTheLayout: ViewModifier {
+    func body(content: Content) -> some View {
+        let atTheStart = content.multilineTextAlignment(.leading)
+        if #available(iOS 26, *) { atTheStart.multilineTextAlignment(strategy: .layoutBased) } else { atTheStart }
     }
 }
 

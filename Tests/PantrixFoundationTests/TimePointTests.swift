@@ -102,6 +102,20 @@ struct TimePointTests {
         #expect(PantrixTimePoint.parseDateMath("2026-10-17T11:15:00Z") == moment)
     }
 
+    @Test(
+        arguments: [
+            ("2026-10-17", "2026-10-16T21:00:00Z"), ("2026-10-17T14:15", "2026-10-17T11:15:00Z"),
+            ("2026-10-17T14:15:30", "2026-10-17T11:15:30Z"), ("2026-10-17T14:15:30.5", "2026-10-17T11:15:30.5Z")
+        ]
+    )
+    func `a day and a time with no offset are those of the clock on the wall`(_ text: String, _ wanted: String) throws {
+        guard case .absolute(let read)? = PantrixTimePoint.parseDateMath(text, offsetAt: istanbul) else {
+            Issue.record("\(text) is not read")
+            return
+        }
+        #expect(abs(read.timeIntervalSince(moment(wanted))) < 0.000_001)
+    }
+
     @Test(arguments: ["2026-10-17T11:15:00.250Z", "2026-10-17T11:15:00.5Z"])
     func `a fraction of a second is kept`(_ text: String) throws {
         let point = PantrixTimePoint.absolute(moment(text))
@@ -117,7 +131,8 @@ struct TimePointTests {
     @Test(
         arguments: [
             "now-1d/d+8h", "now-1d-2h", "2026-09-01||+1M/d", "now-15ms", "now-99999999999999999999m", "now/2d",
-            "now-1x", "Now", "yesterday", "", "2026-10-17", "2026-10-17T11:15:00"
+            "now-1x", "Now", "yesterday", "", "2026-10", "2026-02-30", "2026-10-17T", "2026-10-17T11",
+            "2026-10-17T11:15.5", "2026-10-17T25:00", "2026-10-17 11:15"
         ]
     )
     func `date math these points do not hold is not read`(_ text: String) {

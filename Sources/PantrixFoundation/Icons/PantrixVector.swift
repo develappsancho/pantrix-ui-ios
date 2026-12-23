@@ -15,6 +15,16 @@ public struct PantrixVector: Shape, Hashable {
         case ring(CGFloat, CGFloat, CGFloat)
         /// A filled circle.
         case dot(CGFloat, CGFloat, CGFloat)
+        /// A shape that is filled, with the line of the others round it, so that it is as large as its outlined icon.
+        /// What a second outline inside it encloses is left open.
+        case solid(String, hole: Hole? = nil)
+
+        /// A round hole in a shape that is filled, by its centre and its radius.
+        struct Hole: Hashable, Sendable {
+            let x: CGFloat
+            let y: CGFloat
+            let radius: CGFloat
+        }
     }
 
     /// What the icon is, as an inspector names it: `check`.
@@ -52,11 +62,12 @@ public struct PantrixVector: Shape, Hashable {
         icon.addPath(Self.outline(of: partsOverTheGap))
         return icon.applying(
             CGAffineTransform(translationX: rect.midX - side / 2, y: rect.midY - side / 2)
-                .scaledBy(x: side / Self.grid, y: side / Self.grid)
+                .scaledBy(x: side / Self.units, y: side / Self.units)
         )
     }
 
-    private static let grid: CGFloat = 24
+    /// How many units the grid has.
+    private static let units: CGFloat = 24
 
     private static func outline(of parts: [Part]) -> Path {
         // Not `strokedPath`, which keeps a line and its width apart: scaled, the line would stay two points thick.
@@ -69,6 +80,14 @@ public struct PantrixVector: Shape, Hashable {
             case .line(let text): outline.addPath(drawn(line(text)))
             case .ring(let x, let y, let radius): outline.addPath(drawn(circle(x, y, radius)))
             case .dot(let x, let y, let radius): outline.addPath(circle(x, y, radius))
+            case .solid(let text, let hole):
+                let shape = line(text)
+                var filled = shape.union(drawn(shape))
+                if let hole {
+                    // The line round the hole takes one unit of it.
+                    filled = filled.subtracting(circle(hole.x, hole.y, hole.radius - 1))
+                }
+                outline.addPath(filled)
             }
         }
         return outline

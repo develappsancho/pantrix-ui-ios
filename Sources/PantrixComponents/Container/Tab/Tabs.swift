@@ -1,7 +1,8 @@
 import PantrixFoundation
 import SwiftUI
 
-/// One tab of `PantrixTabs`: its label, an icon before it, a badge after it, and a key for automation.
+/// One tab of `PantrixTabs`: its label, an icon or a slot before it, a slot and a badge after it, and a key for
+/// automation.
 public struct PantrixTabItem {
     /// The tab's text, and its name for a screen reader.
     public let label: String
@@ -18,6 +19,8 @@ public struct PantrixTabItem {
     public let tagKey: String?
     /// Closes the tab, as a document's: a cross at its end. Nil for a tab that is not closed.
     public let onClose: (@MainActor () -> Void)?
+    let leading: (@MainActor () -> AnyView)?
+    let trailing: (@MainActor () -> AnyView)?
 
     /// - Parameters:
     ///   - label: The tab's text.
@@ -27,14 +30,19 @@ public struct PantrixTabItem {
     ///   - unsaved: Whether the tab's document has changes that are not saved.
     ///   - tagKey: The tab's automation key.
     ///   - onClose: Closes the tab, or nil for one that is not closed.
-    public init(
+    ///   - leading: What stands before the label in place of an icon, no larger than one: a status's dot, a person's
+    ///     face.
+    ///   - trailing: What stands after the label, in its colour and its type: a word, a tag.
+    public init<Leading: View, Trailing: View>(
         label: String,
         icon: PantrixVector? = nil,
         enabled: Bool = true,
         badge: PantrixItemBadge? = nil,
         unsaved: Bool = false,
         tagKey: String? = nil,
-        onClose: (@MainActor () -> Void)? = nil
+        onClose: (@MainActor () -> Void)? = nil,
+        @ViewBuilder leading: @escaping @MainActor () -> Leading = { EmptyView() },
+        @ViewBuilder trailing: @escaping @MainActor () -> Trailing = { EmptyView() }
     ) {
         self.label = label
         self.icon = icon
@@ -43,6 +51,8 @@ public struct PantrixTabItem {
         self.unsaved = unsaved
         self.tagKey = tagKey
         self.onClose = onClose
+        self.leading = heldSlot(leading)
+        self.trailing = heldSlot(trailing)
     }
 }
 
@@ -292,15 +302,16 @@ private struct TabView: View {
     private var line: some View {
         let theme = around.theme
         let iconSize = theme.iconSize(style.iconSize ?? .extraLarge)
+        let type = style.label(isSelected: isSelected, in: theme.typography)
         return HStack(spacing: style.iconGap) {
-            if let icon = tab.icon { PantrixIcon(icon, size: iconSize, tint: ink) }
-            PantrixText(
-                tab.label,
-                style: style.label(isSelected: isSelected, in: theme.typography),
-                color: ink,
-                maxLines: 1,
-                role: .label
-            )
+            if let leading = tab.leading {
+                slot(leading, type).inPlaceOfAnIcon(iconSize)
+            } else if let icon = tab.icon {
+                PantrixIcon(icon, size: iconSize, tint: ink)
+            }
+            PantrixText(tab.label, style: type, color: ink, maxLines: 1, role: .label)
+            // It takes its room before the label, which is cut where the tab is narrow.
+            if let trailing = tab.trailing { slot(trailing, type).layoutPriority(1) }
             if let badge = tab.badge { ItemBadgeMark(badge: badge) }
             if tab.onClose != nil || tab.unsaved { end(iconSize) }
         }
@@ -311,6 +322,11 @@ private struct TabView: View {
             minWidth: isScrollable ? style.minTabWidth : nil,
             maxWidth: isScrollable ? nil : .infinity
         )
+    }
+
+    /// What stands in a slot is drawn as the label is, unless it says otherwise.
+    private func slot(_ content: () -> AnyView, _ type: PantrixTextStyle) -> some View {
+        content().environment(\.pantrixContentColor, ink).environment(\.pantrixTextStyle, type)
     }
 
     @ViewBuilder

@@ -16,6 +16,8 @@ struct FieldParts {
     var countLimit: Int?
     /// Whether the count says in words how far past its limit the text is.
     var countsInWords = false
+    /// What a screen reader is told of an empty field in place of `placeholder`, where that is no words.
+    var placeholderSaid: String?
 }
 
 /// How a field is typed into.
@@ -32,6 +34,16 @@ struct FieldInput {
         var least: CGFloat?
     }
 
+    /// A picker that what is typed can be chosen from as well.
+    struct Picker {
+        /// Where the field's box is told to stand, for what opens beside it.
+        let place: AnchorPlace
+        /// Opens it: a press on the box of a field that is only read does, and `⌥↓`.
+        let open: () -> Void
+        /// Is told as the field takes the focus and as it loses it.
+        let onFocusChange: (_ isFocused: Bool) -> Void
+    }
+
     var kind = Kind.plain
     var rules = FieldRules()
     var selection: Binding<TextSelection?>?
@@ -43,6 +55,7 @@ struct FieldInput {
     var softLimit: Int?
     /// What `⌘↩` does in a field of several lines.
     var onSubmit: (() -> Void)?
+    var picker: Picker?
 
     var isOneLine: Bool { lines == nil }
 

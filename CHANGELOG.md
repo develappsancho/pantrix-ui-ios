@@ -19,14 +19,14 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   and words, read with `@Environment(\.pantrixTheme)`. A `PantrixDesignPreset` holds a brand's look in one value, and
   `PantrixPreviewTheme` shows a screen in Xcode's previews.
 - The tokens: `PantrixColors`, `PantrixPalette`, `PantrixTypography` in Plus Jakarta Sans, `PantrixShapes`, `PantrixShadows`,
-  `PantrixSpacing`, `PantrixElevation`, `PantrixIconSizes`, `PantrixMotion` and `PantrixDensity`.
+  `PantrixSpacing`, `PantrixElevation`, `PantrixIconSizes`, `PantrixMotion`, `PantrixOpacity` and `PantrixDensity`.
 - `PantrixStrings` has the library's words in English, Turkish and Arabic, and writes numbers, dates, times, file sizes and
   lists as each language does. `PantrixLocale` folds, searches and orders texts by a language's own letters.
 - `PantrixDate`, `PantrixTime`, `PantrixTimePoint` and `PantrixTimeRange` count days and moments, and `PantrixClock` gives a
   screen its now.
 - `PantrixWindow` says how wide, how tall and how folded a window is; `PantrixWindowReader`, `PantrixFoldsReader`,
   `PantrixVerticalBarReader` and `keepClearOfFolds()` lay a screen out by it, the folding iPhone included.
-- `PantrixVector` is an icon as a shape, and has 47 of them: `PantrixIcon(.check)`.
+- `PantrixVector` is an icon as a shape, and has 59 of them: `PantrixIcon(.check)`.
 - The first components: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
   `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
   `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,
@@ -45,7 +45,13 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   `PantrixTabletopLayout`. Each lays itself out for a phone, an iPad and a folding iPhone, and keeps what it holds clear of a
   fold.
 - The navigation: `PantrixNavigationBar`, `PantrixNavigationRail`, `PantrixSidebar`, which becomes a rail where there is little
-  room, and `PantrixBreadcrumb`.
+  room, and `PantrixBreadcrumb`. `PantrixNavigationLabels` says which destinations write their name: all of them, the one that
+  is shown, or none.
+- The dates and the times: `PantrixDatePicker` chooses a day or a range of days on a calendar and `PantrixTimePicker` a time in
+  columns. `PantrixDateTextField` and `PantrixTimeTextField`, and both as a filled box, are typed into in the language's own
+  order, and open the same pickers in a popover, a sheet or a dialog.
+- `PantrixElasticDatePicker` chooses a range of time that moves with the clock, as a dashboard is filtered by: the last 15
+  minutes, this week, or from one moment to another. It has the ranges used lately and refreshes by itself where it is asked to.
 - What opens over a screen: `pantrixDialog`, `pantrixModal`, `pantrixSheet` and `pantrixCommandPalette` on any view, and
   `PantrixPopover`, `PantrixMenu` and `PantrixTooltip` beside a control. They stand over a sheet of the system's as well.
   `PantrixOverlayWindow` tells an overlay of an app's own where it is shown and where its folds are.

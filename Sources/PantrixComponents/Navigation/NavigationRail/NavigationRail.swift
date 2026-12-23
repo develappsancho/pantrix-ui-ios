@@ -7,17 +7,22 @@ import SwiftUI
 /// ```swift
 /// PantrixNavigationRail(items: destinations, selected: $destination, tagKey: "main") {
 ///     PantrixIconButton(.plus, accessibilityLabel: String(localized: "New order")) { create() }
+/// } footer: {
+///     PantrixAvatar(accessibilityLabel: person.name, initials: person.name)
 /// }
 /// ```
-public struct PantrixNavigationRail<Header: View>: View {
+public struct PantrixNavigationRail<Header: View, Footer: View>: View {
     private var around = Surroundings()
     @Binding private var selected: String?
     private let items: [PantrixNavigationItem]
     private let labelStyle: PantrixTextStyle?
     private let style: PantrixNavigationRailStyle?
     private let colors: PantrixNavigationColors?
+    private let alignment: VerticalAlignment
+    private let labels: PantrixNavigationLabels
     private let tagKey: String?
     private let header: Header
+    private let footer: Footer
 
     /// - Parameters:
     ///   - items: The destinations, in order.
@@ -25,17 +30,26 @@ public struct PantrixNavigationRail<Header: View>: View {
     ///   - labelStyle: What the names are set in: the theme's `footnote` unless given.
     ///   - style: This rail's own changes to the theme's `PantrixNavigationRailStyle`.
     ///   - colors: The rail's own colours, in place of the theme's.
+    ///   - alignment: Where the destinations stand in the room the header and the footer leave: at its top, or in its
+    ///     middle or at its bottom, nearer the hand that holds a tablet. Ones that do not fit scroll.
+    ///   - labels: Which destinations write their name under their icon: every one unless told. A name that is not
+    ///     written is in a tooltip.
     ///   - tagKey: The rail's automation key: it is `NavigationRail_<tagKey>`, and its destinations `Item_<key>` inside
     ///     it.
     ///   - header: What stands over the destinations: a button that makes something new, a logo.
+    ///   - footer: What stands at the rail's bottom, for what is not a destination: the app's settings, the person who
+    ///     is signed in.
     public init(
         items: [PantrixNavigationItem],
         selected: Binding<String?>,
         labelStyle: PantrixTextStyle? = nil,
         style: PantrixNavigationRailStyle? = nil,
         colors: PantrixNavigationColors? = nil,
+        alignment: VerticalAlignment = .top,
+        labels: PantrixNavigationLabels = .always,
         tagKey: String? = nil,
-        @ViewBuilder header: () -> Header = { EmptyView() }
+        @ViewBuilder header: () -> Header = { EmptyView() },
+        @ViewBuilder footer: () -> Footer = { EmptyView() }
     ) {
         assert(Set(items.map(\.key)).count == items.count, "No two destinations have one key")
         self.items = items
@@ -43,8 +57,11 @@ public struct PantrixNavigationRail<Header: View>: View {
         self.labelStyle = labelStyle
         self.style = style
         self.colors = colors
+        self.alignment = alignment
+        self.labels = labels
         self.tagKey = tagKey
         self.header = header()
+        self.footer = footer()
     }
 
     /// Makes a rail one of whose destinations is always shown.
@@ -55,17 +72,25 @@ public struct PantrixNavigationRail<Header: View>: View {
     ///   - labelStyle: What the names are set in: the theme's `footnote` unless given.
     ///   - style: This rail's own changes to the theme's `PantrixNavigationRailStyle`.
     ///   - colors: The rail's own colours, in place of the theme's.
+    ///   - alignment: Where the destinations stand in the room the header and the footer leave: at its top, or in its
+    ///     middle or at its bottom, nearer the hand that holds a tablet. Ones that do not fit scroll.
+    ///   - labels: Which destinations write their name under their icon: every one unless told. A name that is not
+    ///     written is in a tooltip.
     ///   - tagKey: The rail's automation key: it is `NavigationRail_<tagKey>`, and its destinations `Item_<key>` inside
     ///     it.
     ///   - header: What stands over the destinations.
+    ///   - footer: What stands at the rail's bottom.
     public init(
         items: [PantrixNavigationItem],
         selected: Binding<String>,
         labelStyle: PantrixTextStyle? = nil,
         style: PantrixNavigationRailStyle? = nil,
         colors: PantrixNavigationColors? = nil,
+        alignment: VerticalAlignment = .top,
+        labels: PantrixNavigationLabels = .always,
         tagKey: String? = nil,
-        @ViewBuilder header: () -> Header = { EmptyView() }
+        @ViewBuilder header: () -> Header = { EmptyView() },
+        @ViewBuilder footer: () -> Footer = { EmptyView() }
     ) {
         self.init(
             items: items,
@@ -73,8 +98,11 @@ public struct PantrixNavigationRail<Header: View>: View {
             labelStyle: labelStyle,
             style: style,
             colors: colors,
+            alignment: alignment,
+            labels: labels,
             tagKey: tagKey,
-            header: header
+            header: header,
+            footer: footer
         )
     }
 
@@ -87,10 +115,21 @@ public struct PantrixNavigationRail<Header: View>: View {
             if Header.self != EmptyView.self {
                 header.environment(\.pantrixContentColor, paint.slots).padding(.bottom, resolved.headerGap)
             }
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: resolved.itemSpacing) { destinations(resolved, paint, tag) }
+            // They stand where the alignment says while they fit in the room, and scroll in it where they do not.
+            GeometryReader { room in
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: resolved.itemSpacing) { destinations(resolved, paint, tag) }
+                        .frame(
+                            maxWidth: .infinity,
+                            minHeight: room.size.height,
+                            alignment: Alignment(horizontal: .center, vertical: alignment)
+                        )
+                }
+                .scrollBounceBehavior(.basedOnSize)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            if Footer.self != EmptyView.self {
+                footer.environment(\.pantrixContentColor, paint.slots).padding(.top, resolved.headerGap)
+            }
         }
         .padding(.vertical, resolved.verticalPadding)
         .frame(width: resolved.width)
@@ -125,7 +164,10 @@ public struct PantrixNavigationRail<Header: View>: View {
                 item: item,
                 isCurrent: item.key == selected,
                 look: look,
-                tag: around.partTag("Item", item.tagKey ?? item.key, at: 0, in: tag)
+                tag: around.partTag("Item", item.tagKey ?? item.key, at: 0, in: tag),
+                labels: labels,
+                // Beside the rail and over the page: over the icon it would cover the destination before.
+                tooltipSide: .end
             ) {
                 around.track(
                     "NavigationRail",

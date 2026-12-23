@@ -34,7 +34,8 @@ public struct PantrixCardStyle: PantrixStyleKey {
         guard overrides.hasOverrides(for: name) else { return nil }
         return PantrixCardStyle(
             shape: overrides.shape("card.shape"),
-            elevation: overrides.dimension("card.elevation")
+            elevation: overrides.dimension("card.elevation"),
+            hairline: overrides.flag("card.hairline")
         )
     }
 
@@ -82,7 +83,10 @@ struct CardPaint: Hashable {
         if let content = own?.content {
             self.content = content
         } else if let given = own?.container, given != usual {
-            content = theme.contentColor(for: given) ?? (theme.isGround(given) ? theme.textPrimary : nil)
+            // On a fill no role has, a text's own colour, in which the card's edge is drawn as well.
+            content =
+                theme.contentColor(for: given)
+                ?? (variant == .filled && !theme.isGround(given) ? theme.neutral.onContainer : theme.textPrimary)
         } else {
             content = variant == .filled ? theme.neutral.onContainer : nil
         }

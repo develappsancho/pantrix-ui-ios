@@ -109,7 +109,7 @@ public struct PantrixCard<Content: View, Header: View, Media: View, Footer: View
                 around.track("Card", "click", tag: tag, props: ["variant": "\(variant)"])
                 action()
             } label: {
-                parts.environment(\.pantrixContentColor, ink)
+                parts.written(in: ink, on: paint.container, around.colors)
             }
             .buttonStyle(
                 PressStyle { label, state in
@@ -128,7 +128,9 @@ public struct PantrixCard<Content: View, Header: View, Media: View, Footer: View
             )
         } else {
             // A tag on what is no element would stand in for the tags of what is in it.
-            parts.environment(\.pantrixContentColor, paint.content).accessibilityElement(children: .contain)
+            parts.written(in: paint.content, on: paint.container, around.colors).accessibilityElement(
+                children: .contain
+            )
         }
     }
 

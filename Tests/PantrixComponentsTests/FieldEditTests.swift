@@ -6,8 +6,13 @@ import Testing
 
 struct FieldEditTests {
     /// What a field holds and shows after an edit, with the caret as a bar.
-    private func edit(_ text: String, _ typed: String, _ rules: FieldRules = FieldRules()) -> [String] {
-        let edit = FieldEdit(of: text, typed: typed, rules: rules)
+    private func edit(
+        _ text: String,
+        _ typed: String,
+        _ rules: FieldRules = FieldRules(),
+        caret: Int? = nil
+    ) -> [String] {
+        let edit = FieldEdit(of: text, typed: typed, typedCaret: caret, rules: rules)
         var shown = rules.shown(edit.text)
         shown.insert("|", at: edit.place(in: shown))
         return [edit.text, shown]
@@ -36,6 +41,14 @@ struct FieldEditTests {
         #expect(edit("ab", "abcd", three) == ["ab", "ab|"])
         #expect(edit("abcdef", "abcde", three) == ["abcde", "abcde|"], "a text that was too long may be cut")
         #expect(edit("abc", "abd", three) == ["abd", "abd|"])
+    }
+
+    @Test func `the caret tells a letter from its neighbour of the same kind`() {
+        #expect(edit("aa", "aaa", caret: 1) == ["aaa", "a|aa"])
+        #expect(edit("aa", "a", caret: 0) == ["a", "|a"])
+        #expect(edit("1122", "11122", card, caret: 2) == ["11122", "11|12 2"])
+        #expect(edit("ab", "acb", caret: 2) == ["acb", "ac|b"])
+        #expect(edit("ab", "xy", caret: 0) == ["xy", "xy|"], "a caret that says nothing of the edit")
     }
 
     @Test func `what does not belong in the text is left out, and the caret stays`() {

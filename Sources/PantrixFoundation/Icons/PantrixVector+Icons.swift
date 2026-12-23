@@ -5,9 +5,11 @@ import CoreGraphics
 /// The icons a component library cannot do without: a select's chevron, a dialog's close, an alert's status marks.
 ///
 /// Without them those components are broken, not unstyled, and an alert whose tone only its colour tells says nothing
-/// to anyone who cannot see the colour. A few more are for an app's own screens. The six that point back or forward,
-/// `chevronForward`, `chevronBack`, `firstPage`, `lastPage`, `arrowBack` and `arrowForward`, turn round in a language
-/// written from the right; the rest read the same in every language.
+/// to anyone who cannot see the colour. A few more are for an app's own screens. Nine are drawn filled as well, for the
+/// destination an app is at in a navigation bar whose others are outlined: `home`, `bell`, `grid`, `inbox`, `star`,
+/// `folder`, `person`, `calendar` and `settings`, each with `Filled` after its name. The six that point back or
+/// forward, `chevronForward`, `chevronBack`, `firstPage`, `lastPage`, `arrowBack` and `arrowForward`, turn round in a
+/// language written from the right; the rest read the same in every language.
 extension PantrixVector {
     /// Confirmation. Symmetrical in meaning, so it never mirrors.
     public static let check = PantrixVector(
@@ -190,25 +192,20 @@ extension PantrixVector {
     /// A five-pointed star: something marked as a favourite.
     public static let star = PantrixVector(
         "star",
-        .line(
-            """
-            M 12 3.5 L 14.35 9.26 L 20.56 9.72 L 15.8 13.74 L 17.29 19.78 L 12 16.5 L 6.71 19.78 L 8.2 13.74 L \
-            3.44 9.72 L 9.65 9.26 Z
-            """
-        )
+        .line(starOutline)
     )
 
     /// A folder.
     public static let folder = PantrixVector(
         "folder",
-        .line("M 3.5 6 L 9.5 6 L 11.5 8.5 L 20.5 8.5 L 20.5 18.5 L 3.5 18.5 Z")
+        .line(folderOutline)
     )
 
     /// A head and shoulders: a person, an account.
     public static let person = PantrixVector(
         "person",
         .ring(12, 8, 3.5),
-        .line("M 5 20 C 5 15.5 8.5 13 12 13 C 15.5 13 19 15.5 19 20")
+        .line(shoulders)
     )
 
     /// A lens and its handle: a search. A lens is held the same way in every language, so it never mirrors.
@@ -306,16 +303,7 @@ extension PantrixVector {
     /// An app's settings: a wheel with eight teeth round a hole.
     public static let settings = PantrixVector(
         "settings",
-        .line(
-            """
-            M 10.1883 5.2385 L 10.5139 2.617 L 13.4861 2.617 L 13.8117 5.2385 L 15.5 5.9378 L 17.584 4.3143 L \
-            19.6857 6.416 L 18.0622 8.5 L 18.7615 10.1883 L 21.383 10.5139 L 21.383 13.4861 L 18.7615 13.8117 L \
-            18.0622 15.5 L 19.6857 17.584 L 17.584 19.6857 L 15.5 18.0622 L 13.8117 18.7615 L 13.4861 21.383 L \
-            10.5139 21.383 L 10.1883 18.7615 L 8.5 18.0622 L 6.416 19.6857 L 4.3143 17.584 L 5.9378 15.5 L \
-            5.2385 13.8117 L 2.617 13.4861 L 2.617 10.5139 L 5.2385 10.1883 L 5.9378 8.5 L 4.3143 6.416 L 6.416 \
-            4.3143 L 8.5 5.9378 Z
-            """
-        ),
+        .line(gear),
         .ring(12, 12, 3)
     )
 
@@ -371,17 +359,116 @@ extension PantrixVector {
         .line("M 8.2 10.81 L 15.8 6.69 M 8.2 13.19 L 15.8 17.31")
     )
 
+    /// A house: where an app starts.
+    public static let home = PantrixVector(
+        "home",
+        .line("M 4 11 L 12 4 L 20 11 M 6 9.5 L 6 20 L 18 20 L 18 9.5 M 10 20 L 10 14 L 14 14 L 14 20")
+    )
+
+    /// `home` filled, its door left open: the destination an app is at.
+    public static let homeFilled = PantrixVector(
+        "homeFilled",
+        .line("M 4 11 L 12 4 L 20 11"),
+        .solid("M 6 9.5 L 12 4.25 L 18 9.5 L 18 20 L 15 20 L 15 14 L 9 14 L 9 20 L 6 20 Z")
+    )
+
+    /// A bell: what the app has to tell, its notifications.
+    public static let bell = PantrixVector("bell", parts: [.line(bellBody)] + bellLines)
+
+    /// `bell` filled: the destination an app is at.
+    public static let bellFilled = PantrixVector("bellFilled", parts: [.solid(bellBody + " Z")] + bellLines)
+
+    /// Four squares: everything there is, side by side.
+    public static let grid = PantrixVector("grid", .line(squares))
+
+    /// `grid` filled: the destination an app is at.
+    public static let gridFilled = PantrixVector("gridFilled", .solid(squares))
+
+    /// `inbox` with its tray filled: the destination an app is at.
+    public static let inboxFilled = PantrixVector(
+        "inboxFilled",
+        .line("M 4 13 L 7 5 L 17 5 L 20 13"),
+        .solid("M 4 13 L 9 13 L 10 15.5 L 14 15.5 L 15 13 L 20 13 L 20 19 L 4 19 Z")
+    )
+
+    /// `star` filled: what is marked already, or the destination an app is at.
+    public static let starFilled = PantrixVector("starFilled", .solid(starOutline))
+
+    /// `folder` filled: the destination an app is at.
+    public static let folderFilled = PantrixVector("folderFilled", .solid(folderOutline))
+
+    /// `person` filled: the destination an app is at.
+    public static let personFilled = PantrixVector(
+        "personFilled",
+        .dot(12, 8, 4.5),
+        .solid(shoulders + " Z")
+    )
+
+    /// `calendar` with its days filled: the destination an app is at.
+    public static let calendarFilled = PantrixVector(
+        "calendarFilled",
+        .line("M 4 10 L 4 5 L 20 5 L 20 10 M 8 3 L 8 7 M 16 3 L 16 7"),
+        .solid("M 4 10 L 20 10 L 20 20 L 4 20 Z")
+    )
+
+    /// `settings` filled, its hole left open: the destination an app is at.
+    public static let settingsFilled = PantrixVector(
+        "settingsFilled",
+        .solid(gear, hole: .init(x: 12, y: 12, radius: 3))
+    )
+
+    private static let starOutline =
+        """
+        M 12 3.5 L 14.35 9.26 L 20.56 9.72 L 15.8 13.74 L 17.29 19.78 L 12 16.5 L 6.71 19.78 L 8.2 13.74 L \
+        3.44 9.72 L 9.65 9.26 Z
+        """
+
+    private static let folderOutline = "M 3.5 6 L 9.5 6 L 11.5 8.5 L 20.5 8.5 L 20.5 18.5 L 3.5 18.5 Z"
+
+    /// Open at their foot.
+    private static let shoulders = "M 5 20 C 5 15.5 8.5 13 12 13 C 15.5 13 19 15.5 19 20"
+
+    /// A wheel with eight teeth.
+    private static let gear =
+        """
+        M 10.1883 5.2385 L 10.5139 2.617 L 13.4861 2.617 L 13.8117 5.2385 L 15.5 5.9378 L 17.584 4.3143 L \
+        19.6857 6.416 L 18.0622 8.5 L 18.7615 10.1883 L 21.383 10.5139 L 21.383 13.4861 L 18.7615 13.8117 L \
+        18.0622 15.5 L 19.6857 17.584 L 17.584 19.6857 L 15.5 18.0622 L 13.8117 18.7615 L 13.4861 21.383 L \
+        10.5139 21.383 L 10.1883 18.7615 L 8.5 18.0622 L 6.416 19.6857 L 4.3143 17.584 L 5.9378 15.5 L \
+        5.2385 13.8117 L 2.617 13.4861 L 2.617 10.5139 L 5.2385 10.1883 L 5.9378 8.5 L 4.3143 6.416 L 6.416 \
+        4.3143 L 8.5 5.9378 Z
+        """
+
+    /// Open at its foot.
+    private static let bellBody = "M 6 16.5 L 6 11 a 6 0 1 12 0 L 18 16.5"
+
+    /// What the bell hangs from, the rim it stands on and the clapper under it.
+    private static let bellLines: [PantrixVector.Part] = [
+        .line("M 12 3 L 12 5 M 4 16.5 L 20 16.5"), .line("M 10 19.5 a 2 0 0 4 0")
+    ]
+
+    private static let squares =
+        """
+        M 5.5 4 L 9 4 a 1.5 0 1 1.5 1.5 L 10.5 9 a 1.5 0 1 -1.5 1.5 L 5.5 10.5 a 1.5 0 1 -1.5 -1.5 L 4 5.5 a \
+        1.5 0 1 1.5 -1.5 Z M 15 4 L 18.5 4 a 1.5 0 1 1.5 1.5 L 20 9 a 1.5 0 1 -1.5 1.5 L 15 10.5 a 1.5 0 1 \
+        -1.5 -1.5 L 13.5 5.5 a 1.5 0 1 1.5 -1.5 Z M 5.5 13.5 L 9 13.5 a 1.5 0 1 1.5 1.5 L 10.5 18.5 a 1.5 0 \
+        1 -1.5 1.5 L 5.5 20 a 1.5 0 1 -1.5 -1.5 L 4 15 a 1.5 0 1 1.5 -1.5 Z M 15 13.5 L 18.5 13.5 a 1.5 0 1 \
+        1.5 1.5 L 20 18.5 a 1.5 0 1 -1.5 1.5 L 15 20 a 1.5 0 1 -1.5 -1.5 L 13.5 15 a 1.5 0 1 1.5 -1.5 Z
+        """
+
     private static let eyeParts: [PantrixVector.Part] = [
         .line("M 2.5 12 C 5 7.5 8.5 5.5 12 5.5 C 15.5 5.5 19 7.5 21.5 12"),
         .line("M 2.5 12 C 5 16.5 8.5 18.5 12 18.5 C 15.5 18.5 19 16.5 21.5 12"),
         .ring(12, 12, 3)
     ]
 
-    /// Every icon, for what goes through them all.
-    package static let all = [
+    /// Every icon of this set, in the order it is documented: for a gallery, a picker or a test.
+    public static let all = [
         check, close, chevronDown, chevronForward, chevronBack, firstPage, lastPage, arrowBack, arrowForward,
         calendar, clock, refresh, zoomOut, zoomIn, fitScreen, moreHorizontal, minus, menu, plus, info, success,
         warning, error, inbox, star, folder, person, search, download, upload, file, copy, eye, eyeOff, pause, play,
-        image, externalLink, chevronUp, code, settings, sun, moon, clipboard, history, delete, share
+        image, externalLink, chevronUp, code, settings, sun, moon, clipboard, history, delete, share, home,
+        homeFilled, bell, bellFilled, grid, gridFilled, inboxFilled, starFilled, folderFilled, personFilled,
+        calendarFilled, settingsFilled
     ]
 }

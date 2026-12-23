@@ -43,7 +43,12 @@ nonisolated struct Scene: CustomTestStringConvertible, Sendable {
 
     var testDescription: String { name }
 
-    static var all: [Scene] { elements + inputs + containers + navigation + overlays }
+    /// Every scene, or the ones that `PANTRIX_SCENES` names a part of.
+    static var all: [Scene] {
+        let all = elements + inputs + containers + navigation + overlays + dates
+        guard let asked = ProcessInfo.processInfo.environment["PANTRIX_SCENES"] else { return all }
+        return all.filter { $0.name.contains(asked) }
+    }
 
     /// The scene in a theme that nothing moves in.
     @MainActor

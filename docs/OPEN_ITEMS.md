@@ -24,9 +24,10 @@ yarım kalan ya da doğrulanamayan bir şey.
     için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
 *   [ ] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).**
     *   Nerede: `Tools/Sources/PantrixTools/Check/Measure.swift`, `budgets`.
-    *   Ne: 67 bileşen 3.640 KB kod, bütçe 2.600 KB. Bir bileşene ortalama 60 KB düşüyor; 2.600, 3. aşamadan önceki bir
+    *   Ne: 74 bileşen 4.524 KB kod, bütçe 4.200 KB. Bir bileşene ortalama 61 KB düşüyor; 4.200, 4. aşamadan önceki bir
         tahmindi. Bu yüzden `./pantrix check` yalnız burada kırmızı.
-    *   Öneri: 3.700 KB. Karar sahibinin.
+    *   Öneri: 4.600 KB. Karar sahibinin.
+    *   Önceki karar (sahibi, 2026-12-23): 3. aşamanın sonundaki 3.640 KB için bütçe 2.600'den 4.200 KB'a çıktı.
 *   [ ] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).**
     *   Nerede: `Package.swift`: bileşenler tek bir modül.
     *   Ne: ölçüldü (iOS, sürüm derlemesi, ayıklanmış): boş bir uygulama 1,1 MB; dört bileşenle 5,2 MB; hepsini kullanan demo
@@ -66,6 +67,21 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: pencere daralınca bölme bir sayfanın içine geçiyor ve SwiftUI onu yeni bir görünüm sayıyor; içinde yazılan bir metin
         uygulamanın durumunda değilse silinir. Ana bölme, liste ve ayrıntı bunu yapmıyor.
     *   Öneri: 13.5'te: sayfa, bölmenin yalnızca çerçevesi olur.
+*   [ ] **iOS 26'dan önce, Arapça bir alanda rakam ve Latin harf soldan başlıyor (2026-12-23).**
+    *   Nerede: `Sources/PantrixComponents/Inputs/Common/FieldText.swift`, `StartOfTheLayout`.
+    *   Ne: sistemin metin alanı, içindeki yazının yönünü izler; ekranın yönünü izlemesi iOS 26'nın
+        `multilineTextAlignment(strategy:)`'iyle istenebiliyor. Daha eski sürümlerde bir e-posta adresi ya da bir saat, sağdan
+        sola bir formda alanın solunda durur.
+    *   Öneri: olduğu gibi kalır; o sürümlerde iOS'un kendi alanları da böyledir.
+*   [ ] **Seçici kapanınca klavye geri gelmiyor (2026-12-23).**
+    *   Nerede: `PantrixDateTextField`, `PantrixTimeTextField` ve dolguluları.
+    *   Ne: alana yazılırken takvim açılırsa klavye iner; takvim kapanınca odak alana kendiliğinden dönmez, kişi alana yeniden
+        basar.
+    *   Öneri: 13.5'in turunda, bağlı klavyeyle birlikte bakılır.
+*   [ ] **Tarihlerde denenmeyenler (2026-12-23).**
+    *   Nerede: `Sources/PantrixComponents/Date`.
+    *   Ne: katlanan iPhone'da takvim ve Elastic seçicinin panelleri, VoiceOver'ın kendisiyle dinlemek, imlecin üstüne gelişi.
+    *   Öneri: 13.5'in turunda.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
@@ -82,12 +98,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 
 *   [x] **Ekran görüntüleri kaydedilmiyor ve karşılaştırılmıyor (2026-12-22).** Kapandı (2026-12-23, 13.4 1. aşama):
     `./pantrix screenshots`, ve testlerin içinde `ScreenshotTests`. Pay: yükseklikte 6 nokta, farklı çizilen piksel binde 5.
-*   [ ] **Tuşların `⇧` işareti soluk çiziliyor (2026-12-23).**
-    *   Nerede: `PantrixKeycaps`; Compose Multiplatform kütüphanesinde de aynı.
-    *   Ne: yazı tipimizin `⇧` harfi çok ince; `⌘` ve harflerin yanında soluk kalıyor.
-    *   Öneri: iki kütüphanede birlikte: işaretler sistemin yazı tipiyle yazılır.
-    *   Not (2026-12-23): öteki kütüphane kendi yedek yazı tipindeki `⇧`'yi kalınlaştırarak çözdü. Burada işaret sistemin yazı
-        tipiyle yazılacak; o değişikliğin commit'i izlenince görüntülerle birlikte yapılır.
+*   [x] **Tuşların `⇧` işareti soluk çiziliyor (2026-12-23).** Kapandı (2026-12-23, 13.4 4. aşama): işaretler sistemin yazı
+    tipiyle yazılır; görüntüler yeniden kaydedildi.
 *   [x] **Token'ları ve sözcükleri karşılaştıran testler yok (2026-12-22).** Kapandı (2026-12-22, 13.3): `TokenTests` ve
     `LanguageTests`, `Parity/`'deki iki dosyayla değer değer karşılaştırır.
 *   [ ] **`PantrixTimeWords`'ün sözcükleri `words.json`'da yok (2026-12-22).**

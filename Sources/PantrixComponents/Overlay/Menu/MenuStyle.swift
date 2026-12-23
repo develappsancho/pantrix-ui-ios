@@ -119,7 +119,8 @@ public struct PantrixMenuStyle: PantrixStyleKey {
             iconSize: overrides.iconSize("menu.iconSize"),
             iconGap: overrides.dimension("menu.iconGap"),
             horizontalPadding: overrides.dimension("menu.horizontalPadding"),
-            itemShape: overrides.shape("menu.itemShape")
+            itemShape: overrides.shape("menu.itemShape"),
+            checksSelected: overrides.flag("menu.checksSelected")
         )
     }
 

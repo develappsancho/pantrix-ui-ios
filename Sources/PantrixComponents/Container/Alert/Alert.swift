@@ -219,7 +219,7 @@ public struct PantrixAlert<Action: View>: View {
 
     /// What a screen reader says as the alert appears.
     private var words: String {
-        [title, String(message.characters)].compactMap(\.self).joined(separator: ". ")
+        [title, String(message.characters)].compactMap(\.self).joined(separator: around.theme.strings.sentenceSeparator)
     }
 
     private func parts(_ style: PantrixAlertStyle, _ paint: AlertPaint) -> some View {
@@ -254,7 +254,7 @@ public struct PantrixAlert<Action: View>: View {
                 PantrixText(title, style: type.merged(with: PantrixTextStyle(weight: .bold)), color: ink)
                     .frame(minHeight: leastHeight)
             }
-            PantrixText(message.withLinesUnderLinks, style: type).frame(minHeight: title == nil ? leastHeight : nil)
+            PantrixText(message, style: type).frame(minHeight: title == nil ? leastHeight : nil)
             if !isBeside, Action.self != EmptyView.self {
                 actions.padding(.top, spacing.xs).frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -280,16 +280,6 @@ public struct PantrixAlert<Action: View>: View {
             props: ["tone": "\(tone)", "variant": "\(variant)"]
         )
         onDismiss?()
-    }
-}
-
-extension AttributedString {
-    /// This text with a line under each of its links that has none of its own: a link in an alert has the colour of
-    /// the words around it, and is told from them by its line.
-    fileprivate var withLinesUnderLinks: AttributedString {
-        var text = self
-        for run in runs where run.link != nil && run.underlineStyle == nil { text[run.range].underlineStyle = .single }
-        return text
     }
 }
 

@@ -235,7 +235,11 @@ struct DialogCard<Actions: View, Content: View>: View {
                 if let message = head.message {
                     PantrixText(message, style: theme.typography.body, color: paint.message)
                 }
-                if isFilled { content().environment(\.pantrixTextStyle, theme.typography.body) }
+                if isFilled {
+                    content()
+                        .environment(\.pantrixTextStyle, theme.typography.body)
+                        .written(in: paint.content, on: paint.container, theme.colors)
+                }
             }
             // As wide as the dialog, so that a drag beside a short line of the content scrolls it too.
             .frame(maxWidth: isFilled ? .infinity : nil, alignment: .leading)

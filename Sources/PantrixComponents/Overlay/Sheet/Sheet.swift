@@ -95,6 +95,8 @@ extension View {
 /// What a sheet is told.
 struct SheetTraits {
     var title: String?
+    /// What a screen reader calls it, where it has no title.
+    var paneTitle: String?
     var edge = PantrixSheetEdge.bottom
     var isDismissible = true
     var isHalfOpen = false
@@ -164,7 +166,7 @@ struct SheetTraits {
     }
 }
 
-private struct SheetModifier<SheetContent: View>: ViewModifier {
+struct SheetModifier<SheetContent: View>: ViewModifier {
     @Binding var visible: Bool
     let sheet: SheetTraits
     let tagKey: String?
@@ -220,7 +222,7 @@ struct SheetHost<Trailing: View, SheetContent: View>: ViewModifier {
                 margin: shown.margin(style),
                 dismissOnScrim: shown.isDismissible,
                 dismissOnBack: shown.isDismissible,
-                paneTitle: shown.title,
+                paneTitle: shown.title ?? shown.paneTitle,
                 tag: shown.tag
             ),
             onDismiss: { onDismiss($0.rawValue) }
@@ -234,7 +236,7 @@ struct SheetHost<Trailing: View, SheetContent: View>: ViewModifier {
                 titleTrailing: titleTrailing,
                 content: sheetContent
             )
-            .checkName("Sheet", name: shown.title)
+            .checkName("Sheet", name: shown.title ?? shown.paneTitle)
         }
     }
 }

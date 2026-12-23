@@ -91,6 +91,7 @@ protocol AnyFormField: AnyObject {
     var place: FormFieldPlace? { get set }
     func validate() -> Bool
     func isValid() -> Bool
+    func onFocusLost()
     func resetToInitial()
 }
 

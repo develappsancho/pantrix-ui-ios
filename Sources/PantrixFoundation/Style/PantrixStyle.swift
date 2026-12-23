@@ -78,13 +78,28 @@ public struct PantrixComponentTokenOverrides: Hashable, Sendable {
     public var shapes: [String: PantrixShapeRole]
     /// The sizes the brand sets: heights, paddings, icon sizes.
     public var dimensions: [String: CGFloat]
+    /// What the brand turns on or off: a bar's hairline (`navigationBar.divider`), a switch's thumb that stays light
+    /// (`switch.thumbAlwaysLight`).
+    public var flags: [String: Bool]
+    /// The times the brand sets, in milliseconds: how long a pointer rests before a tooltip
+    /// (`tooltip.pointerRestMillis`).
+    public var millis: [String: Int]
 
     /// - Parameters:
     ///   - shapes: The shapes the brand sets.
     ///   - dimensions: The sizes the brand sets.
-    public init(shapes: [String: PantrixShapeRole] = [:], dimensions: [String: CGFloat] = [:]) {
+    ///   - flags: What the brand turns on or off.
+    ///   - millis: The times the brand sets, in milliseconds.
+    public init(
+        shapes: [String: PantrixShapeRole] = [:],
+        dimensions: [String: CGFloat] = [:],
+        flags: [String: Bool] = [:],
+        millis: [String: Int] = [:]
+    ) {
         self.shapes = shapes
         self.dimensions = dimensions
+        self.flags = flags
+        self.millis = millis
     }
 
     /// No overrides: every style keeps its preset.
@@ -95,7 +110,8 @@ public struct PantrixComponentTokenOverrides: Hashable, Sendable {
     /// - Parameter component: A style's name, such as `button`.
     public func hasOverrides(for component: String) -> Bool {
         let start = component + "."
-        return shapes.keys.contains { $0.hasPrefix(start) } || dimensions.keys.contains { $0.hasPrefix(start) }
+        let paths = [Array(shapes.keys), Array(dimensions.keys), Array(flags.keys), Array(millis.keys)].joined()
+        return paths.contains { $0.hasPrefix(start) }
     }
 
     /// The shape set at a path, or nil, which leaves the preset's.
@@ -107,6 +123,16 @@ public struct PantrixComponentTokenOverrides: Hashable, Sendable {
     ///
     /// - Parameter path: The style's name and the field.
     public func dimension(_ path: String) -> CGFloat? { dimensions[path] }
+
+    /// What is turned on or off at a path, or nil, which leaves the preset's.
+    ///
+    /// - Parameter path: The style's name and the field.
+    public func flag(_ path: String) -> Bool? { flags[path] }
+
+    /// The time set at a path, in milliseconds, or nil, which leaves the preset's.
+    ///
+    /// - Parameter path: The style's name and the field.
+    public func millis(_ path: String) -> Int? { millis[path] }
 
     /// The icon size set at a path, a size of its own, or nil, which leaves the preset's.
     ///

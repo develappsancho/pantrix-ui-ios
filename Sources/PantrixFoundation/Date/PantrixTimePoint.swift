@@ -53,10 +53,18 @@ public enum PantrixTimePoint: Hashable, Sendable {
 
     /// The moment a text in date math says, or nil for a text that says none.
     ///
-    /// - Parameter text: The text: `now`, `now-15m`, `now-1d/d`, or a moment in ISO 8601.
-    public static func parseDateMath(_ text: String) -> PantrixTimePoint? {
+    /// A moment that is written with no offset from UTC, `2026-10-17T14:15:00`, is one on the clock on the wall, and a
+    /// day alone its first moment there. A search server reads both in UTC: give `{ _ in 0 }` for a text it wrote.
+    ///
+    /// - Parameters:
+    ///   - text: The text: `now`, `now-15m`, `now-1d/d`, or a moment in ISO 8601.
+    ///   - offsetAt: How far the clock on the wall is ahead of UTC at a moment: the device's own unless given.
+    public static func parseDateMath(
+        _ text: String,
+        offsetAt: PantrixUTCOffset = PantrixClock.systemUTCOffset
+    ) -> PantrixTimePoint? {
         guard let match = text.wholeMatch(of: /now(?:([+-])([0-9]*)([yMwdhHms]))?(?:\/1?([yMwdhHms]))?/) else {
-            return moment(of: text).map(PantrixTimePoint.absolute)
+            return (moment(of: text) ?? momentOnTheWall(text, offsetAt)).map(PantrixTimePoint.absolute)
         }
         let unit = match.output.3.flatMap { Self.unit($0) }
         let roundTo = match.output.4.flatMap { Self.unit($0) }
@@ -79,6 +87,18 @@ public enum PantrixTimePoint: Hashable, Sendable {
         let plain = Date.ISO8601FormatStyle(includingFractionalSeconds: false)
         let fractional = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
         return (try? plain.parse(text)) ?? (try? fractional.parse(text))
+    }
+
+    /// The moment a day, or a time of a day to the minute, the second or a fraction of one, is with no offset after it.
+    private static func momentOnTheWall(_ text: String, _ offsetAt: PantrixUTCOffset) -> Date? {
+        let pattern = /([0-9]{4,}-[0-9]{2}-[0-9]{2})(?:T([0-9]{2}:[0-9]{2}(?::[0-9]{2})?)(\.[0-9]{1,9})?)?/
+        guard let match = text.wholeMatch(of: pattern), let day = PantrixDate.parse(String(match.output.1)),
+            // A fraction is one of a second.
+            match.output.3 == nil || match.output.2?.count == 8
+        else { return nil }
+        let midnight = PantrixTime(hour: 0, minute: 0)
+        guard let time = match.output.2.map({ PantrixTime.parse(String($0)) }) ?? midnight else { return nil }
+        return day.at(time, offsetAt: offsetAt) + (match.output.3.flatMap { Double("0\($0)") } ?? 0)
     }
 
     private static func iso(_ moment: Date, offset: TimeInterval) -> String {

@@ -79,6 +79,32 @@ struct InkOnAFill: Hashable, Sendable {
     let ink: Color
 }
 
+extension View {
+    /// Has what stands in a component written in a colour, on a fill of the component's own.
+    ///
+    /// On a fill that is no ground of the theme's, what stands there is told that it is on one: a line in it is a share
+    /// of the colour whichever that is, the theme's own ink among them.
+    ///
+    /// - Parameters:
+    ///   - ink: What it is written in, or nil where each thing has the theme's default.
+    ///   - fill: The fill.
+    ///   - theme: The theme's colours.
+    func written(in ink: Color?, on fill: Color, _ theme: PantrixColors) -> some View {
+        let isOnAFill = ink != nil && !theme.isGround(fill)
+        return environment(\.pantrixContentColor, ink)
+            .environment(\.inkOnAFill, isOnAFill ? ink.map { InkOnAFill(given: $0, ink: $0) } : nil)
+    }
+}
+
+extension PantrixColors {
+    /// What a component given a fill writes what it holds in, where it is given no colour for it: none on the theme's
+    /// own grounds, the colour the theme pairs with a role's fill, and another on a fill no role has.
+    func written(on fill: Color?, otherwise: Color) -> Color? {
+        guard let fill, !isGround(fill) else { return nil }
+        return contentColor(for: fill) ?? otherwise
+    }
+}
+
 /// What `Surroundings` reads, as one value of the environment.
 private struct SurroundingValues {
     let theme: PantrixThemeValues
@@ -105,11 +131,11 @@ extension EnvironmentValues {
 
 extension Color {
     /// This colour, which is written on a fill, as a line there is drawn in: enough of it to be seen and no more.
-    var asLineOnAFill: Color { opacity(0.3) }
+    var asLineOnAFill: Color { opacity(PantrixOpacity.lineOnFill) }
 
     /// This colour, which is written on a fill, as a control that cannot be used is drawn in there: the theme's
     /// disabled colours are for its own grounds.
-    var disabledOnAFill: Color { opacity(0.38) }
+    var disabledOnAFill: Color { opacity(PantrixOpacity.disabledOnFill) }
 
     /// Whether nothing is drawn in the colour.
     var isClear: Bool { ColorComponents(self).alpha == 0 }

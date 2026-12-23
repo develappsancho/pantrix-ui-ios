@@ -141,6 +141,26 @@
         }
       }
     },
+    "Adaptive" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyarlanır"
+          }
+        }
+      }
+    },
+    "Alarm" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarm"
+          }
+        }
+      }
+    },
     "Alerts" : {
       "localizations" : {
         "tr" : {
@@ -241,6 +261,16 @@
         }
       }
     },
+    "Birthday" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğum günü"
+          }
+        }
+      }
+    },
     "Bold" : {
       "localizations" : {
         "tr" : {
@@ -267,6 +297,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Düğmeler"
+          }
+        }
+      }
+    },
+    "Calendars" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takvimler"
           }
         }
       }
@@ -311,6 +351,16 @@
         }
       }
     },
+    "Check-in" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giriş"
+          }
+        }
+      }
+    },
     "Chips and badges" : {
       "localizations" : {
         "tr" : {
@@ -337,6 +387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir ülke seç"
+          }
+        }
+      }
+    },
+    "Choose a day" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir gün seç"
           }
         }
       }
@@ -491,6 +551,26 @@
         }
       }
     },
+    "Date fields" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarih alanları"
+          }
+        }
+      }
+    },
+    "Dates" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarihler"
+          }
+        }
+      }
+    },
     "Day" : {
       "localizations" : {
         "tr" : {
@@ -531,12 +611,32 @@
         }
       }
     },
+    "Delivered on weekdays only" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnız hafta içi teslim edilir"
+          }
+        }
+      }
+    },
     "Delivery" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teslimat"
+          }
+        }
+      }
+    },
+    "Delivery day" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teslim günü"
           }
         }
       }
@@ -571,6 +671,16 @@
         }
       }
     },
+    "Dialog" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dialog"
+          }
+        }
+      }
+    },
     "Dialogs" : {
       "localizations" : {
         "tr" : {
@@ -597,6 +707,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İndir"
+          }
+        }
+      }
+    },
+    "Due" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son gün"
           }
         }
       }
@@ -891,6 +1011,16 @@
         }
       }
     },
+    "Meeting start" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toplantı başlangıcı"
+          }
+        }
+      }
+    },
     "Menus" : {
       "localizations" : {
         "tr" : {
@@ -967,6 +1097,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Henüz sipariş yok"
+          }
+        }
+      }
+    },
+    "No range" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aralık yok"
           }
         }
       }
@@ -1141,6 +1281,16 @@
         }
       }
     },
+    "Pickup time" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teslim alma saati"
+          }
+        }
+      }
+    },
     "Pictures" : {
       "localizations" : {
         "tr" : {
@@ -1181,12 +1331,32 @@
         }
       }
     },
+    "Popover" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popover"
+          }
+        }
+      }
+    },
     "Popovers" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Balonlar"
+          }
+        }
+      }
+    },
+    "Presentation" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açılış"
           }
         }
       }
@@ -1241,6 +1411,16 @@
         }
       }
     },
+    "Ranges" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aralıklar"
+          }
+        }
+      }
+    },
     "Read-only" : {
       "localizations" : {
         "tr" : {
@@ -1257,6 +1437,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yenile"
+          }
+        }
+      }
+    },
+    "Releases" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürümler"
           }
         }
       }
@@ -1471,6 +1661,16 @@
         }
       }
     },
+    "Sheet" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayfa"
+          }
+        }
+      }
+    },
     "Sheets" : {
       "localizations" : {
         "tr" : {
@@ -1497,6 +1697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giriş"
+          }
+        }
+      }
+    },
+    "Since the last release" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son sürümden beri"
           }
         }
       }
@@ -1577,6 +1787,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yıldız"
+          }
+        }
+      }
+    },
+    "Start date" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç"
           }
         }
       }
@@ -1717,6 +1937,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu hafta"
+          }
+        }
+      }
+    },
+    "Time fields" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat alanları"
+          }
+        }
+      }
+    },
+    "Times" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saatler"
           }
         }
       }
