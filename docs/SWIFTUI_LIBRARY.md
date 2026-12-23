@@ -136,7 +136,7 @@ pantrix-ui-ios/
   Tools/                   ayrı bir paket: eşitlik, lint, genel API, denetimler
   Parity/                  izlenen commit, ondan okunanlar, ad eşlemeleri, bilinen farklar
   API/                     genel API'nin dökümleri
-  docs/                    bu belge, açık maddeler, rehberler
+  docs/                    bu belge, açık maddeler, bulgular, rehberler
   pantrix                  deponun komutları: ./pantrix check
 ```
 

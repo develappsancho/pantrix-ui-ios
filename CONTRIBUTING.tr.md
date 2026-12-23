@@ -106,6 +106,8 @@ indirir; bu yüzden görüntüler yalnızca değişince yeniden kaydedilir.
   düzeltme. Pull request onu anar.
 - Değişikliğin içindeki küçük bir şey onun yerine o değişiklikte düzeltilir.
 - Kapanan bir madde işaretlenir ve neyle kapandığıyla tarihlenir; hiçbir zaman silinmez.
+- Bu kütüphanenin ölçüsü olan Compose Multiplatform kütüphanesinde eksik ya da yanlış olan şey ise
+  [docs/PANTRIX_FINDINGS.md](./docs/PANTRIX_FINDINGS.md)'ye girer.
 
 ## Değişiklik günlüğü
 

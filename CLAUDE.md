@@ -24,8 +24,10 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
   that stage's hand-over.
 - **Open items.** What catches your eye and is outside the work at hand goes into `docs/OPEN_ITEMS.md`, under its
   heading, and gets a line in the report. A closed item is ticked and dated, never deleted. A small thing inside the work
-  at hand is fixed at once instead. A gap in the Compose Multiplatform library goes into that library's
-  `docs/OPEN_ITEMS.md`.
+  at hand is fixed at once instead.
+- **Findings.** What is missing or wrong in the Compose Multiplatform library goes into `docs/PANTRIX_FINDINGS.md` here, and
+  gets a line in the report: never into that library's own `docs/OPEN_ITEMS.md`. It is fixed there under its own rules, with
+  the owner's yes.
 - **Nothing of yours in `.claude/`.**
 
 ## Project map
@@ -42,7 +44,7 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
 | `Tools` | A package of its own, so that swift-syntax never reaches an app: the Kotlin reader and the parity check (`Parity/`), the lint rules (`Lint/`), the dump of the public API (`API/`), the public content and the builds (`Check/`), with their tests |
 | `Parity` | `pin.json`, the commit that is followed; `api.json`, `tokens.json` and `words.json`, read out of it; `mapping.txt`, how Kotlin's names are written in Swift; `known-differences.txt` and `complete.txt` |
 | `API` | The dumps of the public API, a file a module |
-| `docs` | `SWIFTUI_LIBRARY.md`, the design; `OPEN_ITEMS.md` |
+| `docs` | `SWIFTUI_LIBRARY.md`, the design; `OPEN_ITEMS.md`; `PANTRIX_FINDINGS.md`, what was found in the Compose Multiplatform library |
 
 iOS 18 at the least, Swift 6's language mode. In the package nothing is on an actor by default: what draws and what
 talks to iOS says `@MainActor`, and tokens, styles, words and dates are values any actor may hold. The demo and the tests

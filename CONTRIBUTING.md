@@ -104,6 +104,8 @@ whole history with it, so pictures are recorded again only when they changed.
   fix proposed. The pull request names it.
 - A small thing inside the change is fixed in it instead.
 - A closed item is ticked and dated, with what closed it, and is never deleted.
+- What is missing or wrong in the Compose Multiplatform library, the measure of this one, goes into
+  [docs/PANTRIX_FINDINGS.md](./docs/PANTRIX_FINDINGS.md) instead.
 
 ## The changelog
 
