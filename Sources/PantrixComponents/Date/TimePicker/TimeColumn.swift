@@ -36,12 +36,7 @@ struct TimeColumn: View {
         self.keysAt = keysAt
         self.walkAcross = walkAcross
         self.choose = choose
-        let columns = look.columns
-        let place = (columns.chosen(in: part) ?? columns.around(in: part)).flatMap {
-            columns.values(of: part).firstIndex(of: $0)
-        }
-        // With nothing to stand at, the first value is in the top row.
-        _scroll = State(initialValue: ScrollPosition(y: CGFloat(place ?? 2) * look.row))
+        _scroll = State(initialValue: ScrollPosition(y: CGFloat(look.columns.firstRow(of: part)) * look.row))
     }
 
     var body: some View {

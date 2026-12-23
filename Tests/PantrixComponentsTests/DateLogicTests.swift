@@ -346,6 +346,33 @@ struct TimeColumnsTests {
         #expect(TimePart.allCases.map(around.around) == [2, 30, 1])
     }
 
+    @Test func `with nothing chosen a column is shown from the first value it takes`() {
+        #expect(columns(nil).firstRow(of: .hour) == 2 && columns(nil).firstRow(of: .minute) == 2, "the top row")
+        let nine = columns(nil, from: time(9, 0))
+        #expect(nine.firstRow(of: .hour) == 11 && nine.firstRow(of: .minute) == 2)
+        let late = columns(nil, from: time(22, 30))
+        #expect(late.firstRow(of: .hour) == 23, "at the column's end")
+        let afternoon = columns(nil, is24Hour: false, from: time(14, 0))
+        #expect(TimePart.allCases.map(afternoon.firstRow) == [4, 2, 1])
+        #expect(columns(time(16, 45), from: time(9, 0)).firstRow(of: .hour) == 16, "a chosen one in the middle")
+    }
+
+    @Test func `a picker stands around no time it cannot take`() {
+        for is24Hour in [true, false] {
+            let night = columns(
+                nil,
+                is24Hour: is24Hour,
+                step: 15,
+                from: time(9, 30),
+                to: time(17, 0),
+                around: time(3, 40)
+            )
+            #expect(night.parts.allSatisfy { night.around(in: $0) == nil })
+        }
+        let early = columns(nil, step: 15, from: time(9, 30), to: time(17, 0), around: time(9, 10))
+        #expect(early.around(in: .hour) == 9 && early.around(in: .minute) == 0, "an hour it takes a part of")
+    }
+
     @Test func `a press keeps the other columns`() {
         let chosen = columns(time(8, 30, 15))
         #expect(chosen.pressed(14, in: .hour) == time(14, 30, 15) && chosen.pressed(45, in: .minute) == time(8, 45, 15))

@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 @testable import PantrixFoundation
@@ -113,4 +114,12 @@ nonisolated enum Pinned {
 /// The number at the start of a CSS value: `12` of `12px`.
 nonisolated func number(_ value: String?) -> Double? {
     value.flatMap { Double($0.prefix { "-.0123456789".contains($0) }) }
+}
+
+extension CGRect {
+    /// Whether a rectangle is where another is, but for the part of a point a screen's own pixels round it by.
+    nonisolated func isNear(_ other: CGRect) -> Bool {
+        abs(minX - other.minX) < 0.5 && abs(minY - other.minY) < 0.5 && abs(width - other.width) < 0.5
+            && abs(height - other.height) < 0.5
+    }
 }

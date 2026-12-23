@@ -185,6 +185,21 @@ struct DatePickerTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `a time picker opens at the first time it takes`() async throws {
+        let stage = try await Stage {
+            PantrixTimePicker(selected: .constant(nil), minTime: time(9, 0), tagKey: "nine")
+            PantrixTimePicker(selected: .constant(nil), minTime: time(22, 30), tagKey: "late")
+        }
+        await stage.view.settle()
+        func top(_ tag: String) throws -> CGFloat { try stage.element("TimePicker_\(tag)").frame.minY.rounded() }
+        let row = try stage.element("TimePicker_nine.Hour_9").frame.height
+        #expect(try top("nine.Hour_9") == top("nine.Minute_0"), "both in the top row")
+        #expect(
+            try abs(top("late.Hour_23") - top("late.Minute_0") - 2 * row) < 1,
+            "in the middle: the column is at its end"
+        )
+    }
+
     @Test func `pickers that take no choice, and ones in their own colours, read in both themes`() async throws {
         for dark in [false, true] {
             let stage = try await Stage(dark: dark) {
@@ -385,6 +400,26 @@ struct DateFieldTests {
         #expect(value.value == nil && stage.said.contains("Call, Choose a time from 09:00 to 18:00"))
     }
 
+    @Test func `at an hour a time field does not take, its picker opens at the first it does`() async throws {
+        let clock = PantrixClock(now: { Date(timeIntervalSince1970: 1_792_713_900) }, utcOffset: { _ in 3 * 3600 })
+        let stage = try await Stage {
+            PantrixTimeTextField(
+                value: .constant(nil),
+                label: "Call",
+                minTime: time(9, 0),
+                maxTime: time(17, 0),
+                tagKey: "call"
+            )
+            .environment(\.pantrixClock, clock)
+        }
+        try await stage.activate("TimeTextFieldClock_call")
+        try await stage.wait(for: "TimePicker_call.Hour_9")
+        let (hour, minute) = (
+            try stage.element("TimePicker_call.Hour_9").frame, try stage.element("TimePicker_call.Minute_0").frame
+        )
+        #expect(abs(hour.minY - minute.minY) < 1, "both in the top row: \(hour) \(minute)")
+    }
+
     @Test func `a form's date field is checked as it is left, and its calendar is no leaving it`() async throws {
         let form = PantrixFormState()
         let sent = Box(0)
@@ -489,6 +524,46 @@ struct ElasticDatePickerTests {
         try await stage.waitWithout("Popover_logs_start")
         #expect(!stage.has("\(picker).Button_name") && stage.said.contains("Refresh"))
         #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `an amount is written in the language's digits, whichever are typed`() async throws {
+        let quarter = PantrixTimeRange(start: .relative(-15, .minutes), end: .now)
+        let (range, refresh) = (Box(quarter), Box(PantrixAutoRefresh(every: 5, unit: .minutes)))
+        let stage = try await Stage(locale: .arabic) {
+            PantrixElasticDatePicker(
+                range: Bindable(range).value,
+                autoRefresh: refresh.value,
+                onAutoRefreshChange: { refresh.value = $0 },
+                tagKey: "logs"
+            )
+        }
+        try await stage.activate("\(picker).Button_quick_menu")
+        try await stage.wait(for: "Sheet_logs_quick_menu")
+        #expect(try stage.element("TextField_logs_amount").value == "\u{0661}\u{0665}")
+        #expect(try stage.element("TextField_logs_auto_refresh_amount").value == "\u{0665}")
+        for (strings, typed, written) in [
+            (PantrixStrings.english, "4x5", "45"), (.turkish, "\u{0664}\u{0665}", "45"), (.english, "-12345", "1234"),
+            (.arabic, "45", "\u{0664}\u{0665}"), (.arabic, "\u{0660}7", "\u{0660}\u{0667}"), (.arabic, "\u{0633}", "")
+        ] { #expect(strings.amount(typed: typed) == written) }
+    }
+
+    @Test(arguments: [PantrixLocale.english, .arabic])
+    func `an amount takes every digit, however fast it is typed`(_ locale: PantrixLocale) async throws {
+        let typed = Box<String?>(nil)
+        let stage = try await Stage(locale: locale) {
+            AmountField(amount: 15, typed: Bindable(typed).value, name: "Amount", tagKey: "amount")
+        }
+        let input = try #require(stage.view.fields.first)
+        _ = input.becomeFirstResponder()
+        await stage.view.settle()
+        for _ in 0..<2 { input.deleteBackward() }
+        for letter in "4x57" { input.insertText(String(letter)) }
+        await stage.view.settle()
+        let strings = PantrixStrings.forLocale(locale)
+        #expect(typed.value == "457" && input.text == strings.amount(typed: "457"), "\(input.text ?? "")")
+        for _ in 0..<3 { input.deleteBackward() }
+        await stage.view.settle()
+        #expect(typed.value?.isEmpty == true && input.text?.isEmpty == true)
     }
 
     @Test func `an end before the start cannot be taken`() async throws {

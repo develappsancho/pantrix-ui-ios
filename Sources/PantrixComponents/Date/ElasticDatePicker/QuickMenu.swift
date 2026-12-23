@@ -176,19 +176,14 @@ private struct QuickSelect: View {
                     accessibilityLabel: strings.timeTense,
                     tagKey: model.key("direction")
                 )
-                PantrixTextField(
-                    text: Binding {
-                        typed ?? "\(start.amount)"
-                    } set: {
-                        typed = String(digits(of: $0).prefix(4))
-                    },
+                AmountField(
+                    amount: start.amount,
+                    typed: $typed,
                     // A few digits: the field's own room at its sides would take most of the row's share.
-                    style: PantrixTextFieldStyle(horizontalPadding: theme.spacing.sm),
-                    accessibilityLabel: strings.timeValue,
+                    horizontalPadding: theme.spacing.sm,
+                    name: strings.timeValue,
                     tagKey: model.key("amount")
                 )
-                .numberKeyboard(withReturnKey: true)
-                .submitLabel(.done)
                 PantrixSelect(
                     options: PantrixTimeUnit.allCases.map {
                         .init(value: $0, label: strings.timeWords.unit($0, count: quick.amount))

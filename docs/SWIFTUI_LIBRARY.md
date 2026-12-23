@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te tamamlandı. Sırada 5. aşama var: `data`. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te tamamlandı. Sırada 5. aşama var: `data`. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -511,7 +511,8 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Yakalananlar:** sade bir metin alanı uygulamanın kendi düzeltme ve büyük harf ayarını eziyordu (2. aşamadan). Arapça bir formda rakam ya da Latin harf taşıyan bir alanın metni soldan başlıyordu (2. aşamadan): sistemin alanı yazının yönünü izler, artık ekranınkini izliyor (iOS 26'dan başlayarak). Art arda basılan iki ok takvimde bir gün ilerletiyordu.
 *   **Denendi (iOS 27.3 simülatörleri):** iPhone 18 Pro'da Türkçe, İngilizce ve Arapça, açık ve koyu temada: takvim, saat, alanlara yazmak, popover, sayfa ve dialog, hızlı menü, iki uç, kendiliğinden yenileme; iPad mini'de popover'lar. Bağlı klavyenin okları, Page Down ve Enter simülatörden gönderildi.
 *   **Denenmedi:** iPhone Duo'da takvim; VoiceOver'ın kendisiyle dinlemek; imlecin üstüne gelişi.
-*   **Boyut:** bileşenler 4.524 KB kod; sahibi aşamanın başında 4.200 KB demişti. Aşama 400–500 KB sanılıyordu, 884 KB geldi: Elastic seçici 290, dört alan 113, takvim 105, saat seçici 63 KB; gerisi tiplerin tanımları ve ortak parçalar. İzlenen değişiklikler 33 KB. Elastic seçicinin parçaları tek bir nesneyi paylaşınca 170 KB azaldı. Bütçe yeniden sahibine soruldu.
+*   **Aşamadan sonra (2026-12-23):** iki bulgu Compose Multiplatform kütüphanesiyle birlikte düzeltildi (`PANTRIX_FINDINGS.md`): saat seçici, seçim yokken seçilebilen ilk değerden açılır; Elastic seçicinin sayı kutuları dilin rakamlarıyla yazar. Bunu denerken metin alanlarının bir hatası çıktı: değeri görünümün çizildiği andaki kopyasından okuyan bir uygulamada (`Binding { ad } set: { … }`) hızlı yazılan harf geri alınıyordu. Alan artık yazılanı, uygulama yeniden çizilene kadar elinde tutar.
+*   **Boyut:** bileşenler 4.524 KB kod; sahibi aşamanın başında 4.200 KB demişti. Aşama 400–500 KB sanılıyordu, 884 KB geldi: Elastic seçici 290, dört alan 113, takvim 105, saat seçici 63 KB; gerisi tiplerin tanımları ve ortak parçalar. İzlenen değişiklikler 33 KB. Elastic seçicinin parçaları tek bir nesneyi paylaşınca 170 KB azaldı. Sahibi bütçeyi 4.600 KB'a çıkardı (2026-12-23).
 *   **Kapsama:** temel %89,9, bileşenler %91,2. 376 test.
 
 13.4'ün aşamaları:

@@ -29,6 +29,16 @@ struct FieldText: View {
     @State private var shown: String
     /// Whether the text the system's field tells of is the one that was just put in it.
     @State private var isCorrecting = false
+    /// The text that was handed over and is not seen back yet.
+    @State private var handed = Handed()
+    /// How many times a text was, for the view to be drawn anew and look at what the caller kept of the last.
+    @State private var handovers = 0
+
+    /// A text on its way to the caller. One whose binding holds a value its view was drawn with gives the old text
+    /// until it is drawn anew, as one that keeps its text does for good: until then what was typed stands.
+    private final class Handed {
+        var text: String?
+    }
 
     init(
         text: Binding<String>,
@@ -66,7 +76,12 @@ struct FieldText: View {
             .onReceive(Self.edits(UITextField.textDidChangeNotification)) { correct($0.object as? UITextField) }
             .onReceive(Self.edits(UITextView.textDidChangeNotification)) { correct($0.object as? UITextView) }
             .onChange(of: shown) { typed() }
-            .onChange(of: input.rules.shown(text)) { _, next in if next != shown { show(next) } }
+            .onChange(of: input.rules.shown(text)) { _, next in if handed.text == nil, next != shown { show(next) } }
+            .onChange(of: handovers) {
+                handed.text = nil
+                let kept = input.rules.shown(text)
+                if kept != shown { show(kept) }
+            }
             .onSubmit(submit)
     }
 
@@ -141,10 +156,8 @@ struct FieldText: View {
             field.markedTextRange == nil
         else { return }
         let typed = field.content
-        let edit = FieldEdit(of: text, typed: typed, typedCaret: field.caret, rules: input.rules)
-        if edit.text != text { text = edit.text }
-        // What the caller kept of it.
-        let next = input.rules.shown(text)
+        let edit = FieldEdit(of: latest, typed: typed, typedCaret: field.caret, rules: input.rules)
+        let next = input.rules.shown(handOver(edit.text))
         guard next != typed else { return }
         isCorrecting = true
         field.take(next, caret: next.utf16.distance(from: next.startIndex, to: edit.place(in: next)))
@@ -153,12 +166,23 @@ struct FieldText: View {
 
     /// Takes what was typed into the text, and shows what came of it where that is something else.
     private func typed() {
-        guard shown != input.rules.shown(text) else { return }
-        let edit = FieldEdit(of: text, typed: shown, rules: input.rules)
-        if edit.text != text { text = edit.text }
-        // What the caller kept of it.
-        let after = input.rules.shown(text)
+        guard shown != input.rules.shown(latest) else { return }
+        let after = input.rules.shown(handOver(FieldEdit(of: latest, typed: shown, rules: input.rules).text))
         if after != shown { show(after) }
+    }
+
+    /// The text as the last edit left it.
+    private var latest: String { handed.text ?? text }
+
+    /// Gives the caller a text, and tells what is to be shown: what the caller made of it, where it says so at once.
+    private func handOver(_ next: String) -> String {
+        guard next != latest else { return next }
+        let before = text
+        text = next
+        let kept = text
+        handed.text = kept == before && kept != next ? next : nil
+        handovers += 1
+        return handed.text ?? kept
     }
 
     /// Shows a text that was not typed. The caret goes to its end: where it stood may be no place in it.

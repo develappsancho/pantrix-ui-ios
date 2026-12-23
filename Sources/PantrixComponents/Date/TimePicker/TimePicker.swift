@@ -10,8 +10,8 @@ import SwiftUI
 /// the picker takes.
 ///
 /// The values it cannot take are drawn faint and cannot be pressed: the minutes before `minTime` and after `maxTime`,
-/// and the hours none of whose minutes are between them. A keyboard walks each column with the arrows, and types its
-/// values.
+/// and the hours none of whose minutes are between them. With nothing chosen, each column is shown from the first value
+/// it takes. A keyboard walks each column with the arrows, and types its values.
 ///
 /// ```swift
 /// PantrixTimePicker(

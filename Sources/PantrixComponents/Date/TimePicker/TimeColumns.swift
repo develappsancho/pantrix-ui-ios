@@ -73,9 +73,20 @@ struct TimeColumns {
     /// The value of a column that the chosen time is, or nil while none is chosen.
     func chosen(in part: TimePart) -> Int? { selected.map { value(of: part, in: $0, minute: $0.minute) } }
 
-    /// The value a column stands at while nothing is chosen, or nil.
+    /// The value a column stands at while nothing is chosen, or nil: there is none for a time in an hour the picker
+    /// takes no minute of.
     func around(in part: TimePart) -> Int? {
-        around.map { time in value(of: part, in: time, minute: minutes.last { $0 <= time.minute } ?? 0) }
+        guard let around, minutes.contains(where: { bounds.takes(hour: around.hour, minute: $0) }) else { return nil }
+        return value(of: part, in: around, minute: minutes.last { $0 <= around.minute } ?? 0)
+    }
+
+    /// The row a column stands at as it is shown, counted from the one that has its first value in the middle: the
+    /// chosen value's, or the one of the time it stands around. With neither, the first value that can be chosen is in
+    /// the top row, or as near it as the column's end lets it.
+    func firstRow(of part: TimePart) -> Int {
+        let values = values(of: part)
+        if let place = (chosen(in: part) ?? around(in: part)).flatMap(values.firstIndex) { return place }
+        return min((values.firstIndex { takes($0, in: part) } ?? 0) + 2, values.count - 1)
     }
 
     private func value(of part: TimePart, in time: PantrixTime, minute: Int) -> Int {

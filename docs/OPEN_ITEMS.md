@@ -22,12 +22,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Kapsamanın alt sınırı yok (2026-12-22).** Kapandı (2026-12-23): sahibi %88'i seçti; her modül için `check` tutar.
 *   [x] **Boyutun bütçesi yok (2026-12-22).** Kapandı (2026-12-23): sahibi `PantrixFoundation` için 1.200, `PantrixComponents`
     için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
-*   [ ] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).**
-    *   Nerede: `Tools/Sources/PantrixTools/Check/Measure.swift`, `budgets`.
-    *   Ne: 74 bileşen 4.524 KB kod, bütçe 4.200 KB. Bir bileşene ortalama 61 KB düşüyor; 4.200, 4. aşamadan önceki bir
-        tahmindi. Bu yüzden `./pantrix check` yalnız burada kırmızı.
-    *   Öneri: 4.600 KB. Karar sahibinin.
-    *   Önceki karar (sahibi, 2026-12-23): 3. aşamanın sonundaki 3.640 KB için bütçe 2.600'den 4.200 KB'a çıktı.
+*   [x] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).** Kapandı (2026-12-23): 74 bileşenin 4.524 KB'ı
+    için sahibi bütçeyi 4.200'den 4.600 KB'a çıkardı. 5. aşamanın sonunda yeniden sorulur.
 *   [ ] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).**
     *   Nerede: `Package.swift`: bileşenler tek bir modül.
     *   Ne: ölçüldü (iOS, sürüm derlemesi, ayıklanmış): boş bir uygulama 1,1 MB; dört bileşenle 5,2 MB; hepsini kullanan demo

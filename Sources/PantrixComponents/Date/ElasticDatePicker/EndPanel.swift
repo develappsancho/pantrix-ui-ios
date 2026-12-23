@@ -267,18 +267,14 @@ private struct RelativeTab: View {
         let direction = Direction(unit: unit, isPast: count <= 0)
         let amount = typed.map { Int($0) } ?? abs(count)
         WeightedRow(gap: theme.spacing.sm, weights: [1, 1.4]) {
-            PantrixTextField(
-                text: Binding {
-                    typed ?? "\(abs(count))"
-                } set: { text in
-                    typed = String(digits(of: text).prefix(4))
-                    if let amount = typed.flatMap({ Int($0) }) { edit(amount, direction, rounds: roundTo != nil) }
-                },
-                accessibilityLabel: "\(name), \(strings.timeValue)",
+            AmountField(
+                amount: abs(count),
+                typed: $typed,
+                name: "\(name), \(strings.timeValue)",
                 tagKey: model.key("\(end.rawValue)_amount")
-            )
-            .numberKeyboard(withReturnKey: true)
-            .submitLabel(.done)
+            ) {
+                if let amount = typed.flatMap({ Int($0) }) { edit(amount, direction, rounds: roundTo != nil) }
+            }
             PantrixSelect(
                 options: PantrixTimeUnit.allCases.flatMap { unit in
                     [

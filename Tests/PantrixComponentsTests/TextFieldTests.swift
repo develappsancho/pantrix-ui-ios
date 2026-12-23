@@ -109,6 +109,42 @@ struct TextFieldTests {
         }
     }
 
+    @Test(arguments: [true, false])
+    func `a text that the caller's view was drawn with takes every letter`(_ waits: Bool) async throws {
+        for transform in [nil, PantrixInputTransformation { $0.uppercased() }] {
+            let name = Box("ad")
+            let stage = try await Stage {
+                // The value of this drawing, and not the one the binding is asked at.
+                let shown = name.value
+                PantrixTextField(
+                    text: Binding {
+                        shown
+                    } set: {
+                        name.value = $0
+                    },
+                    label: "Name",
+                    inputTransformation: transform
+                )
+            }
+            let input = try #require(stage.view.fields.first)
+            _ = input.becomeFirstResponder()
+            await stage.view.settle()
+            input.selectedTextRange = input.position(from: input.beginningOfDocument, offset: 1).flatMap {
+                input.textRange(from: $0, to: $0)
+            }
+            for letter in "bcde" {
+                input.insertText(String(letter))
+                if waits { await stage.view.settle() }
+            }
+            await stage.view.settle()
+            let wanted = transform == nil ? "abcded" : "ABCDED"
+            #expect(name.value == wanted && input.text == wanted, "\(name.value) \(input.text ?? "")")
+            for _ in 0..<3 { input.deleteBackward() }
+            await stage.view.settle()
+            #expect(name.value == wanted.prefix(2) + wanted.suffix(1) && input.text == name.value, "\(name.value)")
+        }
+    }
+
     @Test func `a caller that keeps its text keeps what is shown`() async throws {
         let stage = try await Stage {
             PantrixTextField(text: Binding(get: { "kept" }, set: { _ in }), label: "A", maxLength: 9, tagKey: "a")

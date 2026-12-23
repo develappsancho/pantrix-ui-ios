@@ -114,9 +114,14 @@ struct InteractionTests {
                 .padding(.leading, 30)
             }
         }
-        try await view.settle { crossed.last?.first?.bounds.minX == 150 }
-        #expect(crossed.last?.first?.bounds == CGRect(x: 150, y: -20, width: 0, height: 300))
-        #expect(crossed.last?.first?.clearance == CGRect(x: 140, y: -20, width: 20, height: 300))
+        try await view.settle {
+            crossed.last?.first?.bounds.isNear(CGRect(x: 150, y: -20, width: 0, height: 300)) == true
+        }
+        let clearance = crossed.last?.first?.clearance
+        #expect(
+            clearance?.isNear(CGRect(x: 140, y: -20, width: 20, height: 300)) == true,
+            "\(clearance.debugDescription)"
+        )
         #expect(beside.last?.isEmpty == true)
     }
 
@@ -147,8 +152,8 @@ struct InteractionTests {
                 }
             }
         }
-        try await view.settle { wide.last??.bounds.minY == -40 }
-        #expect(wide.last??.barBounds == CGRect(x: 294, y: 130, width: 60, height: 300))
+        try await view.settle { wide.last??.bounds.isNear(CGRect(x: 300, y: -40, width: 60, height: 600)) == true }
+        #expect(wide.last??.barBounds.isNear(CGRect(x: 294, y: 130, width: 60, height: 300)) == true)
         #expect(narrow.last == .some(nil))
     }
 

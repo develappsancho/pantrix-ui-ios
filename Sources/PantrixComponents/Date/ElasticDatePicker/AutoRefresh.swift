@@ -125,20 +125,16 @@ struct AutoRefreshSection: View {
                 tagKey: model.key("auto_refresh")
             )
             .fixedSize()
-            PantrixTextField(
-                text: Binding {
-                    typed ?? "\(refresh.every)"
-                } set: { text in
-                    typed = String(digits(of: text).prefix(4))
-                    handOver()
-                },
+            AmountField(
+                amount: refresh.every,
+                typed: $typed,
                 error: made == nil,
-                style: PantrixTextFieldStyle(horizontalPadding: theme.spacing.sm),
-                accessibilityLabel: "\(strings.refreshEvery), \(strings.timeValue)",
+                horizontalPadding: theme.spacing.sm,
+                name: "\(strings.refreshEvery), \(strings.timeValue)",
                 tagKey: model.key("auto_refresh_amount")
-            )
-            .numberKeyboard(withReturnKey: true)
-            .submitLabel(.done)
+            ) {
+                handOver()
+            }
             PantrixSelect(
                 options: PantrixAutoRefreshUnit.allCases.map {
                     .init(value: $0, label: strings.timeWords.unit($0.timeUnit, count: amount ?? refresh.every))

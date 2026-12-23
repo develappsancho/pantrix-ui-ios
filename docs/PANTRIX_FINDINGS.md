@@ -15,15 +15,23 @@ yazılır.
 
 ## 1. Bileşenler
 
-*   [ ] **Seçim yokken saat seçici, seçilemeyen saatlerle açılıyor (2026-12-23).**
-    *   Nerede: `PantrixTimePicker`; burada da aynı.
+*   [x] **Seçim yokken saat seçici, seçilemeyen saatlerle açılıyor (2026-12-23).**
+    *   Nerede: `PantrixTimePicker`; burada da aynıydı.
     *   Ne: seçim yokken sütun ilk değerini üst satırdan gösterir. `minTime` 09:00 olan bir seçicide görünen beş saatin hepsi
         (00–04) soluktur; seçilebilen ilk saat ancak kaydırılınca görünür.
     *   Öneri: seçim yokken sütun seçilebilen ilk değerden başlasın, iki kütüphanede birlikte.
-    *   Durum: açık, karar sahibinin.
-*   [ ] **Arapçada Elastic seçicinin sayı kutuları Batı rakamlarıyla açılıyor (2026-12-23).**
-    *   Nerede: `PantrixElasticDatePicker`'ın hızlı menüsü, göreli ucu ve kendiliğinden yenilemesi; burada da aynı.
+    *   Durum: kapandı (2026-12-23). İki kütüphanede birlikte düzeltildi, sahibinin sözüyle; o kütüphanenin commit'i 5.
+        aşamanın sonunda izlenir.
+    *   Kural: her sütun seçilebilen ilk değeri üst satırda göstererek açılır; o değer sütunun sonuna yakınsa sütun sonunda durur
+        (`minTime` 22:30: 23 orta satırda). Saat alanının seçicisi şimdiki saatin çevresinde açılmaya devam eder, ama o saatin
+        seçilebilen hiçbir dakikası yoksa bütün sütunlar seçilebilen ilk değerden açılır. Seçilen değerin orta satıra kayması
+        değişmez.
+*   [x] **Arapçada Elastic seçicinin sayı kutuları Batı rakamlarıyla açılıyor (2026-12-23).**
+    *   Nerede: `PantrixElasticDatePicker`'ın hızlı menüsü, göreli ucu ve kendiliğinden yenilemesi; burada da aynıydı.
     *   Ne: alanın kendisi "آخر ١٥ دقيقة" derken hızlı menünün kutusu "15", yenilemeninki "5" yazıyor. Tarih ve saat alanları dilin
         rakamlarını kullanıyor.
     *   Öneri: kutular da dilin rakamlarıyla (`strings.digits`) açılsın, iki kütüphanede birlikte.
-    *   Durum: açık, karar sahibinin.
+    *   Durum: kapandı (2026-12-23). İki kütüphanede birlikte düzeltildi, sahibinin sözüyle; o kütüphanenin commit'i 5.
+        aşamanın sonunda izlenir.
+    *   Kural: üç kutu da dilin rakamlarıyla açılır. Yazılan, hangi yazının rakamıyla olursa olsun dilin rakamlarına çevrilir:
+        rakam olmayanlar atılır, en çok dört rakam kalır, baştaki sıfır durur. Türkçede "٤٥" 45, Arapçada "4x5" ٤٥ olur.
