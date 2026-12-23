@@ -765,6 +765,10 @@ extension PantrixStrings {
         /// What the button that leaves something without doing it is called: a command palette's over the whole of a
         /// phone's screen, beside its field.
         public var cancel: String = "Cancel"
+
+        /// What stands before a quantity below nought: `-`, and in Arabic one that keeps its place before the digits
+        /// where the words around the number run the other way.
+        public var minusSign: String = "-"
     }
 }
 

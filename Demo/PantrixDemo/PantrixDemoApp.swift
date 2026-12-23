@@ -20,6 +20,9 @@ struct PantrixDemoApp: App {
                     Tab("Elements", systemImage: "square.on.circle") {
                         PantrixTestScope("Elements") { ElementsPage() }
                     }
+                    Tab("Fields", systemImage: "character.cursor.ibeam") {
+                        PantrixTestScope("Fields") { FieldsPage() }
+                    }
                     Tab("Foundation", systemImage: "square.3.layers.3d") {
                         PantrixTestScope("Foundation") { FoundationPage() }
                     }

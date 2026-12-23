@@ -103,17 +103,26 @@ public enum PantrixFontFamily: Hashable, Sendable {
         return read.isVariable ? font.weight(file.weight) : font
     }
 
-    /// The font as UIKit measures it, for the height its lines take by themselves.
+    /// The font as UIKit measures it, for the height of its lines and the width of a text.
     package func uiFont(size: CGFloat, weight: Font.Weight, isItalic: Bool) -> UIFont {
         switch self {
         case .system: return .systemFont(ofSize: size, weight: weight.uiWeight)
         case .monospaced: return .monospacedSystemFont(ofSize: size, weight: weight.uiWeight)
         case .typeface(let typeface):
             let file = typeface.font(weight: weight, isItalic: isItalic)
-            let name = FontFiles.read(file.resource)?.name
-            return name.flatMap { UIFont(name: $0, size: size) } ?? .systemFont(ofSize: size, weight: weight.uiWeight)
+            guard let read = FontFiles.read(file.resource), let font = UIFont(name: read.name, size: size) else {
+                return .systemFont(ofSize: size, weight: weight.uiWeight)
+            }
+            guard read.isVariable else { return font }
+            // The file's own weight is its lightest or its regular one: another is a place on its axis.
+            let axis = UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String)
+            let descriptor = font.fontDescriptor.addingAttributes([axis: [Self.weightAxis: file.weight.number]])
+            return UIFont(descriptor: descriptor, size: size)
         }
     }
+
+    /// The name of a variable font's weight axis, `wght`, as a number.
+    private static let weightAxis = 0x7767_6874
 }
 
 /// The font files the process has read, each registered once.

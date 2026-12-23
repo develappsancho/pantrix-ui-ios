@@ -82,6 +82,7 @@ extension PantrixStrings {
         words.decimalSeparator = "\u{066B}"
         words.groupSeparator = "\u{066C}"
         words.percentTemplate = "{number}\u{066A}\u{061C}"
+        words.minusSign = "\u{061C}-"
         words.thousandsTemplate = "{number}\u{00A0}ألف"
         words.millionsTemplate = "{number}\u{00A0}مليون"
         words.billionsTemplate = "{number}\u{00A0}مليار"

@@ -24,6 +24,47 @@ struct ThemeTests {
         return try #require(seen.last)
     }
 
+    @Test func `a theme that comes to the same draws none of its readers again`() async throws {
+        let turn = Box(0)
+        let density = Box(PantrixDensity.comfortable)
+        let themed = Heard<PantrixDensity>()
+        let drawn = Heard<Int>()
+        let view = try await HostedView {
+            PantrixTheme(density: density.value) {
+                // Drawn again with each turn, as the content of a theme whose screen changes is.
+                Color(white: 0.01 * Double(turn.value)).onChange(of: turn.value, initial: true) { drawn.append($1) }
+                ThemeReader { themed.append($0) }.equatable()
+            }
+        }
+        let first = themed.all.count
+        for _ in 0..<3 {
+            turn.value += 1
+            await view.settle()
+        }
+        #expect(drawn.last == 3)
+        #expect(themed.all.count == first)
+        density.value = .compact
+        await view.settle()
+        #expect(themed.last == .compact)
+    }
+
+    @Test func `two themes are one where all they hold is`() {
+        final class Quiet: PantrixHaptics { func perform(_ type: PantrixHapticType) {} }
+        let quiet = Quiet()
+        var one = PantrixThemeValues.Values()
+        var other = one
+        #expect(one.isSame(as: other))
+        one.haptics = quiet
+        #expect(!one.isSame(as: other))
+        other.haptics = quiet
+        #expect(one.isSame(as: other))
+        other.haptics = Quiet()
+        #expect(!one.isSame(as: other))
+        other = one
+        other.colors = .dark
+        #expect(!one.isSame(as: other))
+    }
+
     @Test func `a theme given nothing is Pantrix's own, in the appearance around it`() async throws {
         let light = try await environment { probe in PantrixTheme { probe }.environment(\.colorScheme, .light) }
         #expect(light.pantrixTheme.colors == .light)
@@ -216,4 +257,21 @@ private struct ThemeProbeStyle: PantrixStyleKey {
         ThemeProbeStyle(height: other?.height ?? height, padding: other?.padding ?? padding)
     }
     func scaled(by scale: CGFloat) -> ThemeProbeStyle { self }
+}
+
+/// Reads the theme alone, and tells when it is drawn.
+private struct ThemeReader: View {
+    @Environment(\.pantrixTheme) private var theme
+    let told: (PantrixDensity) -> Void
+
+    init(_ told: @escaping (PantrixDensity) -> Void) { self.told = told }
+
+    var body: some View {
+        let _ = told(theme.density)
+        Color.clear
+    }
+}
+
+extension ThemeReader: @MainActor Equatable {
+    static func == (first: ThemeReader, second: ThemeReader) -> Bool { true }
 }

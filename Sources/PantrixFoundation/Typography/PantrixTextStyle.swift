@@ -81,6 +81,15 @@ public struct PantrixTextStyle: Hashable, Sendable {
             baseline: measured.ascender - natural / 2
         )
     }
+
+    /// The font UIKit measures the style's text in, at the size a reader has chosen.
+    package func uiFont(for typeSize: DynamicTypeSize) -> UIFont {
+        (family ?? .system).uiFont(
+            size: (size ?? 17) * typeSize.scale,
+            weight: weight ?? .regular,
+            isItalic: isItalic ?? false
+        )
+    }
 }
 
 /// A text style at a reader's type size, ready to be drawn.

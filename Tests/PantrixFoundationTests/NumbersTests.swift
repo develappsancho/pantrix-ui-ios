@@ -65,7 +65,8 @@ struct NumbersTests {
 
     @Test func `what is under nought has a minus and what rounds to nought has none`() {
         #expect(turkish.decimal(-1234.5) == "-1.234,5")
-        #expect(arabic.decimal(-12.5) == "-١٢\u{066B}٥")
+        #expect(english.copy { $0.minusSign = "−" }.decimal(-5) == "−5")
+        #expect(arabic.decimal(-12.5) == "\u{061C}-١٢\u{066B}٥")
         #expect(english.decimal(-0.006) == "-0.01")
         #expect(english.decimal(-100.5) == "-100.5")
         #expect(english.compact(-10_000) == "-10K")
@@ -88,7 +89,7 @@ struct NumbersTests {
         #expect(english.decimal(.greatestFiniteMagnitude, grouped: false) == largest)
         #expect(english.decimal(.nan) == "NaN")
         #expect(english.compact(.infinity) == "\u{221E}")
-        #expect(arabic.decimal(-.infinity) == "-\u{221E}")
+        #expect(arabic.decimal(-.infinity) == "\u{061C}-\u{221E}")
     }
 
     @Test func `a quantity is written short by the thousand`() {

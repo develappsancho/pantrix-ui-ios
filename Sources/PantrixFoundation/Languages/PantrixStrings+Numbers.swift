@@ -86,10 +86,10 @@ extension PantrixStrings {
         return fewest...most
     }
 
-    private func notFinite(_ value: Double) -> String { value.isNaN ? "NaN" : value < 0 ? "-∞" : "∞" }
+    private func notFinite(_ value: Double) -> String { value.isNaN ? "NaN" : value < 0 ? self.minusSign + "∞" : "∞" }
 
     private func signed(_ value: Double, _ digits: WrittenDigits, _ text: String) -> String {
-        value < 0 && !digits.isNought ? "-" + text : text
+        value < 0 && !digits.isNought ? self.minusSign + text : text
     }
 
     private func written(_ digits: WrittenDigits, grouped: Bool) -> String {

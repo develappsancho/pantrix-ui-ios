@@ -35,6 +35,10 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   `PantrixText`, `PantrixAutoText`, `PantrixDivider`, `PantrixVerticalDivider`, `PantrixKeycaps`, `PantrixSpinner`,
   `PantrixProgressCircle`, `PantrixSkeleton`, `PantrixSkeletonText`, `PantrixFileDrop`, `PantrixFileItem` ve
   `PantrixSurface`.
+- Metin alanları: `PantrixTextField`, `PantrixSecureTextField`, `PantrixTextArea` ve `PantrixAutoResizeTextField`, dördü dolgulu
+  kutuyla da: `PantrixFilledTextField`, `PantrixFilledSecureTextField`, `PantrixFilledTextArea` ve
+  `PantrixFilledAutoResizeTextField`. Birine ne yazılacağını `PantrixInputTransformation`, nasıl gösterileceğini
+  `PantrixOutputTransformation` söyler; `pantrixTextFieldColors(_:)` bir ekranın bütün alanlarını renklendirir.
 - `PantrixFormState` bir formun alanlarını ve onlarda yanlış olanı tutar. Bir denetim değerinin yerine bir alan alır, form
   verilen bir `PantrixButton` ilk hatayı gösterip ona gider, `PantrixRule` çoğu formun istediği kuralları taşır.
 - `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,

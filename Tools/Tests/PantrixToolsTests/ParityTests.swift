@@ -76,7 +76,7 @@ struct ParityTests {
         let chip = """
             pair selected onSelect selected
             label com.pantrixui.chip/ChoiceChip selected selected
-            label com.pantrixui.chip/ChoiceChip onSelect action
+            label com.pantrixui.*/Choice* onSelect action
             """
         let parameters: [KotlinDeclaration.Parameter] = [
             .init(name: "selected", type: "Boolean"), .init(name: "onSelect", type: "() -> Unit")
@@ -285,6 +285,13 @@ struct MeasureTests {
         #expect(Measure.findings(for: [module, Measure.Module(name: "PantrixComponents")]).isEmpty)
         module.coveredLines = 87
         #expect(Measure.findings(for: [module]).map(\.file) == ["Sources/PantrixFoundation"])
+    }
+
+    @Test func `a module larger than its budget is a finding`() {
+        var module = Measure.Module(name: "PantrixFoundation", codeBytes: 1_200_000)
+        #expect(Measure.findings(for: [module]).isEmpty)
+        module.codeBytes += 1
+        #expect(Measure.findings(for: [module]).map(\.rule) == ["Size"])
     }
 
     @Test func `code and data are read from the table size writes`() {

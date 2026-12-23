@@ -13,8 +13,9 @@ public struct ParityMapping: Sendable {
     /// Kotlin parameters by their Swift label, or nil where SwiftUI's own way takes their place.
     private(set) var parameters: [String: String?] = [:]
     private(set) var pairs: [Pair] = []
-    /// The labels of single declarations' parameters: `com.pantrixui.date/PantrixClock:clock`.
-    private(set) var labels: [String: String?] = [:]
+    /// The labels of single declarations' parameters, by a path with stars in it or without. The last line that fits
+    /// holds.
+    private(set) var labels: [(pattern: String, parameter: String, label: String?)] = []
     /// Kotlin types by the Swift type that stands for them, where the general rule names another.
     private(set) var receivers: [String: String] = [:]
     /// Single declarations by their Swift path, or nil for one that is not written. The last line that fits holds.
@@ -37,7 +38,7 @@ public struct ParityMapping: Sendable {
             case ("parameter", 3): parameters[words[1]] = .some(words[2] == "-" ? nil : words[2])
             case ("pair", 4): pairs.append(.init(value: words[1], callback: words[2], label: words[3]))
             case ("receiver", 3): receivers[words[1]] = words[2]
-            case ("label", 4): labels["\(words[1]):\(words[2])"] = .some(words[3] == "-" ? nil : words[3])
+            case ("label", 4): labels.append((words[1], words[2], words[3] == "-" ? nil : words[3]))
             case ("member", 3): members[words[1]] = words[2]
             case ("lookup", 3): lookups[words[1]] = words[2]
             case ("name", 3) where !words[2].contains("*") || words[1].filter { $0 == "*" }.count == 1:
@@ -64,8 +65,8 @@ public struct ParityMapping: Sendable {
         let names = Set(parameters.map(\.name))
         return parameters.compactMap { parameter in
             // What is said of a single declaration stands before what is said of all.
-            if let own = labels["\(path):\(parameter.name)"] {
-                return own.map { Label(name: $0, isClosure: parameter.type.contains("->")) }
+            if let own = labels.last(where: { $0.parameter == parameter.name && matches(path, pattern: $0.pattern) }) {
+                return own.label.map { Label(name: $0, isClosure: parameter.type.contains("->")) }
             }
             if let pair = pairs.first(where: { $0.value == parameter.name && names.contains($0.callback) }) {
                 return Label(name: pair.label, isClosure: false)

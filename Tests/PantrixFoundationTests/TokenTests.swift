@@ -347,6 +347,14 @@ struct TextStyleTests {
         #expect(system != widths[1])
     }
 
+    @Test(arguments: [Font.Weight.regular, .medium, .bold])
+    func `a text is measured in the weight it is drawn in`(_ weight: Font.Weight) throws {
+        let style = PantrixTypography.standard.body.merged(with: PantrixTextStyle(weight: weight, letterSpacing: 0))
+        let text = "TR33 0006 1005 1978 6457 8413 26"
+        let measured = (text as NSString).size(withAttributes: [.font: style.uiFont(for: .large)]).width
+        #expect(abs(try size(text, style).width - measured) < 0.7)
+    }
+
     @Test func `letters stand apart as the style says`() throws {
         let body = PantrixTypography.standard.body
         let wide = try size("Total", body.merged(with: PantrixTextStyle(letterSpacing: 2))).width

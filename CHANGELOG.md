@@ -33,6 +33,10 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   `PantrixText`, `PantrixAutoText`, `PantrixDivider`, `PantrixVerticalDivider`, `PantrixKeycaps`, `PantrixSpinner`,
   `PantrixProgressCircle`, `PantrixSkeleton`, `PantrixSkeletonText`, `PantrixFileDrop`, `PantrixFileItem` and
   `PantrixSurface`.
+- The text fields: `PantrixTextField`, `PantrixSecureTextField`, `PantrixTextArea` and `PantrixAutoResizeTextField`, and the
+  four of them as a filled box, `PantrixFilledTextField`, `PantrixFilledSecureTextField`, `PantrixFilledTextArea` and
+  `PantrixFilledAutoResizeTextField`. A `PantrixInputTransformation` says what is typed into one and a
+  `PantrixOutputTransformation` how it is shown, and `pantrixTextFieldColors(_:)` colours every field of a screen.
 - `PantrixFormState` holds a form's fields and what is wrong with them. A control takes a field in place of its value, a
   `PantrixButton` given the form shows the first error and goes to it, and `PantrixRule` has the rules most forms ask for.
 - `minTouchTarget(_:)`, `focusRing(_:shape:color:width:inset:)`, `PantrixPressIndication`, `PantrixModalLayer`,

@@ -20,11 +20,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Kapsama ve paket boyutu ölçülmüyor (2026-12-22).** Kapandı (2026-12-22, 13.3): `./pantrix measure` ikisini de her
     modül için söyler. İlk sayılar: `PantrixFoundation` %89,9 kapsama, 1,08 MB kod ve 182 KB dosya; `PantrixTesting` %96,8.
 *   [x] **Kapsamanın alt sınırı yok (2026-12-22).** Kapandı (2026-12-23): sahibi %88'i seçti; her modül için `check` tutar.
-*   [ ] **Boyutun bütçesi yok (2026-12-22).**
-    *   Nerede: `Tools/Sources/PantrixTools/Check/Measure.swift`.
-    *   Karar (sahibi, 2026-12-23): sayısı 13.4'ün 1. aşamasının sonunda, ilk bileşenlerin ölçüsüyle konur.
-    *   Ölçü (2026-12-23, 1. aşamanın sonu): kod, `PantrixFoundation` 1.082 KB, `PantrixComponents` 1.457 KB; dosyalar 182 KB.
-    *   Öneri: ölçünün onda bir üstü, 1.200 ve 1.600 KB; `check` tutar, her aşamanın sonunda bileşenlerinki yeniden konur.
+*   [x] **Boyutun bütçesi yok (2026-12-22).** Kapandı (2026-12-23): sahibi `PantrixFoundation` için 1.200, `PantrixComponents`
+    için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
 *   [x] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).** Kapandı (2026-12-22,
     13.3): eskisi gibi çağrılamayan her bildirimi adıyla söyler. Durdurmaz: 1.0.0'dan önce kırıcı değişiklik serbest.
 *   [ ] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).**
@@ -40,6 +37,8 @@ yarım kalan ya da doğrulanamayan bir şey.
         gönderilemiyorlar.
     *   Bileşenlerle birlikte (2026-12-23): seçimlerin ok tuşları, odak halkası, imlecin üstüne gelişi ve dosya bırakma alanı da
         yalnızca hesaplarıyla sınandı.
+    *   Metin alanlarında (2026-12-23) denenmeyenler: harfleri birleştirerek yazılan diller (Japonca, Çince), dikte, iOS'un parola
+        doldurması ve `⌘↩`. Bağlı klavyenin harfleri ve Enter'ı simülatörde denendi.
     *   Öneri: 13.5'in turunda, iPad'de ve sahibinin telefonunda.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
@@ -47,6 +46,11 @@ yarım kalan ya da doğrulanamayan bir şey.
         ancak iOS 26'nın `lineHeight(_:)`'ıyla yaklaştırıyor. Daha eski sürümlerde tek satırlık başlık doğru yükseklikte
         durur, iki satırlık bir başlığın satırları 3,4 ve 1,3 nokta daha açık olur.
     *   Öneri: olduğu gibi kalır; en düşük sürüm iOS 26'ya çıkınca kendiliğinden kapanır.
+*   [ ] **Gösterilip yeniden gizlenen şifre, sonraki ilk harfte siliniyor (2026-12-23).**
+    *   Nerede: `PantrixSecureTextField`, `PantrixFilledSecureTextField`.
+    *   Ne: iOS'un kendi davranışı: gizli bir şifre alanı odağı alınca ilk harfte eskisini siler. Göz düğmesi alanı değiştirip
+        odağı geri verdiği için bu orada da oluyor. Compose Multiplatform kütüphanesinde silinmiyor.
+    *   Öneri: olduğu gibi kalır; iOS'ta kişi her şifre alanında bunu görür.
 
 ## 2. Eşitlik
 

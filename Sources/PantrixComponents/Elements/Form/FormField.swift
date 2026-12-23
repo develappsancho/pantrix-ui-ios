@@ -140,17 +140,27 @@ private struct FormFieldModifier: ViewModifier {
     @FocusState private var isFocused: Bool
 
     func body(content: Content) -> some View {
+        content.focused($isFocused).modifier(FormFieldAnchor(field: field, place: place) { isFocused = true })
+    }
+}
+
+/// Tells a form's field where it stands and how it takes the focus.
+struct FormFieldAnchor: ViewModifier {
+    let field: (any AnyFormField)?
+    let place: FormFieldPlace
+    let focus: () -> Void
+
+    func body(content: Content) -> some View {
         content
-            .focused($isFocused)
             // Of no width, as `ImageRenderer` draws a sign in its place.
             .background(alignment: .leading) {
                 PlaceView(place: place).frame(width: 0).accessibilityHidden(true).allowsHitTesting(false)
             }
-            .onChange(of: ObjectIdentifier(field), initial: true) {
-                place.focus = { isFocused = true }
-                field.place = place
+            .onChange(of: field.map(ObjectIdentifier.init), initial: true) {
+                place.focus = focus
+                field?.place = place
             }
-            .onDisappear { if field.place === place { field.place = nil } }
+            .onDisappear { if field?.place === place { field?.place = nil } }
     }
 }
 

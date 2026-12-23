@@ -57,7 +57,7 @@ enum BareText: LintRule {
         "TextEditor": "PantrixTextArea"
     ]
     /// The files that hold the wrappers themselves.
-    private static let homes: Set = ["Text.swift", "TextField.swift", "SecureTextField.swift", "TextArea.swift"]
+    private static let homes: Set = ["Text.swift", "FieldText.swift"]
 
     static func applies(to file: LintFile) -> Bool {
         file.module == "PantrixComponents" && !homes.contains(file.name) && !file.isPreviews

@@ -66,6 +66,18 @@ extension View {
     public func pantrixStyles(_ styles: any PantrixStyleKey...) -> some View {
         var added = PantrixStyles.none
         for style in styles { added = added + PantrixStyles(style) }
-        return transformEnvironment(\.pantrixTheme) { [added] theme in theme.styles = theme.styles + added }
+        return modifier(AddedStyles(added: added))
+    }
+}
+
+private struct AddedStyles: ViewModifier {
+    let added: PantrixStyles
+    @Environment(\.pantrixTheme) private var theme
+    @State private var kept = KeptTheme()
+
+    func body(content: Content) -> some View {
+        var values = theme.values
+        values.styles = values.styles + added
+        return content.environment(\.pantrixTheme, kept.taking(values))
     }
 }

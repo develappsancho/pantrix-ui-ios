@@ -65,6 +65,14 @@ final class HostedView {
         return window.rootViewController.map { fields(under: $0.view) } ?? []
     }
 
+    /// Everything a person can type into, of one line and of several, in the order it stands.
+    var inputs: [any TypedInto] {
+        func inputs(under view: UIView) -> [any TypedInto] {
+            (view as? any TypedInto).map { [$0] } ?? view.subviews.flatMap(inputs)
+        }
+        return window.rootViewController.map { inputs(under: $0.view) } ?? []
+    }
+
     /// The one element that carries a tag.
     ///
     /// - Parameter tag: The automation tag, such as `Button_save`.
@@ -114,6 +122,19 @@ final class HostedView {
             return found
         }
     }
+}
+
+/// One of UIKit's own views that text is typed into, which SwiftUI's fields stand on.
+protocol TypedInto: UIView, UITextInput {
+    var typedText: String { get }
+}
+
+extension UITextField: TypedInto {
+    var typedText: String { text ?? "" }
+}
+
+extension UITextView: TypedInto {
+    var typedText: String { text }
 }
 
 /// The hosted content, read in a body of its own: what it reads of a test's `Box` is drawn again when that changes.

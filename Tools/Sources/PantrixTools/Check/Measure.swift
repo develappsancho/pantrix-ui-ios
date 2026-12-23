@@ -33,19 +33,32 @@ public struct Measure {
     /// The least of a module's lines that the tests are to run through, in a hundred.
     static let leastCoverage = 88.0
 
+    /// The most code and data a module is to have, in kilobytes, before an app's linker leaves out what it does not
+    /// use. The owner sets it: the components' grows with each stage of the plan.
+    static let budgets = ["PantrixFoundation": 1200, "PantrixComponents": 1600]
+
     let repository: Repository
 
-    /// The modules the tests run through too little of. One with no code yet is none of them.
+    /// The modules the tests run through too little of, and the ones that are larger than they are to be. One with no
+    /// code yet is none of them.
     ///
     /// - Parameter modules: What was measured.
     static func findings(for modules: [Module]) -> [Finding] {
-        modules.filter { $0.lines > 0 && $0.coverage < leastCoverage }.map {
-            let message = String(
-                format: "the tests run through %.1f%% of it, and are to run through %.0f%%",
-                $0.coverage,
-                leastCoverage
-            )
-            return Finding(file: "Sources/\($0.name)", rule: "Coverage", message: message)
+        modules.flatMap { module -> [Finding] in
+            var findings: [Finding] = []
+            if module.lines > 0, module.coverage < leastCoverage {
+                let message = String(
+                    format: "the tests run through %.1f%% of it, and are to run through %.0f%%",
+                    module.coverage,
+                    leastCoverage
+                )
+                findings.append(Finding(file: "Sources/\(module.name)", rule: "Coverage", message: message))
+            }
+            if let budget = budgets[module.name], module.codeBytes > budget * 1000 {
+                let message = "it has \(module.codeBytes / 1000) KB of code, and is to have \(budget) at the most"
+                findings.append(Finding(file: "Sources/\(module.name)", rule: "Size", message: message))
+            }
+            return findings
         }
     }
 

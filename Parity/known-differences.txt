@@ -113,3 +113,8 @@ com.pantrixui.components.elements.scrollbar/Modifier.pantrixVerticalScroll # iOS
 com.pantrixui.components.elements.scrollbar/Modifier.pantrixScrollBar # iOS draws the bar of a scroll view, and a pointer drags it
 com.pantrixui.components.elements.segmentbutton/SegmentOption.leading # Given to the initializer, and the control's to draw
 com.pantrixui.components.elements.segmentbutton/SegmentOption.trailing # Given to the initializer, and the control's to draw
+
+# The text fields.
+PantrixComponents/PantrixInputTransformation # Compose's InputTransformation
+PantrixComponents/PantrixOutputTransformation # Compose's OutputTransformation
+PantrixComponents/Pantrix*(selection) # Compose's TextFieldState holds it

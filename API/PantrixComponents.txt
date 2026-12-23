@@ -1,3 +1,7 @@
+PantrixAutoResizeTextField | @MainActor struct PantrixAutoResizeTextField<Leading, Trailing> where Leading : View, Trailing : View
+PantrixAutoResizeTextField.body | @MainActor var body: some View { get }
+PantrixAutoResizeTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:maxLength:showCharacterCount:textStyle:minFontSize:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, textStyle: PantrixTextStyle? = nil, minFontSize: CGFloat? = nil, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixAutoResizeTextField.init(text:selection:readOnly:label:placeholder:supportingText:error:showClearButton:maxLength:showCharacterCount:textStyle:minFontSize:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:tagKey:leadingIcon:trailingIcon:) | @MainActor init(text: Binding<String>, selection: Binding<TextSelection?>? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, textStyle: PantrixTextStyle? = nil, minFontSize: CGFloat? = nil, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
 PantrixAutoText | @MainActor struct PantrixAutoText
 PantrixAutoText.body | @MainActor var body: some View { get }
 PantrixAutoText.init(_:style:minFontSize:color:textAlign:maxLines:minLines:overflow:softWrap:role:selectable:tagKey:) | @MainActor init(_ text: AttributedString, style: PantrixTextStyle? = nil, minFontSize: CGFloat? = nil, color: Color? = nil, textAlign: TextAlignment? = nil, maxLines: Int = 1, minLines: Int = 1, overflow: Text.TruncationMode = .tail, softWrap: Bool = true, role: PantrixTextRole = .paragraph, selectable: Bool = false, tagKey: String? = nil)
@@ -202,6 +206,12 @@ PantrixDividerDash.init(_:gap:) | init(_ dash: CGFloat, gap: CGFloat? = nil)
 PantrixDividerOrientation | enum PantrixDividerOrientation
 PantrixDividerOrientation.horizontal | case horizontal
 PantrixDividerOrientation.vertical | case vertical
+PantrixFieldCountPlacement | enum PantrixFieldCountPlacement
+PantrixFieldCountPlacement.below | case below
+PantrixFieldCountPlacement.label | case label
+PantrixFieldLabelPlacement | enum PantrixFieldLabelPlacement
+PantrixFieldLabelPlacement.above | case above
+PantrixFieldLabelPlacement.start | case start
 PantrixFileDrop | @MainActor struct PantrixFileDrop
 PantrixFileDrop.body | @MainActor var body: some View { get }
 PantrixFileDrop.init(accept:multiple:maxSize:label:supportingText:error:picker:style:colors:actionLabel:dragOverLabel:tagKey:onFiles:onRejected:) | @MainActor init(accept: [PantrixFileType] = [.any], multiple: Bool = false, maxSize: Int? = nil, label: String? = nil, supportingText: String? = nil, error: Bool = false, picker: (any PantrixFilePicker)? = nil, style: PantrixFileDropStyle? = nil, colors: PantrixFileDropColors? = nil, actionLabel: String? = nil, dragOverLabel: String? = nil, tagKey: String? = nil, onFiles: @escaping ([PantrixFile]) -> Void, onRejected: @escaping ([PantrixRejectedFile]) -> Void = { _ in })
@@ -253,6 +263,51 @@ PantrixFileRejection | enum PantrixFileRejection
 PantrixFileRejection.count | case count
 PantrixFileRejection.size | case size
 PantrixFileRejection.type | case type
+PantrixFilledAutoResizeTextField | @MainActor struct PantrixFilledAutoResizeTextField<Leading, Trailing> where Leading : View, Trailing : View
+PantrixFilledAutoResizeTextField.body | @MainActor var body: some View { get }
+PantrixFilledAutoResizeTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:maxLength:showCharacterCount:textStyle:minFontSize:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, textStyle: PantrixTextStyle? = nil, minFontSize: CGFloat? = nil, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixFilledAutoResizeTextField.init(text:selection:readOnly:label:placeholder:supportingText:error:showClearButton:maxLength:showCharacterCount:textStyle:minFontSize:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:tagKey:leadingIcon:trailingIcon:) | @MainActor init(text: Binding<String>, selection: Binding<TextSelection?>? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, textStyle: PantrixTextStyle? = nil, minFontSize: CGFloat? = nil, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixFilledSecureTextField | @MainActor struct PantrixFilledSecureTextField<Leading, Trailing> where Leading : View, Trailing : View
+PantrixFilledSecureTextField.body | @MainActor var body: some View { get }
+PantrixFilledSecureTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:showRevealButton:maxLength:showCharacterCount:inputTransformation:style:colors:accessibilityLabel:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, showRevealButton: Bool = true, maxLength: Int? = nil, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixFilledSecureTextField.init(text:readOnly:label:placeholder:supportingText:error:showClearButton:showRevealButton:maxLength:showCharacterCount:inputTransformation:style:colors:accessibilityLabel:tagKey:leadingIcon:trailingIcon:) | @MainActor init(text: Binding<String>, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, showRevealButton: Bool = true, maxLength: Int? = nil, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixFilledTextArea | @MainActor struct PantrixFilledTextArea<Leading, Trailing> where Leading : View, Trailing : View
+PantrixFilledTextArea.body | @MainActor var body: some View { get }
+PantrixFilledTextArea.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:minLines:maxLines:maxLength:overLimit:showCharacterCount:inputTransformation:outputTransformation:style:colors:accessibilityLabel:leadingIcon:trailingIcon:onSubmit:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, minLines: Int = 3, maxLines: Int = 8, maxLength: Int? = nil, overLimit: PantrixTextLimit = .allow, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() }, onSubmit: (() -> Void)? = nil)
+PantrixFilledTextArea.init(text:selection:readOnly:label:placeholder:supportingText:error:showClearButton:minLines:maxLines:maxLength:overLimit:showCharacterCount:inputTransformation:outputTransformation:style:colors:accessibilityLabel:tagKey:leadingIcon:trailingIcon:onSubmit:) | @MainActor init(text: Binding<String>, selection: Binding<TextSelection?>? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minLines: Int = 3, maxLines: Int = 8, maxLength: Int? = nil, overLimit: PantrixTextLimit = .allow, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() }, onSubmit: (() -> Void)? = nil)
+PantrixFilledTextField | @MainActor struct PantrixFilledTextField<Leading, Trailing> where Leading : View, Trailing : View
+PantrixFilledTextField.body | @MainActor var body: some View { get }
+PantrixFilledTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:maxLength:showCharacterCount:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixFilledTextField.init(text:selection:readOnly:label:placeholder:supportingText:error:showClearButton:maxLength:showCharacterCount:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:tagKey:leadingIcon:trailingIcon:) | @MainActor init(text: Binding<String>, selection: Binding<TextSelection?>? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixFilledTextFieldStyle? = nil, colors: PantrixFilledTextFieldColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixFilledTextFieldColors | struct PantrixFilledTextFieldColors
+PantrixFilledTextFieldColors.container | var container: Color?
+PantrixFilledTextFieldColors.cursor | var cursor: Color?
+PantrixFilledTextFieldColors.error | var error: Color?
+PantrixFilledTextFieldColors.focusedContainer | var focusedContainer: Color?
+PantrixFilledTextFieldColors.focusedOutline | var focusedOutline: Color?
+PantrixFilledTextFieldColors.hoveredOutline | var hoveredOutline: Color?
+PantrixFilledTextFieldColors.icon | var icon: Color?
+PantrixFilledTextFieldColors.init(container:focusedContainer:hoveredOutline:focusedOutline:error:text:label:placeholder:supportingText:icon:cursor:) | init(container: Color? = nil, focusedContainer: Color? = nil, hoveredOutline: Color? = nil, focusedOutline: Color? = nil, error: Color? = nil, text: Color? = nil, label: Color? = nil, placeholder: Color? = nil, supportingText: Color? = nil, icon: Color? = nil, cursor: Color? = nil)
+PantrixFilledTextFieldColors.label | var label: Color?
+PantrixFilledTextFieldColors.placeholder | var placeholder: Color?
+PantrixFilledTextFieldColors.supportingText | var supportingText: Color?
+PantrixFilledTextFieldColors.text | var text: Color?
+PantrixFilledTextFieldStyle | struct PantrixFilledTextFieldStyle
+PantrixFilledTextFieldStyle.borderWidth | var borderWidth: CGFloat?
+PantrixFilledTextFieldStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixFilledTextFieldStyle?
+PantrixFilledTextFieldStyle.height | var height: CGFloat?
+PantrixFilledTextFieldStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixFilledTextFieldStyle.iconPadding | var iconPadding: CGFloat?
+PantrixFilledTextFieldStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixFilledTextFieldStyle.init(shape:height:minWidth:horizontalPadding:verticalPadding:iconPadding:iconSize:borderWidth:textRole:) | init(shape: PantrixShapeSpec? = nil, height: CGFloat? = nil, minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, textRole: PantrixTypeRole? = nil)
+PantrixFilledTextFieldStyle.merged(with:) | func merged(with other: PantrixFilledTextFieldStyle?) -> PantrixFilledTextFieldStyle
+PantrixFilledTextFieldStyle.minWidth | var minWidth: CGFloat?
+PantrixFilledTextFieldStyle.name | static let name: String
+PantrixFilledTextFieldStyle.preset | static let preset: PantrixFilledTextFieldStyle
+PantrixFilledTextFieldStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixFilledTextFieldStyle
+PantrixFilledTextFieldStyle.shape | var shape: PantrixShapeSpec?
+PantrixFilledTextFieldStyle.textRole | var textRole: PantrixTypeRole?
+PantrixFilledTextFieldStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixFormField | @MainActor final class PantrixFormField<Value>
 PantrixFormField.error | @MainActor var error: String? { get set }
 PantrixFormField.id | @MainActor let id: String
@@ -326,6 +381,8 @@ PantrixImage | @MainActor struct PantrixImage
 PantrixImage.body | @MainActor var body: some View { get }
 PantrixImage.init(_:accessibilityLabel:tint:alignment:contentMode:alpha:interpolation:tagKey:) | @MainActor init(_ image: Image, accessibilityLabel: String? = nil, tint: Color? = nil, alignment: SwiftUI.Alignment = .center, contentMode: ContentMode = .fit, alpha: Double = 1, interpolation: Image.Interpolation = .low, tagKey: String? = nil)
 PantrixImage.init(_:accessibilityLabel:tint:alignment:contentMode:alpha:tagKey:) | @MainActor init(_ vector: PantrixVector, accessibilityLabel: String? = nil, tint: Color? = nil, alignment: SwiftUI.Alignment = .center, contentMode: ContentMode = .fit, alpha: Double = 1, tagKey: String? = nil)
+PantrixInputTransformation | struct PantrixInputTransformation
+PantrixInputTransformation.init(_:) | init(_ transform: @escaping (String) -> String)
 PantrixItemBadge | struct PantrixItemBadge
 PantrixItemBadge.accessibilityLabel | let accessibilityLabel: String?
 PantrixItemBadge.colors | let colors: PantrixBadgeColors?
@@ -368,6 +425,8 @@ PantrixLink | @MainActor struct PantrixLink
 PantrixLink.body | @MainActor var body: some View { get }
 PantrixLink.init(_:style:color:tagKey:action:) | @MainActor init(_ text: String, style: PantrixTextStyle? = nil, color: Color? = nil, tagKey: String? = nil, action: @escaping () -> Void)
 PantrixLink.init(_:url:style:color:tagKey:) | @MainActor init(_ text: String, url: URL, style: PantrixTextStyle? = nil, color: Color? = nil, tagKey: String? = nil)
+PantrixOutputTransformation | struct PantrixOutputTransformation
+PantrixOutputTransformation.init(_:) | init(_ transform: @escaping (String) -> String)
 PantrixProgressCircle | @MainActor struct PantrixProgressCircle<Content> where Content : View
 PantrixProgressCircle.body | @MainActor var body: some View { get }
 PantrixProgressCircle.init(value:max:color:trackColor:accessibilityLabel:style:tagKey:content:) | @MainActor init(value: Double, max: Double = 100, color: Color? = nil, trackColor: Color? = nil, accessibilityLabel: String? = nil, style: PantrixProgressCircleStyle? = nil, tagKey: String? = nil, @ViewBuilder content: () -> Content = { EmptyView() })
@@ -424,6 +483,10 @@ PantrixRule.mustBeTrue(_:) | static func mustBeTrue(_ message: String) -> Pantri
 PantrixRule.notBlank(_:) | static func notBlank(_ message: String) -> PantrixRule
 PantrixRule.required(_:) | static func required<Wrapped>(_ message: String) -> PantrixRule where Value == Wrapped?
 PantrixRule.satisfies(_:_:) | static func satisfies(_ message: String, _ predicate: @escaping @Sendable (Value) -> Bool) -> PantrixRule
+PantrixSecureTextField | @MainActor struct PantrixSecureTextField<Leading, Trailing> where Leading : View, Trailing : View
+PantrixSecureTextField.body | @MainActor var body: some View { get }
+PantrixSecureTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:showRevealButton:maxLength:showCharacterCount:inputTransformation:style:colors:accessibilityLabel:optional:required:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, showRevealButton: Bool = true, maxLength: Int? = nil, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, optional: Bool = false, required: Bool = false, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixSecureTextField.init(text:readOnly:label:placeholder:supportingText:error:showClearButton:showRevealButton:maxLength:showCharacterCount:inputTransformation:style:colors:accessibilityLabel:optional:required:tagKey:leadingIcon:trailingIcon:) | @MainActor init(text: Binding<String>, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, showRevealButton: Bool = true, maxLength: Int? = nil, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, optional: Bool = false, required: Bool = false, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
 PantrixSegmentButton | @MainActor struct PantrixSegmentButton<Value> where Value : Hashable
 PantrixSegmentButton.body | @MainActor var body: some View { get }
 PantrixSegmentButton.init(options:selected:fullWidth:style:colors:labelStyle:accessibilityLabel:tagKey:) | @MainActor init(options: [PantrixSegmentOption<Value>], selected: Binding<Value>, fullWidth: Bool = true, style: PantrixSegmentButtonStyle? = nil, colors: PantrixSegmentButtonColors? = nil, labelStyle: PantrixTextStyle? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil)
@@ -515,6 +578,57 @@ PantrixText | @MainActor struct PantrixText
 PantrixText.body | @MainActor var body: some View { get }
 PantrixText.init(_:style:color:textAlign:maxLines:minLines:overflow:softWrap:role:selectable:tagKey:) | @MainActor init(_ text: AttributedString, style: PantrixTextStyle? = nil, color: Color? = nil, textAlign: TextAlignment? = nil, maxLines: Int? = nil, minLines: Int = 1, overflow: Text.TruncationMode = .tail, softWrap: Bool = true, role: PantrixTextRole = .paragraph, selectable: Bool = false, tagKey: String? = nil)
 PantrixText.init(_:style:color:textAlign:maxLines:minLines:overflow:softWrap:role:selectable:tagKey:) | @MainActor init(_ text: String, style: PantrixTextStyle? = nil, color: Color? = nil, textAlign: TextAlignment? = nil, maxLines: Int? = nil, minLines: Int = 1, overflow: Text.TruncationMode = .tail, softWrap: Bool = true, role: PantrixTextRole = .paragraph, selectable: Bool = false, tagKey: String? = nil)
+PantrixTextArea | @MainActor struct PantrixTextArea<Leading, Trailing> where Leading : View, Trailing : View
+PantrixTextArea.body | @MainActor var body: some View { get }
+PantrixTextArea.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:minLines:maxLines:maxLength:overLimit:showCharacterCount:inputTransformation:outputTransformation:style:colors:accessibilityLabel:optional:required:leadingIcon:trailingIcon:onSubmit:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, minLines: Int = 3, maxLines: Int = 8, maxLength: Int? = nil, overLimit: PantrixTextLimit = .allow, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, optional: Bool = false, required: Bool = false, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() }, onSubmit: (() -> Void)? = nil)
+PantrixTextArea.init(text:selection:readOnly:label:placeholder:supportingText:error:showClearButton:minLines:maxLines:maxLength:overLimit:showCharacterCount:inputTransformation:outputTransformation:style:colors:accessibilityLabel:optional:required:tagKey:leadingIcon:trailingIcon:onSubmit:) | @MainActor init(text: Binding<String>, selection: Binding<TextSelection?>? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, minLines: Int = 3, maxLines: Int = 8, maxLength: Int? = nil, overLimit: PantrixTextLimit = .allow, showCharacterCount: Bool = true, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, optional: Bool = false, required: Bool = false, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() }, onSubmit: (() -> Void)? = nil)
+PantrixTextField | @MainActor struct PantrixTextField<Leading, Trailing> where Leading : View, Trailing : View
+PantrixTextField.body | @MainActor var body: some View { get }
+PantrixTextField.init(field:form:readOnly:label:placeholder:supportingText:showClearButton:maxLength:showCharacterCount:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:optional:prefix:suffix:required:leadingIcon:trailingIcon:) | @MainActor init(field: PantrixFormField<String>, form: PantrixFormState? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, optional: Bool = false, prefix: String? = nil, suffix: String? = nil, required: Bool = false, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixTextField.init(text:selection:readOnly:label:placeholder:supportingText:error:showClearButton:maxLength:showCharacterCount:singleLine:minLines:maxLines:inputTransformation:outputTransformation:style:colors:accessibilityLabel:optional:prefix:suffix:required:tagKey:leadingIcon:trailingIcon:) | @MainActor init(text: Binding<String>, selection: Binding<TextSelection?>? = nil, readOnly: Bool = false, label: String? = nil, placeholder: String? = nil, supportingText: String? = nil, error: Bool = false, showClearButton: Bool = false, maxLength: Int? = nil, showCharacterCount: Bool = true, singleLine: Bool = true, minLines: Int = 1, maxLines: Int = .max, inputTransformation: PantrixInputTransformation? = nil, outputTransformation: PantrixOutputTransformation? = nil, style: PantrixTextFieldStyle? = nil, colors: PantrixTextFieldColors? = nil, accessibilityLabel: String? = nil, optional: Bool = false, prefix: String? = nil, suffix: String? = nil, required: Bool = false, tagKey: String? = nil, @ViewBuilder leadingIcon: () -> Leading = { EmptyView() }, @ViewBuilder trailingIcon: () -> Trailing = { EmptyView() })
+PantrixTextFieldColors | struct PantrixTextFieldColors
+PantrixTextFieldColors.border | var border: Color?
+PantrixTextFieldColors.container | var container: Color?
+PantrixTextFieldColors.cursor | var cursor: Color?
+PantrixTextFieldColors.error | var error: Color?
+PantrixTextFieldColors.errorLabel | var errorLabel: Color?
+PantrixTextFieldColors.focusedBorder | var focusedBorder: Color?
+PantrixTextFieldColors.hoveredBorder | var hoveredBorder: Color?
+PantrixTextFieldColors.icon | var icon: Color?
+PantrixTextFieldColors.init(container:border:hoveredBorder:focusedBorder:error:text:label:placeholder:supportingText:icon:cursor:errorLabel:) | init(container: Color? = nil, border: Color? = nil, hoveredBorder: Color? = nil, focusedBorder: Color? = nil, error: Color? = nil, text: Color? = nil, label: Color? = nil, placeholder: Color? = nil, supportingText: Color? = nil, icon: Color? = nil, cursor: Color? = nil, errorLabel: Color? = nil)
+PantrixTextFieldColors.label | var label: Color?
+PantrixTextFieldColors.placeholder | var placeholder: Color?
+PantrixTextFieldColors.supportingText | var supportingText: Color?
+PantrixTextFieldColors.text | var text: Color?
+PantrixTextFieldStyle | struct PantrixTextFieldStyle
+PantrixTextFieldStyle.borderWidth | var borderWidth: CGFloat?
+PantrixTextFieldStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixTextFieldStyle?
+PantrixTextFieldStyle.countPlacement | var countPlacement: PantrixFieldCountPlacement?
+PantrixTextFieldStyle.errorWeight | var errorWeight: Font.Weight?
+PantrixTextFieldStyle.focusedBorderWidth | var focusedBorderWidth: CGFloat?
+PantrixTextFieldStyle.height | var height: CGFloat?
+PantrixTextFieldStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixTextFieldStyle.iconPadding | var iconPadding: CGFloat?
+PantrixTextFieldStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixTextFieldStyle.init(shape:height:minWidth:horizontalPadding:verticalPadding:iconPadding:iconSize:borderWidth:focusedBorderWidth:textRole:labelRole:labelWeight:labelGap:supportingRole:errorWeight:textWeight:countPlacement:labelPlacement:labelWidth:) | init(shape: PantrixShapeSpec? = nil, height: CGFloat? = nil, minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, focusedBorderWidth: CGFloat? = nil, textRole: PantrixTypeRole? = nil, labelRole: PantrixTypeRole? = nil, labelWeight: Font.Weight? = nil, labelGap: CGFloat? = nil, supportingRole: PantrixTypeRole? = nil, errorWeight: Font.Weight? = nil, textWeight: Font.Weight? = nil, countPlacement: PantrixFieldCountPlacement? = nil, labelPlacement: PantrixFieldLabelPlacement? = nil, labelWidth: CGFloat? = nil)
+PantrixTextFieldStyle.labelGap | var labelGap: CGFloat?
+PantrixTextFieldStyle.labelPlacement | var labelPlacement: PantrixFieldLabelPlacement?
+PantrixTextFieldStyle.labelRole | var labelRole: PantrixTypeRole?
+PantrixTextFieldStyle.labelWeight | var labelWeight: Font.Weight?
+PantrixTextFieldStyle.labelWidth | var labelWidth: CGFloat?
+PantrixTextFieldStyle.merged(with:) | func merged(with other: PantrixTextFieldStyle?) -> PantrixTextFieldStyle
+PantrixTextFieldStyle.minWidth | var minWidth: CGFloat?
+PantrixTextFieldStyle.name | static let name: String
+PantrixTextFieldStyle.preset | static let preset: PantrixTextFieldStyle
+PantrixTextFieldStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTextFieldStyle
+PantrixTextFieldStyle.shape | var shape: PantrixShapeSpec?
+PantrixTextFieldStyle.supportingRole | var supportingRole: PantrixTypeRole?
+PantrixTextFieldStyle.textRole | var textRole: PantrixTypeRole?
+PantrixTextFieldStyle.textWeight | var textWeight: Font.Weight?
+PantrixTextFieldStyle.verticalPadding | var verticalPadding: CGFloat?
+PantrixTextLimit | enum PantrixTextLimit
+PantrixTextLimit.allow | case allow
+PantrixTextLimit.block | case block
 PantrixTextRole | enum PantrixTextRole
 PantrixTextRole.decorative | case decorative
 PantrixTextRole.heading(level:) | case heading(level: Int)
@@ -528,4 +642,5 @@ PantrixVerticalDivider.body | @MainActor var body: some View { get }
 PantrixVerticalDivider.init(color:thickness:startIndent:dash:) | @MainActor init(color: Color? = nil, thickness: CGFloat = 1, startIndent: CGFloat = 0, dash: PantrixDividerDash? = nil)
 View.pantrixFormField(_:) | @MainActor func pantrixFormField<Value>(_ field: PantrixFormField<Value>) -> some View
 View.pantrixSkeletonColors(_:) | @MainActor func pantrixSkeletonColors(_ colors: PantrixSkeletonColors) -> some View
+View.pantrixTextFieldColors(_:) | @MainActor func pantrixTextFieldColors(_ colors: PantrixTextFieldColors) -> some View
 View.registerSubmit(for:perform:) | @MainActor func registerSubmit(for form: PantrixFormState?, perform: @escaping () -> Void) -> some View

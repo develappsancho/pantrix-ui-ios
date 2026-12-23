@@ -5,7 +5,7 @@
 # environment, and a parameter keeps its name and its place.
 #
 #   parameter <Kotlin's> <Swift's label, or - where SwiftUI's own way takes its place>
-#   label <a declaration's path> <Kotlin's parameter> <Swift's label, in this declaration alone>
+#   label <a declaration's path, a star for any run of characters> <Kotlin's parameter> <Swift's label, in it alone>
 #   pair <value> <callback> <label of the one binding that takes the place of both>
 #   receiver <a Kotlin type> <the Swift type that stands for it>
 #   member <the name of a member of any type> <its name in Swift>
@@ -198,3 +198,17 @@ name com.pantrixui.testing/TestClock.advanceBy PantrixTestClock.advance # advanc
 label com.pantrixui.testing/PantrixTestTheme platform - # always iOS
 label com.pantrixui.testing/PantrixTestTheme system - # always iOS
 label com.pantrixui.testing/PantrixTestTheme fontScale dynamicTypeSize
+
+# The text fields. One initializer stands for the one of a value and the one of a state, which holds the selection too.
+label com.pantrixui.components.inputs.*/Pantrix* value text
+label com.pantrixui.components.inputs.*/Pantrix* onValueChange -
+label com.pantrixui.components.inputs.*/Pantrix* state text
+label com.pantrixui.components.inputs.*/Pantrix* lineLimits singleLine # and minLines, maxLines
+label com.pantrixui.components.inputs.*/Pantrix* resizable - # a pointer drags an area's corner on the web and the desktop
+label com.pantrixui.components.inputs.*/Pantrix* textObfuscationMode - # iOS draws a password's dots
+label com.pantrixui.components.inputs.*/Pantrix* textObfuscationCharacter - # iOS draws a password's dots
+label com.pantrixui.components.inputs.*/*Colors scrollBar - # iOS draws the bar of what scrolls
+name com.pantrixui.components.inputs.textfield/TextFieldColors.scrollBar -
+name com.pantrixui.components.inputs.filledtextfield/FilledTextFieldColors.scrollBar -
+name com.pantrixui.components.inputs.textfield/LocalTextFieldColors View.pantrixTextFieldColors
+name com.pantrixui.components.inputs.textfield/ProvideTextFieldColors View.pantrixTextFieldColors

@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün 1. aşaması, `elements`, 2026-12-23'te tamamlandı. Sırada 2. aşama, `inputs`, var. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
+**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk iki aşaması, `elements` ve `inputs`, 2026-12-23'te tamamlandı. Sırada 3. aşama var: `container`, `navigation` ve `overlay`. Aynı belge Compose Multiplatform kütüphanesinin `docs/` klasöründe de durur; ikisi birlikte değiştirilir.
 
 ## 1. Ne İçin
 
@@ -72,7 +72,7 @@ Dosya sayısı `ui/components`'in ortak kodundandır, önizlemeler hariç. En d�
 | Dokunuş ve sürükleme | 34 | `DragGesture`, `MagnifyGesture`; ince ayar için `UIGestureRecognizerRepresentable` | 18 |
 | Metin ölçme | 33 | `Canvas`'ın çözülmüş metni, `Layout` | 16 |
 | Uzun listeler | 30 | `LazyVStack`, `ScrollPosition`, `onScrollGeometryChange` | 18 |
-| Metin girişi | 28 | `TextField(text:selection:)`, `SecureField`; kod editöründe `UITextView` | 18 |
+| Metin girişi | 28 | `TextField(text:selection:)`, `SecureField`, çok satırda `TextEditor`; kod editöründe `UITextView` | 18 |
 | Animasyon | 27 | `Animation`, `Animatable` | 13 |
 | İşaretçi | 16 | `onContinuousHover`, `hoverEffect` (iPad) | 17 |
 | Açılan pencereler | 7 | Kendi katmanımız, temanın kökünde (6. bölüm) | 16.4 |
@@ -340,7 +340,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
     *   Swift tarafı: derlemenin sembol grafiği.
     *   Eşleme: 5. bölümün tablosu, dosya olarak. Eksik olan yapılacak iştir ve her aşamanın listesini verir; fazlası ya bir hatadır ya da `Parity/known-differences.txt`'de gerekçesiyle durur.
 *   **Token'lar:** Android'deki yol. Bir test, Swift değerlerini `tooling/design-system/project/tokens.json`'un izlenen commit'teki hâliyle karşılaştırır. Üç kütüphaneye ortak bir dosyadan kod üretilmez: o dosyayı bugünkü kütüphanenin kendi değerleri yazar, ikinci bir kaynak olmaz.
-*   **Sözcükler:** `PantrixStrings`'in 226 alanı, üç dilde, kodda; kendi testi aynı sözleri sabitler. Çeviri kataloğuna taşınmaz: bir uygulama kendi paketini bugünkü gibi verir.
+*   **Sözcükler:** `PantrixStrings`'in 227 alanı, üç dilde, kodda; kendi testi aynı sözleri sabitler. Çeviri kataloğuna taşınmaz: bir uygulama kendi paketini bugünkü gibi verir.
 *   **Görüntüler,** iki ayrı denetim:
     *   Kendi kayıtları: her sahne açık ve koyu temada, tek bir simülatörde, kendi önceki görüntüsüyle piksel piksel.
     *   Bugünkü iOS görüntüleriyle: aynı ad, aynı boyut, kutuların ve kenarların aynı yeri; yazının kenarlarına küçük bir pay. Payın sayısı 1. aşamanın görüntüleriyle kondu (14. bölüm).
@@ -464,12 +464,24 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Kapsamanın alt sınırı** her modül için %88 (sahibi, 2026-12-23); `check` tutar. Aşamanın sonunda temel %90,4, bileşenler %94,5; önizlemeler sayılmaz.
 *   **Demo'da** bileşenler denenebilen tek bir sayfada; kendi sayfaları 13.6'da.
 
+**13.4, 2. aşamada yazılanlar (2026-12-23):**
+
+*   **8 bileşen:** düz ve dolgulu metin alanı, şifre alanı, çok satırlı alan ve kendini sığdıran alan. Hepsi tek bir parçadan (`Inputs/Common/FieldCore.swift`) kurulur: kutu, etiket, yardım, sayaç, düğmeler ve formla bağı.
+*   **Eşitlik:** `inputs`'un dokuz paketi de `Parity/complete.txt`'de. Kotlin'in değer alan ve durum alan iki kurucusunun yerinde Swift'te bir tane var: `text: $email`, isteyen `selection:` de verir. Bilerek farklı olanlar: şifrenin noktalarını ve kaydırma çubuğunu iOS çizer; bir alanı köşesinden sürükleyerek uzatmak web'in ve masaüstünündür.
+*   **Maske:** bir alana ne yazılacağını ve yazılanın nasıl gösterileceğini uygulama söyler (`PantrixInputTransformation`, `PantrixOutputTransformation`). Hesabı görünümden ayrı bir tiptedir (`FieldEdit`): imleç aradaki işaretleri atlar, sınırı aşan bir yapıştırma bütünüyle geri çevrilir. 4. aşamanın tarih alanları da bunu kullanır.
+*   **Simülatörde bulunan ve düzeltilenler:** çok hızlı gelen harfler (barkod okuyucu, otomasyon) biçimlenen alanda kayboluyordu, artık düzeltme bir sonraki harften önce, UIKit'in kendi alanında yapılıyor; klavye alanın kutusunun altını örtüyordu, alan artık bütünüyle görünüyor; bağlı bir klavyenin Enter'ı çok satırlı alandan çıkıyordu, bu alanlar SwiftUI'ın `TextEditor`'üne geçti ve orada Enter yeni satır.
+*   **Temelde düzeltilen:** değişken yazı tipiyle yapılan ölçümler hep normal kalınlıktaydı; kendini sığdıran alanın son harfleri bu yüzden kesiliyordu.
+*   **İzlenen commit** `f282d57f`'ye taşındı. İçeri alınan tek fark: Arapçada eksi işareti, çevresindeki yazı ters yönde de olsa rakamların önünde kalır (`minusSign`).
+*   **Görüntüler:** 10 sahne, açık ve koyu 20 görüntü. Sistemin alanları ancak bir pencerede çizildiği için pencereden alınır; iOS şifreyi ekranın resminden çıkardığı için de ekranın değil katmanların resmidir. Onu da payın içinde; kendini sığdıran çok satırlı alanın payı binde 10, çünkü iki satırı başka bir sözcükte kırılıyor.
+*   **Boyut bütçesi** (sahibi, 2026-12-23): temel 1.200, bileşenler 1.600 KB kod; `check` tutar, bileşenlerinki her aşamanın sonunda yeniden konur.
+*   **Temanın değerleri tek bir yerde:** bütçe, metin alanları 2.086 KB'a çıkınca bunu gösterdi. Her bileşen temanın yüzlerce değerini kendi içinde taşıyor ve her çizimde kopyalıyordu. Artık hepsi aynı yeri gösteriyor: bileşenler alanlarla birlikte 1.314 KB. Aynı değerlere çıkan bir tema aynı tema sayılır ve onu okuyan görünümler boşuna yeniden çizilmez.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |
 | :--- | :--- | ---: | :--- |
 | 1 (tamamlandı, 2026-12-23) | `common`, `PantrixSurface`, `elements` | 27 | Basış, odak halkası, görüntülerin payı |
-| 2 | `inputs` | 8 | Maske, seçim, form |
+| 2 (tamamlandı, 2026-12-23) | `inputs` | 8 | Maske, seçim, form |
 | 3 | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
 | 4 | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
 | 5 | `data` | 14 | Tablo, kod editörü, uzun ağaç |
@@ -493,4 +505,4 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 Kurgunun açık sorusu kalmadı. Sonraya kalanlar:
 
 *   Bu belgenin yeni projedeki kopyasında klasör yolu ve özel depoya giden bağlantılar bulunmaz, çünkü o depo açık olacak.
-*   Sonraki adımlarda sorulacaklar: boyut bütçesi (sayılar `docs/OPEN_ITEMS.md`'de), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.
+*   Sonraki adımlarda sorulacaklar: bileşenlerin boyut bütçesi (her aşamanın sonunda), MCP sunucusunun biçimi (13.7), deponun açılacağı gün.

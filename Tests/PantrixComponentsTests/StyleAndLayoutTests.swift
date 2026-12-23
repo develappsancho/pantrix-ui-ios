@@ -32,6 +32,8 @@ struct StyleAndLayoutTests {
         check(PantrixSegmentButtonStyle.self)
         check(PantrixSpinnerStyle.self)
         check(PantrixSwitchStyle.self)
+        check(PantrixTextFieldStyle.self)
+        check(PantrixFilledTextFieldStyle.self)
     }
 
     /// Whether a brand's override at each of a style's paths changes the style.
@@ -101,6 +103,15 @@ struct StyleAndLayoutTests {
             dimensions: ["height", "iconGap", "iconSize", "segmentPadding", "trackPadding"]
         )
         checkBrand(PantrixSpinnerStyle.self, dimensions: ["size"])
+        let box = [
+            "height", "minWidth", "horizontalPadding", "verticalPadding", "iconPadding", "iconSize", "borderWidth"
+        ]
+        checkBrand(
+            PantrixTextFieldStyle.self,
+            shapes: ["shape"],
+            dimensions: box + ["focusedBorderWidth", "labelGap", "labelWidth"]
+        )
+        checkBrand(PantrixFilledTextFieldStyle.self, shapes: ["shape"], dimensions: box)
         checkBrand(
             PantrixSwitchStyle.self,
             dimensions: [

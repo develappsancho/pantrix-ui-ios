@@ -19,6 +19,46 @@ nonisolated struct Picture {
         self.init(image)
     }
 
+    /// Draws a view with fields of the system's own, which are drawn in a window alone.
+    ///
+    /// - Parameter width: The view's width. It is as tall as it wants to be.
+    @MainActor
+    init?(ofFieldsIn view: some View, width: CGFloat) async {
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return nil }
+        let window = UIWindow(windowScene: scene)
+        let height = Box(CGFloat(1000))
+        let host = UIHostingController(
+            rootView: view.onGeometryChange(for: CGFloat.self, of: \.size.height) { height.value = $0 }
+                .frame(maxHeight: .infinity, alignment: .top)
+        )
+        host.safeAreaRegions = []
+        host.traitOverrides.displayScale = 1
+        window.traitOverrides.displayScale = 1
+        window.frame = CGRect(x: 0, y: 0, width: width, height: height.value)
+        window.rootViewController = host
+        window.isHidden = false
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+        // A text that is set smaller to fit is measured once it is laid out, and the scene is as tall as it is then.
+        for _ in 0..<4 {
+            window.layoutIfNeeded()
+            try? await Task.sleep(for: .milliseconds(20))
+            window.frame.size.height = height.value.rounded()
+        }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        format.preferredRange = .standard
+        // The layers and not the screen: iOS leaves a password out of a picture of the screen.
+        let image = UIGraphicsImageRenderer(size: window.frame.size, format: format).image {
+            window.layer.render(in: $0.cgContext)
+        }
+        guard let drawn = image.cgImage else { return nil }
+        self.init(drawn)
+    }
+
     /// Reads a picture out of a file, or gives nil where there is none.
     init?(at url: URL) {
         guard let data = try? Data(contentsOf: url), let image = UIImage(data: data)?.cgImage else { return nil }

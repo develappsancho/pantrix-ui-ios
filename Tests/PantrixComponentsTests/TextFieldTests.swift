@@ -1,0 +1,324 @@
+import PantrixTesting
+import SwiftUI
+import Testing
+import UIKit
+
+@testable import PantrixComponents
+@testable import PantrixFoundation
+
+struct TextFieldTests {
+    /// Types into the only field there is, letter by letter.
+    private func type(_ text: String, in stage: Stage) async throws {
+        let input = try #require(stage.view.inputs.first)
+        _ = input.becomeFirstResponder()
+        await stage.view.settle()
+        for letter in text {
+            input.insertText(String(letter))
+            await stage.view.settle()
+        }
+    }
+
+    @Test func `what is typed is the caller's text`() async throws {
+        let text = Box("")
+        let stage = try await Stage {
+            PantrixTextField(text: Bindable(text).value, label: "Name", placeholder: "Ada", tagKey: "name")
+        }
+        #expect(try stage.element("TextField_name").label == "Name")
+        try await type("Grace", in: stage)
+        #expect(text.value == "Grace")
+        #expect(stage.told == ["TextField.focus(TextField_name)"])
+        text.value = "Ada"
+        await stage.view.settle()
+        #expect(stage.view.inputs.first?.typedText == "Ada")
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a limit and a transformation hold while typing`() async throws {
+        let code = Box("")
+        let stage = try await Stage {
+            PantrixTextField(
+                text: Bindable(code).value,
+                label: "Code",
+                maxLength: 5,
+                inputTransformation: PantrixInputTransformation { $0.filter(\.isNumber) },
+                outputTransformation: PantrixOutputTransformation { $0.map(String.init).joined(separator: "-") },
+                tagKey: "code"
+            )
+        }
+        try await type("1a23456", in: stage)
+        #expect(code.value == "12345")
+        #expect(stage.view.inputs.first?.typedText == "1-2-3-4-5")
+        stage.view.inputs.first?.deleteBackward()
+        await stage.view.settle()
+        #expect(code.value == "1234")
+        #expect(stage.view.elements.contains { $0.label == "Characters entered: 4 of 5" })
+    }
+
+    @Test func `no letter is lost where they come faster than the screen is drawn`() async throws {
+        let card = Box("")
+        let stage = try await Stage {
+            PantrixTextField(
+                text: Bindable(card).value,
+                label: "Card",
+                maxLength: 16,
+                inputTransformation: PantrixInputTransformation { $0.filter(\.isNumber) },
+                outputTransformation: PantrixOutputTransformation { text in
+                    text.enumerated().map { ($0 > 0 && $0 % 4 == 0 ? " " : "") + String($1) }.joined()
+                }
+            )
+        }
+        let input = try #require(stage.view.inputs.first)
+        _ = input.becomeFirstResponder()
+        await stage.view.settle()
+        for letter in "4212345678901234" { input.insertText(String(letter)) }
+        #expect(input.typedText == "4212 3456 7890 1234", "at once, and not when the screen is drawn again")
+        #expect(card.value == "4212345678901234")
+        await stage.view.settle()
+        #expect(input.typedText == "4212 3456 7890 1234")
+        input.insertText("9")
+        #expect(input.typedText == "4212 3456 7890 1234")
+    }
+
+    @Test func `a caller that keeps its text keeps what is shown`() async throws {
+        let stage = try await Stage {
+            PantrixTextField(text: Binding(get: { "kept" }, set: { _ in }), label: "A", maxLength: 9, tagKey: "a")
+        }
+        try await type("x", in: stage)
+        #expect(stage.view.inputs.first?.typedText == "kept")
+    }
+
+    @Test func `the cross empties the field, and goes with the text`() async throws {
+        let text = Box("Ada")
+        let stage = try await Stage {
+            PantrixTextField(text: Bindable(text).value, label: "Name", showClearButton: true, tagKey: "name")
+        }
+        #expect(try stage.element("TextFieldClear_name").label == "Clear")
+        try await stage.activate("TextFieldClear_name")
+        #expect(text.value.isEmpty)
+        #expect(stage.told.contains("TextField.clear(TextField_name)"))
+        try await stage.view.settle { stage.view.inputs.first?.isFirstResponder == true }
+        #expect(throws: HostedView.Missing.self) { try stage.element("TextFieldClear_name") }
+    }
+
+    @Test func `a screen reader hears what the field needs and what is wrong`() async throws {
+        let stage = try await Stage {
+            PantrixTextField(text: .constant("ada@"), label: "Email", required: true, tagKey: "need")
+            PantrixTextField(
+                text: .constant("ada@"),
+                label: "Email",
+                supportingText: "Enter a valid email",
+                error: true,
+                tagKey: "wrong"
+            )
+            PantrixTextField(text: .constant(""), error: true, accessibilityLabel: "Search", tagKey: "bare")
+            PantrixTextField(text: .constant(""), label: "Nickname", optional: true, tagKey: "free")
+        }
+        #expect(try stage.element("TextField_need").label == "Email, Required")
+        #expect(try stage.element("TextField_wrong").label == "Email, Enter a valid email")
+        #expect(try stage.element("TextField_bare").label == "Search, Invalid input")
+        #expect(try stage.element("TextField_free").label == "Nickname, Optional")
+        #expect(try stage.element("TextField_wrong").value == "ada@")
+    }
+
+    @Test func `a field without a name is found`() async throws {
+        let stage = try await Stage { PantrixTextField(text: .constant(""), tagKey: "a") }
+        #expect(await stage.findings.settled().contains { $0.component == "TextField" })
+    }
+
+    @Test func `a read-only field is read, and a disabled one is not typed into`() async throws {
+        let stage = try await Stage {
+            PantrixTextField(text: .constant("ORD-1"), readOnly: true, label: "Order", tagKey: "order")
+            PantrixTextField(text: .constant("A"), label: "Off", showClearButton: true, tagKey: "off").disabled(true)
+        }
+        #expect(try stage.element("TextField_order").value == "ORD-1")
+        #expect(try !stage.element("TextField_off").isEnabled)
+        #expect(stage.view.inputs.count == 1)
+        #expect(throws: HostedView.Missing.self) { try stage.element("TextFieldClear_off") }
+    }
+
+    @Test func `a password is hidden until it is asked for, and hides again`() async throws {
+        let text = Box("horse")
+        let stage = try await Stage {
+            PantrixSecureTextField(text: Bindable(text).value, label: "Password", tagKey: "password")
+        }
+        #expect(stage.view.fields.first?.isSecureTextEntry == true)
+        #expect(try stage.element("SecureTextFieldReveal_password").label == "Show password")
+        _ = stage.view.fields.first?.becomeFirstResponder()
+        await stage.view.settle()
+        try await stage.activate("SecureTextFieldReveal_password")
+        #expect(stage.view.fields.first?.isSecureTextEntry == false)
+        #expect(stage.view.fields.first?.text == "horse")
+        try await stage.view.settle { stage.view.fields.first?.isFirstResponder == true }
+        #expect(try stage.element("SecureTextFieldReveal_password").label == "Hide password")
+        try await stage.activate("SecureTextFieldReveal_password")
+        #expect(stage.view.fields.first?.isSecureTextEntry == true)
+        #expect(
+            stage.told.filter { $0.hasPrefix("SecureTextField.toggle") }.count == 2
+                && stage.told.filter { $0.hasPrefix("SecureTextField.focus") }.count == 1,
+            "the focus stays in the field"
+        )
+    }
+
+    @Test func `a password has its limit, and none of its letters is said`() async throws {
+        let pin = Box("")
+        let stage = try await Stage {
+            PantrixFilledSecureTextField(
+                text: Bindable(pin).value,
+                label: "PIN",
+                showRevealButton: false,
+                maxLength: 4,
+                tagKey: "pin"
+            )
+            PantrixSecureTextField(text: .constant("horse"), readOnly: true, label: "Kept", tagKey: "kept")
+        }
+        try await type("123456", in: stage)
+        #expect(pin.value == "1234")
+        #expect(throws: HostedView.Missing.self) { try stage.element("FilledSecureTextFieldReveal_pin") }
+        #expect(try stage.element("SecureTextField_kept").value.isEmpty)
+        #expect(!stage.view.elements.contains { $0.value.contains("horse") || $0.label.contains("horse") })
+    }
+
+    @Test func `an area takes new lines, grows to its most and says how far past its limit it is`() async throws {
+        let text = Box("")
+        let height = Box(CGFloat.zero)
+        let stage = try await Stage {
+            PantrixTextArea(
+                text: Bindable(text).value,
+                label: "Note",
+                minLines: 2,
+                maxLines: 4,
+                maxLength: 6,
+                tagKey: "note"
+            )
+            .sized { height.value = $0.height }
+        }
+        let empty = height.value
+        try await type("ab\ncd", in: stage)
+        #expect(text.value == "ab\ncd")
+        #expect(abs(height.value - empty) < 1, "two lines are its least")
+        text.value = "a\nb\nc"
+        await stage.view.settle()
+        #expect(abs(height.value - empty - 24) < 1)
+        text.value = "a\nb\nc\nd\ne\nf\ng"
+        await stage.view.settle()
+        #expect(abs(height.value - empty - 48) < 1)
+        #expect(stage.view.elements.contains { $0.label == "7 over the limit" })
+        #expect(try stage.element("TextArea_note").label == "Note, Too long")
+    }
+
+    @Test func `an area whose limit stops the typing`() async throws {
+        let text = Box("")
+        let stage = try await Stage {
+            PantrixFilledTextArea(
+                text: Bindable(text).value,
+                label: "Note",
+                maxLength: 3,
+                overLimit: .block,
+                tagKey: "n"
+            )
+        }
+        try await type("abcdef", in: stage)
+        #expect(text.value == "abc")
+    }
+
+    @Test func `a form's fields show its messages once they are left, and the return key sends it`() async throws {
+        let form = PantrixFormState()
+        let sent = Box(0)
+        let stage = try await Stage {
+            PantrixTextField(
+                field: form.field("email", "", .notBlank("Enter your email")),
+                form: form,
+                label: "Email",
+                supportingText: "We write rarely"
+            )
+            PantrixButton("Send", form: form, tagKey: "send") { sent.value += 1 }
+        }
+        #expect(try stage.element("TextField_email").label == "Email")
+        try await stage.activate("Button_send")
+        #expect(sent.value == 0)
+        try await stage.view.settle { stage.view.inputs.first?.isFirstResponder == true }
+        #expect(try stage.element("TextField_email").label == "Email, Enter your email")
+        try await type("a", in: stage)
+        #expect(try stage.element("TextField_email").label == "Email")
+        #expect(form.field("email", "").value == "a")
+    }
+
+    @Test func `an area past its limit keeps its form from being sent`() async throws {
+        let form = PantrixFormState()
+        let stage = try await Stage {
+            PantrixTextArea(field: form.field("note", "abcdef"), label: "Note", maxLength: 3)
+        }
+        #expect(!form.isValid)
+        form.field("note", "").value = "ab"
+        await stage.view.settle()
+        #expect(form.isValid)
+    }
+
+    @Test func `a field is as wide as its place, and as its style where it has none`() async throws {
+        let sizes = Box<[String: CGSize]>([:])
+        let stage = try await Stage {
+            PantrixTextField(text: .constant(""), label: "A").sized { sizes.value["wide"] = $0 }
+            PantrixTextField(text: .constant(""), accessibilityLabel: "A").fixedSize().sized { sizes.value["own"] = $0 }
+            PantrixFilledTextField(text: .constant(""), label: "A").sized { sizes.value["filled"] = $0 }
+            PantrixTextField(
+                text: .constant(""),
+                label: "Name",
+                style: PantrixTextFieldStyle(labelPlacement: .start, labelWidth: 100)
+            )
+            .sized { sizes.value["beside"] = $0 }
+        }
+        #expect(sizes.value["wide"]?.width == 402)
+        #expect(sizes.value["own"] == CGSize(width: 280, height: 44))
+        #expect(sizes.value["filled"] == CGSize(width: 402, height: 56))
+        #expect(sizes.value["beside"] == CGSize(width: 402, height: 44))
+        _ = stage
+    }
+
+    @Test func `the fields read in both themes, in the colours a screen gives them too`() async throws {
+        for dark in [false, true] {
+            let stage = try await Stage(dark: dark) {
+                ForEach([false, true], id: \.self) { isWrong in
+                    PantrixTextField(
+                        text: .constant("a"),
+                        label: "A",
+                        placeholder: "b",
+                        supportingText: "c",
+                        error: isWrong,
+                        prefix: "x",
+                        suffix: "y"
+                    ) {
+                        PantrixIcon(.search)
+                    }
+                    PantrixFilledTextField(text: .constant("a"), label: "A", supportingText: "c", error: isWrong)
+                    PantrixTextField(text: .constant("a"), label: "A").disabled(true)
+                    PantrixFilledTextField(text: .constant("a"), label: "A").disabled(true)
+                }
+                PantrixTextField(text: .constant("a"), label: "A", style: .init(countPlacement: .label))
+                    .pantrixTextFieldColors(PantrixTextFieldColors(border: .red))
+            }
+            #expect(await stage.findings.settled().isEmpty, "\(dark ? "dark" : "light")")
+        }
+    }
+
+    @Test func `the colours of a field stand before the screen's, and those before the theme's`() {
+        func look(_ own: PantrixTextFieldColors?, around: PantrixTextFieldColors, _ state: FieldState) -> FieldLook {
+            FieldSkin.outlined(nil, own).look(in: PantrixThemeValues(), around: around, state: state, isOneLine: true)
+        }
+        let screen = PantrixTextFieldColors(border: .red, placeholder: .green)
+        #expect(look(nil, around: screen, FieldState()).edge == .red)
+        #expect(look(.init(border: .blue), around: screen, FieldState()).edge == .blue)
+        #expect(look(.init(border: .blue), around: screen, FieldState()).placeholder == .green)
+        #expect(look(nil, around: screen, FieldState(isFocused: true)).edge == PantrixColors.light.primary.color)
+        #expect(look(nil, around: screen, FieldState(isFocused: true)).edgeWidth == 2)
+        #expect(look(nil, around: screen, FieldState(isInError: true)).cursor == PantrixColors.light.danger.color)
+        #expect(look(.init(container: .black, text: .white), around: screen, FieldState()).inkOnTheFill == .white)
+    }
+
+    @Test func `the box keeps the room of a line at any density`() {
+        let preset = PantrixTextFieldStyle.preset
+        for scale in [0.8, 1.0, 1.25] {
+            let style = preset.scaled(by: scale)
+            #expect(abs((style.height ?? 0) - (style.verticalPadding ?? 0) * 2 - 24) < 0.001)
+        }
+    }
+}

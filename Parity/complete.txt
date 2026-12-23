@@ -23,6 +23,15 @@ com.pantrixui.components.elements.skeleton
 com.pantrixui.components.elements.spinner
 com.pantrixui.components.elements.switchbutton
 com.pantrixui.components.elements.text
+com.pantrixui.components.inputs.autoresizetextfield
+com.pantrixui.components.inputs.common
+com.pantrixui.components.inputs.filledautoresizetextfield
+com.pantrixui.components.inputs.filledsecuretextfield
+com.pantrixui.components.inputs.filledtextarea
+com.pantrixui.components.inputs.filledtextfield
+com.pantrixui.components.inputs.securetextfield
+com.pantrixui.components.inputs.textarea
+com.pantrixui.components.inputs.textfield
 com.pantrixui.foundation.a11y
 com.pantrixui.foundation.analytics
 com.pantrixui.foundation.date

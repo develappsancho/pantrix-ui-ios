@@ -15,6 +15,7 @@ import SwiftUI
 /// A view reads it with `@Environment(\.pantrixTheme)`.
 public struct PantrixTheme<Content: View>: View {
     @Environment(\.pantrixThemeAround) private var around
+    @State private var kept = KeptTheme()
     @Environment(\.pantrixWindowRoot) private var root
     @Environment(\.colorScheme) private var systemScheme
     @Environment(\.locale) private var systemLocale
@@ -136,7 +137,7 @@ public struct PantrixTheme<Content: View>: View {
     }
 
     public var body: some View {
-        let theme = theme
+        let theme = kept.taking(theme)
         let themed =
             content
             .environment(\.pantrixTheme, theme)
@@ -161,9 +162,9 @@ public struct PantrixTheme<Content: View>: View {
 
     /// The theme this one comes to: what it is given over what the theme around has, over the preset's and Pantrix's
     /// own.
-    private var theme: PantrixThemeValues {
-        var theme = around ?? PantrixThemeValues()
-        let look = preset ?? around?.preset
+    private var theme: PantrixThemeValues.Values {
+        var theme = around?.values ?? PantrixThemeValues.Values()
+        let look = preset ?? around?.values.preset
         let isDark = darkTheme ?? around?.isDark ?? (systemScheme == .dark)
         theme.preset = look
         theme.colors = given.colors ?? colors(isDark: isDark, look: look)
@@ -172,11 +173,11 @@ public struct PantrixTheme<Content: View>: View {
         theme.componentOverrides = given.componentOverrides ?? preset?.componentOverrides() ?? theme.componentOverrides
         theme.density = given.density ?? theme.density
         theme.motion = given.motion ?? around?.motion ?? PantrixMotion(reduceMotion: systemReducesMotion)
-        theme.spacingAsGiven = given.spacing ?? theme.spacingAsGiven
+        theme.spacing = given.spacing ?? theme.spacing
         theme.elevation = given.elevation ?? theme.elevation
-        theme.platformAsGiven =
-            given.platform ?? around?.platformAsGiven ?? .of(highContrast: systemContrast == .increased)
-        theme.layoutsAsGiven = given.layouts ?? theme.layoutsAsGiven
+        theme.platform =
+            given.platform ?? around?.values.platform ?? .of(highContrast: systemContrast == .increased)
+        theme.layouts = given.layouts ?? theme.layouts
         theme.styles = given.styles ?? theme.styles
         theme.testTagPolicy = given.testTagPolicy ?? theme.testTagPolicy
         theme.analytics = given.analytics ?? theme.analytics
@@ -196,6 +197,19 @@ public struct PantrixTheme<Content: View>: View {
         // A theme that names a preset takes its colours; another keeps the ones around while they are of the same tone.
         if preset == nil, let around, around.isDark == isDark { return around.colors }
         return look?.colors(dark: isDark) ?? (isDark ? .dark : .light)
+    }
+}
+
+/// The theme that was given to the content last. One that comes to the same is that one: a theme that is drawn again
+/// for its content's sake draws none of the views that read it.
+final class KeptTheme {
+    private var last: PantrixThemeValues?
+
+    func taking(_ values: PantrixThemeValues.Values) -> PantrixThemeValues {
+        if let last, last.values.isSame(as: values) { return last }
+        let next = PantrixThemeValues(values)
+        last = next
+        return next
     }
 }
 

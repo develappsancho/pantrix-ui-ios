@@ -63,7 +63,7 @@ public struct Check {
     /// Says each module's numbers and gives whether the tests run through enough of it.
     private func reportMeasures(of xcode: Xcode) throws -> Bool {
         let modules = try Measure(repository: repository).modules(products: xcode.released, tests: xcode.covered)
-        let passed = report("Coverage", Measure.findings(for: modules))
+        let passed = report("Coverage and size", Measure.findings(for: modules))
         modules.filter { $0.lines > 0 }.forEach { say("  " + $0.description) }
         return passed
     }

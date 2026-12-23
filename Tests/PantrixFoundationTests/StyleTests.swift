@@ -72,8 +72,9 @@ struct StyleTests {
     }
 
     @Test func `one instance's style goes over all others`() {
-        var theme = PantrixThemeValues()
-        theme.styles = PantrixStyles(ProbeStyle(height: 60, padding: 2))
+        var values = PantrixThemeValues.Values()
+        values.styles = PantrixStyles(ProbeStyle(height: 60, padding: 2))
+        let theme = PantrixThemeValues(values)
         #expect(theme.style(ProbeStyle.self).height == 60)
         #expect(
             theme.style(ProbeStyle.self, override: ProbeStyle(height: 20))

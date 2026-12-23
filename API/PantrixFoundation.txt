@@ -553,6 +553,7 @@ PantrixStrings.Words.matchCountTemplate | var matchCountTemplate: String
 PantrixStrings.Words.matchPositionTemplate | var matchPositionTemplate: String
 PantrixStrings.Words.megabytesTemplate | var megabytesTemplate: String
 PantrixStrings.Words.millionsTemplate | var millionsTemplate: String
+PantrixStrings.Words.minusSign | var minusSign: String
 PantrixStrings.Words.minute | var minute: String
 PantrixStrings.Words.minuteLetters | var minuteLetters: String
 PantrixStrings.Words.minutesShort | var minutesShort: String

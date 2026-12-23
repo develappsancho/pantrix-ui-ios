@@ -33,9 +33,9 @@ struct ScreenshotTests {
     @Test(arguments: Scene.all, [false, true]) func `a component is drawn as it was`(
         _ scene: Scene,
         dark: Bool
-    ) throws {
+    ) async throws {
         let name = scene.name + (dark ? "Dark" : "")
-        let drawn = try #require(Picture(of: scene.view(dark: dark)))
+        let drawn = try #require(await scene.picture(dark: dark))
         guard !Place.isRecording else {
             // One that has not changed is left as it is: each new file stays in the repository's history.
             let kept = Picture(at: Place.kept.appending(path: "\(name).png"))
@@ -58,13 +58,16 @@ struct ScreenshotTests {
     }
 
     @Test(.enabled(if: Place.hasCompose), arguments: Scene.all.filter { $0.differs == nil }, [false, true])
-    func `a component is drawn as the Compose Multiplatform library draws it`(_ scene: Scene, dark: Bool) throws {
+    func `a component is drawn as the Compose Multiplatform library draws it`(
+        _ scene: Scene,
+        dark: Bool
+    ) async throws {
         let name = scene.name + (dark ? "Dark" : "")
-        let drawn = try #require(Picture(of: scene.view(dark: dark)))
+        let drawn = try #require(await scene.picture(dark: dark))
         let compose = try #require(Picture(at: Place.compose.appending(path: "\(name).png")))
         let far = drawn.share(from: compose, further: 64, reach: Self.drift)
         let isAlike =
-            drawn.width == compose.width && far <= Self.allowance
+            drawn.width == compose.width && far <= scene.allowance
             && abs(drawn.height - compose.height) <= Self.drift
         guard !isAlike else { return }
         try Place.write(drawn.beside(compose), name, in: Place.changed.appending(path: "compose"))
@@ -80,7 +83,4 @@ struct ScreenshotTests {
     /// How many points a scene may be longer or shorter, and what stands low in it higher or lower: Compose rounds the
     /// height of a text to a whole pixel, and SwiftUI rounds it up.
     private static let drift = 6
-    /// How much of a scene may be drawn another way, once that is left out: the edges of the letters, and a text that
-    /// is set smaller to fit, whose size the two find in steps of their own.
-    private static let allowance = 0.005
 }
