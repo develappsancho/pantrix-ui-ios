@@ -1,0 +1,98 @@
+# Checkbox: every example's card and its code, a checkbox is turned off and on, and a select-all box turns on every box
+# under it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "checkbox"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxlabelled"
+# Turned off and on again.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Checkbox_newsletter"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "Checkbox_newsletter"
+- tapOn:
+    id: "Checkbox_newsletter"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "Checkbox_newsletter"
+- tapOn:
+    id: "Checkbox_newsletter"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "Checkbox_newsletter"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxselectall"
+# The box over the others turns them all on.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Checkbox_all_notifications"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "Checkbox_notification_1"
+- tapOn:
+    id: "Checkbox_all_notifications"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "Checkbox_notification_1"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "Checkbox_notification_2"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxerror"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxinaform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxdisabledandreadonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxwithoutalabel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "checkboxattheend"
+# The box at the end.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Checkbox_contacts_end"
+- tapOn:
+    id: "Checkbox_contacts_end"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "Checkbox_contacts_end"

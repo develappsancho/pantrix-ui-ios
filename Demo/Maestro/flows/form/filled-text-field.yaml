@@ -1,0 +1,70 @@
+# Filled Text Field: every example's card and its code, and what is typed is in the field.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "filled-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldplain"
+# A tag keeps 27 letters of an example's key: this one is filledtextfieldlabelandplaceholder.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldlabelandplac"
+# A tag keeps 27 letters of an example's key: this one is filledtextfieldsupportingtextanderror.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldsupportingte"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldsearch"
+# A tag keeps 27 letters of an example's key: this one is filledtextfieldtransformations.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldtransformati"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldtransferform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldfixedheight"
+# A tag keeps 27 letters of an example's key: this one is filledtextfielddisabledandreadonly.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfielddisabledandr"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextfieldownstyle"
+# Last, as typing leaves the keyboard up, which would cover the cards below.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "filled-text-field"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "FilledTextField_city"
+# Typed into: FilledTextFieldPlain.
+- tapOn:
+    id: "FilledTextField_city"
+- inputText: "Ada 42"
+- assertVisible:
+    id: "FilledTextField_city"
+    text: ".*Ada 42.*"

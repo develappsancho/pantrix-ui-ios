@@ -1,0 +1,52 @@
+# File Drop: every example's card and its code, and a zone that takes no files is disabled.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "file-drop"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filedropattachments"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filedropavatar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filedropownwords"
+# The zone's own words, colours, and disabled.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_accepting"
+- assertVisible:
+    id: "FileDrop_reports"
+    enabled: true
+- tapOn:
+    id: "SwitchButton_accepting"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "SwitchButton_accepting"
+- assertVisible:
+    id: "FileDrop_reports"
+    enabled: false
+- tapOn:
+    id: "SwitchButton_accepting"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_accepting"
+- assertVisible:
+    id: "FileDrop_reports"
+    enabled: true
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filedropownstyle"

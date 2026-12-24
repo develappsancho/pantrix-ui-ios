@@ -1,0 +1,63 @@
+# Time Picker: every example's card and its code, and a time picker keeps its hour when it turns from twenty-four hours
+# to twelve, and gains the half of the day then.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "time-picker"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timepickerinpopover"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timepickerworkinghours"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timepickerwithdate"
+# A tag carries 32 letters of a key at the most: the end of this one's is cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timepickertwelveortwentyfou"
+# 12 or 24 hours. The page is scrolled by the choice over the picker: a finger on the picker would scroll its hours.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_cycle.Segment_twelve"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "TimePicker_reminder.Hour_22"
+- assertNotVisible:
+    id: "TimePicker_reminder.Period_pm"
+- tapOn:
+    id: "SegmentButton_cycle.Segment_twelve"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "TimePicker_reminder.Hour_10"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "TimePicker_reminder.Period_pm"
+- tapOn:
+    id: "SegmentButton_cycle.Segment_twenty_four"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "TimePicker_reminder.Hour_22"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timepickernightshift"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timepickercolorsanddisabled"

@@ -1,0 +1,60 @@
+# Secure Text Field: every example's card and its code, and what is typed is not shown.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "secure-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldplain"
+# A tag keeps 32 letters: of a longer example's key the first 27 are in it.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldsupportingte"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldbuttonsandic"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldloginform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldaccountform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldpin"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfielddisabledandr"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "securetextfieldowncolorsand"
+# Last, on the page opened anew: typing leaves the keyboard over what is below.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "secure-text-field"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SecureTextField_wifi_password"
+- tapOn:
+    id: "SecureTextField_wifi_password"
+- inputText: "secret42"
+- assertVisible:
+    id: "SecureTextField_wifi_password"
+- assertNotVisible:
+    id: "SecureTextField_wifi_password"
+    text: ".*secret42.*"

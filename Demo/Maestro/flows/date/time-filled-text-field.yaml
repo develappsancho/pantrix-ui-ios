@@ -1,0 +1,45 @@
+# Time Filled Text Field: every example's card and its code, and a time written into it from outside is shown in it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "time-filled-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timefilledtextfieldmeeting"
+# A tag carries 32 letters of a key at the most: the end of this one's is cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timefilledtextfieldworkingh"
+# A tag carries 32 letters of a key at the most: the end of this one's is cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timefilledtextfieldtwelveho"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timefilledtextfieldform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timefilledtextfieldonastate"
+# On a state.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_write_now"
+- assertNotVisible:
+    id: "TimeFilledTextField_reminder"
+    text: ".*[0-9]{1,2}:[0-9]{2}.*"
+- tapOn:
+    id: "Button_write_now"
+- assertVisible:
+    id: "TimeFilledTextField_reminder"
+    text: ".*[0-9]{1,2}:[0-9]{2}.*"

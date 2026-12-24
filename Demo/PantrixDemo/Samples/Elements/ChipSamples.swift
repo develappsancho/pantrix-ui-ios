@@ -23,8 +23,9 @@ import SwiftUI
 ///   its label and a count with `trailing` after it; `PantrixChipColors(selectedBorder:)` gives the chosen one an edge.
 /// - **Remove button.** `onRemove` puts a cross at the chip's end: it is a target of its own, and VoiceOver reads it
 ///   with the label, "Remove Ayşe Yılmaz". The chip does not take itself out; `onRemove` does.
-/// - **A chip that only shows a value.** A chip given neither an `action` nor `selected` shows a value: it takes no
-///   press and no focus, but still tells VoiceOver its name.
+/// - **A chip that only shows a value.** A chip given neither an `action` nor `selected` shows a value, and a filter or
+///   a choice given `readOnly: true` only shows what was chosen: they take no press and no focus, but still tell
+///   VoiceOver their names.
 /// - **Long label.** A label too long for its room ends in an ellipsis; the icon and the cross stay whole.
 /// - **Disabled.** With `.disabled(true)` neither the chip nor its cross can be pressed; the chip is drawn in the
 ///   theme's disabled colours.
@@ -323,8 +324,9 @@ private struct ChipConditionsSample: View {
     }
 }
 
-/// Two chips that cannot be pressed: each was given neither an `action` nor `selected`, and only shows a value. It
-/// takes no press and no focus, and is one item for VoiceOver, with its icon and its label.
+/// Two chips that cannot be pressed. "Members only" is a filter and was given `readOnly: true`: it takes no press and
+/// no focus, but still tells VoiceOver its name and that it is on. "Draft", given no `action`, only shows a value: it
+/// is one item for VoiceOver.
 ///
 /// Neither of them is disabled: they are drawn in their own colours, and simply have nothing to press.
 private struct ChipValuesOnlySample: View {
@@ -332,7 +334,7 @@ private struct ChipValuesOnlySample: View {
 
     var body: some View {
         HStack(spacing: theme.spacing.sm) {
-            PantrixChip(String(localized: "Members only"), leadingIcon: .person, tagKey: "locked")
+            PantrixChip(String(localized: "Members only"), selected: .constant(true), readOnly: true, tagKey: "locked")
             PantrixChip(String(localized: "Draft"), tagKey: "draft")
         }
     }

@@ -1,0 +1,12 @@
+"PDF or a picture, each at most 10 MB" = "PDF ya da görsel, her biri en çok 10 MB";
+"Choose a profile picture" = "Profil resmi seçin";
+"A picture, at most 2 MB" = "Bir görsel, en çok 2 MB";
+"The chosen picture" = "Seçilen resim";
+"The zone takes files" = "Bölge dosya alıyor";
+"Drop your reports here" = "Raporlarınızı buraya bırakın";
+"or choose them from Files" = "ya da Dosyalar'dan seçin";
+"Let go to add them to the report" = "Bırakın, rapora eklensin";
+"Files taken: %lld" = "Alınan dosya: %lld";
+"This kind is not taken: %@" = "Bu tür alınmıyor: %@";
+"Too large: %@" = "Çok büyük: %@";
+"Only one file is taken: %@" = "Yalnızca bir dosya alınır: %@";

@@ -1,0 +1,64 @@
+# Filled Secure Text Field: every example's card and its code, and what is typed is not shown.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "filled-secure-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldplain"
+# A tag keeps 32 letters: of a longer example's key the first 27 are in it.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldsuppor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldiconan"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldchange"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldcardco"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldfollow"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldpin"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfielddisabl"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledsecuretextfieldowncol"
+# Last, on the page opened anew: typing leaves the keyboard over what is below.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "filled-secure-text-field"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "FilledSecureTextField_safe_password"
+- tapOn:
+    id: "FilledSecureTextField_safe_password"
+- inputText: "secret42"
+- assertVisible:
+    id: "FilledSecureTextField_safe_password"
+- assertNotVisible:
+    id: "FilledSecureTextField_safe_password"
+    text: ".*secret42.*"

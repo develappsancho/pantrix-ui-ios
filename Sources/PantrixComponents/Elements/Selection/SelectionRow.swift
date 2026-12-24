@@ -33,7 +33,7 @@ struct SelectionRow<Control: View>: View {
     private let words: SelectionWords
     private let value: String
     private let tag: String?
-    private let press: () -> Void
+    private let press: (() -> Void)?
     private let control: (PressState) -> Control
 
     /// - Parameters:
@@ -41,14 +41,14 @@ struct SelectionRow<Control: View>: View {
     ///   - words: What is written beside the control.
     ///   - value: The control's state in words, or nothing where its traits say it.
     ///   - tag: The control's automation tag.
-    ///   - press: What a press does.
+    ///   - press: What a press does, or nil for a control that only shows what was chosen.
     ///   - control: The control itself: a box, a ring, a track.
     init(
         component: String,
         words: SelectionWords,
         value: String = "",
         tag: String?,
-        press: @escaping () -> Void,
+        press: (() -> Void)?,
         @ViewBuilder control: @escaping (PressState) -> Control
     ) {
         self.component = component
@@ -63,20 +63,34 @@ struct SelectionRow<Control: View>: View {
         let theme = around.theme
         // Said, and not only shown: a screen reader does not see the danger role's colour.
         let state = [value, words.isInError ? theme.strings.invalidInput : ""].filter { !$0.isEmpty }
-        Button(action: press) { EmptyView() }
-            .buttonStyle(
-                PressStyle { _, state in
-                    row(state)
-                        // Room for the focus ring, which stands past the control.
-                        .padding(theme.spacing.xs)
-                        .background { PressCover(state: state, ink: theme.colors.onSurface, shape: .rectangle) }
-                        .minTouchTarget(theme.platform.minTouchTarget)
-                }
-            )
+        pressed
             .modifier(AccessibilityName(words.accessibilityLabel))
             .accessibilityValue(state.joined(separator: theme.strings.listSeparator))
             .checkName(component, name: words.accessibilityLabel ?? words.label ?? "")
             .pantrixTestTag(tag)
+    }
+
+    @ViewBuilder
+    private var pressed: some View {
+        let theme = around.theme
+        let least = theme.platform.minTouchTarget
+        // Room for the focus ring, which stands past the control.
+        let edge = theme.spacing.xs
+        if let press {
+            Button(action: press) { EmptyView() }
+                .buttonStyle(
+                    PressStyle { _, state in
+                        row(state)
+                            .padding(edge)
+                            .background { PressCover(state: state, ink: theme.colors.onSurface, shape: .rectangle) }
+                            .minTouchTarget(least)
+                    }
+                )
+        } else {
+            // It has the room of one that is pressed, so that a row does not move as it comes to be only for reading.
+            row(PressState()).padding(edge).frame(minWidth: least, minHeight: least)
+                .accessibilityElement(children: .combine)
+        }
     }
 
     @ViewBuilder

@@ -1,0 +1,77 @@
+# MultiSelect: every example's card and its code, and a multi select's list opens, two options are marked and one is let
+# go of, and the list stays open meanwhile; a press outside it closes it, before the page is scrolled on.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "multi-select"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectprojects"
+# Projects
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "MultiSelect_projects"
+- tapOn:
+    id: "MultiSelect_projects"
+- assertVisible:
+    id: "MultiSelectList_projects"
+- tapOn:
+    id: "MultiSelect_projects.MultiSelectOption_compose"
+- tapOn:
+    id: "MultiSelect_projects.MultiSelectOption_android"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "MultiSelect_projects.MultiSelectOption_compose"
+- tapOn:
+    id: "MultiSelect_projects.MultiSelectOption_compose"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "MultiSelect_projects.MultiSelectOption_compose"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "MultiSelect_projects.MultiSelectOption_android"
+- assertVisible:
+    id: "MultiSelectList_projects"
+# A press in the page's margin, outside the list: a drag over an open list does not scroll the page.
+- tapOn:
+    point: "3%,50%"
+- assertNotVisible:
+    id: "MultiSelectList_projects"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectsummary"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectsearchable"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectpartlydisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectinaform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselecterroranddisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "multiselectownstyle"

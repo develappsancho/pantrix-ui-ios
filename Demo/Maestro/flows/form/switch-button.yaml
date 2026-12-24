@@ -1,0 +1,75 @@
+# Switch Button: every example's card and its code, and a switch is turned off and on.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "switch-button"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttonlabelled"
+# Turned off and on again.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_notifications"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_notifications"
+- tapOn:
+    id: "SwitchButton_notifications"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "SwitchButton_notifications"
+- tapOn:
+    id: "SwitchButton_notifications"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_notifications"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttonwithoutalabel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttonerror"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttoninaform"
+# A tag keeps 32 letters, so of this card's key only the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttondisabledandread"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttonowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttonownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "switchbuttonattheend"
+# The switch at the end.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_saver_end"
+- tapOn:
+    id: "SwitchButton_saver_end"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_saver_end"

@@ -1,0 +1,66 @@
+# Auto Resize Text Field: every example's card and its code, and what is typed is in the field.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "auto-resize-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldamount"
+# A tag keeps 32 letters: of a longer example's key the first 27 are in it.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldsmallest"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldcardnumb"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldibanform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldcouriern"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldcardmess"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldsupporti"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldreadonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autoresizetextfieldowncolor"
+# Last, on the page opened anew: typing leaves the keyboard over what is below.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "auto-resize-text-field"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "AutoResizeTextField_plain_address"
+- tapOn:
+    id: "AutoResizeTextField_plain_address"
+- inputText: "Ada 42"
+- assertVisible:
+    id: "AutoResizeTextField_plain_address"
+    text: ".*Ada 42.*"

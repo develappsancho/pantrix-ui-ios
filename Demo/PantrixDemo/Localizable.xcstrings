@@ -121,16 +121,6 @@
         }
       }
     },
-    "Accept the terms to go on" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Devam etmek için koşulları kabul et"
-          }
-        }
-      }
-    },
     "Accordions" : {
       "localizations" : {
         "tr" : {
@@ -147,16 +137,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uyarlanır"
-          }
-        }
-      }
-    },
-    "Alarm" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alarm"
           }
         }
       }
@@ -181,16 +161,6 @@
         }
       }
     },
-    "Amount" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutar"
-          }
-        }
-      }
-    },
     "Archive" : {
       "localizations" : {
         "tr" : {
@@ -211,16 +181,6 @@
         }
       }
     },
-    "At least 8 characters" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En az 8 karakter"
-          }
-        }
-      }
-    },
     "Awaiting payment" : {
       "localizations" : {
         "tr" : {
@@ -231,32 +191,12 @@
         }
       }
     },
-    "Bank transfer" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Banka havalesi"
-          }
-        }
-      }
-    },
     "Bars" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Çubuklar"
-          }
-        }
-      }
-    },
-    "Birthday" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Doğum günü"
           }
         }
       }
@@ -281,42 +221,12 @@
         }
       }
     },
-    "Calendars" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Takvimler"
-          }
-        }
-      }
-    },
     "Cancel" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vazgeç"
-          }
-        }
-      }
-    },
-    "Card" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kart"
-          }
-        }
-      }
-    },
-    "Card number" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kart numarası"
           }
         }
       }
@@ -331,42 +241,12 @@
         }
       }
     },
-    "Check-in" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giriş"
-          }
-        }
-      }
-    },
-    "Choices" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seçimler"
-          }
-        }
-      }
-    },
     "Choose a country" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir ülke seç"
-          }
-        }
-      }
-    },
-    "Choose a day" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir gün seç"
           }
         }
       }
@@ -387,16 +267,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dosya seç"
-          }
-        }
-      }
-    },
-    "Choose how to pay" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nasıl ödeyeceğini seç"
           }
         }
       }
@@ -437,16 +307,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Komutlar"
-          }
-        }
-      }
-    },
-    "Comment" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yorum"
           }
         }
       }
@@ -511,36 +371,6 @@
         }
       }
     },
-    "Date fields" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarih alanları"
-          }
-        }
-      }
-    },
-    "Dates" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarihler"
-          }
-        }
-      }
-    },
-    "Day" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gün"
-          }
-        }
-      }
-    },
     "December" : {
       "localizations" : {
         "tr" : {
@@ -571,32 +401,12 @@
         }
       }
     },
-    "Delivered on weekdays only" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yalnız hafta içi teslim edilir"
-          }
-        }
-      }
-    },
     "Delivery" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teslimat"
-          }
-        }
-      }
-    },
-    "Delivery day" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teslim günü"
           }
         }
       }
@@ -621,32 +431,12 @@
         }
       }
     },
-    "Dialog" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dialog"
-          }
-        }
-      }
-    },
     "Dialogs" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "İletişim kutuları"
-          }
-        }
-      }
-    },
-    "Disabled" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kullanılamaz"
           }
         }
       }
@@ -681,26 +471,6 @@
         }
       }
     },
-    "Due" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Son gün"
-          }
-        }
-      }
-    },
-    "Elements" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öğeler"
-          }
-        }
-      }
-    },
     "Email" : {
       "localizations" : {
         "tr" : {
@@ -721,62 +491,12 @@
         }
       }
     },
-    "Enter a valid email" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geçerli bir e-posta yaz"
-          }
-        }
-      }
-    },
-    "Enter your email" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "E-postanı yaz"
-          }
-        }
-      }
-    },
-    "Fields" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alanlar"
-          }
-        }
-      }
-    },
     "File" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dosya"
-          }
-        }
-      }
-    },
-    "Files" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dosyalar"
-          }
-        }
-      }
-    },
-    "Filled fields" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dolgulu alanlar"
           }
         }
       }
@@ -851,16 +571,6 @@
         }
       }
     },
-    "Free" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz"
-          }
-        }
-      }
-    },
     "Go to folder 5,000" : {
       "localizations" : {
         "tr" : {
@@ -887,16 +597,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ana sayfa"
-          }
-        }
-      }
-    },
-    "I accept the terms" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koşulları kabul ediyorum"
           }
         }
       }
@@ -941,16 +641,6 @@
         }
       }
     },
-    "It is sent" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gönderildi"
-          }
-        }
-      }
-    },
     "Late" : {
       "localizations" : {
         "tr" : {
@@ -991,32 +681,12 @@
         }
       }
     },
-    "Meeting start" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toplantı başlangıcı"
-          }
-        }
-      }
-    },
     "Menus" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menüler"
-          }
-        }
-      }
-    },
-    "Month" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ay"
           }
         }
       }
@@ -1081,52 +751,12 @@
         }
       }
     },
-    "No range" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aralık yok"
-          }
-        }
-      }
-    },
-    "Not taken: %@" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alınmadı: %@"
-          }
-        }
-      }
-    },
     "Note" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not"
-          }
-        }
-      }
-    },
-    "Notifications" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bildirimler"
-          }
-        }
-      }
-    },
-    "Once a day at the most" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Günde en fazla bir kez"
           }
         }
       }
@@ -1211,16 +841,6 @@
         }
       }
     },
-    "PDF or a picture, up to 10 MB" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF veya resim, en çok 10 MB"
-          }
-        }
-      }
-    },
     "People" : {
       "localizations" : {
         "tr" : {
@@ -1237,16 +857,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Telefon"
-          }
-        }
-      }
-    },
-    "Pickup time" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teslim alma saati"
           }
         }
       }
@@ -1281,32 +891,12 @@
         }
       }
     },
-    "Popover" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Popover"
-          }
-        }
-      }
-    },
     "Popovers" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Balonlar"
-          }
-        }
-      }
-    },
-    "Presentation" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Açılış"
           }
         }
       }
@@ -1351,62 +941,12 @@
         }
       }
     },
-    "Professional" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profesyonel"
-          }
-        }
-      }
-    },
-    "Ranges" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aralıklar"
-          }
-        }
-      }
-    },
-    "Read-only" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salt okunur"
-          }
-        }
-      }
-    },
     "Refresh" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yenile"
-          }
-        }
-      }
-    },
-    "Releases" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sürümler"
-          }
-        }
-      }
-    },
-    "Remember me" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beni hatırla"
           }
         }
       }
@@ -1531,16 +1071,6 @@
         }
       }
     },
-    "Search orders" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siparişlerde ara"
-          }
-        }
-      }
-    },
     "Search the commands" : {
       "localizations" : {
         "tr" : {
@@ -1557,16 +1087,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seçimler"
-          }
-        }
-      }
-    },
-    "Send" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gönder"
           }
         }
       }
@@ -1591,32 +1111,12 @@
         }
       }
     },
-    "Several lines" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çok satırlı"
-          }
-        }
-      }
-    },
     "Share" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paylaş"
-          }
-        }
-      }
-    },
-    "Sheet" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sayfa"
           }
         }
       }
@@ -1661,16 +1161,6 @@
         }
       }
     },
-    "Since the last release" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Son sürümden beri"
-          }
-        }
-      }
-    },
     "Slide %lld" : {
       "localizations" : {
         "tr" : {
@@ -1687,16 +1177,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Slaytlar"
-          }
-        }
-      }
-    },
-    "Smaller to fit" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sığacak kadar küçülen"
           }
         }
       }
@@ -1737,26 +1217,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ada göre sırala"
-          }
-        }
-      }
-    },
-    "Span" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aralık"
-          }
-        }
-      }
-    },
-    "Start date" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Başlangıç"
           }
         }
       }
@@ -1871,16 +1331,6 @@
         }
       }
     },
-    "Team" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekip"
-          }
-        }
-      }
-    },
     "Terms" : {
       "localizations" : {
         "tr" : {
@@ -1897,16 +1347,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kullanım koşulları"
-          }
-        }
-      }
-    },
-    "Text fields" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Metin alanları"
           }
         }
       }
@@ -1947,26 +1387,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu hafta"
-          }
-        }
-      }
-    },
-    "Time fields" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat alanları"
-          }
-        }
-      }
-    },
-    "Times" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saatler"
           }
         }
       }
@@ -2021,52 +1441,12 @@
         }
       }
     },
-    "Use at least 8 characters" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En az 8 karakter kullan"
-          }
-        }
-      }
-    },
-    "Week" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hafta"
-          }
-        }
-      }
-    },
-    "Weight" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ağırlık"
-          }
-        }
-      }
-    },
     "Welcome" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoş geldin"
-          }
-        }
-      }
-    },
-    "What did you think of it?" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nasıl buldun?"
           }
         }
       }
@@ -2127,16 +1507,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İş"
-          }
-        }
-      }
-    },
-    "You are signed in" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giriş yaptın"
           }
         }
       }

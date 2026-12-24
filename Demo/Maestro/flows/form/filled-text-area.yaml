@@ -1,0 +1,63 @@
+# FilledTextArea: every example's card and its code, and what is typed is in the area.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "filled-text-area"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareacomment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareafixedheight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareasoftlimit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareablockedlimit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareasubmit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareaform"
+# A tag keeps 32 letters, so of this card's key only the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareadisabledandre"
+# A tag keeps 32 letters, so of this card's key only the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextareaowncolorsands"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filledtextarearighttoleft"
+# Last, as typing leaves the keyboard up over the cards.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "filled-text-area"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "FilledTextArea_filled_comment"
+- tapOn:
+    id: "FilledTextArea_filled_comment"
+- inputText: "Ada 42"
+- assertVisible:
+    id: "FilledTextArea_filled_comment"
+    text: ".*Ada 42.*"

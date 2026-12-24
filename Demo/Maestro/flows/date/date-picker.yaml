@@ -1,0 +1,62 @@
+# Date Picker: every example's card and its code, and a calendar in a dialog takes a day, whose accept is pressed only
+# once a day is chosen.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "date-picker"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickerinpopover"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickerweekdayrange"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickerindialog"
+# Limited days in a dialog.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_appointment"
+- tapOn:
+    id: "Button_appointment"
+- assertVisible:
+    id: "Dialog_appointment"
+- assertVisible:
+    id: "Button_accept"
+    enabled: false
+# The first day that can be chosen: today, as the dialog takes no day before it.
+- tapOn:
+    id: "DatePicker_appointment.Day_.*"
+    enabled: true
+- assertVisible:
+    id: "Button_accept"
+    enabled: true
+- tapOn:
+    id: "Button_accept"
+- assertNotVisible:
+    id: "Dialog_appointment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickerinsheet"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickeranothertoday"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickerscreenclock"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickercolorsanddisabled"

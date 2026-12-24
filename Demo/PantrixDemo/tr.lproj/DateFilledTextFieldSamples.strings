@@ -1,0 +1,15 @@
+"Birthday" = "Doğum günü";
+"Delivery day" = "Teslim günü";
+"Meeting day" = "Toplantı günü";
+"This day is taken, choose another" = "Bu gün dolu, başka bir gün seçin";
+"A day the office is open" = "Ofisin açık olduğu bir gün";
+"Contract start" = "Sözleşme başlangıcı";
+"Enter the start day" = "İşe başlama gününü yazın";
+"Start day" = "İşe başlama günü";
+"Save" = "Kaydet";
+"Saved" = "Kaydedildi";
+"Report day" = "Rapor günü";
+"Write today" = "Bugünü yaz";
+"Day: %@" = "Gün: %@";
+"The field is empty" = "Alan boş";
+"Half typed: %@" = "Yarım: %@";

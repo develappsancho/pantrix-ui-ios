@@ -90,3 +90,9 @@ yazılır.
         `ButtonGroupShapeAndStyle`'da "İleri"nin İngilizcesi "Next", yanındaki düğme "Back".
     *   Öneri: metinler koda uydurulsun; "İleri" "Forward" olsun.
     *   Durum: açık, karar sahibinin. Buradaki sayfalarda dördü de doğru.
+*   [ ] **Demo'nun alan sayfalarında iki küçük metin yanlışı (2026-12-24, 1.0.0'da).**
+    *   Nerede ve ne: "Auto Resize Text Field"ın salt okunur bakiyesi İngilizcede "125000000000000.00" diye çevrilmiş, onu
+        gruplayan `GroupedInThousands` ise virgül arıyor: "…000..00" yazar. `TextFieldPrefixAndSuffix`'in Türkçesi
+        "alttaki satır onu adresin önüne koyar" diyor, kod ve İngilizcesi ardına koyuyor.
+    *   Öneri: İngilizce değer virgülle kalsın; Türkçe cümle "ardına" olsun.
+    *   Durum: açık, karar sahibinin. Buradaki sayfalarda ikisi de doğru.

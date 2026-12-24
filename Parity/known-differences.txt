@@ -125,6 +125,13 @@ PantrixComponents/PantrixAlert(showIcon) # Kotlin's icon is null for none; nil i
 PantrixComponents/PantrixLazyPageScaffold(pinnedViews) # Kotlin's list has a sticky header of its own
 PantrixComponents/PantrixPageActionsAlignment # Compose's Alignment.Vertical
 PantrixComponents/PantrixTopBar(title) # The slot of the bar that is given its title drawn
+PantrixComponents/View.swipeBackDisabled # Compose's back gesture is the app's navigation's; here the page keeps it in a `NavigationStack`
+PantrixComponents/PantrixCheckbox(readOnly) # Kotlin's callback is null: a binding is always there
+PantrixComponents/PantrixTriStateCheckbox(readOnly) # Kotlin's callback is null: said as on the checkbox
+PantrixComponents/PantrixSwitchButton(readOnly) # Kotlin's callback is null: a binding is always there
+PantrixComponents/PantrixRadioButton(readOnly) # Kotlin's callback is null: said as on the checkbox
+PantrixComponents/PantrixChip(readOnly) # Kotlin's callback is null: a binding is always there
+PantrixComponents/PantrixChoiceChip(readOnly) # Kotlin's callback is null: said as on the filter
 
 # The data components.
 com.pantrixui.components.data.*/*.listState # Compose's LazyListState: a state here brings a row into view by its key

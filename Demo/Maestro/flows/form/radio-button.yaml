@@ -1,0 +1,98 @@
+# Radio Button: every example's card and its code, and an option of a group is chosen in place of the one that was.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "radio-button"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttongroupofoptions"
+# An option chosen in place of the other.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "RadioGroup_delivery.RadioButton_express"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "RadioGroup_delivery.RadioButton_standard"
+- tapOn:
+    id: "RadioGroup_delivery.RadioButton_express"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "RadioGroup_delivery.RadioButton_express"
+- assertVisible:
+    id: "RadioGroup_delivery.RadioButton_standard"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonsidebyside"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttoninaform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonerror"
+# A tag keeps 32 letters, so of this card's key only the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttondisabledandreado"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonincards"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonattheend"
+# The rings at the end.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "RadioGroup_delivery_end.RadioButton_express"
+- tapOn:
+    id: "RadioGroup_delivery_end.RadioButton_express"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "RadioGroup_delivery_end.RadioButton_express"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiobuttonlabelstyle"
+# The label's type: a model's name chosen in place of the other.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "RadioButton_haiku"
+- tapOn:
+    id: "RadioButton_haiku"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "RadioButton_haiku"
+- assertVisible:
+    id: "RadioButton_sonnet"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "radiosupportingcolor"

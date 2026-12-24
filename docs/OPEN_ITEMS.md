@@ -146,12 +146,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: iOS, hiçbir pencerede gösterilmeyen bir simülatöre imlecin üstüne gelişini iletmiyor; ipucu, grafik ve sütun kenarı
         testleri düşüyor. Cihaz bir pencerede açıkken beşi de geçiyor. Commit'lenmiş kodda da aynı.
     *   Öneri: `CLAUDE.md`'nin denetimler bölümüne bir cümle; istenirse `uitest` cihaz görünmüyorsa baştan söyler.
-*   [ ] **Seçim bileşenlerinin salt okunur hâli yok (2026-12-24).**
-    *   Nerede: `PantrixChip(selected:)`, `PantrixChoiceChip`, `PantrixCheckbox`, `PantrixRadioButton`, `PantrixSwitchButton`.
-    *   Ne: Compose Multiplatform kütüphanesinde `onCheckedChange = null` bileşeni salt okunur yapar: soluk çizilmez, basılmaz,
-        durumunu söyler. Burada bağ her zaman verilir; `.constant(true)` basışı ve titreşimi alır, `.disabled(true)` soluk çizer.
-    *   Öneri: metin alanlarındaki `readOnly: Bool = false` bunlara da gelsin; 13.6'nın 3. parçasıyla, form sayfalarından önce.
-        "Chip" sayfasındaki "Yalnızca üyelere" örneği de o zaman ölçüdeki gibi bir filtre olur.
+*   [x] **Seçim bileşenlerinin salt okunur hâli yok (2026-12-24).** Kapandı (2026-12-24, 13.6), sahibinin kararıyla:
+    `readOnly: Bool = false`. Onay kutusunda (üç durumlusunda da), anahtarda, radyo düğmesinde, süzgeç ve seçim çipinde. Basış,
+    sürükleme ve odak almaz, soluk çizilmez, adını ve durumunu VoiceOver'a söyler. `SelectionTests` tutar.
 *   [ ] **Bir çip içeriğinden geniş çizilemiyor (2026-12-24).**
     *   Nerede: `PantrixChip`, `ChipFrame`.
     *   Ne: Compose Multiplatform kütüphanesinde genişliği verilen çip etiketini ortalar, çarpısını sona koyar; burada
@@ -162,6 +159,35 @@ yarım kalan ya da doğrulanamayan bir şey.
         gizlendiğini bilemez; kendini duyursa, yükleniyor görünen bir düğmenin içindeki spinner da duyururdu. iOS'un kendi
         `ProgressView`'u da duyurmaz.
     *   Öneri: olduğu gibi kalır; duyurmak isteyen ekran `AccessibilityNotification.Announcement` ile söyler.
+*   [x] **Metin alanlarında dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): etikete basmak alanı odaklar; ön ve son ek
+    alanın adıyla birlikte okunur; satır sayısı sınırsız bir alan verilen yükseklikte kalır ve içinde kayar; yalnız takvimden ya da
+    seçiciden doldurulan bir alan VoiceOver'a onu açan bir düğmedir ve boşken ne istediğini söyler. `TextFieldTests`,
+    `DatePickerTests` ve `TouchTests` tutar.
+*   [x] **Seçim listesinde ve sayaçta dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): geçersiz bir form listeyi hatasının
+    üstüne açmıyor, kutuyu görünür yere getiriyor; dar bir kutuda önce seçim kısalıyor, ardındaki not değil; sheet'te açılan
+    etiketsiz bir listenin adı var; uzun bir metinle açılan alan sayacını kimse yazmadan söylemiyor.
+*   [ ] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).**
+    *   Nerede: `PantrixSelect`, `trailing`.
+    *   Ne: not çağıranın kendi görünümüdür; kutu adını ve seçimini kendisi söylediği için not duyulmuyor. Compose Multiplatform
+        kütüphanesinde duyuluyor.
+    *   Öneri: notun sözü `accessibilityLabel`'a yazılır; istenirse kutu notu da söyler.
+*   [ ] **Dar bir telefonda Elastic seçicinin aralığı kesiliyor (2026-12-24).**
+    *   Nerede: `PantrixElasticDatePicker`, `timeWindowButtons` verilince.
+    *   Ne: 326 punto genişlikte düğmeler aralığın sözlerine 23–68 punto bırakıyor, "Son 1 saat" kesiliyor. Compose
+        Multiplatform kütüphanesinde de öyle.
+    *   Öneri: dar yerde düğmeler alanın altına insin; iki kütüphanede birlikte, sahibinin kararıyla.
+*   [ ] **Yüksekliği verilen bir `PantrixAutoResizeTextField` yazısını ona sığdırmıyor (2026-12-24).**
+    *   Nerede: `Sources/PantrixComponents/Inputs/Common/FieldCore.swift`, `fitted`.
+    *   Ne: çok satırlı alan yazısını `maxLines`'ına göre küçültüyor. Satır sayısı sınırsızsa ve yükseklik `.frame(height:)` ile
+        verildiyse yazı küçülmüyor, kutunun içinde kayıyor; Compose Multiplatform kütüphanesinde küçülüyor.
+    *   Neden: SwiftUI bir görünüme verilen yüksekliği yalnız yerleşimde söyler, yazının boyu ise ondan önce seçilir; ölçülen
+        yüksekliğe bakmak, küçülen yazıyı yeniden küçülten bir döngü açar.
+    *   Öneri: sabit yükseklik `minLines` ve `maxLines`'la verilir, demo'da da öyle; isteyen çıkarsa bir `height` parametresi.
+*   [ ] **Gösterilen bir şifre kopyalanabiliyor (2026-12-24).**
+    *   Nerede: `PantrixSecureTextField`, `PantrixFilledSecureTextField`.
+    *   Ne: göz düğmesiyle gösterilince iOS'un düz metin alanıdır ve metni seçilip kopyalanır; Compose Multiplatform
+        kütüphanesinde kopyalanamıyor. Gizliyken iOS da kopyalatmaz.
+    *   Öneri: olduğu gibi kalır; iOS'un kendi uygulamalarında da gösterilen şifre kopyalanır.
 
 ## 2. Eşitlik
 

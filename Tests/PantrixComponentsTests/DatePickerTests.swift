@@ -341,6 +341,14 @@ struct DateFieldTests {
         try await stage.wait(for: "DatePicker_in.Day_2026_10_21")
         try await stage.activate("DatePicker_in.Day_2026_10_21")
         #expect(value.value == day(2026, 10, 21))
+        try await stage.waitWithout("DatePicker_in.Day_2026_10_21")
+        // The whole field is the button for a screen reader, and an empty one says what is asked for.
+        #expect(try stage.element("DateTextField_in").traits.contains(.button))
+        value.value = nil
+        await stage.view.settle()
+        #expect(try !stage.element("DateTextField_in").value.isEmpty)
+        try await stage.activate("DateTextField_in")
+        try await stage.wait(for: "DatePicker_in")
     }
 
     @Test func `a time is typed, and its half of the day is turned`() async throws {

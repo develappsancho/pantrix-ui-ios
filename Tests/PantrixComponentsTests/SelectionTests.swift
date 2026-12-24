@@ -54,6 +54,54 @@ struct SelectionTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `one that is read only shows what was chosen, and takes no press`() async throws {
+        let presses = Box(0)
+        let isOn = Binding {
+            true
+        } set: { (_: Bool) in
+            presses.value += 1
+        }
+        let stage = try await Stage {
+            PantrixCheckbox(checked: isOn, readOnly: true, label: "Terms", supportingText: "In 2026", tagKey: "a")
+            PantrixTriStateCheckbox(state: .indeterminate, readOnly: true, label: "Some", tagKey: "b") {
+                presses.value += 1
+            }
+            PantrixSwitchButton(checked: isOn, readOnly: true, label: "Wi-Fi", tagKey: "a")
+            PantrixRadioButton(selected: true, readOnly: true, label: "Express", tagKey: "a") { presses.value += 1 }
+            PantrixChip("Members only", selected: isOn, readOnly: true, tagKey: "a")
+            PantrixChoiceChip("Daily", selected: false, readOnly: true, tagKey: "b") { presses.value += 1 }
+            PantrixSwitchButton(checked: isOn, readOnly: true, accessibilityLabel: "Bare", tagKey: "b")
+        }
+        for tag in ["Checkbox_a", "Checkbox_b", "SwitchButton_a", "SwitchButton_b", "RadioButton_a", "Chip_a", "Chip_b"]
+        {
+            let element = try stage.element(tag)
+            #expect(element.isEnabled && !element.traits.contains(.button), "\(tag)")
+            try? await stage.activate(tag)
+        }
+        #expect(presses.value == 0)
+        #expect(stage.haptics.played.isEmpty && stage.told.isEmpty)
+        #expect(try stage.element("Checkbox_a").label == "Terms, In 2026")
+        #expect(try stage.element("Checkbox_a").value == "On")
+        #expect(try stage.element("Checkbox_b").value == "Partially selected")
+        #expect(try stage.element("SwitchButton_b").label == "Bare")
+        #expect(try stage.element("SwitchButton_b").value == "On")
+        #expect(try stage.element("RadioButton_a").traits.contains(.selected))
+        #expect(try stage.element("Chip_a").traits.contains(.selected))
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a read-only row is as tall as one that is pressed`() async throws {
+        let heights = Box<[Bool: CGFloat]>([:])
+        let stage = try await Stage {
+            ForEach([false, true], id: \.self) { readOnly in
+                PantrixCheckbox(checked: .constant(true), readOnly: readOnly, label: "Terms", tagKey: "\(readOnly)")
+                    .sized { heights.value[readOnly] = $0.height }
+            }
+        }
+        #expect(heights.value[true] == heights.value[false] && heights.value[true] != nil)
+        _ = stage
+    }
+
     @Test func `a thumb goes with the finger and ends at the nearer side`() {
         var drag = ThumbDrag(isOn: false)
         drag.move(by: 6, of: 20)

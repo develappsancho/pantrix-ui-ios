@@ -1,0 +1,65 @@
+# TextArea: every example's card and its code, and what is typed is in the area.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "text-area"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareacomment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareafixedheight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareasoftlimit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareablockedlimit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareasubmit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareaform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareadisabledandreadonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareaowncolorsandstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textarearighttoleft"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textareatapoutside"
+# Last, as typing leaves the keyboard up over the cards.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "text-area"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "TextArea_comment"
+- tapOn:
+    id: "TextArea_comment"
+- inputText: "Ada 42"
+- assertVisible:
+    id: "TextArea_comment"
+    text: ".*Ada 42.*"

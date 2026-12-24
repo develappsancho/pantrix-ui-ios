@@ -1,0 +1,56 @@
+# Time Text Field: every example's card and its code, and a time written into it from outside is shown in it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "time-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldmeeting"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldworkinghours"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldtwelvehours"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldpresentations"
+# A tag carries 32 letters of a key at the most: the end of this one's is cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfielderroranddisabl"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldreadonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "timetextfieldonastate"
+# On a state.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_write_now"
+- assertNotVisible:
+    id: "TimeTextField_reminder"
+    text: ".*[0-9]{1,2}:[0-9]{2}.*"
+- tapOn:
+    id: "Button_write_now"
+- assertVisible:
+    id: "TimeTextField_reminder"
+    text: ".*[0-9]{1,2}:[0-9]{2}.*"

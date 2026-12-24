@@ -1,0 +1,101 @@
+# Text Field: every example's card and its code, and what is typed is in the field.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldsearch"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldicons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldprefixandsuffix"
+# A tag keeps 27 letters of an example's key: this one is textfieldsupportingtextanderror.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldsupportingtextande"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldoptional"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldheldasstring"
+# A tag keeps 27 letters of an example's key: this one is textfieldvaluelinesandaction.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldvaluelinesandactio"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldseverallines"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldfixedheight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldtransformations"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldnumberandaction"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldprofileform"
+# A tag keeps 27 letters of an example's key: this one is textfielddisabledandreadonly.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfielddisabledandreadonl"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldinteractions"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textfieldplacements"
+# Last, as typing leaves the keyboard up, which would cover the cards below.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "text-field"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "TextField_name"
+# Typed into: TextFieldPlain.
+- tapOn:
+    id: "TextField_name"
+- inputText: "Ada 42"
+- assertVisible:
+    id: "TextField_name"
+    text: ".*Ada 42.*"

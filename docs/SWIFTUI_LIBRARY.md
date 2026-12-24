@@ -577,7 +577,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | :--- | :--- | ---: |
 | 1 (tamamlandı, 2026-12-24) | Kabuk ve Temeller | 10 |
 | 2 (tamamlandı, 2026-12-24) | Öğeler | 16 |
-| 3 | Form, Tarih ve Saat | 23 |
+| 3 (tamamlandı, 2026-12-24) | Form, Tarih ve Saat | 23 |
 | 4 | Kapsayıcılar, Gezinme, Katmanlar | 25 |
 | 5 | Veri, Grafikler | 32 |
 | 6 | Platform ve servisler, Uyarlanabilir; analitik örneği | 21 |
@@ -607,6 +607,16 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Kenardan kaydırıp geri dönmek:** `NavigationStack`'in içinde `onBack` verilen bir `PantrixPageScaffold` kendiliğinden yapar. Kaydırma yığınındır, `onBack`'e sormaz; kaydedilmemiş bir form gibi önce soran sayfa `swipeBackDisabled(_:)` ile kapatır (SwiftUI'ın sheet'ler için olan `interactiveDismissDisabled(_:)`'ının karşılığı). Geri düğmesi olmayan sayfa kaydırılmaz.
 *   **Demo'nun simgesi:** iOS simgesinin çerçevesi içinde Pantrix'in P'si; açık, koyu ve renklendirilmiş hâlleriyle.
 *   **API sekmesinin Türkçesi** altı parça bittikten sonra, ayrı bir iş.
+
+3\. parçanın sonucu:
+
+*   **Form, Tarih ve Saat:** 23 sayfa, 213 örnek, iki dilde. Eski "Öğeler", "Alanlar" ve "Tarihler" sayfaları kalktı.
+*   **Seçim bileşenlerinin salt okunur hâli:** `readOnly: Bool = false`; onay kutusunda (üç durumlusunda da), anahtarda, radyo düğmesinde, süzgeç ve seçim çipinde. Ölçüdeki `onCheckedChange = null`'ın karşılığı.
+*   **Gelmeyen üç örnek:** bir şifrenin noktalarını seçmek (iOS çizer) ve metin kutularının fareyle büyütülen tutamacı (masaüstü ve web).
+*   **Demo'nun kütüphanede bulup düzelttirdikleri:** etikete basmak alanı odaklamıyordu; ön ve son ek okunmuyordu; satır sayısı sınırsız bir alan verilen yükseklikten taşıyordu; yalnız seçiciden doldurulan bir alan VoiceOver'a bir düğme olduğunu söylemiyordu; uzun bir metinle açılan alan sayacını kendiliğinden söylüyordu; geçersiz bir form seçim listesini hatasının üstüne açıyordu; dar bir kutuda seçimin notu kesilebiliyordu; sheet'te açılan listenin adı yoktu. Testleri var.
+*   **Açık kalan:** yüksekliği verilen kendini küçülten alan (`OPEN_ITEMS.md`).
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 23 sayfanın hepsi, on ikisi Türkçe, on biri İngilizce, açık temada. 23 akış iPhone 17e, iPad mini ve iPhone Duo'nun kapağı arasında bölünerek koşturuldu.
+*   **Testler:** sahibinin kararıyla (2026-12-24) her geliştirmede yalnız ona dokunan testler koşar; bütün denetim bu parçada koşturulmadı.
 
 13.4'ün aşamaları:
 

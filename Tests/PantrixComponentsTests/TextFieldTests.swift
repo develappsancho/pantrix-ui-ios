@@ -186,6 +186,30 @@ struct TextFieldTests {
         #expect(try stage.element("TextField_wrong").value == "ada@")
     }
 
+    @Test func `what stands before and after the text is heard with the name`() async throws {
+        let stage = try await Stage {
+            PantrixTextField(text: .constant("ada"), label: "Address", prefix: "https://", suffix: ".dev", tagKey: "a")
+        }
+        #expect(try stage.element("TextField_a").label == "Address, https://, .dev")
+        #expect(try stage.element("TextField_a").value == "ada")
+    }
+
+    @Test func `an area of any number of lines stays in the height it is given`() async throws {
+        let heights = Box<[String: CGFloat]>([:])
+        let long = String(repeating: "word ", count: 200)
+        let stage = try await Stage {
+            PantrixTextArea(text: .constant(long), minLines: 2, maxLines: .max, tagKey: "a")
+                .sized { heights.value["given"] = $0.height }
+                .frame(height: 160)
+            PantrixTextArea(text: .constant("a"), minLines: 2, maxLines: .max, tagKey: "b")
+                .sized { heights.value["short"] = $0.height }
+                .frame(height: 160)
+        }
+        #expect(heights.value["given"] == 160)
+        #expect((heights.value["short"] ?? 160) < 100)
+        _ = stage
+    }
+
     @Test func `a field without a name is found`() async throws {
         let stage = try await Stage { PantrixTextField(text: .constant(""), tagKey: "a") }
         #expect(await stage.findings.settled().contains { $0.component == "TextField" })

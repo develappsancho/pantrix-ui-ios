@@ -11,7 +11,7 @@ import SwiftUI
 public struct PantrixChip<Leading: View, Trailing: View>: View {
     private enum Kind {
         case action((() -> Void)?, onRemove: (() -> Void)?)
-        case filter(Binding<Bool>)
+        case filter(Binding<Bool>, isReadOnly: Bool)
     }
 
     private var around = Surroundings()
@@ -62,6 +62,8 @@ public struct PantrixChip<Leading: View, Trailing: View>: View {
     /// - Parameters:
     ///   - label: What the chip says.
     ///   - selected: Whether the filter is on.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
+    ///     disabled.
     ///   - leadingIcon: What stands before the label while the filter is off, or nil for nothing.
     ///   - style: This chip's own changes to the theme's `PantrixChipStyle`.
     ///   - colors: The chip's own colours, in place of the theme's.
@@ -71,6 +73,7 @@ public struct PantrixChip<Leading: View, Trailing: View>: View {
     public init(
         _ label: String,
         selected: Binding<Bool>,
+        readOnly: Bool = false,
         leadingIcon: PantrixVector? = nil,
         style: PantrixChipStyle? = nil,
         colors: PantrixChipColors? = nil,
@@ -79,7 +82,7 @@ public struct PantrixChip<Leading: View, Trailing: View>: View {
         @ViewBuilder trailing: () -> Trailing = { EmptyView() }
     ) {
         self.label = label
-        kind = .filter(selected)
+        kind = .filter(selected, isReadOnly: readOnly)
         self.leadingIcon = leadingIcon
         self.style = style
         self.colors = colors
@@ -118,7 +121,7 @@ public struct PantrixChip<Leading: View, Trailing: View>: View {
             } trailing: {
                 trailing
             }
-        case .filter(let selected):
+        case .filter(let selected, let isReadOnly):
             let isOn = selected.wrappedValue
             ChipFrame(
                 label: label,
@@ -130,11 +133,13 @@ public struct PantrixChip<Leading: View, Trailing: View>: View {
                 colors: colors,
                 tag: tag,
                 isLeadingBound: true,
-                press: {
-                    around.theme.haptics.perform(isOn ? .toggleOff : .toggleOn)
-                    around.track("Chip", "toggle", tag: tag, props: ["selected": "\(!isOn)"])
-                    selected.wrappedValue = !isOn
-                }
+                press: isReadOnly
+                    ? nil
+                    : {
+                        around.theme.haptics.perform(isOn ? .toggleOff : .toggleOn)
+                        around.track("Chip", "toggle", tag: tag, props: ["selected": "\(!isOn)"])
+                        selected.wrappedValue = !isOn
+                    }
             ) {
                 leading
             } trailing: {
@@ -150,6 +155,7 @@ public struct PantrixChoiceChip<Leading: View, Trailing: View>: View {
     private var around = Surroundings()
     private let label: String
     private let selected: Bool
+    private let isReadOnly: Bool
     private let leadingIcon: PantrixVector?
     private let style: PantrixChipStyle?
     private let colors: PantrixChipColors?
@@ -161,6 +167,8 @@ public struct PantrixChoiceChip<Leading: View, Trailing: View>: View {
     /// - Parameters:
     ///   - label: What the chip says.
     ///   - selected: Whether this is the choice.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
+    ///     disabled.
     ///   - leadingIcon: What stands before the label, or nil for nothing.
     ///   - style: This chip's own changes to the theme's `PantrixChipStyle`.
     ///   - colors: The chip's own colours, in place of the theme's.
@@ -171,6 +179,7 @@ public struct PantrixChoiceChip<Leading: View, Trailing: View>: View {
     public init(
         _ label: String,
         selected: Bool,
+        readOnly: Bool = false,
         leadingIcon: PantrixVector? = nil,
         style: PantrixChipStyle? = nil,
         colors: PantrixChipColors? = nil,
@@ -181,6 +190,7 @@ public struct PantrixChoiceChip<Leading: View, Trailing: View>: View {
     ) {
         self.label = label
         self.selected = selected
+        isReadOnly = readOnly
         self.leadingIcon = leadingIcon
         self.style = style
         self.colors = colors
@@ -200,12 +210,14 @@ public struct PantrixChoiceChip<Leading: View, Trailing: View>: View {
             colors: colors,
             tag: tag,
             isLeadingBound: true,
-            press: {
-                guard !selected else { return }
-                around.theme.haptics.perform(.selection)
-                around.track("Chip", "select", tag: tag)
-                action()
-            }
+            press: isReadOnly
+                ? nil
+                : {
+                    guard !selected else { return }
+                    around.theme.haptics.perform(.selection)
+                    around.track("Chip", "select", tag: tag)
+                    action()
+                }
         ) {
             leading
         } trailing: {

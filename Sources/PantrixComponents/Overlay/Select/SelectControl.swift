@@ -124,7 +124,8 @@ struct SelectControl: View {
         .sheetHost(isShown: isShown && isSheet, sheet: sheet(list), onDismiss: { _ in close() }) {
             SelectList(list: list, isAbove: false, onPick: picked)
         }
-        .modifier(FormFieldAnchor(field: field, place: place) { open() })
+        // A form that is not valid brings the box into view: its list would open over what is wrong with it.
+        .modifier(FormFieldAnchor(field: field, place: place) {})
         .onChange(of: around.isEnabled) { isOpen = false }
         .onChange(of: isShown) { if isShown { around.track(component, "open", tag: tag) } }
     }
@@ -191,9 +192,11 @@ struct SelectControl: View {
                     maxLines: 1
                 )
                 if let trailing {
+                    // The choice is cut before what is said of it.
                     trailing()
                         .environment(\.pantrixContentColor, look.supporting)
                         .environment(\.pantrixTextStyle, around.theme.typography.footnote)
+                        .layoutPriority(1)
                 }
             } else {
                 PantrixText(
@@ -267,6 +270,7 @@ struct SelectControl: View {
     private func sheet(_ list: SelectListTraits) -> SheetTraits {
         SheetTraits(
             title: words.sheetTitle ?? words.label,
+            paneTitle: words.name,
             // The list scrolls itself, in the room the sheet leaves it under the title.
             scrolls: false,
             colors: PantrixSheetColors(container: list.paint.container),

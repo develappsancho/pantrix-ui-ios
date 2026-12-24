@@ -317,7 +317,7 @@ PantrixCarouselStyle.preset | static let preset: PantrixCarouselStyle
 PantrixCarouselStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixCarouselStyle
 PantrixCheckbox | @MainActor struct PantrixCheckbox
 PantrixCheckbox.body | @MainActor var body: some View { get }
-PantrixCheckbox.init(checked:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:tagKey:) | @MainActor init(checked: Binding<Bool>, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil)
+PantrixCheckbox.init(checked:readOnly:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:tagKey:) | @MainActor init(checked: Binding<Bool>, readOnly: Bool = false, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil)
 PantrixCheckbox.init(field:label:supportingText:style:colors:accessibilityLabel:controlPosition:) | @MainActor init(field: PantrixFormField<Bool>, label: String? = nil, supportingText: String? = nil, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start)
 PantrixCheckboxColors | struct PantrixCheckboxColors
 PantrixCheckboxColors.border | var border: Color?
@@ -345,7 +345,7 @@ PantrixCheckboxStyle.supportingRole | var supportingRole: PantrixTypeRole?
 PantrixChip | @MainActor struct PantrixChip<Leading, Trailing> where Leading : View, Trailing : View
 PantrixChip.body | @MainActor var body: some View { get }
 PantrixChip.init(_:leadingIcon:style:colors:tagKey:action:onRemove:leading:trailing:) | @MainActor init(_ label: String, leadingIcon: PantrixVector? = nil, style: PantrixChipStyle? = nil, colors: PantrixChipColors? = nil, tagKey: String? = nil, action: (() -> Void)? = nil, onRemove: (() -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
-PantrixChip.init(_:selected:leadingIcon:style:colors:tagKey:leading:trailing:) | @MainActor init(_ label: String, selected: Binding<Bool>, leadingIcon: PantrixVector? = nil, style: PantrixChipStyle? = nil, colors: PantrixChipColors? = nil, tagKey: String? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixChip.init(_:selected:readOnly:leadingIcon:style:colors:tagKey:leading:trailing:) | @MainActor init(_ label: String, selected: Binding<Bool>, readOnly: Bool = false, leadingIcon: PantrixVector? = nil, style: PantrixChipStyle? = nil, colors: PantrixChipColors? = nil, tagKey: String? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
 PantrixChipColors | struct PantrixChipColors
 PantrixChipColors.border | var border: Color?
 PantrixChipColors.container | var container: Color?
@@ -375,7 +375,7 @@ PantrixChipStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixChipStyl
 PantrixChipStyle.shape | var shape: PantrixShapeSpec?
 PantrixChoiceChip | @MainActor struct PantrixChoiceChip<Leading, Trailing> where Leading : View, Trailing : View
 PantrixChoiceChip.body | @MainActor var body: some View { get }
-PantrixChoiceChip.init(_:selected:leadingIcon:style:colors:tagKey:action:leading:trailing:) | @MainActor init(_ label: String, selected: Bool, leadingIcon: PantrixVector? = nil, style: PantrixChipStyle? = nil, colors: PantrixChipColors? = nil, tagKey: String? = nil, action: @escaping () -> Void, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixChoiceChip.init(_:selected:readOnly:leadingIcon:style:colors:tagKey:action:leading:trailing:) | @MainActor init(_ label: String, selected: Bool, readOnly: Bool = false, leadingIcon: PantrixVector? = nil, style: PantrixChipStyle? = nil, colors: PantrixChipColors? = nil, tagKey: String? = nil, action: @escaping () -> Void, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
 PantrixCodeBlock | @MainActor struct PantrixCodeBlock<Leading, Trailing> where Leading : View, Trailing : View
 PantrixCodeBlock.body | @MainActor var body: some View { get }
 PantrixCodeBlock.init(_:tokens:title:language:icon:lineNumbers:firstLineNumber:softWrap:selectable:copyable:style:colors:textStyle:tagKey:onCopy:leading:trailing:) | @MainActor init(_ code: String, tokens: [PantrixCodeToken] = [], title: String? = nil, language: String? = nil, icon: PantrixVector? = nil, lineNumbers: Bool = false, firstLineNumber: Int = 1, softWrap: Bool = false, selectable: Bool = true, copyable: Bool = true, style: PantrixCodeBlockStyle? = nil, colors: PantrixCodeBlockColors? = nil, textStyle: PantrixTextStyle? = nil, tagKey: String? = nil, onCopy: ((_ copied: Bool) -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
@@ -1686,7 +1686,7 @@ PantrixQuickRange.label | let label: String
 PantrixQuickRange.range | let range: PantrixTimeRange
 PantrixRadioButton | @MainActor struct PantrixRadioButton
 PantrixRadioButton.body | @MainActor var body: some View { get }
-PantrixRadioButton.init(selected:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:labelStyle:supportingTextStyle:tagKey:action:) | @MainActor init(selected: Bool, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixRadioStyle? = nil, colors: PantrixRadioColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, labelStyle: PantrixTextStyle? = nil, supportingTextStyle: PantrixTextStyle? = nil, tagKey: String? = nil, action: @escaping () -> Void)
+PantrixRadioButton.init(selected:readOnly:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:labelStyle:supportingTextStyle:tagKey:action:) | @MainActor init(selected: Bool, readOnly: Bool = false, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixRadioStyle? = nil, colors: PantrixRadioColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, labelStyle: PantrixTextStyle? = nil, supportingTextStyle: PantrixTextStyle? = nil, tagKey: String? = nil, action: @escaping () -> Void)
 PantrixRadioColors | struct PantrixRadioColors
 PantrixRadioColors.init(selected:unselected:) | init(selected: Color? = nil, unselected: Color? = nil)
 PantrixRadioColors.selected | var selected: Color?
@@ -2101,7 +2101,7 @@ PantrixSurface.body | @MainActor var body: some View { get }
 PantrixSurface.init(color:contentColor:shape:border:elevation:shadow:content:) | @MainActor init(color: Color? = nil, contentColor: Color? = nil, shape: PantrixShape? = nil, border: Color? = nil, elevation: CGFloat = 0, shadow: PantrixShadow = .none, @ViewBuilder content: () -> Content)
 PantrixSwitchButton | @MainActor struct PantrixSwitchButton
 PantrixSwitchButton.body | @MainActor var body: some View { get }
-PantrixSwitchButton.init(checked:label:supportingText:error:style:colors:accessibilityLabel:labelStyle:controlPosition:tagKey:) | @MainActor init(checked: Binding<Bool>, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixSwitchStyle? = nil, colors: PantrixSwitchColors? = nil, accessibilityLabel: String? = nil, labelStyle: PantrixTextStyle? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil)
+PantrixSwitchButton.init(checked:readOnly:label:supportingText:error:style:colors:accessibilityLabel:labelStyle:controlPosition:tagKey:) | @MainActor init(checked: Binding<Bool>, readOnly: Bool = false, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixSwitchStyle? = nil, colors: PantrixSwitchColors? = nil, accessibilityLabel: String? = nil, labelStyle: PantrixTextStyle? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil)
 PantrixSwitchButton.init(field:label:supportingText:style:colors:accessibilityLabel:labelStyle:controlPosition:) | @MainActor init(field: PantrixFormField<Bool>, label: String? = nil, supportingText: String? = nil, style: PantrixSwitchStyle? = nil, colors: PantrixSwitchColors? = nil, accessibilityLabel: String? = nil, labelStyle: PantrixTextStyle? = nil, controlPosition: PantrixControlPosition = .start)
 PantrixSwitchColors | struct PantrixSwitchColors
 PantrixSwitchColors.border | var border: Color?
@@ -2475,7 +2475,7 @@ PantrixTreeViewStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTree
 PantrixTreeViewStyle.shape | var shape: PantrixShapeSpec?
 PantrixTriStateCheckbox | @MainActor struct PantrixTriStateCheckbox
 PantrixTriStateCheckbox.body | @MainActor var body: some View { get }
-PantrixTriStateCheckbox.init(state:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:tagKey:action:) | @MainActor init(state: PantrixCheckboxState, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil, action: @escaping () -> Void)
+PantrixTriStateCheckbox.init(state:readOnly:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:tagKey:action:) | @MainActor init(state: PantrixCheckboxState, readOnly: Bool = false, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil, action: @escaping () -> Void)
 PantrixTwoPane | @MainActor struct PantrixTwoPane<First, Second> where First : View, Second : View
 PantrixTwoPane.body | @MainActor var body: some View { get }
 PantrixTwoPane.init(orientation:firstSize:gap:handleColors:tagKey:first:second:) | @MainActor init(orientation: PantrixTwoPaneOrientation = .sideBySide, firstSize: Binding<PantrixPaneSize>, gap: CGFloat? = nil, handleColors: PantrixPaneHandleColors? = nil, tagKey: String? = nil, @ViewBuilder first: () -> First, @ViewBuilder second: () -> Second)

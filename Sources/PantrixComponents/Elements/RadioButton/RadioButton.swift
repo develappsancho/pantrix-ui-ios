@@ -9,6 +9,7 @@ import SwiftUI
 public struct PantrixRadioButton: View {
     private var around = Surroundings()
     private let selected: Bool
+    private let isReadOnly: Bool
     private let label: String?
     private let supportingText: String?
     private let error: Bool
@@ -23,6 +24,8 @@ public struct PantrixRadioButton: View {
 
     /// - Parameters:
     ///   - selected: Whether this is the option that is chosen.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
+    ///     disabled.
     ///   - label: The text beside the ring: part of the target, and the radio button's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the choice is wrong or missing: the ring and the supporting text turn to the danger role.
@@ -39,6 +42,7 @@ public struct PantrixRadioButton: View {
     ///   - action: Chooses the option.
     public init(
         selected: Bool,
+        readOnly: Bool = false,
         label: String? = nil,
         supportingText: String? = nil,
         error: Bool = false,
@@ -52,6 +56,7 @@ public struct PantrixRadioButton: View {
         action: @escaping () -> Void
     ) {
         self.selected = selected
+        isReadOnly = readOnly
         self.label = label
         self.supportingText = supportingText
         self.error = error
@@ -82,12 +87,15 @@ public struct PantrixRadioButton: View {
             isRingInError: error,
             style: theme.style(PantrixRadioStyle.self, override: style),
             colors: colors,
-            tag: tag
-        ) {
-            theme.haptics.perform(.selection)
-            around.track("RadioButton", "select", tag: tag)
-            action()
-        }
+            tag: tag,
+            press: isReadOnly
+                ? nil
+                : {
+                    theme.haptics.perform(.selection)
+                    around.track("RadioButton", "select", tag: tag)
+                    action()
+                }
+        )
     }
 }
 
@@ -396,7 +404,7 @@ private struct Radio: View {
     private let style: PantrixRadioStyle
     private let colors: PantrixRadioColors?
     private let tag: String?
-    private let press: () -> Void
+    private let press: (() -> Void)?
 
     init(
         selected: Bool,
@@ -405,7 +413,7 @@ private struct Radio: View {
         style: PantrixRadioStyle,
         colors: PantrixRadioColors?,
         tag: String?,
-        press: @escaping () -> Void
+        press: (() -> Void)?
     ) {
         self.selected = selected
         self.words = words

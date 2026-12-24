@@ -1,0 +1,96 @@
+# Elastic Date Picker: every example's card and its code, and its quick menu opens and a commonly used range chosen
+# there closes it. The names of the examples are cut to the 27 letters a tag keeps of them.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "elastic-date-picker"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerdashboard"
+# A dashboard with the ranges used lately.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ElasticDatePicker_dashboard.Button_quick_menu"
+- tapOn:
+    id: "ElasticDatePicker_dashboard.Button_quick_menu"
+- assertVisible:
+    id: "Link_dashboard_commonly_used_0"
+- tapOn:
+    id: "Link_dashboard_commonly_used_0"
+- assertNotVisible:
+    id: "Link_dashboard_commonly_used_0"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerupdatebutt"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datepickerpresentations"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerownranges"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickersizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerstates"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerbounds"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerclock"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerdatemath"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickercolorsexam"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerrefreshing"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerrefreshonl"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerquickselec"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickertimewindow"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerquickpanel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickertimezone"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerdisabledte"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "elasticdatepickerquerybar"

@@ -1,0 +1,90 @@
+# SegmentButton: every example's card and its code, and a segment is chosen in place of the one that was.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "segment-button"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonfullwidth"
+# Segments that share the width equally
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_sort.Segment_cheapest"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_sort.Segment_newest"
+- tapOn:
+    id: "SegmentButton_sort.Segment_cheapest"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_sort.Segment_cheapest"
+- assertVisible:
+    id: "SegmentButton_sort.Segment_newest"
+    selected: false
+# A tag keeps 32 letters, and with it the first 27 of an example's name.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonaswideasitslab"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonicons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonslots"
+# Counts and coloured dots: a status group is chosen, and its count is read with its label.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_status.Segment_4xx"
+- tapOn:
+    id: "SegmentButton_status.Segment_4xx"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_status.Segment_4xx"
+- assertVisible:
+    id: "SegmentButton_status.Segment_4xx"
+    text: ".*30.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonnothingselecte"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttondisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "segmentbuttonownlabelstyle"
+# In a type of its own
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_mode.Segment_dark"
+- tapOn:
+    id: "SegmentButton_mode.Segment_dark"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_mode.Segment_dark"

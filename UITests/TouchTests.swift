@@ -113,6 +113,9 @@ final class TouchTests: StageCase {
             place.tap()
             expect(field, hasFocus: false)
         }
+        // The label over the box is the field's too.
+        field.at(0.05, 0).withOffset(.init(dx: 0, dy: -26)).tap()
+        expect(field, hasFocus: true)
     }
 
     func testASwitchIsDragged() {

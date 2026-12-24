@@ -2,6 +2,19 @@ import PantrixFoundation
 import SwiftUI
 import UIKit
 
+/// What a screen reader hears a field to be that is not typed into: a text, or the button that opens its picker.
+private struct OpenedByItsWords: ViewModifier {
+    let picker: FieldInput.Picker?
+
+    func body(content: Content) -> some View {
+        if let picker {
+            content.accessibilityAddTraits(.isButton).accessibilityAction { picker.open(false) }
+        } else {
+            content.accessibilityAddTraits(.isStaticText)
+        }
+    }
+}
+
 /// Which of a field's two ways to be typed into has the focus.
 enum FieldPart: Hashable {
     /// The one that shows what is typed.
@@ -96,8 +109,8 @@ struct FieldText: View {
                 isOneLine: input.isOneLine
             )
             .accessibilityElement(children: .ignore)
-            .accessibilityValue(isHidden ? "" : shown)
-            .accessibilityAddTraits(.isStaticText)
+            .accessibilityValue(isHidden ? "" : shown.isEmpty ? placeholder ?? "" : shown)
+            .modifier(OpenedByItsWords(picker: input.picker))
         } else if isHidden {
             SecureField(name, text: $shown, prompt: prompt).focused(focus, equals: .hidden)
         } else if input.kind == .plain {
@@ -278,7 +291,9 @@ struct FieldLines: Layout {
         let width = proposal.width ?? subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
         if fills, height.upperBound < .infinity { return CGSize(width: width, height: height.upperBound) }
         let tallest = subviews.indices.map { tall(subviews[$0], isText: $0 == 0, in: width) }.max() ?? 0
-        return CGSize(width: width, height: min(max(tallest, height.lowerBound), height.upperBound))
+        // A text that may be as tall as it likes stays in the height it is given, and scrolls in it.
+        let given = height.upperBound < .infinity ? nil : proposal.height.map { max($0, height.lowerBound) }
+        return CGSize(width: width, height: min(max(tallest, height.lowerBound), given ?? height.upperBound))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {

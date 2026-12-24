@@ -1,0 +1,44 @@
+# Date Filled Text Field: every example's card and its code, and a day written into it from outside is shown in it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "date-filled-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datefilledtextfieldbirthday"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datefilledtextfielddialog"
+# A tag carries 32 letters of a key at the most: the end of this one's is cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datefilledtextfielderrorand"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datefilledtextfieldform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datefilledtextfieldonastate"
+# On a state.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_write_today"
+- assertNotVisible:
+    id: "DateFilledTextField_report_day"
+    text: ".*[0-9]{4}.*"
+- tapOn:
+    id: "Button_write_today"
+- assertVisible:
+    id: "DateFilledTextField_report_day"
+    text: ".*[0-9]{4}.*"

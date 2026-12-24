@@ -1,0 +1,48 @@
+# Form: every example's card and its code, and a form's fields are filled in at once and emptied by its reset.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "form"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "formsignup"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "formownrule"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "formregistersubmit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "formstateandreset"
+# The form's state, and starting over.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_saved_address"
+- tapOn:
+    id: "Button_saved_address"
+- assertVisible:
+    id: "TextField_postcode"
+    text: ".*06690.*"
+- assertVisible:
+    id: "TextField_city"
+    text: ".*Ankara.*"
+- tapOn:
+    id: "Button_start_over"
+- assertNotVisible:
+    id: "TextField_postcode"
+    text: ".*06690.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "formboundbyhand"

@@ -17,6 +17,8 @@ public struct PantrixCheckbox: View {
 
     /// - Parameters:
     ///   - checked: Whether the box is checked.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
+    ///     disabled.
     ///   - label: The text beside the box: part of the target, and the checkbox's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the value is wrong: the box and the supporting text turn to the danger role.
@@ -28,6 +30,7 @@ public struct PantrixCheckbox: View {
     ///   - tagKey: The checkbox's automation key: it is `Checkbox_<tagKey>`. Without one it has no tag.
     public init(
         checked: Binding<Bool>,
+        readOnly: Bool = false,
         label: String? = nil,
         supportingText: String? = nil,
         error: Bool = false,
@@ -43,6 +46,7 @@ public struct PantrixCheckbox: View {
         row = { state, press in
             CheckboxRow(
                 state: state,
+                isReadOnly: readOnly,
                 label: label,
                 supportingText: supportingText,
                 error: error,
@@ -88,6 +92,7 @@ public struct PantrixCheckbox: View {
         row = { state, press in
             CheckboxRow(
                 state: state,
+                isReadOnly: false,
                 label: label,
                 supportingText: field.error ?? supportingText,
                 error: field.error != nil,
@@ -128,6 +133,8 @@ public struct PantrixTriStateCheckbox: View {
 
     /// - Parameters:
     ///   - state: Checked, not checked, or some of both.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
+    ///     disabled.
     ///   - label: The text beside the box: part of the target, and the checkbox's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the value is wrong: the box and the supporting text turn to the danger role.
@@ -140,6 +147,7 @@ public struct PantrixTriStateCheckbox: View {
     ///   - action: What a press does.
     public init(
         state: PantrixCheckboxState,
+        readOnly: Bool = false,
         label: String? = nil,
         supportingText: String? = nil,
         error: Bool = false,
@@ -152,6 +160,7 @@ public struct PantrixTriStateCheckbox: View {
     ) {
         row = CheckboxRow(
             state: state,
+            isReadOnly: readOnly,
             label: label,
             supportingText: supportingText,
             error: error,
@@ -170,6 +179,7 @@ public struct PantrixTriStateCheckbox: View {
 private struct CheckboxRow: View {
     private var around = Surroundings()
     private let state: PantrixCheckboxState
+    private let isReadOnly: Bool
     private let label: String?
     private let supportingText: String?
     private let error: Bool
@@ -182,6 +192,7 @@ private struct CheckboxRow: View {
 
     init(
         state: PantrixCheckboxState,
+        isReadOnly: Bool,
         label: String?,
         supportingText: String?,
         error: Bool,
@@ -193,6 +204,7 @@ private struct CheckboxRow: View {
         press: @escaping () -> Void
     ) {
         self.state = state
+        self.isReadOnly = isReadOnly
         self.label = label
         self.supportingText = supportingText
         self.error = error
@@ -221,15 +233,18 @@ private struct CheckboxRow: View {
                 accessibilityLabel: accessibilityLabel
             ),
             value: value,
-            tag: tag
-        ) {
-            theme.haptics.perform(state == .on ? .toggleOff : .toggleOn)
-            around.track("Checkbox", "toggle", tag: tag, props: ["state": "\(state)"])
-            press()
-        } control: { press in
+            tag: tag,
+            press: isReadOnly
+                ? nil
+                : {
+                    theme.haptics.perform(state == .on ? .toggleOff : .toggleOn)
+                    around.track("Checkbox", "toggle", tag: tag, props: ["state": "\(state)"])
+                    press()
+                }
+        ) { press in
             CheckboxBox(state: state, paint: paint, style: resolved, isFocused: press.isFocused)
         }
-        .accessibilityAddTraits(.isToggle)
+        .accessibilityAddTraits(isReadOnly ? [] : .isToggle)
         .checkContrast("Checkbox") { [isEnabled = around.isEnabled] in
             guard isEnabled else { return [] }
             return [

@@ -1,0 +1,59 @@
+# Date Text Field: every example's card and its code, and digits typed into it are written as a date.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - date
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "date-text-field"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldbirthday"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfielddelivery"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldpresentations"
+# A tag carries 32 letters of a key at the most: the end of this one's is cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfielderroranddisabl"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldreadonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldonastate"
+# Typed into: the marks come by themselves. The return key puts the keyboard away, which would cover the next cards.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "DateTextField_report_day"
+- tapOn:
+    id: "DateTextField_report_day"
+- inputText: "20240229"
+- assertVisible:
+    id: "DateTextField_report_day"
+    text: ".*2024.02.29.*"
+- pressKey: Enter
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldownformat"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datetextfieldadaptive"

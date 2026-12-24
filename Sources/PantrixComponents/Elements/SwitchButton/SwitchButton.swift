@@ -12,6 +12,7 @@ import SwiftUI
 public struct PantrixSwitchButton: View {
     private var around = Surroundings()
     private let checked: Binding<Bool>
+    private let isReadOnly: Bool
     private let label: String?
     private let supportingText: String?
     private let error: Bool
@@ -25,6 +26,8 @@ public struct PantrixSwitchButton: View {
 
     /// - Parameters:
     ///   - checked: Whether the switch is on.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
+    ///     disabled.
     ///   - label: The text beside the track: part of the target, and the switch's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the value is wrong: the supporting text turns to the danger role.
@@ -36,6 +39,7 @@ public struct PantrixSwitchButton: View {
     ///   - tagKey: The switch's automation key: it is `SwitchButton_<tagKey>`. Without one it has no tag.
     public init(
         checked: Binding<Bool>,
+        readOnly: Bool = false,
         label: String? = nil,
         supportingText: String? = nil,
         error: Bool = false,
@@ -47,6 +51,7 @@ public struct PantrixSwitchButton: View {
         tagKey: String? = nil
     ) {
         self.checked = checked
+        isReadOnly = readOnly
         self.label = label
         self.supportingText = supportingText
         self.error = error
@@ -86,6 +91,7 @@ public struct PantrixSwitchButton: View {
             field.value = $0
             field.onFocusLost()
         }
+        isReadOnly = false
         self.label = label
         self.supportingText = field.error ?? supportingText
         error = field.error != nil
@@ -116,15 +122,20 @@ public struct PantrixSwitchButton: View {
                 accessibilityLabel: accessibilityLabel
             ),
             value: checked.wrappedValue ? theme.strings.on : theme.strings.off,
-            tag: tag
-        ) {
-            turn(to: !checked.wrappedValue, tag: tag)
-        } control: { state in
-            SwitchTrack(isOn: checked.wrappedValue, paint: paint, style: resolved, state: state) {
+            tag: tag,
+            press: isReadOnly ? nil : { turn(to: !checked.wrappedValue, tag: tag) }
+        ) { state in
+            SwitchTrack(
+                isOn: checked.wrappedValue,
+                isReadOnly: isReadOnly,
+                paint: paint,
+                style: resolved,
+                state: state
+            ) {
                 turn(to: $0, tag: tag)
             }
         }
-        .accessibilityAddTraits(.isToggle)
+        .accessibilityAddTraits(isReadOnly ? [] : .isToggle)
         .checkContrast("SwitchButton") { [isEnabled = around.isEnabled] in
             guard isEnabled else { return [] }
             var pairs = [PantrixContrastPair("checkedTrack on its ground", paint.on, on: .clear, need: .mark)]
@@ -175,6 +186,7 @@ private struct SwitchTrack: View {
     @Environment(\.layoutDirection) private var direction
     @State private var drag: ThumbDrag?
     private let isOn: Bool
+    private let isReadOnly: Bool
     private let paint: SwitchPaint
     private let style: PantrixSwitchStyle
     private let state: PressState
@@ -182,12 +194,14 @@ private struct SwitchTrack: View {
 
     init(
         isOn: Bool,
+        isReadOnly: Bool,
         paint: SwitchPaint,
         style: PantrixSwitchStyle,
         state: PressState,
         turn: @escaping (Bool) -> Void
     ) {
         self.isOn = isOn
+        self.isReadOnly = isReadOnly
         self.paint = paint
         self.style = style
         self.state = state
@@ -219,7 +233,7 @@ private struct SwitchTrack: View {
             .animation(theme.motion.animation(theme.motion.normal), value: isOn)
             .animation(theme.motion.animation(theme.motion.fast), value: thumb)
             .contentShape(.rect)
-            .highPriorityGesture(dragging(over: width - height), isEnabled: around.isEnabled)
+            .highPriorityGesture(dragging(over: width - height), isEnabled: around.isEnabled && !isReadOnly)
     }
 
     @ViewBuilder

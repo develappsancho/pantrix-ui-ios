@@ -67,25 +67,32 @@ struct FieldCore<Leading: View, Trailing: View>: View {
     var body: some View {
         let state = state
         let look = skin.look(in: around.theme, around: colorsAround, state: state, isOneLine: input.isOneLine)
-        FieldShell(look: look, parts: parts, supportingText: supportingText, count: text.count) { box(look) }
-            .animation(around.theme.motion.animation(around.theme.motion.fast), value: state)
-            .checkName(component, name: parts.accessibilityLabel ?? parts.label ?? "")
-            .checkContrast(component) { [parts, hasIcons = hasLeading || hasTrailing] in
-                look.pairs(parts, state, hasIcons: hasIcons)
-            }
-            .modifier(FormFieldAnchor(field: field, place: place) { take(focus: true) })
-            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
-                if focus != nil { place.show() }
-            }
-            .onChange(of: focus) { before, after in heard(focus: after, before: before) }
-            .onChange(of: input.picker?.returns) { take(focus: true) }
-            .modifier(
-                SoftLimit(
-                    field: field as? PantrixFormField<String>,
-                    limit: input.softLimit,
-                    message: around.theme.strings.tooLong
-                )
+        FieldShell(
+            look: look,
+            parts: parts,
+            supportingText: supportingText,
+            count: text.count,
+            pressLabel: { take(focus: true) },
+            box: { box(look) }
+        )
+        .animation(around.theme.motion.animation(around.theme.motion.fast), value: state)
+        .checkName(component, name: parts.accessibilityLabel ?? parts.label ?? "")
+        .checkContrast(component) { [parts, hasIcons = hasLeading || hasTrailing] in
+            look.pairs(parts, state, hasIcons: hasIcons)
+        }
+        .modifier(FormFieldAnchor(field: field, place: place) { take(focus: true) })
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
+            if focus != nil { place.show() }
+        }
+        .onChange(of: focus) { before, after in heard(focus: after, before: before) }
+        .onChange(of: input.picker?.returns) { take(focus: true) }
+        .modifier(
+            SoftLimit(
+                field: field as? PantrixFormField<String>,
+                limit: input.softLimit,
+                message: around.theme.strings.tooLong
             )
+        )
     }
 
     private var tag: String? { around.tag(component, tagKey) }
@@ -270,13 +277,15 @@ struct FieldCore<Leading: View, Trailing: View>: View {
         }
     }
 
-    /// What a screen reader calls the field: its name, whether it has to be filled in, and what is wrong with it.
+    /// What a screen reader calls the field: its name, what stands before and after the text, whether it has to be
+    /// filled in, and what is wrong with it.
     private var spoken: String {
         let name = parts.accessibilityLabel ?? parts.label ?? parts.placeholder
         let problem = isWrong || field?.error != nil ? supportingText : nil
         let strings = around.theme.strings
         let wrong = state.isInError ? problem ?? (isPastTheLimit ? strings.tooLong : strings.invalidInput) : nil
-        return [name, parts.needed(in: strings), wrong].compactMap(\.self).filter { !$0.isEmpty }.joined(
+        let affixes = input.isOneLine ? [parts.prefix, parts.suffix] : []
+        return ([name] + affixes + [parts.needed(in: strings), wrong]).compactMap(\.self).filter { !$0.isEmpty }.joined(
             separator: ", "
         )
     }

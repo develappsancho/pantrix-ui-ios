@@ -7,7 +7,7 @@
 - **Süzgecin kendi yuvaları.** Süzgeç etiketinin önüne `leading`, ardına `trailing` ile ne konursa onu gösterir: bir türün renginde bir nokta, o türden kaç tane olduğu. Önündeki, açık da kapalı da, onay işaretinin yerinde durur: hangi tür olduğunu o, açık olduğunu dolgu söyler. İkisindeki yazı da ikonun renginde çizilir; çip tek bir hedef kalır ve VoiceOver yuvalarda yazanı etiketle birlikte duyar.
 - **Tek seçim.** `PantrixChoiceChip` bir sıradan birini seçtirir: seçileni dolgulu çizilir, onay işareti taşımaz ve VoiceOver onu seçili olan diye duyar. Etiketin önüne bir ikon ya da `leading` ile kendi renginde bir işaret, ardına `trailing` ile bir sayı alır; `PantrixChipColors(selectedBorder:)` seçilene bir kenar verir.
 - **Çıkarma düğmesi.** `onRemove` çipin sonuna bir çarpı koyar: kendi başına bir hedeftir ve VoiceOver onu etiketle birlikte okur, "Ayşe Yılmaz öğesini kaldır". Çip kendini kaldırmaz; bunu `onRemove` yapar.
-- **Yalnızca gösteren çip.** Ne `action` ne `selected` verilen çip bir değeri gösterir: basış ve odak almaz, ama VoiceOver'a adını yine söyler.
+- **Yalnızca gösteren çip.** Ne `action` ne `selected` verilen çip bir değeri gösterir; `readOnly: true` verilen süzgeç ya da seçim çipi yalnızca seçileni gösterir: basış ve odak almazlar, ama VoiceOver'a adlarını yine söylerler.
 - **Uzun etiket.** Yerine sığmayan etiket üç noktayla biter; ikon ve çarpı bütün kalır.
 - **Devre dışı.** `.disabled(true)` çipi ve çarpısını basılamaz yapar; çip temanın devre dışı renkleriyle çizilir.
 - **Renkler ve stil.** `colors` yalnızca verdiği renkleri, `style` yalnızca verdiği ölçüleri değiştirir.
@@ -43,7 +43,7 @@ Her biri etiketin önüne kendi renginde bir nokta (`leading`), ardına kaç tan
 Bir adımın süzgeçleri: her biri önünde sessiz bir sözcükle yazılan bir koşul, `koşul device_brand = Samsung`. Çıkarılabilen çipin `leading` yuvası ikonun yerine, ikondan büyük olabilen bir sözcük alır; `trailing` etiketin arkasına, çarpıdan önce bir sayı koyar. İkisi de ikonun sessiz rengini alır. VoiceOver sözcükleri etiketle birlikte okur, çarpıyı ayrıca.
 
 ## ChipValuesOnly: Yalnızca gösteren çipler
-Basılamayan iki çip: ikisine de ne `action` ne `selected` verildi, yalnızca bir değeri gösterirler. Basış ve odak almazlar; her biri, ikonu ve etiketiyle, VoiceOver için tek bir öğedir.
+Basılamayan iki çip. "Yalnızca üyeler" bir süzgeçtir ve `readOnly: true` verildi: basış ve odak almaz, ama adını ve açık olduğunu VoiceOver'a yine söyler. `action` verilmeyen "Taslak" yalnızca bir değeri gösterir: VoiceOver için tek bir öğedir.
 
 İkisi de devre dışı değildir: kendi renkleriyle çizilirler, yalnızca basılacak bir şeyleri yoktur.
 

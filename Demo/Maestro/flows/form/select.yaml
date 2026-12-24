@@ -1,0 +1,123 @@
+# Select: every example's card and its code, and a select's list opens, an option is chosen, the list closes and opens
+# again on the chosen option.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - form
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "select"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectonechoice"
+# One choice
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Select_country"
+- tapOn:
+    id: "Select_country"
+- assertVisible:
+    id: "SelectList_country"
+- tapOn:
+    id: "Select_country.SelectOption_de"
+- assertNotVisible:
+    id: "SelectList_country"
+- tapOn:
+    id: "Select_country"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Select_country.SelectOption_de"
+- tapOn:
+    id: "Select_country.SelectOption_tr"
+- assertNotVisible:
+    id: "SelectList_country"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectsearchable"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectgroups"
+# The list opens with its groups under their heads and the note under them.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Select_step_event"
+- tapOn:
+    id: "Select_step_event"
+- assertVisible:
+    text: "(ÖZEL OLAYLAR|CUSTOM EVENTS).*"
+- tapOn:
+    id: "Select_step_event.SelectOption_home"
+- assertNotVisible:
+    id: "SelectList_step_event"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectmarksandstates"
+# The box says the chosen role, and its value is that name alone: the note after it is not in the tree.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Select_invite_role"
+- assertVisible:
+    id: "Select_invite_role"
+    text: "(Üye|Member)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectpartlydisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectwithicons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectworkspaceswitcher"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectinaform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selecterroranddisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectlonglist"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectwidths"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectwithoutalabel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectinadialog"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectadaptive"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "selectintheothertheme"

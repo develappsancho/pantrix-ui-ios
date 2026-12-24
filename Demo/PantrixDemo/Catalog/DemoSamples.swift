@@ -91,6 +91,29 @@ extension DemoPage {
         case .spinner: SpinnerSamples.self
         case .progressCircle: ProgressCircleSamples.self
         case .skeleton: SkeletonSamples.self
+        case .textField: TextFieldSamples.self
+        case .filledTextField: FilledTextFieldSamples.self
+        case .secureTextField: SecureTextFieldSamples.self
+        case .filledSecureTextField: FilledSecureTextFieldSamples.self
+        case .autoResizeTextField: AutoResizeTextFieldSamples.self
+        case .filledAutoResizeTextField: FilledAutoResizeTextFieldSamples.self
+        case .textArea: TextAreaSamples.self
+        case .filledTextArea: FilledTextAreaSamples.self
+        case .checkbox: CheckboxSamples.self
+        case .radioButton: RadioSamples.self
+        case .switchButton: SwitchSamples.self
+        case .segmentButton: SegmentButtonSamples.self
+        case .select: SelectSamples.self
+        case .multiSelect: MultiSelectSamples.self
+        case .fileDrop: FileDropSamples.self
+        case .form: FormSamples.self
+        case .datePicker: DatePickerSamples.self
+        case .dateTextField: DateTextFieldSamples.self
+        case .dateFilledTextField: DateFilledTextFieldSamples.self
+        case .timePicker: TimePickerSamples.self
+        case .timeTextField: TimeTextFieldSamples.self
+        case .timeFilledTextField: TimeFilledTextFieldSamples.self
+        case .elasticDatePicker: ElasticDatePickerSamples.self
         default: nil
         }
     }

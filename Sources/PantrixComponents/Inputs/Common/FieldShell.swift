@@ -12,6 +12,8 @@ struct FieldShell<Box: View>: View {
     var count = 0
     /// How wide the field is where its place asks for no width, or nil for the style's.
     var idealWidth: CGFloat?
+    /// What a press on the label over the box or beside it does, or nil for nothing.
+    var pressLabel: (() -> Void)?
     @ViewBuilder let box: Box
     @Environment(\.pantrixTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -60,6 +62,8 @@ struct FieldShell<Box: View>: View {
     /// The label for the eye: a screen reader hears it as the field's own name.
     private func name(_ label: String) -> some View {
         PantrixText(label, style: look.labelStyle, color: look.label, textAlign: .leading, role: .decorative)
+            .contentShape(.rect)
+            .gesture(TapGesture().onEnded { pressLabel?() }, isEnabled: pressLabel != nil)
     }
 
     @ViewBuilder
@@ -117,6 +121,7 @@ extension View {
 /// How many of its characters a text has, and how far past its limit it is.
 private struct CharacterCount: View {
     @Environment(\.pantrixTheme) private var theme
+    @State private var isTypedInto = false
     let count: Int
     let limit: Int
     let isInWords: Bool
@@ -134,9 +139,11 @@ private struct CharacterCount: View {
         )
         .fixedSize()
         .accessibilityLabel(said)
-        // Told at the limit alone, and once the typing pauses: a person who types hears each letter as well.
-        .task(id: count) {
-            guard count >= limit, (try? await Task.sleep(for: .seconds(1))) != nil else { return }
+        // Told at the limit alone, and once the typing pauses: a person who types hears each letter as well. A field
+        // that comes up with a long text says nothing by itself.
+        .onChange(of: count) { isTypedInto = true }
+        .task(id: isTypedInto ? count : nil) {
+            guard isTypedInto, count >= limit, (try? await Task.sleep(for: .seconds(1))) != nil else { return }
             AccessibilityNotification.Announcement(said).post()
         }
     }

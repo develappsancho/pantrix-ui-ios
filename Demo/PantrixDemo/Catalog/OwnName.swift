@@ -5,11 +5,19 @@ import Foundation
 struct OwnName: Hashable, Identifiable {
     let name: String
     let description: String
+    /// How the code says it: an icon with its dot, or the word "mail" in a text would count for one.
+    var written: String
+
+    init(name: String, written: String? = nil, description: String) {
+        self.name = name
+        self.written = written ?? name
+        self.description = description
+    }
 
     var id: String { name }
 
     /// The names of the demo that a piece of code uses.
-    static func all(in code: String) -> [OwnName] { known.filter { SwiftFile.isNamed($0.name, in: code) } }
+    static func all(in code: String) -> [OwnName] { known.filter { SwiftFile.isNamed($0.written, in: code) } }
 
     private static var known: [OwnName] {
         [
@@ -23,6 +31,6 @@ struct OwnName: Hashable, Identifiable {
             OwnName(name: "landscape", description: String(localized: "a picture among the demo's assets"))
         ]
             + ["sliders", "layers", "compass", "globe", "mail", "lock", "letters"]
-            .map { OwnName(name: $0, description: String(localized: "an icon of the demo's")) }
+            .map { OwnName(name: $0, written: ".\($0)", description: String(localized: "an icon of the demo's")) }
     }
 }
