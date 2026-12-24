@@ -24,7 +24,7 @@ public struct Check {
     ///   - builds: Whether to build and test too, or only to read the files.
     public func run(on device: String, builds: Bool = true) async throws -> Bool {
         var passed = try report("Format", format())
-        passed = try report("Lint", Lint.findings(in: repository)) && passed
+        passed = try report("Lint", Lint.findings(in: repository) + AppLint.findingsInDemo(of: repository)) && passed
         passed = try report("Public content", PublicContent.findings(in: repository)) && passed
         guard builds else { return passed }
 

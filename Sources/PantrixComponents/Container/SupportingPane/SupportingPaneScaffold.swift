@@ -68,7 +68,8 @@ public struct PantrixSupportingPaneScaffold<Main: View, Supporting: View>: View 
     ///     `SupportingPaneMain_…` and `SupportingPaneSupporting_…`, its handle `SupportingPaneHandle_…`, and its
     ///     sheet's scrim and close button `SupportingPaneScrim_…` and `SupportingPaneClose_…`.
     ///   - main: The screen's main content.
-    ///   - supporting: What supports it.
+    ///   - supporting: What supports it. It goes from beside the main content into a sheet and back as the window
+    ///     changes, and what it remembers by itself stays behind: keep a text that is typed in it with the screen.
     public init(
         state: PantrixSupportingPaneState,
         mainTitle: String? = nil,

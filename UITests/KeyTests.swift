@@ -1,0 +1,83 @@
+import XCTest
+
+/// The keys of a keyboard: what is typed, the shortcuts, and the keys a field hands to what it opened.
+///
+/// A test's session takes the keyboard off the device before each key, and iOS then gives its focus to text fields
+/// alone. What is walked with the arrows without one, such as a calendar or a chart, is tried by hand on a simulator
+/// that has its keyboard, and reckoned in the tests inside the app.
+@MainActor
+final class KeyTests: StageCase {
+    func testTheTabKeyGoesThroughTheFields() {
+        open("fields")
+        self["TextField", "name"].tap()
+        app.typeText("Ada")
+        key(.tab)
+        app.typeText("engine")
+        expect("Ada|engine|none||0")
+    }
+
+    func testAFieldOpensItsCalendarWithTheKeysAndGetsTheFocusBack() {
+        open("fields")
+        self["DateTextField", "day"].tap()
+        app.typeText("06152026")
+        expect("||2026-06-15||0")
+        key(.downArrow, .option)
+        let next = app.buttons["Tuesday, June 16, 2026"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5), tree)
+        next.tap()
+        expect("||2026-06-16||0")
+        let isFocused = NSPredicate(format: "hasKeyboardFocus == true")
+        let waiting = XCTNSPredicateExpectation(predicate: isFocused, object: self["DateTextField", "day"])
+        XCTAssertEqual(XCTWaiter.wait(for: [waiting], timeout: 5), .completed)
+        app.typeText(XCUIKeyboardKey.delete.rawValue)
+        expect("||none||0")
+    }
+
+    func testAnEditorKeepsItsShortcuts() {
+        open("editor")
+        self["CodeEditor", "code"].at(0.5, 0.1).tap()
+        key(.upArrow, .command)
+        key("/", .command)
+        expect("// one/two/three")
+        key("/", .command)
+        key(.downArrow, .option)
+        expect("two/one/three")
+        key(.tab)
+        XCTAssertNotEqual(said, "two/one/three")
+        key("z", .command)
+        expect("two/one/three")
+    }
+
+    func testAShortcutOpensTheCommandsAndRunsTheOneThatIsFound() {
+        open("overlays")
+        key("k", .command)
+        XCTAssertTrue(part("CommandPalette_commands.Command_new").waitForExistence(timeout: 5), tree)
+        app.typeText("p")
+        // “Print” starts with it and stands before “Open”.
+        key(.downArrow)
+        app.typeText("\n")
+        expect("ran open")
+    }
+
+    func testAListIsSearchedAndChosenFromByTheKeys() {
+        open("select")
+        self["Select", "country"].tap()
+        XCTAssertTrue(part("Select_country.SelectOption_denmark").waitForExistence(timeout: 5), tree)
+        // On a touch screen the search waits for a press, so that no keyboard covers the list.
+        part("SelectSearch_country").tap()
+        app.typeText("den")
+        key(.downArrow)
+        app.typeText("\n")
+        expect("Denmark 1")
+    }
+
+    func testCommandPeriodClosesWhatIsOpenAsEscDoes() {
+        open("overlays")
+        for (button, part) in [("dialog", "Dialog_delete"), ("sheet", "Sheet_details"), ("menu", "Menu_file")] {
+            self["Button", button].tap()
+            XCTAssertTrue(self.part(part).waitForExistence(timeout: 5), "\(button)\n\(tree)")
+            key(".", .command)
+            XCTAssertTrue(self.part(part).waitForNonExistence(timeout: 5), button)
+        }
+    }
+}

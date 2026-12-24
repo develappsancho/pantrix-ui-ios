@@ -187,6 +187,18 @@ struct ContainerLogicTests {
         #expect(try height(in: 215) == 30)
     }
 
+    @Test func `a bar gives way to the window's buttons and not to a rounded corner`() {
+        // What an iPad mini tells of its corner in a small window, in one as large as the screen, and an iPhone of its
+        // own.
+        let buttons = CGSize(width: 66, height: 53)
+        #expect(controlsRoom(at: buttons) == buttons)
+        // A panel that begins a little inside the corner is told what is left of their room.
+        let rest = CGSize(width: 38, height: 18)
+        #expect(controlsRoom(at: rest) == rest)
+        for round in [15.0, 22, 55] { #expect(controlsRoom(at: CGSize(width: round, height: round)) == .zero) }
+        #expect(controlsRoom(at: .zero) == .zero)
+    }
+
     private func block(_ key: String) -> FoldEntry {
         FoldEntry(key: key) { _ in AnyView(Color.black.frame(width: 100, height: 10)) }
     }

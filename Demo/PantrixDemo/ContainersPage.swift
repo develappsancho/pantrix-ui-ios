@@ -32,7 +32,7 @@ private struct Cards: View {
             } header: {
                 PantrixText(String(localized: "Order 1042"), style: theme.typography.title, role: .heading(level: 2))
             } footer: {
-                PantrixButton(String(localized: "Details"), variant: .text) {}
+                PantrixButton(String(localized: "Details"), variant: .text, tagKey: "card_details") {}
             }
         }
         PantrixCard(variant: .outlined, tagKey: "pressed", action: { isLoading = true }) {
@@ -87,7 +87,9 @@ private struct Alerts: View {
                 variant: .outline,
                 tagKey: "session"
             ) {
-                PantrixButton(String(localized: "Stay"), variant: .outline, size: .small) { isShown = false }
+                PantrixButton(String(localized: "Stay"), variant: .outline, size: .small, tagKey: "stay") {
+                    isShown = false
+                }
             } onDismiss: {
                 isShown = false
             }
@@ -118,7 +120,7 @@ private struct TabRows: View {
             scrollable: true,
             tagKey: "files"
         ) {
-            PantrixIconButton(.plus, accessibilityLabel: String(localized: "New file")) {
+            PantrixIconButton(.plus, accessibilityLabel: String(localized: "New file"), tagKey: "new_file") {
                 files.append("File\(files.count).swift")
             }
         }
@@ -179,7 +181,12 @@ private struct Bars: View {
                 labels: .selected,
                 tagKey: "rail"
             ) {
-                PantrixIconButton(.plus, accessibilityLabel: String(localized: "New order"), variant: .solid) {}
+                PantrixIconButton(
+                    .plus,
+                    accessibilityLabel: String(localized: "New order"),
+                    variant: .solid,
+                    tagKey: "rail_new_order"
+                ) {}
             } footer: {
                 PantrixAvatar(accessibilityLabel: "Ada Lovelace", initials: "AL")
             }
@@ -215,7 +222,7 @@ private struct EmptyStates: View {
             icon: .inbox,
             tagKey: "orders"
         ) {
-            PantrixButton(String(localized: "New order")) {
+            PantrixButton(String(localized: "New order"), tagKey: "new_order") {
             } leadingIcon: {
                 PantrixIcon(.plus)
             }

@@ -214,7 +214,7 @@ struct ChartHandTests {
             isPercent: false
         )
         func marks(isShared: Bool, grid isRound: Bool) -> RadialMarks {
-            var words = RadialWords(places: chart.reading.placeNames)
+            var words = RadialWords(places: chart.reading.placeNames.all)
             words.isRound = isRound
             return RadialMarks(
                 chart: chart,

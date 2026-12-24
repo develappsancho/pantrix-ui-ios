@@ -61,3 +61,9 @@ yazılır.
         ortalanıyor.
     *   Öneri: açıklama çubuğun genişliğini alsın.
     *   Durum: açık, karar sahibinin. Burada açıklama çubuğun genişliğinde hizalanır.
+*   [ ] **detekt'in `UntaggedControl`'ı basılan kartı ve etiketi saymıyor (2026-12-24, 1.0.0'da).**
+    *   Nerede: uygulamalar için olan kuralın bileşen listesi.
+    *   Ne: `PantrixCard` ve `PantrixTag`, `onClick` verilince bir düğme gibi basılıyor ama listede yoklar; `tagKey`'siz
+        yazılırsa kural susuyor. `PantrixListItem` için aynı durum listede var.
+    *   Öneri: ikisi de "yalnızca `onClick` ile basılanlar" arasına girsin.
+    *   Durum: açık, karar sahibinin. Buradaki kural ikisini de sayıyor.

@@ -38,8 +38,10 @@ struct FieldInput {
     struct Picker {
         /// Where the field's box is told to stand, for what opens beside it.
         let place: AnchorPlace
+        /// How often it was closed after the keys had opened it: the field takes the focus back each time.
+        let returns: Int
         /// Opens it: a press on the box of a field that is only read does, and `⌥↓`.
-        let open: () -> Void
+        let open: (_ byKeys: Bool) -> Void
         /// Is told as the field takes the focus and as it loses it.
         let onFocusChange: (_ isFocused: Bool) -> Void
     }

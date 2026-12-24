@@ -168,7 +168,8 @@ private struct Pictures: View {
                 PantrixAvatar(accessibilityLabel: $0.1, initials: $0.1, tone: $0.0)
             }
         }
-        PantrixImage(Image(systemName: "photo"), tint: theme.colors.textSecondary).frame(height: 48)
+        PantrixImage(Image(systemName: "photo"), accessibilityLabel: nil, tint: theme.colors.textSecondary)
+            .frame(height: 48)
         PantrixAutoText("1.250.000.000.000,00 TL", style: theme.typography.display)
         PantrixDivider(label: String(localized: "or"))
     }

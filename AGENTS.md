@@ -42,8 +42,9 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
 | `Sources/PantrixTesting` | Helpers for an app's tests: the test theme, what stands in for the services, the tags |
 | `Tests` | The library's tests. `Support/HostedView.swift` shows a view on a screen, finds things in it by their tag and presses them; `Support/Ink.swift` looks at what a view draws. `Screenshots` has the scenes and lays each over the picture that is kept |
 | `Screenshots` | The pictures of every component, light and dark, a pixel a point |
-| `Demo/PantrixDemo.xcodeproj` | The demo (`PantrixDemo`, `com.pantrixui.ios.demo`, links `pantrixui-ios://page/<key>`; started with `-page dates` it opens that page), the app the tests run in (`PantrixTestHost`) and the tests (`PantrixTests`, the folder `Tests`). Its folders are synchronized: a new file needs no entry in the project |
-| `Tools` | A package of its own, so that swift-syntax never reaches an app: the Kotlin reader and the parity check (`Parity/`), the lint rules (`Lint/`), the dump of the public API (`API/`), the public content and the builds (`Check/`), with their tests |
+| `Demo/PantrixDemo.xcodeproj` | The demo (`PantrixDemo`, `com.pantrixui.ios.demo`, links `pantrixui-ios://page/<key>`; started with `-page dates` it opens that page), the app the tests run in (`PantrixTestHost`), the tests (`PantrixTests`, the folder `Tests`), and the stage (`PantrixStage`, started with `-scene chart`) that the UI tests press (`PantrixUITests`, the folder `UITests`). Its folders are synchronized: a new file needs no entry in the project |
+| `UITests` | What only a press from outside shows: fingers, a pointer, keys, and what VoiceOver says. `SpeedTests` measures the largest screens |
+| `Tools` | A package of its own, so that swift-syntax never reaches an app: the Kotlin reader and the parity check (`Parity/`), the lint rules (`Lint/`; `AppRules.swift` has the ones an app keeps, run by `pantrix-lint` and held over the demo), the dump of the public API (`API/`), the public content and the builds (`Check/`), with their tests |
 | `Parity` | `pin.json`, the commit that is followed; `api.json`, `tokens.json` and `words.json`, read out of it; `mapping.txt`, how Kotlin's names are written in Swift; `known-differences.txt` and `complete.txt` |
 | `API` | The dumps of the public API, a file a module |
 | `docs` | `SWIFTUI_LIBRARY.md`, the design; `OPEN_ITEMS.md`; `PANTRIX_FINDINGS.md`, what was found in the Compose Multiplatform library |
@@ -63,6 +64,11 @@ are on the main actor by default.
 - `swift test --package-path Tools` when the tools changed.
 - `./pantrix api --update` when a change of the public API is meant, the new `API/` in the same change. It names the calls
   that would no longer compile.
+- `./pantrix uitest --device "iPad mini (A20 Pro)"` when what a finger, a pointer, a key or VoiceOver does changed: it is
+  not part of `check`. A test's session takes the keyboard off the device before each key, so what is walked with the
+  arrows without a text field, a calendar, a chart or a tree, is tried by hand. A new component that takes a `tagKey` goes
+  into `UntaggedControl`'s lists, which a test holds.
+- `./pantrix speed`: what the largest screens cost the main thread, in a release build.
 - `./pantrix measure`: the lines the tests run through and the size of each module.
 - `./pantrix parity follow <commit>` moves the pin. It stops when its reader and the ABI dumps of the Kotlin library do not
   agree.

@@ -52,7 +52,8 @@ struct ShowcaseForm<TopBar: View, BottomBar: View, Parts: View>: View {
         let padding = style.formPadding ?? 0
         let frame = fills ? AnyLayout(FillingFrame()) : AnyLayout(HuggingFrame())
         HuggingColumn {
-            bar(atTheTop: true) { topBar }.accessibilityElement(children: .contain).pantrixTestTag(topTag)
+            bar(atTheTop: true) { topBar }.clearOfWindowControls(.leading).accessibilityElement(children: .contain)
+                .pantrixTestTag(topTag)
             frame {
                 ScrollView(.vertical) {
                     FormColumn(

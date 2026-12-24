@@ -51,8 +51,8 @@ private struct Dialogs: View {
             PantrixButton(String(localized: "Delete"), tagKey: "confirm") { isDeleting = false }
         }
         .pantrixDialog(visible: $isRenaming, title: String(localized: "Rename the file"), tagKey: "rename") {
-            PantrixButton(String(localized: "Cancel"), variant: .text) { isRenaming = false }
-            PantrixButton(String(localized: "Rename")) { isRenaming = false }
+            PantrixButton(String(localized: "Cancel"), variant: .text, tagKey: "rename_cancel") { isRenaming = false }
+            PantrixButton(String(localized: "Rename"), tagKey: "rename_confirm") { isRenaming = false }
         } content: {
             PantrixTextField(text: $name, label: String(localized: "Name"), tagKey: "file_name")
         }
@@ -89,7 +89,9 @@ private struct Sheets: View {
         .pantrixSheet(visible: isOpen(.bottom), title: String(localized: "Sort by"), tagKey: "sort") {
             VStack(alignment: .leading) {
                 ForEach(0..<3) { index in
-                    PantrixRadioButton(selected: sort == index, label: "\(index + 1)") { sort = index }
+                    PantrixRadioButton(selected: sort == index, label: "\(index + 1)", tagKey: "sort_\(index + 1)") {
+                        sort = index
+                    }
                 }
             }
             .padding(.horizontal, theme.spacing.lg)
@@ -137,7 +139,7 @@ private struct Popovers: View {
             ) {
                 PantrixButton(String(localized: "Filters"), variant: .outline, tagKey: "filters") { isFiltering = true }
             } content: {
-                PantrixSwitchButton(checked: $inStock, label: String(localized: "In stock"))
+                PantrixSwitchButton(checked: $inStock, label: String(localized: "In stock"), tagKey: "in_stock")
             }
         }
     }

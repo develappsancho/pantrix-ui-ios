@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-24):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. Sırada 13.5 var, bütünün turu. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-24):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. Sırada 13.6 var, demo. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -430,7 +430,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 13.2 | İskelet | Paket, boş üç modül, demo projesi, `Tools/`: `check`, eşitlik, lint, API dökümü; kök belgeler | Tamamlandı (2026-12-22): `check` geçiyor; eşitlik 0 yazılmış, 31 bilinen fark, 3.831 yazılacak sayıyor | Orta |
 | 13.3 | Temel | `PantrixFoundation`'ın tamamı ve `PantrixTesting` | Tamamlandı (2026-12-22): temelin API'si eşit, token ve sözcük testleri geçiyor; iPhone, iPad ve katlanan iPhone simülatörlerinde bakıldı | Büyük |
 | 13.4 | Bileşenler | Altı aşama, aşağıda | Her aşamada: API eşit, testler, açık ve koyu görüntüler, önizlemeler, simülatörde deneme | Çok büyük |
-| 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Ölçülen hızlar, iki cihazda gezilen her bileşen | Orta |
+| 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Tamamlandı (2026-12-24): simülatörde ölçülen hızlar, iPad mini'de ve iPhone Duo'da bir tur; telefondaki tur sahibiyle | Orta |
 | 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Her sayfa iki dilde çizilir, akışlar geçer | Büyük |
 | 13.7 | Belgeler | Rehberler, `ai/`, MCP | İki dilin denetimi, belge testleri | Orta |
 | 13.8 | Yayın | İzlenen commit 1.0.0'a, sürümün etiketi, yayın betiği; sonra site | Boş bir uygulama paketi adresinden alır ve çalışır | Orta |
@@ -549,6 +549,24 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Denenmedi:** VoiceOver'ın kendisiyle dinlemek; bağlı klavye, fare ve dokunma yüzeyi; iPhone Duo; bir cihazda hız. `OPEN_ITEMS.md`'de.
 *   **Boyut ve kapsama:** `PantrixCharts` 1.964 KB kod, %90,1 kapsama; bileşenler 6.761 KB, %91,3; temel 1.046 KB, %90,0. 516 test.
 
+**13.5'te yapılanlar (2026-12-24):**
+
+*   **Uygulamalar için lint, `pantrix-lint`:** `Tools/`'ta kendi komutu; kütüphaneyi alan bir uygulama onu Swift Package Manager'ın indirdiği kopyadan koşturur ve `swift-syntax` uygulamaya hiç geçmez. Kuralları Compose Multiplatform kütüphanesinin uygulamalara verdiği üçünün karşılığı: `UntaggedControl`, `ImageWithoutDescription`, `FixedSide`. Swift'te `tagKey`'siz bir denetim hiç etiket taşımadığı için ilki burada daha önemlidir. Demo, `check`'te üçüyle de denetlenir. Bir test, `tagKey` alan her bileşenin kuralın listelerinde olmasını tutar.
+*   **Lint artık hızlı:** ağaç bir kez geziliyor ve dosyalar birlikte okunuyor; yüklü bir makinede iki dakikayı geçen iş 8 saniye.
+*   **Dışarıdan basan testler:** `UITests`, kendi küçük uygulamasında (`Demo/PantrixStage`), `./pantrix uitest` ile. Gerçek parmak, imleç, tekerlek, fareyle sürükleme, kısayollar; ve iOS 27'nin sürücüsüyle VoiceOver'ın kendisinin söyledikleri. `check`'e girmez, birkaç dakika sürer ve imleç bir iPad ister.
+*   **Test aracının sınırı:** oturumu her tuştan önce cihazın klavyesini çıkarıyor, iOS da o zaman odağı yalnızca metin alanlarına veriyor; Esc'i ise hiç iletmiyor. Bu yüzden takvimde, grafikte ve ağaçta oklar klavyesi bağlı bir simülatörde elle denendi, Esc'in yerine `⌘.` sınandı.
+*   **Hız** (iPhone 17e simülatörü, sürüm derlemesi, ana iş parçacığının işlemci süresi; `./pantrix speed`): karelerin %95'i 10.000 satırlık tabloda 9,6, 100.000 noktalı grafikte 7,7, resimli ve etiketli 5.000 satırlık listede 7,4, 10.000 satırlık düzenleyicide 4,8, 101.000 satırlık ağaçta 4,2 ms içinde. Açılışları 0,17 ile 0,45 saniye arası. 120 hertzlik bir ekranda bir karenin 8,3, 60 hertzlikte 16,7 ms'si vardır.
+*   **Bulunan ve düzeltilenler:**
+    *   Yanında çentik ya da katlanan iPhone'un sütunu olan bir ekranda tablo pencere kadar genişliyor, bütün sayfayı da genişletiyordu. `RoomTests` her veri bileşeni için tutar.
+    *   Küçültülen bir iPad penceresinde geri düğmesi iPadOS'un pencere düğmelerinin altında kalıyordu. Üst çubuk, yan menü, ray, giriş iskeletinin çubuğu, sayfa ve komut paleti artık o köşeden kaçar.
+    *   Komut paletinde ve aranan seçim listesinde hızlı yazılan harfin ardından basılan Enter, harften önce işaretli olan satırı çalıştırabiliyordu.
+    *   Tarih ve saat alanlarında `⌥↓` seçiciyi açmıyordu; tuşla açılan seçici kapanınca odak alana dönmüyordu.
+    *   100.000 noktalı bir grafiğe yakından bakmak kare başına 45–60 ms alıyordu: yer adlarının en genişi ve eksenler her karede baştan aranıyordu, artık bir kez.
+    *   VoiceOver grafiğin adını noktalarından sonra, grafın düğmelerini iki kartın arasında okuyordu; sekmelerin sekme olduğunu söylemiyordu.
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone Duo kapalı, açık ve masada duran hâlde; iPad mini tam ekran ve küçültülen pencerede; demo'nun bütün sayfaları, Türkçe.
+*   **Denenmedi:** gerçek bir cihaz; iOS'un Tam Klavye Erişimi; sağdan sola bir dilde iPhone Duo'nun sütunu ve iPad'in pencere düğmeleri; iki uygulama arasında dosya sürüklemek. `OPEN_ITEMS.md`'de.
+*   **Boyut ve kapsama:** bileşenler 6.769 KB kod, %91,3; grafikler 1.966 KB, %90,2; temel 1.046 KB, %90,0. 523 test, ayrıca dışarıdan basan 26 test ve araçların 70 testi.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |
@@ -579,7 +597,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 
 *   **Hareket ve tuş testleri** Android'deki kadar sık olmayacak (9. bölüm). Karşılığı, hesabı görünümden ayırmak ve cihaz turlarıdır.
 *   **Açılan pencereler** sistemin sayfalarıyla birlikte denendi (6. bölüm); iOS'un bir sürümü sayfalarını başka bir pencereye taşırsa katman yeniden bakılır.
-*   **Hız:** tablo, ağaç ve uzun kod 5. aşamada simülatörde ölçüldü (14. bölüm). Bir cihazda ve sürüm derlemesiyle ölçülmedi: 13.5'te.
+*   **Hız:** tablo, ağaç ve uzun kod 5. aşamada simülatörde ölçüldü (14. bölüm). 13.5'te sürüm derlemesiyle ölçüldü; bir cihazda ölçülmedi.
 *   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
 *   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Xcode 27.3 iOS 18'inkini indirmiyor. Sahibi daha eski bir simülatör istemedi (2026-12-23): en düşük sürüm derlenerek tutulur.
 *   **Testteki özel anahtar** bir iOS sürümünde çalışmayabilir; o zaman o testler XCUITest'e geçer.

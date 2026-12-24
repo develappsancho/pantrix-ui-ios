@@ -24,8 +24,8 @@ yarım kalan ya da doğrulanamayan bir şey.
     için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
 *   [x] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).** Kapandı (2026-12-23): 74 bileşenin 4.524 KB'ı
     için sahibi bütçeyi 4.200'den 4.600, 5. aşamanın sonunda 7.000 KB'a çıkardı (2026-12-24).
-*   [ ] **`PantrixCharts`'ın boyut bütçesi yok (2026-12-24).** Ölçülen: 20 grafikle 1.964 KB kod. Öneri: 2.200 KB.
-    Sahibi bir sayı koyunca `check` onu da tutar (`Measure.budgets`).
+*   [x] **`PantrixCharts`'ın boyut bütçesi yok (2026-12-24).** Kapandı (2026-12-24): 20 grafiğin 1.964 KB'ı için sahibi
+    2.200 KB koydu; `check` tutar.
 *   [x] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).** Karar (sahibi, 2026-12-23): grafikler ayrı
     bir ürün olur, `PantrixCharts`; 6. aşamada yazılır ve grafik çizmeyen bir uygulama onları taşımaz. Kalan bileşenler tek
     modülde kalır. Ölçülen (74 bileşenle, sürüm derlemesi): boş uygulama 1,1 MB, dört bileşenle 5,2 MB.
@@ -37,45 +37,25 @@ yarım kalan ya da doğrulanamayan bir şey.
         bitince eski hâline dönüyor. iOS'un bir sürümü onu kaldırırsa testler `Missing.automation` ile düşer.
     *   Öneri: düşerse bileşen testleri XCUITest'e geçer; o yavaştır ama Apple'ın açık yoludur.
 
-*   [ ] **Klavye, sürükleyip bırakma ve titreşim denenmedi (2026-12-22).**
-    *   Nerede: `onShortcut`, `onPaste`, `fileDropTarget`, `PantrixSystemHaptics`.
-    *   Ne: simülatörde denendi: paylaşma, dosya ve fotoğraf seçme, dosya kaydetme, kopyalama. Bağlı bir klavyenin tuşları,
-        iPad'de iki uygulama arasında sürüklenen bir dosya ve titreşimin kendisi denenmedi; bir testin içinden de
-        gönderilemiyorlar.
-    *   Bileşenlerle birlikte (2026-12-23): seçimlerin ok tuşları, odak halkası, imlecin üstüne gelişi ve dosya bırakma alanı da
-        yalnızca hesaplarıyla sınandı.
-    *   Metin alanlarında (2026-12-23) denenmeyenler: harfleri birleştirerek yazılan diller (Japonca, Çince), dikte, iOS'un parola
-        doldurması ve `⌘↩`. Bağlı klavyenin harfleri ve Enter'ı simülatörde denendi.
-    *   Kapsayıcılarda ve açılan pencerelerde (2026-12-23) denenmeyenler: ok tuşları, Esc, sekmeler arasında gezinme ve
-        imlecin üstüne gelişi (ipucu, yan menünün rayı) yalnızca hesaplarıyla sınandı.
-    *   Öneri: 13.5'in turunda, iPad'de ve sahibinin telefonunda.
-*   [ ] **İskeletler iPad'de ve iPhone Duo'da yalnızca kısaca denendi (2026-12-23).**
-    *   Nerede: `PantrixScaffold`, `PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold`, `PantrixTwoPane`,
-        `PantrixTabletopLayout`, `PantrixShowcaseScaffold`, `PantrixSidebar`.
-    *   Ne: simülatörde bakılan: iPhone Duo kapalı, açık ve yarı açık (iskelet, liste ve ayrıntı); iPad Pro 11" dik ve yatay
-        (iskelet, seçim listesi, oynatıcı). Bakılmayan: iPad'de bölünmüş ekran ve pencereler, masada duran Duo, menteşede bir
-        katman, sağdan sola bir dilde sütunun yeri.
-    *   Öneri: 13.5'in turunda.
-*   [ ] **Yan bölme sayfaya geçince içindekini unutuyor (2026-12-23).**
-    *   Nerede: `PantrixSupportingPaneScaffold`'un yan bölmesi, `PantrixListDetailScaffold`'un üçüncü bölmesi.
-    *   Ne: pencere daralınca bölme bir sayfanın içine geçiyor ve SwiftUI onu yeni bir görünüm sayıyor; içinde yazılan bir metin
-        uygulamanın durumunda değilse silinir. Ana bölme, liste ve ayrıntı bunu yapmıyor.
-    *   Öneri: 13.5'te: sayfa, bölmenin yalnızca çerçevesi olur.
+*   [x] **Klavye, sürükleyip bırakma ve titreşim denenmedi (2026-12-22).** Kapandı (2026-12-24, 13.5): kısayollar, bir
+    alandaki tuşlar, imlecin üstüne gelişi, tekerlek ve fareyle sürükleme `UITests`'te gerçekten gönderiliyor; takvim, saat,
+    grafik ve ağaçta oklar klavyesi bağlı bir iPad mini simülatöründe elle denendi. Kalanlar "13.5'te denenmeyenler"de.
+*   [x] **İskeletler iPad'de ve iPhone Duo'da yalnızca kısaca denendi (2026-12-23).** Kapandı (2026-12-24, 13.5): iPad mini'de
+    küçültülen pencere, iPhone Duo kapalı, açık ve masada duran hâlde gezildi. Bulunan ve düzeltilen: küçük bir pencerede
+    geri düğmesi iPadOS'un pencere düğmelerinin altında kalıyordu.
+*   [x] **Yan bölme sayfaya geçince içindekini unutuyor (2026-12-23).** Kapandı (2026-12-24, 13.5): Compose Multiplatform
+    kütüphanesinde de öyle; bölmede yazılanın ekranın durumunda tutulması gerektiği `supporting`'in belgesinde yazıyor.
 *   [ ] **iOS 26'dan önce, Arapça bir alanda rakam ve Latin harf soldan başlıyor (2026-12-23).**
     *   Nerede: `Sources/PantrixComponents/Inputs/Common/FieldText.swift`, `StartOfTheLayout`.
     *   Ne: sistemin metin alanı, içindeki yazının yönünü izler; ekranın yönünü izlemesi iOS 26'nın
         `multilineTextAlignment(strategy:)`'iyle istenebiliyor. Daha eski sürümlerde bir e-posta adresi ya da bir saat, sağdan
         sola bir formda alanın solunda durur.
     *   Öneri: olduğu gibi kalır; o sürümlerde iOS'un kendi alanları da böyledir.
-*   [ ] **Seçici kapanınca klavye geri gelmiyor (2026-12-23).**
-    *   Nerede: `PantrixDateTextField`, `PantrixTimeTextField` ve dolguluları.
-    *   Ne: alana yazılırken takvim açılırsa klavye iner; takvim kapanınca odak alana kendiliğinden dönmez, kişi alana yeniden
-        basar.
-    *   Öneri: 13.5'in turunda, bağlı klavyeyle birlikte bakılır.
-*   [ ] **Tarihlerde denenmeyenler (2026-12-23).**
-    *   Nerede: `Sources/PantrixComponents/Date`.
-    *   Ne: katlanan iPhone'da takvim ve Elastic seçicinin panelleri, VoiceOver'ın kendisiyle dinlemek, imlecin üstüne gelişi.
-    *   Öneri: 13.5'in turunda.
+*   [x] **Seçici kapanınca klavye geri gelmiyor (2026-12-23).** Kapandı (2026-12-24, 13.5): `⌥↓` ile açılan seçici
+    kapanınca odak alana döner; parmakla açılanda dönmez, çünkü ekran klavyesi bakılanı örterdi. Bunu denerken `⌥↓`'nun hiç
+    çalışmadığı görüldü: sistemin alanı o tuşu kendisi alıyordu.
+*   [x] **Tarihlerde denenmeyenler (2026-12-23).** Kapandı (2026-12-24, 13.5): takvim katlanan iPhone'da gezildi ve
+    VoiceOver'la dinlendi. Kalanlar "13.5'te denenmeyenler"de.
 *   [ ] **Kod satırlarında bir parça değil, satırın bütünü seçiliyor (2026-12-24).**
     *   Nerede: `PantrixCodeBlock`, `PantrixJsonView`, `PantrixDiffView`.
     *   Ne: SwiftUI bir metnin yalnızca bütününü seçtirir; Compose Multiplatform kütüphanesinde satırların bir parçası ya da
@@ -85,24 +65,38 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [ ] **Graf yakından bakılınca kartların yazısı yumuşuyor (2026-12-24).**
     *   Nerede: `Sources/PantrixComponents/Data/Graph/Graph.swift`, `OnTheGround`.
     *   Ne: zemin bir bütün olarak büyütülüyor; SwiftUI kartları kendi boyunda çizip resmi büyütüyor, yazı yeniden çizilmiyor.
-    *   Öneri: 13.5'in turunda telefonda bakılır; rahatsız ederse kartlar durunca yakın hâliyle yeniden çizilir.
-*   [ ] **Veri bileşenlerinde denenmeyenler (2026-12-24).**
-    *   Nerede: `Sources/PantrixComponents/Data`.
-    *   Ne: VoiceOver'ın kendisiyle dinlemek; iPad'de farenin grafı ve sütun kenarını sürüklemesi, imlecin üstüne gelişi;
-        bağlı klavyenin düzenleyicideki kısayolları; iPhone Duo'da veri sayfası; bir cihazda ve sürüm derlemesiyle hız.
-    *   Öneri: 13.5'in turunda.
-*   [ ] **Grafiklerde denenmeyenler (2026-12-24).**
-    *   Nerede: `Sources/PantrixCharts`.
-    *   Ne: VoiceOver'ın kendisiyle dinlemek; bağlı klavyenin okları, artısı ve eksisi; farenin ve dokunma yüzeyinin üstüne
-        gelişi, tekerleği ve sürüklemesi; iPhone Duo'da grafik sayfası; bir cihazda hız.
-    *   Öneri: 13.5'in turunda.
+    *   Öneri: sahibinin telefonunda bakılır; rahatsız ederse kartlar durunca yakın hâliyle yeniden çizilir.
+*   [x] **Veri bileşenlerinde denenmeyenler (2026-12-24).** Kapandı (2026-12-24, 13.5): VoiceOver'la dinlendi, graf ve sütun
+    kenarı fareyle sürüklendi, düzenleyicinin kısayolları gönderildi, veri sayfası iPhone Duo'da gezildi, hız sürüm
+    derlemesiyle ölçüldü. Bulunan ve düzeltilen: tablo, yanında çentik ya da sütun olan bir ekranda pencere kadar genişliyordu.
+*   [x] **Grafiklerde denenmeyenler (2026-12-24).** Kapandı (2026-12-24, 13.5): VoiceOver'la dinlendi; oklar, imleç, tekerlek
+    ve fareyle sürükleme denendi; sayfası iPhone Duo'da açıldı; hız sürüm derlemesiyle ölçüldü. Bulunan ve düzeltilen:
+    grafiğin adı noktalarından sonra okunuyordu; 100.000 noktaya yakından bakmak kare başına 45–60 ms alıyordu.
 *   [ ] **Bir grafik, çevresindeki ekran her çizildiğinde satırlarını yeniden okuyor (2026-12-24).**
     *   Nerede: `Sources/PantrixCharts/Cartesian/Chart.swift`, `body`.
     *   Ne: seriler işlevlerle okunur ve Swift'te iki işlev karşılaştırılamaz; grafik satırlarının değişmediğini bilemez.
         Compose Multiplatform kütüphanesi okuduğunu saklıyor. Bir yere bakmak, yaklaşmak ve kaymak yeniden okutmaz; yalnızca
         grafiği tutan görünümün yeniden çizilmesi okutur. Simülatörde, hata ayıklama derlemesinde 100.000 nokta 0,28
-        saniyede okundu, 0,13 saniyede çizildi.
-    *   Öneri: 13.5'te bir cihazda ölçülür. Gerekirse çok noktalı bir grafiğe verinin değiştiğini söyleyen bir değer verilir.
+        saniyede okunuyor; birkaç yüz noktada fark edilmez.
+    *   Öneri: isteyen biri çıkarsa çok noktalı bir grafiğe verinin değiştiğini söyleyen bir değer verilir.
+*   [ ] **13.5'te denenmeyenler (2026-12-24).**
+    *   Ne, bir telefonda ya da iPad'de: hız; VoiceOver'ın hareketleri; titreşim; harfleri birleştirerek yazılan diller
+        (Japonca, Çince), dikte ve iOS'un parola doldurması; iki uygulama arasında sürüklenen bir dosya.
+    *   Ne, simülatörde: iOS'un Tam Klavye Erişimi (seçim grupları, sekmeler ve gezinme çubukları okları onunla alır); yan yana
+        iki uygulama; sağdan sola bir dilde iPhone Duo'nun sütunu ve iPad'in pencere düğmeleri; Elastic seçicinin panelleri
+        katlanan iPhone'da.
+    *   Neden: simülatörde Tam Klavye Erişimi komutla açılmıyor; test aracı Esc'i ve bir alanın dışındaki okları iletmiyor.
+        Esc'in iPad'deki karşılığı olan `⌘.` denendi ve çalışıyor.
+    *   Öneri: sahibinin telefonunda ve iPad'inde bir tur; kalanı 13.6'nın demo'suyla.
+*   [ ] **En dar iPad penceresinde üst çubuğun başlığı kısalıyor (2026-12-24).**
+    *   Nerede: `PantrixPageScaffold`, dört eylemle.
+    *   Ne: iPadOS'un pencere düğmeleri çubuğun başından 66 nokta alıyor; eylemler pencerenin genişliğine göre toplandığı için
+        başlığa birkaç harflik yer kalıyor.
+    *   Öneri: eylemlerin kaçının sığdığı, düğmelerin aldığı yer çıkarılarak hesaplanır.
+*   [ ] **`pantrix-lint` Xcode'un bir derleme adımında denenmedi (2026-12-24).**
+    *   Ne: bir Swift paketinin indirdiği kopyadan, komut satırında denendi. Xcode'da betiklerin korumalı alanı kapalı olmalı ve
+        yol başka; satırları Xcode'un beklediği biçimde.
+    *   Öneri: 13.7'nin rehberinde, denenerek.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları

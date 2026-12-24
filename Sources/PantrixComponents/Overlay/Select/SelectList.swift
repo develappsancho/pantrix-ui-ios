@@ -88,29 +88,39 @@ struct SelectList: View {
     let onPick: (Int) -> Void
     @Environment(\.pantrixTheme) private var theme
     @State private var query = ""
-    @State private var mark: Int?
+    /// The row the arrows went to, and what was typed by then.
+    @State private var moved: (row: Int, typed: String)?
     @FocusState private var holdsTheKeys: Bool
 
     private var typed: String { query.trimmingCharacters(in: .whitespaces) }
 
+    /// The rows that match what is typed now.
+    private var listed: [Int] { list.matching(typed, language: theme.locale.language) }
+
+    /// The row the keyboard is on: the one the arrows went to, and the first that can be chosen once something else is
+    /// typed.
+    private var mark: Int? {
+        if let moved, moved.typed == typed { return moved.row }
+        return typed.isEmpty ? nil : listed.first { list.options[$0].isEnabled }
+    }
+
     var body: some View {
-        let listed = list.matching(typed, language: theme.locale.language)
-        let first = listed.first { list.chosen.contains($0) && list.options[$0].isEnabled }
+        let listed = listed
+        let first = first(in: listed)
+        let mark = mark
         panel {
             HuggingColumn {
                 // Next to the box, over the rows or under them, and the same field in either place.
-                search(listed, first).columnOrder(isAbove ? 2 : 0)
-                rows(listed, first).layoutPriority(-1).columnOrder(1)
+                search.columnOrder(isAbove ? 2 : 0)
+                rows(listed, first, mark).layoutPriority(-1).columnOrder(1)
                 if let footer = list.footer { foot(footer()).columnOrder(1) }
             }
         }
-        .onChange(of: typed) {
-            // What is typed puts the mark on the first row it leaves.
-            mark =
-                typed.isEmpty
-                ? nil
-                : list.matching(typed, language: theme.locale.language).first { list.options[$0].isEnabled }
-        }
+    }
+
+    /// The first chosen row, which the arrows start from.
+    private func first(in listed: [Int]) -> Int? {
+        listed.first { list.chosen.contains($0) && list.options[$0].isEnabled }
     }
 
     @ViewBuilder
@@ -133,7 +143,7 @@ struct SelectList: View {
 
     // MARK: The rows
 
-    private func rows(_ listed: [Int], _ first: Int?) -> some View {
+    private func rows(_ listed: [Int], _ first: Int?, _ mark: Int?) -> some View {
         ScrollViewReader { reader in
             HuggingScroll {
                 VStack(alignment: .leading, spacing: 0) {
@@ -157,9 +167,7 @@ struct SelectList: View {
             .onChange(of: mark) { if let mark { reader.scrollTo(mark) } }
         }
         .modifier(
-            ListKeys(isOn: list.search == nil, holdsTheKeys: $holdsTheKeys) { key in
-                heard(key, listed, first)
-            }
+            ListKeys(isOn: list.search == nil, holdsTheKeys: $holdsTheKeys) { heard($0) }
         )
     }
 
@@ -236,7 +244,7 @@ struct SelectList: View {
     // MARK: The search
 
     @ViewBuilder
-    private func search(_ listed: [Int], _ first: Int?) -> some View {
+    private var search: some View {
         if let search = list.search {
             VStack(spacing: 0) {
                 if isAbove { PantrixDivider(color: list.paint.border) }
@@ -254,7 +262,7 @@ struct SelectList: View {
                     tagKey: list.tagKey
                 )
                 .onKeyPress(keys: [.upArrow, .downArrow], phases: [.down, .repeat]) { press in
-                    heard(press.key, listed, first) ? .handled : .ignored
+                    heard(press.key) ? .handled : .ignored
                 }
                 .onSubmit { if let mark { onPick(mark) } }
                 // Inside the hairline at the panel's edge the field is at, and at its sides.
@@ -267,13 +275,17 @@ struct SelectList: View {
 
     // MARK: The keyboard
 
-    private func heard(_ key: KeyEquivalent, _ listed: [Int], _ first: Int?) -> Bool {
+    /// Keys that are typed fast come before what the ones before them did is drawn: each asks for the rows as they are
+    /// by then.
+    private func heard(_ key: KeyEquivalent) -> Bool {
+        let listed = listed
         let stops = listed.filter { list.options[$0].isEnabled }
+        func go(to row: Int?) { moved = row.map { ($0, typed) } }
         switch key {
         case .downArrow, .upArrow:
-            mark = SelectMark.next(from: mark, start: first, among: stops, isForward: key == .downArrow)
-        case .home: mark = stops.first
-        case .end: mark = stops.last
+            go(to: SelectMark.next(from: mark, start: first(in: listed), among: stops, isForward: key == .downArrow))
+        case .home: go(to: stops.first)
+        case .end: go(to: stops.last)
         case .return, .space:
             guard let mark else { return false }
             onPick(mark)

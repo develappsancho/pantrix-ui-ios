@@ -226,7 +226,7 @@ struct RadialChart: View {
     }
 
     private func lay(_ chart: ChartParts, in size: CGSize, _ site: ChartSite) -> RadialMarks {
-        var words = RadialWords(places: chart.reading.placeNames)
+        var words = RadialWords(places: chart.reading.placeNames.all)
         words.writesPlaces = xAxis?.labels ?? false
         words.writesValues = yAxis?.labels ?? false
         words.marks = yAxis?.ticks ?? 0

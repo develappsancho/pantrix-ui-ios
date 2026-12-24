@@ -98,3 +98,5 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   tekrarlanan etiketi bildirir.
 - `PantrixTesting`, her koşuda aynı olan `PantrixTestTheme`'i ve bir testin pano, saat, dosya, titreşim ve analitik yerine
   koyduklarını taşır.
+- `Tools/`'taki `pantrix-lint` komutu bir uygulamanın kaynaklarında `tagKey`'i olmayan denetimleri, ne gösterdiğini söylemeyen
+  resimleri ve dille birlikte dönmeyen yanları bulur.

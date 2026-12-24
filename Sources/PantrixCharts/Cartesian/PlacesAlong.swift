@@ -82,7 +82,7 @@ extension PlotLayout {
         } else {
             let xs = PlacesOnTheWay.even(
                 whole,
-                count: words.places.count,
+                count: words.places.all.count,
                 isRightToLeft: isRightToLeft,
                 isBanded: words.isBanded
             )

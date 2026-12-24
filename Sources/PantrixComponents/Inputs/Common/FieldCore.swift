@@ -78,6 +78,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
                 if focus != nil { place.show() }
             }
             .onChange(of: focus) { before, after in heard(focus: after, before: before) }
+            .onChange(of: input.picker?.returns) { take(focus: true) }
             .modifier(
                 SoftLimit(
                     field: field as? PantrixFormField<String>,
@@ -383,15 +384,14 @@ private struct OpensPicker: ViewModifier {
         content
             .tellingItsPlace(to: picker?.place)
             .simultaneousGesture(
-                TapGesture().onEnded { picker?.open() },
+                TapGesture().onEnded { picker?.open(false) },
                 isEnabled: isEnabled && isReadOnly && picker != nil
             )
-            .background {
-                if let picker {
-                    Color.clear.onShortcut(PantrixShortcut(.downArrow, alt: true), enabled: isEnabled && isFocused) {
-                        picker.open()
-                    }
-                }
+            // No shortcut: the system's field has Option with an arrow for itself, and is asked before one.
+            .onKeyPress(keys: [.downArrow], phases: .down) { press in
+                guard let picker, isEnabled, isFocused, press.modifiers.contains(.option) else { return .ignored }
+                picker.open(true)
+                return .handled
             }
     }
 }

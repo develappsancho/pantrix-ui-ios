@@ -186,7 +186,9 @@ public struct PantrixDataTable<Row>: View {
         .background(look.paint.container ?? .clear)
         .clipShape(shape)
         .edge(look.isEdged ? look.paint.divider : nil, width: edge, in: shape)
-        .frame(maxWidth: .infinity)
+        // As wide as its room and no wider: until that is known the columns are laid out for the window, which is more
+        // than the room beside a notch, and a table as wide as they are would never hear of less.
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
         .accessibilityElement(children: .contain)
         .checkContrast("DataTable") { look.paint.pairs }

@@ -334,7 +334,9 @@ public struct PantrixGraph<Content: View>: View {
     /// The graph's own zoom buttons, on a card of their own.
     private func corner(_ style: PantrixGraphStyle, _ paint: GraphPaint) -> some View {
         let shape = around.theme.shape(style.shape ?? .medium)
+        // The cards are read first, each lower than the one before it: the buttons come after the last of them.
         return PantrixGraphZoom(state, button: 32, tagKey: tagKey)
+            .accessibilitySortPriority(-Double(nodes.count))
             .padding(cornerRoom)
             .background(paint.node, in: shape)
             .edge(paint.border, width: style.borderWidth ?? 0, in: shape)

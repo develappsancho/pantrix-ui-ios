@@ -105,6 +105,8 @@ struct ChartTouch: ViewModifier {
             .accessibilityLabel(label)
             .accessibilityValue(seen.map { theme.strings.named(theme.strings.rangeInView, $0) } ?? "")
             .accessibilityAddTraits(.isImage)
+            // What the chart is comes before its places, which lie on it.
+            .accessibilitySortPriority(1)
             .pantrixTestTag(look.tag.map { "\($0).\(part)" })
     }
 }

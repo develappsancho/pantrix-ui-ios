@@ -74,7 +74,9 @@ It comes in the same change with:
 
 - its documentation, and its `#Preview`s in the light theme and the dark one, in a `…Previews.swift` beside it;
 - its tests: found by its tag, read and acted on in a `HostedView`, and what it draws looked at in an `Ink`. What a gesture or a key works out is reckoned in a
-  plain type of its own and tested there, since no test can send a touch from inside an app;
+  plain type of its own and tested there, since no test can send a touch from inside an app. What only a real press shows
+  gets a scene in `Demo/PantrixStage` and a test in `UITests`, which stand outside of it;
+- where it takes a `tagKey`, its name in `UntaggedControl`'s lists (`Tools/`), or among those that are only read;
 - its scene in `Tests/Screenshots`, by the name and with the words of the Compose Multiplatform library's, and its two
   pictures in `Screenshots/`, light and dark: `./pantrix screenshots --record`. Look at them: a recording succeeds whatever
   it shows. Where a checkout of that library stands beside this one they are laid over its pictures of iOS too;
@@ -89,6 +91,8 @@ It comes in the same change with:
 - **Parity:** a difference that is meant gets a line in `Parity/known-differences.txt` with its reason. A Kotlin package
   that is written in full gets its line in `Parity/complete.txt`. `build/parity.txt` lists what is still to be written.
 - **The tools:** `swift test --package-path Tools` when something in `Tools/` changed.
+- **What a finger, a pointer, a key or VoiceOver does:** `./pantrix uitest`, on an iPad for the pointer, when a change
+  touches it. It is not part of `check`.
 - **On a simulator or a device:** a change that is seen or touched is tried by hand.
 
 ## A public repository

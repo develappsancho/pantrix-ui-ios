@@ -90,6 +90,36 @@ public struct Xcode: Sendable {
         )
     }
 
+    /// Runs the tests that press the library from outside: with fingers, a pointer, keys and VoiceOver.
+    ///
+    /// - Parameters:
+    ///   - device: The simulator's name or its identifier. The pointer's tests need an iPad.
+    ///   - tests: The one class or test to run, such as `PointerTests`, or nil for all of them but the speed.
+    public func uiTest(on device: String, only tests: String? = nil) throws -> Outcome {
+        try run("uitests", uiCommand(on: device, tests.map { "-only-testing:PantrixUITests/\($0)" } ?? skipsSpeed))
+    }
+
+    /// Opens and moves the largest screens as an app ships them.
+    ///
+    /// - Parameter device: The simulator's or the phone's name or identifier.
+    /// - Returns: How it went, and what each screen cost the main thread, a line a screen.
+    public func speed(on device: String) throws -> (outcome: Outcome, lines: [String]) {
+        let command = try uiCommand(on: device, "-only-testing:PantrixUITests/SpeedTests")
+        let outcome = try run("speed", command + ["-configuration", "Release", "ONLY_ACTIVE_ARCH=YES"])
+        let log = try String(contentsOf: outcome.log, encoding: .utf8)
+        return (outcome, log.split(separator: "\n").filter { $0.hasPrefix("SPEED ") }.map { String($0.dropFirst(6)) })
+    }
+
+    private var skipsSpeed: String { "-skip-testing:PantrixUITests/SpeedTests" }
+
+    private func uiCommand(on device: String, _ choice: String) throws -> [String] {
+        [
+            "test", "-project", project, "-scheme", "PantrixUITests", "-destination",
+            "id=\(try identifier(of: device))",
+            "-collect-test-diagnostics", "never", choice
+        ]
+    }
+
     /// Where `testWithCoverage(on:)` keeps its products.
     public var covered: URL { products(of: "coverage") }
 
@@ -134,7 +164,8 @@ public struct Xcode: Sendable {
             succeeded: result.status == 0,
             findings: Self.findings(in: lines, repository: repository),
             log: log,
-            summary: lines.last { $0.contains("Test run with") }.map { String($0.drop { !$0.isLetter }) }
+            summary: lines.last { $0.contains("Test run with") || $0.contains("Executed ") }
+                .map { String($0.drop { !$0.isLetter }) }
         )
     }
 

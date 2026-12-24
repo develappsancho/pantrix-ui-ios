@@ -9,7 +9,7 @@ struct ChartReading {
     /// Each place as the tooltip's heading and a screen reader say it.
     let places: [String]
     /// Each place as it is written along the axis, where the places are names.
-    let placeNames: [PlaceName]
+    let placeNames: PlaceNames
     /// The places as the values they stand by along the axis, and what marks a stretch of the axis. Nil for a chart
     /// whose places are names.
     let along: PlacesAlong?
@@ -57,7 +57,7 @@ struct ChartReading {
             return Self.written(place, strings)
         }
         self.places = places
-        placeNames = labels?.map { PlaceName($0) } ?? places.map { PlaceName($0) }
+        placeNames = PlaceNames(labels?.map { PlaceName($0) } ?? places.map { PlaceName($0) })
         if let moments, let times = model.times {
             along = PlacesAlong(
                 at: times,
@@ -416,7 +416,7 @@ final class ChartParts {
         )
         let words = words(window: window)
         func laid(_ within: Range<Int>?, _ overall: PlotGeometry?) -> PlotGeometry {
-            var scales = scales(within)
+            var scales = within == nil ? wholeScales : scales(within)
             scales.overall = overall.map { ($0.scale, $0.second) }
             return axes.isTurned ? layout.turnedGeometry(words, scales) : layout.geometry(words, scales)
         }
@@ -425,6 +425,9 @@ final class ChartParts {
         guard fitsValues, geometry.isWindowed, !geometry.inPlot.isEmpty else { return geometry }
         return laid(geometry.inPlot, geometry)
     }
+
+    /// The axes for all the places, which are the same whatever part of them is in view.
+    private lazy var wholeScales = scales(nil)
 
     private func words(window: ClosedRange<Double>) -> PlotWords {
         var words = PlotWords(places: reading.placeNames)

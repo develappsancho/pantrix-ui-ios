@@ -13,17 +13,17 @@ struct CommandPanel: View {
     @Environment(\.pantrixTheme) private var theme
     @Environment(\.pantrixTestScope) private var scope
     @Environment(\.modalInsets) private var insets
-    /// The command the highlight was moved to, since what is typed last changed.
-    @State private var moved: String?
+    /// The command the highlight was moved to, and what was typed by then: with something else typed it is the first
+    /// one's again.
+    @State private var moved: (command: String, query: String)?
     @FocusState private var isTyping: Bool
 
     var body: some View {
-        let list = CommandList(parts.commands, matching: query, language: theme.locale.language)
-        let runnable = list.runnable
-        let highlighted = runnable.first { $0.key == moved } ?? runnable.first
+        let list = list
+        let highlighted = highlighted(in: list.runnable)
         frame {
             HuggingColumn {
-                header(runnable, highlighted)
+                header
                 PantrixHorizontalDivider(color: look.paint.line)
                 contents(list, highlighted)
                     .frame(maxHeight: look.fillsTheWindow ? .infinity : nil, alignment: .top)
@@ -31,7 +31,6 @@ struct CommandPanel: View {
                 if let footer = parts.footer { foot(footer()) }
             }
         }
-        .onChange(of: query) { moved = nil }
         .onAppear { if takesFocus { isTyping = true } }
         .task(id: query) { await said(list.listed.count) }
         .checkContrast("CommandPalette") { [paint = look.paint] in
@@ -40,6 +39,15 @@ struct CommandPanel: View {
                 .init("heading on container", paint.heading, on: paint.container, need: .text)
             ]
         }
+    }
+
+    /// The commands that match what is typed now.
+    private var list: CommandList {
+        CommandList(parts.commands, matching: query, language: theme.locale.language)
+    }
+
+    private func highlighted(in runnable: [PantrixCommand]) -> PantrixCommand? {
+        runnable.first { $0.key == moved?.command && moved?.query == query } ?? runnable.first
     }
 
     private func frame(@ViewBuilder _ content: () -> some View) -> some View {
@@ -59,18 +67,21 @@ struct CommandPanel: View {
 
     // MARK: The field
 
-    private func header(_ runnable: [PantrixCommand], _ highlighted: PantrixCommand?) -> some View {
+    /// The keys that are typed fast come before what the ones before them did is drawn: each asks for the commands as
+    /// they are by then, or Enter would run the one that was marked before the last letter.
+    private var header: some View {
         HStack(spacing: 0) {
             field.padding(theme.spacing.md)
-                .onSubmit { if let highlighted { onRun(highlighted, "key") } }
+                .onSubmit { if let highlighted = highlighted(in: list.runnable) { onRun(highlighted, "key") } }
                 .onKeyPress(keys: [.upArrow, .downArrow, .pageUp, .pageDown], phases: [.down, .repeat]) { press in
-                    move(press.key, runnable, highlighted) ? .handled : .ignored
+                    move(press.key) ? .handled : .ignored
                 }
             if look.fillsTheWindow {
                 PantrixButton(theme.strings.cancel, variant: .text, tagKey: "cancel", action: onCancel)
                     .padding(.trailing, theme.spacing.sm)
             }
         }
+        .clearOfWindowControls(.leading)
         // The field is named inside the palette, where that has a key.
         .environment(\.pantrixTestScope, look.tag ?? scope)
     }
@@ -100,12 +111,14 @@ struct CommandPanel: View {
         .focused($isTyping)
     }
 
-    private func move(_ key: KeyEquivalent, _ runnable: [PantrixCommand], _ highlighted: PantrixCommand?) -> Bool {
+    private func move(_ key: KeyEquivalent) -> Bool {
+        let runnable = list.runnable
         guard !runnable.isEmpty else { return false }
         let steps: [KeyEquivalent: Int] = [.downArrow: 1, .upArrow: -1, .pageDown: 5, .pageUp: -5]
         guard let step = steps[key] else { return false }
+        let highlighted = highlighted(in: runnable)
         let place = runnable.firstIndex { $0.key == highlighted?.key } ?? 0
-        moved = runnable[min(max(place + step, 0), runnable.count - 1)].key
+        moved = (runnable[min(max(place + step, 0), runnable.count - 1)].key, query)
         return true
     }
 

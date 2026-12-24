@@ -15,30 +15,18 @@ extension PlotLayout {
     /// The longest a turned name is written: one that would reach down further than a third of the box is cut short.
     private var longestTurned: CGFloat { max(size.height / 3 * Self.rootOfTwo - line, line) }
 
-    /// How wide the widest of some names is written. Of a few, each is measured. Of more, the longest by their letters
-    /// are, some different ones of them, and as many of those a letter shorter: a chart of a hundred thousand places
-    /// does not lay out a hundred thousand names to learn how far apart to write a dozen.
-    func widest(of names: [PlaceName]) -> CGFloat {
-        if names.count <= 256 { return names.map(width).max() ?? 0 }
-        func letters(_ name: PlaceName) -> Int { name.lines.map(\.utf16.count).max() ?? 0 }
-        let longest = names.map(letters).max() ?? 0
-        var measured: [Int: Set<PlaceName>] = [:]
-        for name in names {
-            let own = letters(name)
-            if own >= longest - 1, measured[own, default: []].count < 16 { measured[own, default: []].insert(name) }
-        }
-        return measured.values.joined().map(width).max() ?? 0
-    }
+    /// How wide the widest of some names is written.
+    func widest(of names: [PlaceName]) -> CGFloat { PlaceNames.widest(among: names).map(width).max() ?? 0 }
 
     /// How wide the widest name of the places is written, where they are names that are written.
     func widestPlace(_ words: PlotWords) -> CGFloat? {
-        words.writesPlaces && words.along == nil && !words.places.isEmpty ? widest(of: words.places) : nil
+        words.writesPlaces && words.along == nil && !words.places.all.isEmpty ? widest(of: words.places.widest) : nil
     }
 
     /// Whether the names of the places are turned: where more of them have room turned than flat. Names alone are:
     /// moments and numbers are marked at round values that have room, and one place has all the room there is.
     func turnsPlaces(_ words: PlotWords, _ widest: CGFloat?) -> Bool {
-        let count = words.places.count
+        let count = words.places.all.count
         guard let widest, count >= 2 else { return false }
         let way = size.width / words.window.share / CGFloat(words.isBanded ? count : count - 1)
         return (apart / way).rounded(.up) < ((widest + metrics.labelGap) / way).rounded(.up)
@@ -49,12 +37,12 @@ extension PlotLayout {
     /// on one line.
     func placesHeight(_ words: PlotWords, _ widest: CGFloat?, turned: Bool) -> CGFloat {
         guard let widest else { return line }
-        let isStacked = words.places.contains { $0.secondLine != nil }
+        let stacked = words.places.stacked
         if turned {
-            let longest = isStacked ? self.widest(of: words.places.map(\.onOneLine)) : widest
+            let longest = stacked == nil ? widest : self.widest(of: words.places.widestOnOneLine)
             return (min(longest, longestTurned) + line) / Self.rootOfTwo
         }
-        return isStacked ? max(line, words.places.map { measure($0).height }.max() ?? 0) : line
+        return max(line, stacked.map { measure($0).height } ?? 0)
     }
 
     /// The places that are written under the plot. Each has its middle under where it stands, moved in where it would
@@ -64,10 +52,11 @@ extension PlotLayout {
     ///
     /// The first place and the last are written where they are in view, and one of those between that would stand on
     /// either of them is left out.
-    func placeLabels(_ places: [PlaceName], _ xs: PlacesOnTheWay, _ plot: CGRect, turned: Bool) -> [PlacedWords] {
+    func placeLabels(_ names: PlaceNames, _ xs: PlacesOnTheWay, _ plot: CGRect, turned: Bool) -> [PlacedWords] {
+        let places = names.all
         guard !places.isEmpty else { return [] }
         let way = xs.count > 1 ? abs(xs[1] - xs[0]) : plot.width
-        let needed = turned ? apart : widest(of: places) + metrics.labelGap
+        let needed = turned ? apart : widest(of: names.widest) + metrics.labelGap
         let every = way <= 0 ? places.count : Int((needed / way).rounded(.up)).clamped(to: 1...places.count)
         func along(_ index: Int) -> CGFloat { isRightToLeft ? -xs[index] : xs[index] }
         let from = isRightToLeft ? -(plot.maxX + 0.5) : plot.minX - 0.5

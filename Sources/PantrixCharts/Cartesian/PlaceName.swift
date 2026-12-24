@@ -45,6 +45,40 @@ struct PlaceName: Hashable, ExpressibleByStringLiteral {
     }
 }
 
+/// The names of a chart's places, and what laying them out asks of all of them, which is looked for once: a chart of a
+/// hundred thousand places is laid out again for each frame it is looked at closer in.
+struct PlaceNames {
+    let all: [PlaceName]
+    /// The names one of which is the widest.
+    let widest: [PlaceName]
+    /// The same of the names on one line each, where some have a second line, and otherwise the same names.
+    let widestOnOneLine: [PlaceName]
+    /// One that has a second line under it, and is as tall as any, or nil where none has.
+    let stacked: PlaceName?
+
+    init(_ all: [PlaceName]) {
+        self.all = all
+        widest = Self.widest(among: all)
+        stacked = all.first { $0.secondLine != nil }
+        widestOnOneLine = stacked == nil ? widest : Self.widest(among: all.map(\.onOneLine))
+    }
+
+    /// The names of some that the widest is among. Of a few, it is any of them. Of more, the longest by their letters
+    /// are, some different ones of them, and as many of those a letter shorter: a hundred thousand names are not laid
+    /// out to learn how far apart to write a dozen.
+    static func widest(among names: [PlaceName]) -> [PlaceName] {
+        if names.count <= 256 { return names }
+        func letters(_ name: PlaceName) -> Int { name.lines.map(\.utf16.count).max() ?? 0 }
+        let longest = names.map(letters).max() ?? 0
+        var kept: [Int: Set<PlaceName>] = [:]
+        for name in names {
+            let own = letters(name)
+            if own >= longest - 1, kept[own, default: []].count < 16 { kept[own, default: []].insert(name) }
+        }
+        return Array(kept.values.joined())
+    }
+}
+
 /// A piece of writing and where its box begins: its left and its top.
 struct PlacedWords: Equatable {
     var name: PlaceName

@@ -10,13 +10,19 @@ let help = """
           --read-only builds nothing.
       ./pantrix test [<suite>] [--device <name or identifier>]
           The library's tests, or one suite of them, in the test host.
+      ./pantrix uitest [<class>] [--device <name or identifier>]
+          The library pressed from outside, on a stage of its own: fingers, a pointer, keys, and VoiceOver as it is
+          heard. The pointer needs an iPad: --device "iPad mini (A20 Pro)".
+      ./pantrix speed [--device <name or identifier>]
+          What the largest screens cost the main thread as they open and move, built as an app ships.
       ./pantrix screenshots [--record] [--device <name or identifier>]
           Draws every component and compares it with the picture kept in Screenshots/; --record keeps the ones that
           have changed. What sets them apart goes to build/screenshots.
       ./pantrix format
           Writes every Swift file the way swift-format does.
       ./pantrix lint
-          The library's own rules.
+          The library's own rules, and over the demo the ones an app keeps. An app runs those over its own sources
+          with `pantrix-lint`, a command of the package in Tools/.
       ./pantrix api [--update]
           Compares the public API with the dumps in API/; --update writes them anew, for a change that is meant, and
           names the calls that would no longer compile.
@@ -72,6 +78,12 @@ do {
         passed = try await check.run(on: device, builds: !has("--read-only", in: &arguments))
     case "test":
         passed = check.report("Tests", try xcode.test(on: device, only: arguments.first))
+    case "uitest":
+        passed = check.report("UI tests", try xcode.uiTest(on: device, only: arguments.first))
+    case "speed":
+        let (outcome, lines) = try xcode.speed(on: device)
+        passed = check.report("Speed", outcome)
+        lines.forEach { print("  \($0)") }
     case "screenshots":
         let records = has("--record", in: &arguments)
         passed = check.report("Screenshots", try xcode.screenshots(on: device, records: records))
@@ -79,7 +91,7 @@ do {
         try check.reformat()
         passed = check.report("Format", try check.format())
     case "lint":
-        passed = check.report("Lint", try Lint.findings(in: repository))
+        passed = check.report("Lint", try Lint.findings(in: repository) + AppLint.findingsInDemo(of: repository))
     case "api":
         let symbols = try builtSymbols()
         if has("--update", in: &arguments) {

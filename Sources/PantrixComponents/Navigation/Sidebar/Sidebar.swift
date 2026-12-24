@@ -116,6 +116,7 @@ public struct PantrixSidebar<Header: View, Footer: View>: View {
         HStack(spacing: 0) {
             column(look, isRail: isRail)
                 .frame(width: isRail ? resolved.collapsedWidth : width)
+                .clearOfWindowControls(.top)
                 .background(look.paint.container)
             if isRail, flyout == .panel, let section = section(panel) { panelColumn(section, look) }
         }

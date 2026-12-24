@@ -53,7 +53,7 @@ struct PlotMetrics {
 /// What is written around a plot.
 struct PlotWords {
     /// The places as they are written, in their order.
-    var places: [PlaceName]
+    var places: PlaceNames
     /// Whether they are written under the plot, and the marked values beside it.
     var writesPlaces = true
     var writesValues = true

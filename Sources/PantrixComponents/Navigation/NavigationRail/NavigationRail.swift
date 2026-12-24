@@ -133,6 +133,7 @@ public struct PantrixNavigationRail<Header: View, Footer: View>: View {
         }
         .padding(.vertical, resolved.verticalPadding)
         .frame(width: resolved.width)
+        .clearOfWindowControls(.top)
         .frame(maxHeight: .infinity)
         .overlay(alignment: .trailing) {
             if resolved.divider == true {

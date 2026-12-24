@@ -95,3 +95,5 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   screen.
 - `PantrixTesting` has `PantrixTestTheme`, which is the same on every run, and what a test puts in place of the clipboard,
   the clock, the files, the haptics and the analytics.
+- `pantrix-lint`, a command in `Tools/`, reads an app's sources for controls without a `tagKey`, pictures that do not say
+  what they show and sides that do not turn with the language.

@@ -18,6 +18,8 @@ let package = Package(
             ]
         ),
         .executableTarget(name: "pantrix", dependencies: ["PantrixTools"]),
+        // The rules an app keeps, run over the app's own sources.
+        .executableTarget(name: "pantrix-lint", dependencies: ["PantrixTools"]),
         .testTarget(name: "PantrixToolsTests", dependencies: ["PantrixTools"])
     ],
     swiftLanguageModes: [.v6]

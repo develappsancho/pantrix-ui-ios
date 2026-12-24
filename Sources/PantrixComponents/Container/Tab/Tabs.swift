@@ -167,6 +167,7 @@ struct TabRow<Trailing: View>: View {
         }
         .arrowKeys(among: $focused, count: tabs.count, isEnabled: { tabs[$0].enabled }) { select($0, "key") }
         .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isTabBar)
         .checkContrast("Tabs") { [indicator] in
             let chosen: [PantrixContrastPair] =
                 indicator == .pill

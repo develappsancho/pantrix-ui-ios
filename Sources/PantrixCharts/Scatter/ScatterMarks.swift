@@ -96,7 +96,7 @@ extension PlotLayout {
             valueLabels: zip(values.marks, marked).map { mark, text in
                 valueLabel(text, plot, level: plot.maxY - values.share(mark) * plot.height, isFar: false)
             },
-            placeLabels: writesX && !names.isEmpty ? placeLabels(names, xs, plot, turned: false) : [],
+            placeLabels: writesX && !names.isEmpty ? placeLabels(PlaceNames(names), xs, plot, turned: false) : [],
             placeTitle: xAxis?.title.map { placeTitle($0, plot) },
             valueTitle: yAxis?.title.map { sideTitle($0, plot, isFar: false) },
             isRightToLeft: isRightToLeft,

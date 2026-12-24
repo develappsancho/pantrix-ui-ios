@@ -71,6 +71,7 @@ public struct PantrixTopBar<Title: View, NavigationIcon: View, Actions: View>: V
             ZStack { place(resolved, paint) }
             HStack(spacing: 0) { if !handsOver { actions } }
         }
+        .clearOfWindowControls(.leading)
         .environment(\.pantrixContentColor, paint.slots)
         .overlay(alignment: .bottom) {
             if scrolled { paint.divider.frame(height: hairline).accessibilityHidden(true) }

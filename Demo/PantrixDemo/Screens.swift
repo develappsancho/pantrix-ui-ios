@@ -232,7 +232,8 @@ private struct InContentSample: View {
                 items: [
                     .init(key: "home", label: String(localized: "Home")),
                     .init(key: "orders", label: String(localized: "Orders"))
-                ]
+                ],
+                tagKey: "orders_path"
             ) { _ in }
         }
     }
@@ -297,7 +298,12 @@ private struct ListDetailSample: View {
             PantrixPageScaffold(String(localized: "Orders"), onBack: close) {
                 ForEach(1..<9, id: \.self) { number in
                     let name = String(localized: "Order \(String(1000 + number))")
-                    PantrixButton(name, variant: state.selectedKey == name ? .soft : .text, fullWidth: true) {
+                    PantrixButton(
+                        name,
+                        variant: state.selectedKey == name ? .soft : .text,
+                        fullWidth: true,
+                        tagKey: name
+                    ) {
                         state.select(name)
                     }
                 }
@@ -364,8 +370,8 @@ private struct PlayerSample: View {
                 .environment(\.pantrixContentColor, theme.colors.primary.onColor)
         } controls: { _ in
             HStack {
-                if let close { PantrixBackButton(action: close) }
-                PantrixButton(String(localized: "Play"), fullWidth: true) {}
+                if let close { PantrixBackButton(tagKey: "back", action: close) }
+                PantrixButton(String(localized: "Play"), fullWidth: true, tagKey: "play") {}
             }
             .padding(theme.spacing.lg)
         }
@@ -394,14 +400,14 @@ private struct SignInSample: View {
             PantrixText(String(localized: "What there is to show"), style: theme.typography.headline)
                 .frame(maxHeight: .infinity, alignment: .bottom)
         } topBar: { _ in
-            if let close { PantrixBackButton(action: close) }
+            if let close { PantrixBackButton(tagKey: "back", action: close) }
             Spacer(minLength: 0)
         } header: { isShown in
             PantrixText(isShown ? String(localized: "Welcome") : "Pantrix", style: theme.typography.headline)
         } footer: { _ in
             PantrixText(String(localized: "Accept the terms of use to go on."), style: theme.typography.footnote)
         } bottomBar: { _ in
-            PantrixButton(String(localized: "No account yet?"), variant: .text) {}
+            PantrixButton(String(localized: "No account yet?"), variant: .text, tagKey: "no_account") {}
         }
     }
 }

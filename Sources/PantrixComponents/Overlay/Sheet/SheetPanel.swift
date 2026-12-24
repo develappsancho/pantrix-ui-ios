@@ -68,6 +68,7 @@ struct SheetPanel<Trailing: View, Content: View>: View {
                     }
                 }
                 .padding(.top, hasHandle ? spacing.sm : spacing.lg)
+                .clearOfWindowControls(.leading)
             } else if !hasHandle {
                 // With no line here and no handle the content stands at the sheet's padding from its top, as a title
                 // would.

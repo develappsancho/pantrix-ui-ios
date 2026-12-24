@@ -77,7 +77,9 @@ Aynı değişiklikte şunlarla gelir:
 
 - belgeleri, ve yanındaki bir `…Previews.swift`'te açık ve koyu temada `#Preview`'ları;
 - testleri: bir `HostedView`'da etiketinden bulunur, okunur, basılır; çizdiğine bir `Ink`'te bakılır. Bir hareketin ya da bir tuşun hesapladığı şey düz bir
-  tipte hesaplanır ve orada sınanır, çünkü bir uygulamanın içindeki test bir dokunuş gönderemez;
+  tipte hesaplanır ve orada sınanır, çünkü bir uygulamanın içindeki test bir dokunuş gönderemez. Yalnızca gerçek bir basışın
+  gösterdiği şey `Demo/PantrixStage`'de bir sahne, dışarıda duran `UITests`'te bir test alır;
+- `tagKey` alıyorsa adı, `UntaggedControl`'ın listelerinde (`Tools/`) ya da yalnızca okunanlar arasında;
 - `Tests/Screenshots`'ta sahnesi, Compose Multiplatform kütüphanesindekinin adıyla ve sözcükleriyle, ve `Screenshots/`'ta açık
   ve koyu iki görüntüsü: `./pantrix screenshots --record`. Onlara bakılır: kayıt, ne gösterirse göstersin başarılı olur. O
   kütüphanenin bir kopyası bunun yanında duruyorsa görüntüler onun iOS görüntülerinin de üstüne konur;
@@ -91,6 +93,8 @@ Aynı değişiklikte şunlarla gelir:
 - **Eşitlik:** istenen bir fark `Parity/known-differences.txt`'de nedeniyle bir satır alır. Bütünüyle yazılan bir Kotlin
   paketi `Parity/complete.txt`'de satırını alır. Yazılacak olanları `build/parity.txt` sıralar.
 - **Araçlar:** `Tools/`'ta bir şey değiştiyse `swift test --package-path Tools`.
+- **Bir parmağın, imlecin, tuşun ya da VoiceOver'ın yaptığı:** bir değişiklik ona dokunuyorsa `./pantrix uitest`, imleç için
+  bir iPad'de. `check`'in parçası değildir.
 - **Bir simülatörde ya da cihazda:** görülen ya da dokunulan bir değişiklik elle denenir.
 
 ## Açık bir depo

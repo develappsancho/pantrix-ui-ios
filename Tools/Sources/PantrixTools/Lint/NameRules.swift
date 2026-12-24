@@ -9,7 +9,7 @@ enum TagKeyPlace: LintRule {
     static func applies(to file: LintFile) -> Bool { file.module != nil }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        let lists = file.tree.all(InitializerDeclSyntax.self).map(\.signature.parameterClause.parameters)
+        let lists = file.all(InitializerDeclSyntax.self).map(\.signature.parameterClause.parameters)
         return lists.compactMap { list in
             guard let index = list.firstIndex(where: { $0.firstName.text == "tagKey" }) else { return nil }
             guard let after = list[list.index(after: index)...].first(where: { !$0.type.isClosure }) else { return nil }
@@ -60,7 +60,7 @@ enum RawIdentifier: LintRule {
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(FunctionCallExprSyntax.self).filter { $0.calledName == "accessibilityIdentifier" }.map {
+        file.all(FunctionCallExprSyntax.self).filter { $0.calledName == "accessibilityIdentifier" }.map {
             (Syntax($0), "a component's tag goes on by `pantrixTestTag(_:)`, which keeps to the theme's policy")
         }
     }
@@ -74,7 +74,7 @@ enum TagFromVisibleText: LintRule {
     static func applies(to file: LintFile) -> Bool { file.module != nil && !file.isPreviews }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(LabeledExprSyntax.self).filter { $0.label?.text == "tagKey" }.compactMap { argument in
+        file.all(LabeledExprSyntax.self).filter { $0.label?.text == "tagKey" }.compactMap { argument in
             let read = argument.expression.all(DeclReferenceExprSyntax.self).map(\.baseName.text)
             guard let text = read.first(where: texts.contains) else { return nil }
             return (Syntax(argument), "`\(text)` is what a person reads: a tag's key is the same in every language")
@@ -90,7 +90,7 @@ enum SettingInStrings: LintRule {
     static func applies(to file: LintFile) -> Bool { file.path.hasPrefix("Sources/PantrixFoundation/Languages/") }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(StructDeclSyntax.self).filter { $0.name.text == "Words" }
+        file.all(StructDeclSyntax.self).filter { $0.name.text == "Words" }
             .flatMap { $0.memberBlock.members.compactMap { $0.decl.as(VariableDeclSyntax.self) } }
             .filter(\.modifiers.isPublic)
             .flatMap(\.bindings)

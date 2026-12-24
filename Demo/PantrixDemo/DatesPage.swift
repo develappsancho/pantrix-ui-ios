@@ -192,7 +192,12 @@ private struct Ranges: View {
         ) { menu in
             menu.commonlyUsed
             menu.panel(String(localized: "Releases")) {
-                PantrixButton(String(localized: "Since the last release"), variant: .outline, size: .small) {
+                PantrixButton(
+                    String(localized: "Since the last release"),
+                    variant: .outline,
+                    size: .small,
+                    tagKey: "since_release"
+                ) {
                     range = PantrixTimeRange(start: .relative(-3, .weeks), end: .now)
                 }
             }
@@ -213,6 +218,7 @@ private struct Ranges: View {
             timeWindowButtons: .init(zoomIn: true),
             tagKey: "window"
         )
-        PantrixElasticDatePicker(range: $range, disabledText: String(localized: "No range")).disabled(true)
+        PantrixElasticDatePicker(range: $range, disabledText: String(localized: "No range"), tagKey: "no_range")
+            .disabled(true)
     }
 }

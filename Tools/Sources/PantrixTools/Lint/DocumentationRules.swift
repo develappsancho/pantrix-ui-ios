@@ -17,7 +17,7 @@ private struct Documented {
 
     /// The library's public declarations in a file.
     static func all(in file: LintFile) -> [Documented] {
-        file.tree.all(DeclSyntax.self).compactMap { declaration in
+        file.all(DeclSyntax.self).compactMap { declaration in
             if let type = declaration.asProtocol((any DeclGroupSyntax).self), type.modifiers.isPublic,
                 let named = declaration.asProtocol((any NamedDeclSyntax).self)
             {

@@ -1,0 +1,88 @@
+import PantrixComponents
+import PantrixFoundation
+import SwiftUI
+
+/// What opens over a screen, and is closed by the Esc key, a press beside it or a drag.
+struct OverlaysScene: View {
+    @State private var hasDialog = false
+    @State private var hasMenu = false
+    @State private var hasSheet = false
+    @State private var hasPalette = false
+    @State private var ran: [String] = []
+
+    var body: some View {
+        SceneFrame("ran \(ran.joined(separator: " "))") {
+            PantrixButton("Dialog", tagKey: "dialog") { hasDialog = true }
+                .pantrixDialog(visible: $hasDialog, title: "Delete the order?", tagKey: "delete") {
+                    PantrixButton("Delete", tagKey: "delete") { hasDialog = false }
+                }
+            PantrixButton("Sheet", tagKey: "sheet") { hasSheet = true }
+                .pantrixSheet(visible: $hasSheet, title: "Details", tagKey: "details") {
+                    PantrixText("It is on its way.").padding(24)
+                }
+            PantrixMenu(visible: $hasMenu, presentation: .popover, tagKey: "file") {
+                PantrixButton("Menu", tagKey: "menu") { hasMenu = true }
+            } content: {
+                PantrixMenuItem("Copy", tagKey: "copy") { ran.append("copy") }
+                PantrixMenuItem("Move", tagKey: "move") { ran.append("move") }
+            }
+            PantrixButton("Commands", tagKey: "palette") { hasPalette = true }
+                .onShortcut(PantrixShortcut("k", command: true)) { hasPalette = true }
+                .pantrixCommandPalette(
+                    visible: $hasPalette,
+                    commands: [
+                        .init(key: "new", label: "New file"), .init(key: "open", label: "Open"),
+                        .init(key: "print", label: "Print")
+                    ],
+                    tagKey: "commands"
+                ) { command in
+                    hasPalette = false
+                    ran.append(command.key)
+                }
+        }
+    }
+}
+
+/// Selects that are gone through by the keys, with a search and without.
+struct SelectScene: View {
+    @State private var country: String?
+    @State private var plan: Int? = 1
+
+    var body: some View {
+        SceneFrame("\(country ?? "none") \(plan ?? 0)") {
+            PantrixSelect(
+                options: ["Brazil", "Canada", "Denmark", "Egypt"].map { .init(value: $0, label: $0, tagKey: $0) },
+                selected: $country,
+                label: "Country",
+                searchable: true,
+                tagKey: "country"
+            )
+            PantrixSelect(
+                options: (1..<4).map { .init(value: $0, label: "Plan \($0)", tagKey: "plan_\($0)") },
+                selected: $plan,
+                label: "Plan",
+                tagKey: "plan"
+            )
+        }
+    }
+}
+
+/// What answers a pointer that only stands over it.
+struct PointerScene: View {
+    @State private var page = 0
+    @State private var presses = 0
+
+    var body: some View {
+        SceneFrame("page \(page), pressed \(presses)") {
+            HStack {
+                PantrixTooltip("Reads it again", side: .bottom, tagKey: "refresh") {
+                    PantrixIconButton(.refresh, accessibilityLabel: "Refresh", tagKey: "refresh") { presses += 1 }
+                }
+            }
+            .padding(.top, 40)
+            PantrixCarousel(pageCount: 4, currentPage: $page, tagKey: "slides") { index in
+                PantrixText("Slide \(index + 1)").frame(maxWidth: .infinity, minHeight: 160)
+            }
+        }
+    }
+}

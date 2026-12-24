@@ -15,7 +15,7 @@ enum ForeignImport: LintRule {
     static func applies(to file: LintFile) -> Bool { file.module != nil }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(ImportDeclSyntax.self).compactMap { statement in
+        file.all(ImportDeclSyntax.self).compactMap { statement in
             let module = statement.path.first?.name.text ?? ""
             if allowed.contains(module) || (file.module == "PantrixTesting" && testing.contains(module)) { return nil }
             return (Syntax(statement), "the library does not stand on `\(module)`")
@@ -33,7 +33,7 @@ enum PrivateAPI: LintRule {
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(FunctionCallExprSyntax.self).filter { call in
+        file.all(FunctionCallExprSyntax.self).filter { call in
             if call.calledName == "perform" { return !call.isBare && !isHaptic(call) }
             if calls.contains(call.calledName) { return true }
             let label = call.arguments.first?.label?.text
@@ -64,7 +64,7 @@ enum BareText: LintRule {
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(FunctionCallExprSyntax.self).filter(\.isBare).compactMap { call in
+        file.all(FunctionCallExprSyntax.self).filter(\.isBare).compactMap { call in
             guard let wrapper = wrappers[call.calledName] else { return nil }
             return (Syntax(call), "`\(call.calledName)` knows nothing of the theme: `\(wrapper)`")
         }
@@ -83,7 +83,7 @@ enum LiteralText: LintRule {
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(FunctionCallExprSyntax.self).filter { calls.contains($0.calledName) }.flatMap { call in
+        file.all(FunctionCallExprSyntax.self).filter { calls.contains($0.calledName) }.flatMap { call in
             call.arguments.compactMap { argument in
                 guard let literal = argument.expression.as(StringLiteralExprSyntax.self) else { return nil }
                 // A text of values and signs alone, such as "\(first) / \(count)", has no language.
@@ -106,7 +106,7 @@ enum FixedSide: LintRule {
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
         // `.left` alone names a side; `frame.left` may be a value of the library's own.
-        file.tree.all(MemberAccessExprSyntax.self)
+        file.all(MemberAccessExprSyntax.self)
             .filter { $0.base == nil && sides.contains($0.declName.baseName.text) }
             .map { (Syntax($0), "`\($0.trimmedDescription)` does not turn with the language: leading or trailing") }
     }
@@ -125,7 +125,7 @@ enum SizeOutsideStyle: LintRule {
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        file.tree.all(FunctionCallExprSyntax.self).filter { calls.contains($0.calledName) }.flatMap { call in
+        file.all(FunctionCallExprSyntax.self).filter { calls.contains($0.calledName) }.flatMap { call in
             call.arguments.compactMap { argument in
                 var value = argument.expression
                 if let signed = value.as(PrefixOperatorExprSyntax.self) { value = signed.expression }
@@ -157,9 +157,9 @@ enum ColorOutsideTokens: LintRule {
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
-        let made = file.tree.all(FunctionCallExprSyntax.self)
+        let made = file.all(FunctionCallExprSyntax.self)
             .filter { $0.isBare && makers.contains($0.calledName) }.map(Syntax.init)
-        let read = file.tree.all(MemberAccessExprSyntax.self)
+        let read = file.all(MemberAccessExprSyntax.self)
             .filter { $0.base?.trimmedDescription == "Color" && named.contains($0.declName.baseName.text) }
             .map(Syntax.init)
         return (made + read).map {

@@ -57,6 +57,8 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 | What needs no build: format, lint, public content | `./pantrix check --read-only` |
 | The tests, or one suite of them | `./pantrix test`, `./pantrix test HostedViewTests` |
 | Every component's picture against the one that is kept, and keeping the ones that changed | `./pantrix screenshots`, `./pantrix screenshots --record` |
+| The library pressed from outside: fingers, a pointer, keys, and VoiceOver as it is heard | `./pantrix uitest --device "iPad mini (A20 Pro)"` |
+| What the largest screens cost the main thread, built as an app ships | `./pantrix speed` |
 | Writing the files the way swift-format does | `./pantrix format` |
 | The public API, and its dumps anew for a change that is meant | `./pantrix api`, `./pantrix api --update` |
 | The lines the tests run through and the size of each module | `./pantrix measure` |
@@ -64,6 +66,29 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 | The tools' own tests | `swift test --package-path Tools` |
 
 The tests run on an iPhone 18 Pro Max simulator; `--device "iPhone 17"` takes another.
+
+## Rules for your own app
+
+`pantrix-lint` reads an app's sources for three mistakes the compiler lets pass:
+
+| Rule | What it finds | Weight |
+| :--- | :--- | :--- |
+| `UntaggedControl` | A control with no `tagKey`: neither a test nor the analytics tell it from another. A chart, a list's row or a card counts once it is given what a press does | Warning |
+| `ImageWithoutDescription` | A `PantrixImage` that does not say what it shows: an `accessibilityLabel`, or `nil` where it is decoration | Warning |
+| `FixedSide` | A side that does not turn with the language: `leftAnchor`, a text aligned `.left`, the symbol `chevron.left` | Error |
+
+It is a package of its own in `Tools/`, so nothing of it reaches your app. Run it out of the checkout the Swift Package
+Manager already has, `.build/checkouts/pantrix-ui-ios` for a package:
+
+```bash
+swift run -c release --package-path .build/checkouts/pantrix-ui-ios/Tools pantrix-lint Sources
+```
+
+`--strict` makes every finding an error, and `--help` lists the rest. A finding is let off on its line, with its reason:
+
+```swift
+label.textAlignment = .left  // lint:allow FixedSide: Code is written from the left in every language.
+```
 
 ## Running the demo
 

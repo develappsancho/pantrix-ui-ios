@@ -56,6 +56,8 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Derleme istemeyenler: biçim, lint, açık içerik | `./pantrix check --read-only` |
 | Testler, ya da onların bir takımı | `./pantrix test`, `./pantrix test HostedViewTests` |
 | Her bileşenin görüntüsü, saklananla karşılaştırılarak, ve değişenleri saklamak | `./pantrix screenshots`, `./pantrix screenshots --record` |
+| Kütüphaneye dışarıdan basmak: parmak, imleç, tuşlar ve VoiceOver'ın söyledikleri | `./pantrix uitest --device "iPad mini (A20 Pro)"` |
+| En büyük ekranların ana iş parçacığına maliyeti, bir uygulamanın yayımlandığı derlemeyle | `./pantrix speed` |
 | Dosyaları swift-format'ın yazdığı gibi yazmak | `./pantrix format` |
 | Genel API, ve istenen bir değişiklik için dökümlerini yeniden yazmak | `./pantrix api`, `./pantrix api --update` |
 | Testlerin geçtiği satırlar ve her modülün boyutu | `./pantrix measure` |
@@ -63,6 +65,29 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Araçların kendi testleri | `swift test --package-path Tools` |
 
 Testler bir iPhone 18 Pro Max simülatöründe koşar; `--device "iPhone 17"` bir başkasını alır.
+
+## Kendi uygulamanız için kurallar
+
+`pantrix-lint`, bir uygulamanın kaynaklarında derleyicinin geçirdiği üç hatayı arar:
+
+| Kural | Ne bulur | Ağırlığı |
+| :--- | :--- | :--- |
+| `UntaggedControl` | `tagKey`'i olmayan bir denetim: onu başkasından ne bir test ayırır ne de analitik. Bir grafik, liste satırı ya da kart, basılınca ne yapacağı verilince sayılır | Uyarı |
+| `ImageWithoutDescription` | Ne gösterdiğini söylemeyen bir `PantrixImage`: bir `accessibilityLabel`, ya da süsse `nil` | Uyarı |
+| `FixedSide` | Dille birlikte dönmeyen bir yan: `leftAnchor`, `.left`'e yaslanan bir metin, `chevron.left` simgesi | Hata |
+
+`Tools/`'ta kendi başına bir pakettir; uygulamanıza ondan hiçbir şey geçmez. Swift Package Manager'ın zaten indirdiği
+kopyadan koşturulur, bir pakette `.build/checkouts/pantrix-ui-ios`:
+
+```bash
+swift run -c release --package-path .build/checkouts/pantrix-ui-ios/Tools pantrix-lint Sources
+```
+
+`--strict` her bulguyu hata yapar, `--help` gerisini sayar. Bir bulgu, satırında nedeniyle birlikte geçilir:
+
+```swift
+label.textAlignment = .left  // lint:allow FixedSide: Kod her dilde soldan yazılır.
+```
 
 ## Demo'yu çalıştırmak
 

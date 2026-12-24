@@ -1,6 +1,7 @@
 import Foundation
 import SwiftParser
 import SwiftSyntax
+import Synchronization
 
 /// A Swift file, read for the rules.
 struct LintFile {
@@ -9,16 +10,30 @@ struct LintFile {
     let tree: SourceFileSyntax
     private let converter: SourceLocationConverter
     private let lines: [Substring]
+    /// Every node of the file by its kind, in the order they are written: the tree is walked once for all the rules.
+    private let nodes: [SyntaxKind: [Syntax]]
 
     init(path: String, source: String) {
         self.path = path
         tree = Parser.parse(source: source)
         converter = SourceLocationConverter(fileName: path, tree: tree)
         lines = source.split(separator: "\n", omittingEmptySubsequences: false)
+        nodes = Dictionary(grouping: tree.all(Syntax.self), by: \.kind)
     }
 
-    func line(of node: some SyntaxProtocol) -> Int {
-        node.startLocation(converter: converter).line
+    /// Every node of a kind in the file, in the order they are written.
+    ///
+    /// - Parameter kind: One type of node, or one that stands for many, such as `DeclSyntax` for every declaration.
+    func all<Node: SyntaxProtocol>(_ kind: Node.Type) -> [Node] {
+        // The nodes of one kind are all of one type, and are either all of what is asked for or none of them.
+        let groups = nodes.values.filter { $0.first?.is(kind) == true }
+        if groups.count > 1 { return tree.all(kind) }
+        return groups.first?.compactMap { $0.as(kind) } ?? []
+    }
+
+    func place(of node: some SyntaxProtocol) -> (line: Int, column: Int) {
+        let start = node.startLocation(converter: converter)
+        return (start.line, start.column)
     }
 
     /// The module the file belongs to, or nil outside `Sources`.
@@ -73,6 +88,12 @@ protocol LintRule: SendableMetatype {
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)]
 }
 
+/// A rule as it is run over a file.
+struct HeldRule {
+    let name: String
+    let check: (LintFile) -> [(node: Syntax, message: String)]
+}
+
 /// Runs the library's rules.
 public enum Lint {
     static let rules: [any LintRule.Type] = [
@@ -88,45 +109,87 @@ public enum Lint {
     ///
     /// - Parameter repository: The repository to read.
     public static func findings(in repository: Repository) throws -> [Finding] {
-        try repository.swiftFiles(under: "Sources").flatMap { file in
+        try read(repository.swiftFiles(under: "Sources")) { file in
             try findings(in: String(contentsOf: file, encoding: .utf8), path: repository.relative(file))
         }
     }
 
+    /// What is read out of some files, as many of them at a time as the machine has cores, in the files' order.
+    ///
+    /// - Parameters:
+    ///   - files: The files.
+    ///   - body: What reads one.
+    static func read<File: Sendable, Found: Sendable>(
+        _ files: [File],
+        _ body: @escaping @Sendable (File) throws -> [Found]
+    ) throws -> [Found] {
+        let found = Mutex<[Int: Result<[Found], any Error>]>([:])
+        DispatchQueue.concurrentPerform(iterations: files.count) { index in
+            let result = Result { try body(files[index]) }
+            found.withLock { $0[index] = result }
+        }
+        return try found.withLock { found in try files.indices.flatMap { try found[$0]?.get() ?? [] } }
+    }
+
     static func findings(in source: String, path: String) -> [Finding] {
         let file = LintFile(path: path, source: source)
-        let allowances = file.allowances()
+        return found(
+            in: file,
+            by: rules.filter { $0.applies(to: file) }.map { HeldRule(name: $0.name, check: $0.check) }
+        )
+        .map(\.finding)
+    }
+
+    /// What breaks some rules in a file, with where on its line it stands, but for what the file lets off.
+    ///
+    /// - Parameters:
+    ///   - file: The file.
+    ///   - rules: The rules.
+    ///   - isAlone: Whether every allowance in the file is meant for these rules. Where other tools read the file too,
+    ///     one with another name is theirs.
+    static func found(in file: LintFile, by rules: [HeldRule], isAlone: Bool = true)
+        -> [(finding: Finding, column: Int)]
+    {
+        let allowances = file.allowances().filter { allowance in
+            isAlone || rules.contains { $0.name == allowance.rule }
+        }
         var used: Set<Allowance> = []
-        var findings: [Finding] = []
-        for rule in rules where rule.applies(to: file) {
+        var found: [(finding: Finding, column: Int)] = []
+        func add(_ rule: String, _ message: String, _ line: Int, _ column: Int = 1) {
+            found.append((Finding(file: file.path, line: line, rule: rule, message: message), column))
+        }
+        for rule in rules {
             for (node, message) in rule.check(file) {
-                let line = file.line(of: node)
-                if let allowance = allowances.first(where: { $0.rule == rule.name && $0.covers == line }) {
+                let place = file.place(of: node)
+                if let allowance = allowances.first(where: { $0.rule == rule.name && $0.covers == place.line }) {
                     used.insert(allowance)
                 } else {
-                    findings.append(Finding(file: path, line: line, rule: rule.name, message: message))
+                    add(rule.name, message, place.line, place.column)
                 }
             }
         }
         for allowance in allowances {
             if allowance.reason.isEmpty {
-                let message = "an allowance says why: `// lint:allow \(allowance.rule): <reason>`"
-                findings.append(Finding(file: path, line: allowance.line, rule: "Allowance", message: message))
+                add("Allowance", "an allowance says why: `// lint:allow \(allowance.rule): <reason>`", allowance.line)
             } else if !used.contains(allowance) {
-                let message = "allows nothing: \(allowance.rule) finds nothing here"
-                findings.append(Finding(file: path, line: allowance.line, rule: "Allowance", message: message))
+                add("Allowance", "allows nothing: \(allowance.rule) finds nothing here", allowance.line)
             }
         }
-        return findings.sorted { ($0.line, $0.rule) < ($1.line, $1.rule) }
+        return found.sorted { ($0.finding.line, $0.finding.rule) < ($1.finding.line, $1.finding.rule) }
     }
 }
 
 extension SyntaxProtocol {
     /// Every node of a kind under this one, in the order they are written.
-    func all<Node: SyntaxProtocol>(_ kind: Node.Type) -> [Node] {
+    ///
+    /// - Parameters:
+    ///   - kind: The kind.
+    ///   - isLeftOut: Whether a node is passed by with all that is under it.
+    func all<Node: SyntaxProtocol>(_ kind: Node.Type, except isLeftOut: (Syntax) -> Bool = { _ in false }) -> [Node] {
         var found: [Node] = []
         var rest: [Syntax] = [Syntax(self)]
         while let node = rest.popLast() {
+            if isLeftOut(node) { continue }
             if let match = node.as(kind) { found.append(match) }
             rest.append(contentsOf: node.children(viewMode: .sourceAccurate).reversed())
         }

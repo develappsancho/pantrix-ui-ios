@@ -71,7 +71,7 @@ extension PlotLayout {
 
     private func turnedSides(_ words: PlotWords, hasSecond: Bool) -> Sides {
         let gap = metrics.labelGap
-        let isNamed = words.writesPlaces && !words.places.isEmpty
+        let isNamed = words.writesPlaces && !words.places.all.isEmpty
         func title(_ said: String?) -> CGFloat { said == nil ? 0 : line + gap }
         var sides = Sides(
             near: metrics.reach + title(words.placeTitle),
@@ -87,11 +87,11 @@ extension PlotLayout {
         return sides
     }
 
-    /// What is written beside the places: their names, or, where they stand by their values, what is written at their
-    /// marks. Which marks have room goes by how tall the plot is, and not by how wide, which the column of what is
-    /// written is still to say.
+    /// What is written beside the places: the widest of their names, or, where they stand by their values, what is
+    /// written at their marks. Which marks have room goes by how tall the plot is, and not by how wide, which the
+    /// column of what is written is still to say.
     private func besidePlaces(_ words: PlotWords, _ sides: Sides) -> [PlaceName] {
-        guard words.along != nil else { return words.places.map(\.onOneLine) }
+        guard words.along != nil else { return words.places.widestOnOneLine.map(\.onOneLine) }
         let bottom = max(size.height - sides.under, sides.over)
         let screen = CGRect(
             left: 0,
@@ -132,7 +132,7 @@ extension PlotLayout {
             return frame.along(along, whole, plot, isBanded: words.isBanded)
         }
         return LaidPlaces(
-            xs: .even(whole, count: words.places.count, isRightToLeft: false, isBanded: words.isBanded),
+            xs: .even(whole, count: words.places.all.count, isRightToLeft: false, isBanded: words.isBanded),
             labels: []
         )
     }
@@ -158,7 +158,7 @@ extension PlotLayout {
                 if chosen.last ?? 0 > 0 { chosen.removeLast() }
                 chosen.append(xs.count - 1)
             }
-            named = chosen.map { (words.places[$0].onOneLine, xs[$0]) }
+            named = chosen.map { (words.places.all[$0].onOneLine, xs[$0]) }
         }
         return named.compactMap { name, along in
             name.shortened(to: width, width: self.width).map { short in

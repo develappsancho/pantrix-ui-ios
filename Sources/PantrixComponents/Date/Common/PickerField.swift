@@ -22,6 +22,10 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
     private var around = Surroundings()
     @State private var own = PickerTyping()
     @State private var isOpen = false
+    /// Whether the keys opened the picker. Whoever types goes on typing once it is closed, and whoever pressed does
+    /// not: the keyboard on the screen would cover what they look at.
+    @State private var isOpenByKeys = false
+    @State private var returns = 0
     @State private var isFocused = false
     @State private var place = AnchorPlace()
     @Environment(\.pantrixClock) private var clock
@@ -109,7 +113,7 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
                     tag: around.tag("\(component)Period", tagKey),
                     turn: { turn(toAfterNoon: !isAfterNoon) }
                 ),
-                open: open
+                open: { open() }
             ),
             tagKey: tagKey
         )
@@ -128,6 +132,8 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
                 tagKey: tagKey
             ) { fills in
                 kind.picker(value: value, fills: fills, tagKey: tagKey, choose: chosen)
+                    // Not as it closes: until it is off the window it holds the keys itself.
+                    .onDisappear { if !isOpen, isOpenByKeys { returns += 1 } }
             }
         )
         .onChange(of: around.isEnabled) { isOpen = false }
@@ -161,7 +167,7 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
         FieldInput(
             rules: kind.rules(typing, strings),
             isReadOnly: isReadOnly,
-            picker: .init(place: place, open: open) { isFocused = $0 }
+            picker: .init(place: place, returns: returns, open: open) { isFocused = $0 }
         )
     }
 
@@ -190,9 +196,10 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
         if value != taken { value = taken }
     }
 
-    private func open() {
+    private func open(byKeys: Bool = false) {
         guard around.isEnabled, !isOpen else { return }
         isOpen = true
+        isOpenByKeys = byKeys
         around.track(component, "open", tag: around.tag(component, tagKey))
     }
 
