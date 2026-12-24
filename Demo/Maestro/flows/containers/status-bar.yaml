@@ -1,0 +1,36 @@
+# StatusBar: every example's card and its code, and its size button, which opens the summary and is read as selected while
+# the summary is open.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "status-bar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statusbardocument"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "StatusBar_document.Item_size"
+- tapOn:
+    id: "StatusBar_document.Item_size"
+- assertVisible:
+    id: "Text_summary"
+    text: ".*(Özet açık|summary is open).*"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "StatusBar_document.Item_size"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statusbarlive"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statusbarownlook"

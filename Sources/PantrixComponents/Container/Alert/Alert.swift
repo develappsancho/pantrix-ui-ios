@@ -214,7 +214,10 @@ public struct PantrixAlert<Action: View>: View {
                     + [.init("accent on container", paint.accent, on: paint.container, need: .mark)]
             }
             .pantrixTestTag(around.tag("Alert", tagKey))
-            .onChange(of: message, initial: true) { if announces { announce(words, isUrgent: tone == .danger) } }
+            .modifier(WayOut(isOn: onDismiss != nil, leave: dismiss))
+            .onChange(of: words, initial: true) {
+                if announces { announce(words, isUrgent: tone == .danger, waits: true) }
+            }
     }
 
     /// What a screen reader says as the alert appears.
@@ -250,11 +253,15 @@ public struct PantrixAlert<Action: View>: View {
     private func text(_ type: PantrixTextStyle, title ink: Color?, leastHeight: CGFloat) -> some View {
         let spacing = around.theme.spacing
         return VStack(alignment: .leading, spacing: spacing.xs) {
-            if let title {
-                PantrixText(title, style: type.merged(with: PantrixTextStyle(weight: .bold)), color: ink)
-                    .frame(minHeight: leastHeight)
+            VStack(alignment: .leading, spacing: spacing.xs) {
+                if let title {
+                    PantrixText(title, style: type.merged(with: PantrixTextStyle(weight: .bold)), color: ink)
+                        .frame(minHeight: leastHeight)
+                }
+                PantrixText(message, style: type).frame(minHeight: title == nil ? leastHeight : nil)
             }
-            PantrixText(message, style: type).frame(minHeight: title == nil ? leastHeight : nil)
+            // Heard as one, but for a message with a link in it, which has to be reached.
+            .accessibilityElement(children: message.runs.contains { $0.link != nil } ? .contain : .combine)
             if !isBeside, Action.self != EmptyView.self {
                 actions.padding(.top, spacing.xs).frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -289,5 +296,15 @@ extension PantrixTextStyle {
         var style = self
         style.color = nil
         return style
+    }
+}
+
+/// Lets a screen reader leave something with its own gesture, where it can be left.
+private struct WayOut: ViewModifier {
+    let isOn: Bool
+    let leave: () -> Void
+
+    func body(content: Content) -> some View {
+        if isOn { content.accessibilityAction(.escape, leave) } else { content }
     }
 }

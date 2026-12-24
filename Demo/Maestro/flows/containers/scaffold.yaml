@@ -1,0 +1,68 @@
+# Scaffold: every example's card and its code, and the bottom bar of a scaffold goes from one destination to another.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "scaffold"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldtopbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldbottombar"
+# Bottom bar
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "NavigationBar_scaffold_bottom.Item_people"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationBar_scaffold_bottom.Item_inbox"
+- tapOn:
+    id: "NavigationBar_scaffold_bottom.Item_people"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationBar_scaffold_bottom.Item_people"
+- assertVisible:
+    id: "NavigationBar_scaffold_bottom.Item_inbox"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldfocusbetweenthebars"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldsidebar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldadaptivenavigation"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldownthreshold"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldverticalbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldsnackbars"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldinsets"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scaffoldcolors"

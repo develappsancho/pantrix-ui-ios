@@ -188,6 +188,45 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: göz düğmesiyle gösterilince iOS'un düz metin alanıdır ve metni seçilip kopyalanır; Compose Multiplatform
         kütüphanesinde kopyalanamıyor. Gizliyken iOS da kopyalatmaz.
     *   Öneri: olduğu gibi kalır; iOS'un kendi uygulamalarında da gösterilen şifre kopyalanır.
+*   [x] **Xcode, demo'nun kataloğuna binden fazla boş metin ekliyor (2026-12-24).** Kapandı (2026-12-24, 13.6): projeyi Xcode'da
+    derlemek koddaki her metni `Localizable.xcstrings`'e yazıyordu. Eski sayfaların Türkçesi, öteki sayfalarınki gibi, Xcode'un
+    dokunmadığı `tr.lproj/Localizable.strings`'te durur.
+*   [x] **Üstte açılanlarda dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): yazılırken açılan bir dialog, modal, sheet, menü ya da
+    popover kapanınca klavye alana döner (bir alanın kendi seçicisinde ve seçim listesinde dönmez, seçileni örterdi);
+    yarı açık bir sheet, `overscrollMovesSheet: false` iken de içeriğinden yukarı çekilince açılır; bir snackbar'ı üstünde duran
+    parmak da tutar; bir dialog'daki ipucunu Escape, dialog'dan önce kapatır. `OverlayTests` ve `TouchTests` tutar.
+*   [x] **`PantrixAlert`'te üç erişilebilirlik eksiği (2026-12-24).** Kapandı (2026-12-24, 13.6): başlığı ile mesajı tek öğe olarak
+    okunur, ekran okuyucunun kaçış hareketi kapatır, başlığı değişince de duyurulur. Kendiliğinden çıkan duyurular artık
+    söylenmekte olanı kesmez, sırasını bekler. `ContainerTests` tutar.
+*   [x] **Üst çubukta, durum çubuğunda ve rozette dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): büyük başlıklı bir çubuk
+    açıkken VoiceOver başlığını hiç duymuyordu; bir sayfanın içindeki örnek çubuk, katlanan iPhone'un kapağında düğmelerini
+    sayfanınkilerin yerine veriyordu; durum çubuğunun "…" düğmesi 40 puntoda basılıyordu; "99+" yazan bir rozetin sayısı
+    iki kez okunuyordu. Başlığı `ContainerTests`, rozeti `ChipBadgeTests` tutar.
+*   [ ] **Bir uyarının içindeki küçük düğme 32 puntoda basılıyor (2026-12-24).**
+    *   Nerede: `Sources/PantrixComponents/Container/Alert/Alert.swift`, `actions`.
+    *   Ne: düğme uyarıyı büyütmesin diye çizildiği kadar yer kaplıyor; Compose Multiplatform kütüphanesinde parmak uyarının iç
+        boşluğundan da basıyor. Denetim de bunu bildirmiyor.
+    *   Öneri: düğmelere, yer kaplamadan kenarlarının dışından basılabileceklerini söyleyen bir ortam değeri.
+*   [ ] **Yan menünün rayında imleç ve klavye odağı (2026-12-24).**
+    *   Nerede: `Sources/PantrixComponents/Navigation/Sidebar`.
+    *   Ne: Compose Multiplatform kütüphanesinde bölümün kartı imleç üstünde durunca da açılır; `flyout: .panel` açılınca odak
+        sütuna, kapanınca bölümün satırına gider. Burada kart yalnız basınca açılıyor, odak taşınmıyor.
+    *   Öneri: imleci olan bir iPad için, 1.0.0'dan önce sahibinin kararıyla.
+*   [ ] **Üç bileşende klavyeyle yürüyüş eksik (2026-12-25).**
+    *   Nerede: `Container/Toolbar`, `Navigation/Sidebar`, `Container/Tab`.
+    *   Ne: Compose Multiplatform kütüphanesinde araç çubuğunun düğmeleri ok, Home ve End ile, yan menünün satırları yukarı ve aşağı
+        okla gezilir; sekmelerde Home ve End ilk ve son sekmeye gider, Delete kapatılabilen sekmeyi kapatır. Burada
+        sekmelerde yalnız oklar var, öteki ikisinde hiçbiri yok.
+    *   Öneri: klavyesi olan bir iPad için, 1.0.0'dan önce, imleç ve odak maddesiyle birlikte.
+*   [ ] **Kendiliğinden daralan yan menü pencerenin genişliğine bakıyor (2026-12-25).**
+    *   Nerede: `Sources/PantrixComponents/Navigation/Sidebar`, `adaptive`.
+    *   Ne: Compose Multiplatform kütüphanesinde menü, içinde durduğu yerin genişliğine bakar; burada pencereninkine. Menü bir
+        bölmenin içindeyken sonuç ayrılır, pencerenin kenarındayken aynıdır.
+    *   Öneri: bir uygulama buna ihtiyaç duyunca; demo'nun metni burada olanı anlatıyor.
+*   [ ] **Klavyenin odağı bir ipucunu açmıyor (2026-12-24).**
+    *   Ne: Compose Multiplatform kütüphanesinde bir düğmeye klavyeyle gelmek ipucunu açar. iOS'ta düğmeler klavye odağını yalnız Tam
+        Klavye Erişimi açıkken alır, o da adını kendisi gösterebilir.
+    *   Öneri: olduğu gibi kalır.
 
 ## 2. Eşitlik
 

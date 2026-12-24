@@ -1,0 +1,69 @@
+# Tooltip: every example's card and its code, and a tooltip the screen asks for is shown and put away.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "tooltip"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltiptoolbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipsides"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipcutlabel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltiphintfromthescreen"
+# A hint the screen brings up.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_show_hint"
+- assertNotVisible:
+    id: "Tooltip_favourite"
+- tapOn:
+    id: "Button_show_hint"
+- assertVisible:
+    id: "Tooltip_favourite"
+- tapOn:
+    id: "Button_hide_hint"
+- assertNotVisible:
+    id: "Tooltip_favourite"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipturnedoff"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltiponapopoversbutton"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipinadialog"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltipiconwhereitisnarrow"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tooltiproomthatnarrows"

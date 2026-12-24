@@ -114,6 +114,31 @@ extension DemoPage {
         case .timeTextField: TimeTextFieldSamples.self
         case .timeFilledTextField: TimeFilledTextFieldSamples.self
         case .elasticDatePicker: ElasticDatePickerSamples.self
+        case .card: CardSamples.self
+        case .surface: SurfaceSamples.self
+        case .scaffold: ScaffoldSamples.self
+        case .pageScaffold: PageScaffoldSamples.self
+        case .showcaseScaffold: ShowcaseScaffoldSamples.self
+        case .accordion: AccordionSamples.self
+        case .tabs: TabSamples.self
+        case .topBar: TopBarSamples.self
+        case .toolbar: ToolbarSamples.self
+        case .statusBar: StatusBarSamples.self
+        case .alert: AlertSamples.self
+        case .emptyState: EmptyStateSamples.self
+        case .breadcrumb: BreadcrumbSamples.self
+        case .navigationBar: NavigationBarSamples.self
+        case .navigationRail: NavigationRailSamples.self
+        case .sidebar: SidebarSamples.self
+        case .dialog: DialogSamples.self
+        case .modal: ModalSamples.self
+        case .sheet: SheetSamples.self
+        case .menu: MenuSamples.self
+        case .popover: PopoverSamples.self
+        case .tooltip: TooltipSamples.self
+        case .snackbar: SnackbarSamples.self
+        case .commandPalette: CommandPaletteSamples.self
+        case .diagnosticsInspector: DiagnosticsInspectorSamples.self
         default: nil
         }
     }

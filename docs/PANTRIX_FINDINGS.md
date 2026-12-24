@@ -96,3 +96,11 @@ yazılır.
         "alttaki satır onu adresin önüne koyar" diyor, kod ve İngilizcesi ardına koyuyor.
     *   Öneri: İngilizce değer virgülle kalsın; Türkçe cümle "ardına" olsun.
     *   Durum: açık, karar sahibinin. Buradaki sayfalarda ikisi de doğru.
+*   [ ] **Demo'nun katman ve gezinme sayfalarında metniyle uyuşmayan beş yer (2026-12-24, 1.0.0'da).**
+    *   Nerede ve ne: `CommandPaletteConsole`, uygulamanın kendi boş yerini görmek için "zzz" yazdırıyor; bir şey yazılınca
+        "Çökmeler" hep yükleniyor, boş yer hiç görünmüyor. `SheetOwnColors`, içeriğin yazısına `color` verilmesi gerektiğini
+        söylüyor; `SheetColors.content` onu başlığın renginden kendisi alıyor. "Menu" sayfası dar penceredeki sheet'in
+        başlığı olmadığını söylüyor, `title` onun başlığı. `NavigationBarBadge`, `PantrixIcons`'ta dolu biçimler olmadığını
+        söylüyor, `StarFilled` ve ötekiler var. İngilizce saatlerin kimi "09:00", kimi "14.00" yazılmış.
+    *   Öneri: metinler koda uydurulsun; palet örneğinde arama bitince yükleme de bitsin.
+    *   Durum: açık, karar sahibinin. Buradaki sayfalarda beşi de doğru.

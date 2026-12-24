@@ -166,11 +166,10 @@ struct ExampleWindowFrame<Content: View>: View {
         Group {
             if let size = window.size {
                 let picture = window.picture(in: room - 2 * theme.spacing.md)
-                if picture.scrolls {
-                    ScrollView(.horizontal) { framed(size, 1) }
-                } else {
-                    framed(size, picture.scale)
-                }
+                // The same views for every window, so that what is typed in the example stays from one to the next.
+                ScrollView(.horizontal) { framed(size, picture.scrolls ? 1 : picture.scale) }
+                    .scrollDisabled(!picture.scrolls)
+                    .scrollClipDisabled(!picture.scrolls)
             } else {
                 content
             }

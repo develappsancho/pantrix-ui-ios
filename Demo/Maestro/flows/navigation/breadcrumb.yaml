@@ -1,0 +1,59 @@
+# Breadcrumb: every example's card and its code; a press on a folder goes up to it, and a deeper folder comes back.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - navigation
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "breadcrumb"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbfolders"
+# Navigating folders
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Breadcrumb_folders.Item_home"
+- tapOn:
+    id: "Breadcrumb_folders.Item_home"
+- assertNotVisible:
+    id: "Breadcrumb_folders.Item_documents"
+- tapOn:
+    id: "Button_folders_deeper"
+- assertVisible:
+    id: "Breadcrumb_folders.Item_documents"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbmaxitems"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbicons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbfoldsbyitself"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbonafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbtextstyleandsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumboveratitle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbslashes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "breadcrumbowncolors"

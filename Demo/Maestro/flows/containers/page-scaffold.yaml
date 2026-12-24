@@ -1,0 +1,91 @@
+# Page Scaffold: every example's card and its code, the tabs of a page's sticky header, inside the page's own scope, go
+# from one view to another, the way back over a form's title goes back, and a heading of the page's own takes a press.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "page-scaffold"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldorders"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldproducts"
+# Tabs under the bar, a list that scrolls itself
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "products.Tabs_stock.Tab_2"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "products.Tabs_stock.Tab_0"
+- tapOn:
+    id: "products.Tabs_stock.Tab_2"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "products.Tabs_stock.Tab_2"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldinbox"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldinshell"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldtitleincontent"
+# Inside a shell with a bar of its own the page draws no bar: its title is a heading in its content, with its action
+# beside it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "PageScaffold_start.Action_open"
+- assertNotVisible:
+    id: "TopBar_start"
+- assertVisible:
+    text: "(Paste anything|Bir şey yapıştırın)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldwayback"
+# The way back over a form's title stands in the page's scope, and a press on its first page goes back.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "new_project.Breadcrumb_trail.Item_projects"
+- tapOn:
+    id: "new_project.Breadcrumb_trail.Item_projects"
+- assertVisible:
+    text: "(Gone back to the projects: 1|Projelere 1 kez dönüldü)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldcolumnwidth"
+# A form's own column: the page keeps it to its style's width, its card in the page's scope.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "profile.Card_form"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "pagescaffoldownheading"
+# A heading of the page's own stands in the title's place, in the page's scope: a press on its status's tag changes it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "project.Tag_status"
+- tapOn:
+    id: "project.Tag_status"
+- assertVisible:
+    text: "(The project takes no data|Proje veri almıyor)"

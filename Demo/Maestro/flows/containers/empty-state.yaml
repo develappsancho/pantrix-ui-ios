@@ -1,0 +1,44 @@
+# Empty State: every example's card and its code, and a search's action clears the filter, which brings the orders back,
+# and a button brings the empty state back.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "empty-state"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "emptystatelist"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "emptystatesearch"
+# The action under a search that found nothing.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_clear_filter"
+- assertVisible:
+    id: "EmptyState_orders"
+- tapOn:
+    id: "Button_clear_filter"
+- assertNotVisible:
+    id: "EmptyState_orders"
+- assertVisible:
+    text: "(Order 4821|Sipariş 4821)"
+- tapOn:
+    id: "Button_search_again"
+- assertVisible:
+    id: "EmptyState_orders"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "emptystatepagestate"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "emptystateinacard"

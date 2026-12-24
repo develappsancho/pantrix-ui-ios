@@ -38,6 +38,7 @@ private struct OverlayLayer<Layer: View>: ViewModifier {
     let behaviour: OverlayBehaviour
     @ViewBuilder let layer: (Bool) -> Layer
     @State private var isPresent = false
+    @Environment(\.isOfAField) private var isOfAField
 
     func body(content: Content) -> some View {
         content
@@ -46,11 +47,13 @@ private struct OverlayLayer<Layer: View>: ViewModifier {
                 presses: isShown ? behaviour.presses : .onContent(passesOutside: true),
                 isModal: behaviour.isModal && isShown,
                 takesKeyboard: behaviour.takesKeyboard && isShown,
+                // What a field opens for itself does not: the keyboard would cover what was chosen.
+                givesKeyboardBack: !isOfAField,
                 onEscape: isShown ? behaviour.onEscape : nil
             ) {
                 Passage(isShown: isShown, leaving: leaving, onGone: { isPresent = false }) { isInPlace in
                     if behaviour.isModal {
-                        PantrixModalLayer { layer(isInPlace) }
+                        PantrixModalLayer { layer(isInPlace) }.environment(\.handsBarButtonsOver, false)
                     } else {
                         layer(isInPlace)
                     }
@@ -78,4 +81,9 @@ private struct Passage<Content: View>: View {
                 if !Task.isCancelled { onGone() }
             }
     }
+}
+
+extension EnvironmentValues {
+    /// Whether what opens over the window is a field's own: the list of a select, the calendar of a date field.
+    @Entry var isOfAField = false
 }

@@ -40,6 +40,9 @@ public final class PantrixTopBarState {
     /// How much of the title is seen in the band: it goes in the middle of the way.
     var bandTitleOpacity: Double { min(max(1 - (fraction - 0.3) / 0.4, 0), 1) }
 
+    /// Whether the band's title is the one a screen reader hears: the one that is seen better, and never both.
+    var isBandRead: Bool { bandTitleOpacity > rowTitleOpacity }
+
     /// Hears how far the content has been scrolled up.
     func scrolled(by distance: CGFloat) {
         if collapseRange > 0 { collapsedFraction = distance / collapseRange }

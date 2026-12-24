@@ -109,6 +109,8 @@ struct TooltipModifier: ViewModifier {
                         [.init("content on container", paint.content, on: paint.container, need: .text)]
                     }
             }
+            // In a dialog the Escape key puts the label away before the dialog.
+            .background { if isUp { Color.clear.frame(width: 0, height: 0).onLayerEscape(perform: putAway) } }
             // While it is up it is the window's one tooltip: another that comes up puts it away.
             .pantrixTransient(isUp, onDismiss: putAway)
             .onChange(of: isHeard) { if !isHeard { putAway() } }

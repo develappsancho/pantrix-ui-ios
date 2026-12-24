@@ -227,7 +227,7 @@ private struct StatusItemView: View {
                 maxLines: 1
             )
             .pantrixTestTag(look.tag(item))
-            .onChange(of: text) { if isLive { announce(text, isUrgent: false) } }
+            .onChange(of: text) { if isLive { announce(text, isUrgent: false, waits: true) } }
         case .button(let press):
             let style = theme.style(PantrixButtonStyle.self)
             ButtonCore(
@@ -285,6 +285,7 @@ private struct StatusMore: View {
             ) {
                 PantrixIcon(.moreHorizontal, size: theme.iconSize(style[.extraSmall].iconSize ?? .medium))
             }
+            .frame(minWidth: theme.platform.minTouchTarget - 2 * look.beyond.width)
             .pressReach(min: theme.platform.minTouchTarget, beyond: look.beyond)
         } content: {
             ForEach(items, id: \.key) { item in

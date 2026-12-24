@@ -270,7 +270,8 @@ struct SheetSurface<Trailing: View, Content: View>: View {
             paint: paint,
             topInset: overlap,
             insets: insets,
-            headerPan: sheet.isAtTheBottom && sheet.isDraggable && !sheet.followsContent ? pan : nil,
+            headerPan: movesByItsHeader ? pan() : nil,
+            contentPan: movesByItsHeader && sheet.isHalfOpen ? pan(ofContent: true) : nil,
             drag: drag,
             onClose: { onDismiss("close") },
             titleTrailing: titleTrailing,
@@ -287,7 +288,7 @@ struct SheetSurface<Trailing: View, Content: View>: View {
                 window: sheet.isAtTheBottom ? window.size.height : window.size.width
             )
         }
-        .modifier(MovedByPan(pan: sheet.isDraggable && (!sheet.isAtTheBottom || sheet.followsContent) ? pan : nil))
+        .modifier(MovedByPan(pan: sheet.isDraggable && !movesByItsHeader ? pan() : nil))
         .offset(offset)
         // What is typed into opens a half open sheet fully.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
@@ -295,12 +296,15 @@ struct SheetSurface<Trailing: View, Content: View>: View {
         }
     }
 
-    private var pan: SheetPan {
+    private var movesByItsHeader: Bool { sheet.isDraggable && sheet.isAtTheBottom && !sheet.followsContent }
+
+    private func pan(ofContent: Bool = false) -> SheetPan {
         SheetPan(
             drag: drag,
             edge: sheet.edge,
             isRightToLeft: direction == .rightToLeft,
             followsContent: sheet.followsContent,
+            isOnlyUp: ofContent,
             onRelease: release
         )
     }

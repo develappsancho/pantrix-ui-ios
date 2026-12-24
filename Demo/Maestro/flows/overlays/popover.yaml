@@ -1,0 +1,98 @@
+# Popover: every example's card and its code, a popover opens from its button and a link in it closes it, and a press
+# beside one closes it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "popover"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverdetails"
+# Information
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "IconButton_open_delivery"
+- tapOn:
+    id: "IconButton_open_delivery"
+- assertVisible:
+    id: "Popover_delivery"
+- tapOn:
+    id: "Link_track"
+- assertNotVisible:
+    id: "Popover_delivery"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoversideandalignment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverattheedge"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverbesideafield"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverconfirm"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverrequiredchoice"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverlongcontent"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoversidebyside"
+# What is behind an open popover is not told, and the next filter's button cannot be found while the first is open: a
+# press beside the card, on nothing, closes the popover, and then the next one opens.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_filter_0"
+- tapOn:
+    id: "Button_filter_0"
+- assertVisible:
+    id: "Popover_filter_0"
+- tapOn:
+    point: "1%,50%"
+- assertNotVisible:
+    id: "Popover_filter_0"
+- tapOn:
+    id: "Button_filter_1"
+- assertVisible:
+    id: "Popover_filter_1"
+- tapOn:
+    point: "1%,50%"
+- assertNotVisible:
+    id: "Popover_filter_1"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverintheothertheme"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoveradaptive"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "popoverownroom"

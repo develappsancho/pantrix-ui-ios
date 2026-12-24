@@ -12,6 +12,8 @@ struct SheetPanel<Trailing: View, Content: View>: View {
     var insets = EdgeInsets()
     /// What moves the sheet by its header alone.
     var headerPan: SheetPan?
+    /// What opens a half open sheet fully by what it holds, where the header alone moves it otherwise.
+    var contentPan: SheetPan?
     let drag: SheetDrag
     let onClose: () -> Void
     @ViewBuilder let titleTrailing: () -> Trailing
@@ -32,7 +34,7 @@ struct SheetPanel<Trailing: View, Content: View>: View {
                     .padding(.top, topInset)
                     .contentShape(.rect)
                     .modifier(MovedByPan(pan: headerPan))
-                contents.layoutPriority(-1)
+                contents.contentShape(.rect).modifier(MovedByPan(pan: contentPan)).layoutPriority(-1)
             }
             .padding(reached)
             .frame(

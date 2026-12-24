@@ -1,0 +1,88 @@
+# TopBar: every example's card and its code; a press on a back button is told in the subtitle, and the back button and the
+# action are disabled where there is no step to go to.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "top-bar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarconversation"
+# The back button's presses are told in the subtitle.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "IconButton_back"
+- tapOn:
+    id: "IconButton_back"
+- assertVisible:
+    text: ".*(Back presses: 1|1 kez basıldı).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarsubtitle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarowntype"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarlongtitle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbartitleplaces"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarbackicons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarbackdisabled"
+# With nowhere to go back to
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "IconButton_step_next"
+- assertVisible:
+    id: "IconButton_step_back"
+    enabled: false
+- tapOn:
+    id: "IconButton_step_next"
+- tapOn:
+    id: "IconButton_step_next"
+- assertVisible:
+    id: "IconButton_step_next"
+    enabled: false
+- tapOn:
+    id: "IconButton_step_back"
+- assertVisible:
+    id: "IconButton_step_next"
+    enabled: true
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarcollapsing"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarinsets"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "topbarowntitle"

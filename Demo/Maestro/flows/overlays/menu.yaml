@@ -1,0 +1,114 @@
+# Menu: every example's card and its code, a menu opens from its button and a row chosen in it closes it, its title
+# stands over its rows, and a row that opens others in its place keeps it open.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "menu"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menurowactions"
+# Row actions
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "IconButton_open_row_actions"
+- tapOn:
+    id: "IconButton_open_row_actions"
+- assertVisible:
+    id: "Menu_row_actions.MenuItem_rename"
+- tapOn:
+    id: "Menu_row_actions.MenuItem_duplicate"
+- assertNotVisible:
+    id: "Menu_row_actions.MenuItem_rename"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuiconsandshortcuts"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuselectedrow"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menusupportingtext"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menutitleandtrailingtext"
+# The menu's title stands over its rows, with how many formats there are at its end.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_format"
+- tapOn:
+    id: "Button_open_format"
+- assertVisible:
+    text: "(The document's format|Belgenin biçimi)"
+- assertVisible:
+    text: "(3 formats|3 biçim)"
+- tapOn:
+    id: "Menu_format.MenuItem_csv"
+- assertVisible:
+    text: "(Format: CSV|Biçim: CSV)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menusideandalignment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuattheedge"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menumanyrows"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuwidths"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuintheothertheme"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuinadialog"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menuadaptive"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "menustaysopen"
+# "Change role" opens the roles in the menu's place, and the menu stays open until one is chosen.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_member"
+- tapOn:
+    id: "Button_open_member"
+- tapOn:
+    id: "Menu_member.MenuItem_change_role"
+- assertVisible:
+    id: "Menu_member.MenuItem_viewer"
+- tapOn:
+    id: "Menu_member.MenuItem_viewer"
+- assertVisible:
+    text: "(Member: Viewer|Üye: İzleyici)"

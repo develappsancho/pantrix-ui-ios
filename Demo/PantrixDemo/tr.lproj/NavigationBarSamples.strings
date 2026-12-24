@@ -1,0 +1,17 @@
+"Files" = "Dosyalar";
+"Search" = "Ara";
+"Profile" = "Profil";
+"Open destination: %@. Times the same destination was pressed again: %lld." = "Açık hedef: %1$@. Aynı hedefe yeniden basıldı: %2$lld kez.";
+"Starred" = "Yıldızlı";
+"Inbox" = "Gelen kutusu";
+"%lld unread" = "%lld okunmamış";
+"Starred messages" = "Yıldızlı iletiler";
+"Inbox: nothing left unread" = "Gelen kutusu: okunmamış kalmadı";
+"Profile and settings" = "Profil ve ayarlar";
+"Folders" = "Klasörler";
+"New files" = "Yeni dosyalar var";
+"Calendar" = "Takvim";
+"128 notifications" = "128 bildirim";
+"Home" = "Ana sayfa";
+"All" = "Hepsi";
+"Alerts" = "Bildirimler";

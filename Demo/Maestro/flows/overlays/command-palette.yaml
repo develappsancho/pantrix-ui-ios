@@ -1,0 +1,50 @@
+# Command Palette: every example's card and its code, and the palette opens, lists its commands, and runs one and closes
+# when it is pressed.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "command-palette"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "commandpalettecommands"
+# Groups, shortcuts and keywords.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_editor"
+- tapOn:
+    id: "Button_open_editor"
+- assertVisible:
+    id: "CommandPalette_editor"
+- assertVisible:
+    id: "CommandPalette_editor.Command_new"
+- tapOn:
+    id: "CommandPalette_editor.Command_new"
+- assertNotVisible:
+    id: "CommandPalette_editor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "commandpaletteshortcuts"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "commandpalettesearched"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "commandpaletteownwords"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "commandpaletteownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "commandpaletteconsole"

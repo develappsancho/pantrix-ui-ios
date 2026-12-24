@@ -37,6 +37,8 @@ extension View {
     ///   - presses: What a press does while it is there.
     ///   - isModal: Whether a screen reader is kept in it.
     ///   - takesKeyboard: Whether the keyboard is its own: a text field under it puts the keyboard away.
+    ///   - givesKeyboardBack: Whether that field is typed into again once the layer goes. Whatever else had the keys
+    ///     before, a layer under this one among it, has them again either way.
     ///   - onEscape: What the Escape key does, and a screen reader's own way out, or nil for nothing.
     ///   - layer: What stands over the window. Its parts that take a press say so with `takingPresses()`.
     package func windowLayer(
@@ -44,6 +46,7 @@ extension View {
         presses: LayerPresses,
         isModal: Bool,
         takesKeyboard: Bool,
+        givesKeyboardBack: Bool = false,
         onEscape: (() -> Void)? = nil,
         @ViewBuilder layer: @escaping () -> some View
     ) -> some View {
@@ -53,6 +56,7 @@ extension View {
                     presses: presses,
                     isModal: isModal,
                     takesKeyboard: takesKeyboard,
+                    givesKeyboardBack: givesKeyboardBack,
                     onEscape: onEscape,
                     content: { AnyView(layer()) }
                 )
@@ -126,6 +130,7 @@ private struct LayerOpening: UIViewRepresentable {
     let presses: LayerPresses
     let isModal: Bool
     let takesKeyboard: Bool
+    let givesKeyboardBack: Bool
     let onEscape: (() -> Void)?
     let content: () -> AnyView
 
@@ -139,6 +144,7 @@ private struct LayerOpening: UIViewRepresentable {
         layer.stage.presses = presses
         layer.stage.accessibilityViewIsModal = isModal
         layer.stage.onEscape = onEscape
+        layer.givesKeyboardBack = givesKeyboardBack
         layer.takesKeyboard = takesKeyboard
         let content = content()
             // What is under a layer may be turned off. The layer is another place.
@@ -176,6 +182,9 @@ private struct LayerOpening: UIViewRepresentable {
 private final class LayerController {
     let stage = LayerStage()
     let host = UIHostingController(rootView: AnyView(EmptyView()))
+    var givesKeyboardBack = false
+    /// What had the keys before the layer took them.
+    private weak var before: UIView?
     var takesKeyboard = false {
         didSet {
             if takesKeyboard, !oldValue { takeKeyboard() }
@@ -227,8 +236,9 @@ private final class LayerController {
     }
 
     private func takeKeyboard() {
-        guard takesKeyboard, stage.window != nil, !stage.holdsFirstResponder else { return }
-        stage.window?.endEditing(true)
+        guard takesKeyboard, let window = stage.window, !stage.holdsFirstResponder else { return }
+        before = window.firstResponderInside
+        window.endEditing(true)
         stage.becomeFirstResponder()
     }
 
@@ -237,6 +247,8 @@ private final class LayerController {
         guard stage.holdsFirstResponder else { return }
         stage.endEditing(true)
         stage.resignFirstResponder()
+        guard let before, let window = before.window, window.firstResponderInside == nil else { return }
+        if givesKeyboardBack || !(before is any UITextInput) { before.becomeFirstResponder() }
     }
 }
 
@@ -249,10 +261,7 @@ final class LayerStage: UIView {
     var onEscape: (() -> Void)?
 
     /// Whether what is typed goes to something in the layer.
-    var holdsFirstResponder: Bool {
-        func holds(_ view: UIView) -> Bool { view.isFirstResponder || view.subviews.contains(where: holds) }
-        return holds(self)
-    }
+    var holdsFirstResponder: Bool { firstResponderInside != nil }
 
     override func safeAreaInsetsDidChange() {
         super.safeAreaInsetsDidChange()
@@ -300,6 +309,13 @@ final class LayerStage: UIView {
 }
 
 extension UIView {
+    /// What the keys go to, where that is this view or one in it.
+    fileprivate var firstResponderInside: UIView? {
+        if isFirstResponder { return self }
+        for view in subviews { if let found = view.firstResponderInside { return found } }
+        return nil
+    }
+
     /// The layer a view stands in, or nil for one of the window's own.
     fileprivate var stageAround: LayerStage? {
         var view: UIView? = self

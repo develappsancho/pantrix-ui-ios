@@ -578,7 +578,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 1 (tamamlandı, 2026-12-24) | Kabuk ve Temeller | 10 |
 | 2 (tamamlandı, 2026-12-24) | Öğeler | 16 |
 | 3 (tamamlandı, 2026-12-24) | Form, Tarih ve Saat | 23 |
-| 4 | Kapsayıcılar, Gezinme, Katmanlar | 25 |
+| 4 (tamamlandı, 2026-12-25) | Kapsayıcılar, Gezinme, Katmanlar | 25 |
 | 5 | Veri, Grafikler | 32 |
 | 6 | Platform ve servisler, Uyarlanabilir; analitik örneği | 21 |
 
@@ -617,6 +617,23 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Açık kalan:** yüksekliği verilen kendini küçülten alan (`OPEN_ITEMS.md`).
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 23 sayfanın hepsi, on ikisi Türkçe, on biri İngilizce, açık temada. 23 akış iPhone 17e, iPad mini ve iPhone Duo'nun kapağı arasında bölünerek koşturuldu.
 *   **Testler:** sahibinin kararıyla (2026-12-24) her geliştirmede yalnız ona dokunan testler koşar; bütün denetim bu parçada koşturulmadı.
+
+4\. parçanın sonucu:
+
+*   **Kapsayıcılar, Gezinme, Katmanlar:** 25 sayfa, 216 örnek, iki dilde. Eski "Kapsayıcılar" ve "Katmanlar" sayfaları kalktı; pencereye göre düzen değiştiren iskeletler 6. parçaya kadar "Ekranlar"da durur.
+*   **Gelmeyen örnek:** pencerenin başlığı; iOS göstermez.
+*   **Demo'nun kütüphanede bulup düzelttirdikleri:**
+    *   Yazılırken üstte açılan bir pencere kapanınca klavye alana dönüyor; bir alanın kendi seçicisinde ve seçim listesinde dönmüyor, seçileni örterdi.
+    *   Yarı açık bir sheet, kendi kayan bir listeyle de yukarı çekilince açılıyor.
+    *   Büyük başlıklı bir çubuğun başlığını VoiceOver açıkken de duyuyor; önce hiç duymuyordu.
+    *   Uyarının başlığı ile mesajı tek öğe olarak okunuyor, kaçış hareketi onu kapatıyor, başlığı değişince de duyuruluyor. Kendiliğinden çıkan duyurular söyleneni kesmiyor.
+    *   Bir snackbar'ı üstünde duran parmak da tutuyor; bir dialog'daki ipucunu Escape dialog'dan önce kapatıyor.
+    *   Bir sayfanın içindeki üst çubuk, katlanan iPhone'un kapağında düğmelerini sistemin sütununa vermiyor.
+    *   Durum çubuğunun "…" düğmesi 44 puntoda basılıyor; "99+" yazan bir rozetin sayısı iki kez okunmuyor.
+*   **Demo'da:** bir örneğin pencere boyu değişince içine yazılan yerinde kalıyor. Xcode'un binden fazla boş metin yazdığı katalog düz bir tabloya çevrildi.
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 25 sayfanın hepsi, on üçü Türkçe, on ikisi İngilizce, açık temada. 25 akış iPhone 17e, iPad mini ve iPhone Duo'nun kapağı arasında paylaşıldı. Yarı açık sheet'i açan parmak, tuşlar ve VoiceOver iPad mini'de altı testle denendi.
+*   **Denenmedi:** bir sayfanın içindeki üst çubuğun, iPhone Duo'nun kapağındaki düzeltilmiş hâli; demo'nun bu sayfaları koyu temada ve sağdan sola.
+*   **Testler:** değişen bileşenlerin dokuz sınıfı (113 test) ve sekiz bileşenin resimleri; bütün denetim koşturulmadı.
 
 13.4'ün aşamaları:
 

@@ -120,7 +120,8 @@ public struct PantrixBadge: View {
     /// Whether the badge's words say how many themselves, as "3 unread" does: the number is not read a second time.
     private func isSaid(_ number: String?, _ strings: PantrixStrings) -> Bool {
         guard let number, let count, let words = accessibilityLabel else { return false }
-        return [number, strings.number(count), "\(count)"].contains { digits in
+        // "More than 99 unread" says what "99+" does.
+        return [number, strings.number(count), "\(count)", strings.number(min(count, maxCount))].contains { digits in
             // The 1 of "12 unread" is not a 1.
             words.ranges(of: digits).contains { place in
                 words[..<place.lowerBound].last?.isNumber != true && words[place.upperBound...].first?.isNumber != true

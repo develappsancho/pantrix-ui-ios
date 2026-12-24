@@ -1,0 +1,65 @@
+# Alert: every example's card and its code, and an alert's action puts it away and a button brings it back.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "alert"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alerttones"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertvariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alerticons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertactionanddismiss"
+# Action and dismissal.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_storage_later"
+- assertVisible:
+    id: "Alert_storage"
+- tapOn:
+    id: "Button_storage_later"
+- assertNotVisible:
+    id: "Alert_storage"
+- tapOn:
+    id: "Button_storage_again"
+- assertVisible:
+    id: "Alert_storage"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertactionattheend"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertformerror"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertwithalink"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "alertownstyle"

@@ -1,0 +1,99 @@
+# Sheet: every example's card and its code, and a sheet opens over the page, a choice in it closes it, and it opens again
+# on that choice; the menu from the start edge closes on a choice too.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "sheet"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetsorting"
+# Sorting
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_sort"
+- tapOn:
+    id: "Button_open_sort"
+- assertVisible:
+    id: "Sheet_sort_by"
+- tapOn:
+    id: "RadioGroup_sort.RadioButton_date"
+- assertNotVisible:
+    id: "Sheet_sort_by"
+- tapOn:
+    id: "Button_open_sort"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "RadioGroup_sort.RadioButton_date"
+- tapOn:
+    id: "RadioGroup_sort.RadioButton_name"
+- assertNotVisible:
+    id: "Sheet_sort_by"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetwithform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetoverthekeyboard"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheethalfopenlist"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetfullscreen"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetrequiredchoice"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetsidedetails"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetsideform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetstartmenu"
+# The menu from the start edge
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_menu"
+- tapOn:
+    id: "Button_open_menu"
+- assertVisible:
+    id: "Sheet_menu"
+- tapOn:
+    id: "menu_1"
+- assertNotVisible:
+    id: "Sheet_menu"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetintheothertheme"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sheetadaptiveedge"

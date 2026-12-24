@@ -1,0 +1,80 @@
+# Navigation Bar: every example's card and its code, and a destination is chosen in place of the one that was.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - navigation
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "navigation-bar"
+# A tag keeps 32 letters: of this example's key the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarthreedestinati"
+# Three destinations
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "NavigationBar_plain.Item_search"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationBar_plain.Item_files"
+- tapOn:
+    id: "NavigationBar_plain.Item_search"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationBar_plain.Item_search"
+- assertVisible:
+    id: "NavigationBar_plain.Item_files"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarbadge"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarpill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbartint"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarstyles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarrolecolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarinsets"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarupright"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationbarselectedlabel"
+# Only the name of the destination the app is at
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "NavigationBar_selected_label.Item_alerts"
+- tapOn:
+    id: "NavigationBar_selected_label.Item_alerts"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationBar_selected_label.Item_alerts"

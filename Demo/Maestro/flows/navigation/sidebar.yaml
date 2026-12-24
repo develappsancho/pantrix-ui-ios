@@ -1,0 +1,105 @@
+# Sidebar: every example's card and its code, and a row is chosen, a section opens to its rows and closes the one that
+# was open, and a disabled row takes no press.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - navigation
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "sidebar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebargroupsandsections"
+# Groups and sections
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Sidebar_plain.Item_projects"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Sidebar_plain.Item_overview"
+- tapOn:
+    id: "Sidebar_plain.Item_projects"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Sidebar_plain.Item_projects"
+- assertNotVisible:
+    id: "Sidebar_plain.Item_planned"
+# The sidebar is taller than what is left of the screen: its lower rows are brought into view before they are pressed or
+# looked at.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Sidebar_plain.Section_releases"
+- tapOn:
+    id: "Sidebar_plain.Section_releases"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Sidebar_plain.Item_planned"
+- assertNotVisible:
+    id: "Sidebar_plain.Item_crashes"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Sidebar_plain.Item_billing"
+- assertVisible:
+    id: "Sidebar_plain.Item_billing"
+    enabled: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarmanysections"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebartitledgroups"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebardisabledrows"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarheaderandfooter"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarrail"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarpanel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebaradaptive"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarrolecolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarstyles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarowntext"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarinsets"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sidebarbadges"

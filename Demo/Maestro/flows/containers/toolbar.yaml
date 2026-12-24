@@ -1,0 +1,64 @@
+# Toolbar: every example's card and its code; a press on a button of the bar runs it, and in a narrow bar an action folded
+# into the "…" menu is a row there, by the same tag, that runs it too.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "toolbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "toolbardocument"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Toolbar_document.Action_format"
+- tapOn:
+    id: "Toolbar_document.Action_format"
+- assertVisible:
+    id: "Text_pressed"
+    text: ".*(Biçimle|Format).*"
+- tapOn:
+    id: "SegmentButton_width.Segment_200"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Toolbar_document.More_actions"
+- tapOn:
+    id: "Toolbar_document.More_actions"
+- tapOn:
+    id: "Toolbar_document.Action_minify"
+- assertVisible:
+    id: "Text_pressed"
+    text: ".*(Küçült|Minify).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "toolbarmenus"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "toolbarviews"
+# The button of the view shown is the selected one: a press on another moves it there.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Toolbar_views.Action_table"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Toolbar_views.Action_tree"
+- tapOn:
+    id: "Toolbar_views.Action_table"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Toolbar_views.Action_table"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "toolbarownlook"

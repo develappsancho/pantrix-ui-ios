@@ -1,0 +1,87 @@
+# Navigation Rail: every example's card and its code, and a destination is chosen in place of the one that was.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - navigation
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "navigation-rail"
+# A tag keeps 32 letters: of this example's key the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailthreedestinat"
+# Three destinations
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "NavigationRail_plain.Item_search"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationRail_plain.Item_files"
+- tapOn:
+    id: "NavigationRail_plain.Item_search"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationRail_plain.Item_search"
+- assertVisible:
+    id: "NavigationRail_plain.Item_files"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailheader"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailfooter"
+# Destinations in the middle, and at the bottom over the footer
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_rail_alignment.Segment_bottom"
+- tapOn:
+    id: "SegmentButton_rail_alignment.Segment_bottom"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "NavigationRail_footer.Item_files"
+- tapOn:
+    id: "NavigationRail_footer.Item_files"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "NavigationRail_footer.Item_files"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailscrolls"
+# A destination whose count is written short.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "NavigationRail_short.Item_starred"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailtint"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailstyles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailonarole"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "navigationrailinsets"

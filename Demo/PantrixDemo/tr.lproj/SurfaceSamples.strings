@@ -1,0 +1,13 @@
+"Default surface" = "Varsayılan yüzey";
+"primary.color: what is inside is drawn in onColor" = "primary.color: içindekiler onColor ile çizilir";
+"primary.container: what is inside is drawn in onContainer" = "primary.container: içindekiler onContainer ile çizilir";
+"success.container: the rule is the same for every role" = "success.container: kural her rolde aynıdır";
+"surface: no content colour" = "surface: içerik rengi yok";
+"background: no content colour" = "background: içerik rengi yok";
+"A colour the theme does not know: no content colour" = "Temanın bilmediği renk: içerik rengi yok";
+"The same colour: contentColor given" = "Aynı renk: contentColor verildi";
+"On the fill" = "Dolgunun üstünde";
+"On the inner surface: a ground again" = "İçteki yüzeyde: yeniden zemin";
+"The surface's shape cut the band's corners" = "Bandın köşelerini yüzeyin şekli kesti";
+"A border in the divider colour" = "divider renginde kenar";
+"A fill, and a border in the role's colour" = "Dolgu ve rolün renginde kenar";

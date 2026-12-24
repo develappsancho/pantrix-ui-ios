@@ -1,0 +1,67 @@
+# Accordion: every example's card and its code, and a section opens and another closes, and a disabled one takes no
+# press.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "accordion"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordionquestions"
+# Frequently asked questions: a line between them.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Accordion_faq.Header_returns"
+- assertVisible:
+    id: "Accordion_faq.Content_delivery"
+- assertNotVisible:
+    id: "Accordion_faq.Content_returns"
+- tapOn:
+    id: "Accordion_faq.Header_returns"
+- assertVisible:
+    id: "Accordion_faq.Content_returns"
+- tapOn:
+    id: "Accordion_faq.Header_delivery"
+- assertNotVisible:
+    id: "Accordion_faq.Content_delivery"
+- assertVisible:
+    id: "Accordion_faq.Header_invoice"
+    enabled: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordionorders"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordionsettings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordionremembers"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordioncontrolled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordiondisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordionowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordiononafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accordionownstyle"

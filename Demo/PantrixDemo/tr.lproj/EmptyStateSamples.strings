@@ -1,0 +1,14 @@
+"Nothing opened yet" = "Henüz bir şey açılmadı";
+"Paste a document or open a file; it is kept here, the last one opened first." = "Bir belge yapıştırın ya da bir dosya açın; burada, son açılan en üstte tutulur.";
+"red" = "kırmızı";
+"Order %@" = "Sipariş %@";
+"Search again" = "Yeniden ara";
+"No orders match" = "Eşleşen sipariş yok";
+"\"%@\" is in no order. Try another word, or clear the filter." = "\"%@\" hiçbir siparişte geçmiyor. Başka bir sözcük deneyin ya da süzgeci temizleyin.";
+"Clear the filter" = "Süzgeci temizle";
+"This project has no active SDK key" = "Bu projenin etkin bir SDK anahtarı yok";
+"Analytics are collected per key. Create a key in the project and add it to the app." = "Analitikler anahtar başına toplanır. Projede bir anahtar oluşturup uygulamaya ekleyin.";
+"Open project" = "Projeyi aç";
+"No notifications" = "Bildirim yok";
+"Something new shows here when it comes." = "Yeni bir şey olduğunda burada görünür.";
+"No messages" = "Mesaj yok";

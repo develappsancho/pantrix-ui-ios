@@ -2,6 +2,13 @@ import PantrixComponents
 import PantrixFoundation
 import SwiftUI
 
+/// The scaffolds that go by their window, to be tried until each has a page of its own.
+struct ScreensPage: View {
+    var body: some View {
+        Page("Screens") { Part("Screens") { Screens() } }
+    }
+}
+
 /// What frames a whole screen, each in windows of several kinds drawn small, and in the app's own window.
 struct Screens: View {
     @State private var screen = Sample.scaffold
@@ -411,3 +418,19 @@ private struct SignInSample: View {
         }
     }
 }
+
+/// The app's destinations, for a bar and for a rail.
+var destinations: [PantrixNavigationItem] {
+    [
+        .init(key: "home", label: String(localized: "Home"), icon: .home, selectedIcon: .homeFilled, badge: threeNew),
+        .init(key: "search", label: String(localized: "Search"), icon: .search),
+        .init(
+            key: "settings",
+            label: String(localized: "Settings"),
+            icon: .settings,
+            selectedIcon: .settingsFilled
+        )
+    ]
+}
+
+var threeNew: PantrixItemBadge { .init(accessibilityLabel: String(localized: "3 new"), count: 3) }

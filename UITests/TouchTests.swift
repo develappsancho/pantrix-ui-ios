@@ -69,6 +69,21 @@ final class TouchTests: StageCase {
         XCTAssertTrue(words.waitForNonExistence(timeout: 5))
     }
 
+    func testAHalfOpenSheetIsOpenedByWhatItHolds() {
+        open("overlays")
+        self["Button", "half"].tap()
+        let row = app.staticTexts["Order 3"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5), tree)
+        let half = row.frame.minY
+        let list = app.scrollViews.firstMatch
+        row.at(0.5, 0.5).press(forDuration: 0.05, thenDragTo: row.at(0.5, 0.5).withOffset(CGVector(dx: 0, dy: -200)))
+        XCTAssertTrue(app.staticTexts["Orders"].firstMatch.frame.minY < half - 150, list.debugDescription)
+        // Down again, what it holds scrolls and the sheet stays.
+        let title = app.staticTexts["Orders"].firstMatch.frame.minY
+        list.at(0.5, 0.3).press(forDuration: 0.05, thenDragTo: list.at(0.5, 0.7))
+        XCTAssertEqual(app.staticTexts["Orders"].firstMatch.frame.minY, title, accuracy: 2)
+    }
+
     func testAPageIsSwipedBackFromTheEdge() {
         open("back")
         func swipe() {

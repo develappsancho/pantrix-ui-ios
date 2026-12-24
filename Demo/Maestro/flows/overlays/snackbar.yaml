@@ -1,0 +1,55 @@
+# Snackbar: every example's card and its code, and a snackbar comes with its action, and the action puts it away.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "snackbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbarmessage"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbartones"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbarundo"
+# An action and its result.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_archive"
+- tapOn:
+    id: "Button_archive"
+- assertVisible:
+    id: "Snackbar_archived"
+- tapOn:
+    id: "SnackbarAction_archived"
+- assertNotVisible:
+    id: "Snackbar_archived"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbardurations"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbarqueue"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbardismissedbytheapp"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbarowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "snackbarownhost"

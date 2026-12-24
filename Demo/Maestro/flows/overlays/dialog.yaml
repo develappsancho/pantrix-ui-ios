@@ -1,0 +1,69 @@
+# Dialog: every example's card and its code, and a dialog opens, is turned away and opens again to be confirmed.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "dialog"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogconfirm"
+# Confirmation
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_delete"
+- tapOn:
+    id: "Button_open_delete"
+- assertVisible:
+    id: "Dialog_delete_file"
+- tapOn:
+    id: "Button_cancel_delete"
+- assertNotVisible:
+    id: "Dialog_delete_file"
+- tapOn:
+    id: "Button_open_delete"
+- tapOn:
+    id: "Button_confirm_delete"
+- assertNotVisible:
+    id: "Dialog_delete_file"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogwithicon"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogwithform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogrequiredchoice"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialoglongbody"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogwidth"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogintheothertheme"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dialogleaving"

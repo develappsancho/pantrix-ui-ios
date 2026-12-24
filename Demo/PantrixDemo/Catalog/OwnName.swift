@@ -28,6 +28,7 @@ struct OwnName: Hashable, Identifiable {
                 name: "FlowRow",
                 description: String(localized: "a layout that goes on in another row where there is no more room")
             ),
+            OwnName(name: "DemoSettings", description: String(localized: "what is chosen in the demo's settings")),
             OwnName(name: "landscape", description: String(localized: "a picture among the demo's assets"))
         ]
             + ["sliders", "layers", "compass", "globe", "mail", "lock", "letters"]

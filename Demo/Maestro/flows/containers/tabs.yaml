@@ -1,0 +1,131 @@
+# Tabs: every example's card and its code; a tab is chosen in place of the one that was, in a row that scrolls too, and a
+# new document's tab is opened after the last one.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "tabs"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsplain"
+# Views of a profile
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tabs_profile.Tab_security"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Tabs_profile.Tab_general"
+- tapOn:
+    id: "Tabs_profile.Tab_security"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Tabs_profile.Tab_security"
+- assertVisible:
+    id: "Tabs_profile.Tab_general"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsbadges"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsindicators"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsscrollable"
+# The log's count is written short, and choosing its tab selects it. On a phone it stands past the edge: the tab before
+# it is chosen first, which comes to the middle of the row and brings the log into sight.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tabs_categories.Tab_starred"
+- tapOn:
+    id: "Tabs_categories.Tab_starred"
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    id: "Tabs_categories.Tab_log"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Tabs_categories.Tab_log"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabswithapager"
+# A tab turns the page, and is the selected one then.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tabs_library.Tab_videos"
+- tapOn:
+    id: "Tabs_library.Tab_videos"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Tabs_library.Tab_videos"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsnoselection"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsclosable"
+# The "+" after the last tab opens a new document. On a phone the row is wider than the screen: it is swiped until
+# the "+" shows.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tabs_documents"
+- repeat:
+    times: 3
+    while:
+      notVisible:
+        id: "IconButton_new_document"
+    commands:
+      - swipe:
+          from:
+            id: "Tabs_documents"
+          direction: LEFT
+- assertNotVisible:
+    id: "Tabs_documents.Tab_document_4"
+- tapOn:
+    id: "IconButton_new_document"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Tabs_documents.Tab_document_4"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabsunderlinedlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tabswithslots"
+# A tab with a word beside its label
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tabs_slots.Tab_chat"
+- tapOn:
+    id: "Tabs_slots.Tab_chat"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Tabs_slots.Tab_chat"

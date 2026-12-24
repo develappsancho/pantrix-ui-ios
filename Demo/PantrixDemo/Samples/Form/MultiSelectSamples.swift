@@ -193,9 +193,9 @@ private struct MultiSelectPartlyDisabledSample: View {
 /// ticked, its error takes the place of the supporting text, and its name is the automation key (`MultiSelect_roles`).
 /// The rule `.satisfies` asks for at least one to be ticked.
 ///
-/// Press "Invite" with nothing ticked: the box is in error, and the rule's message stands in the place of the supporting
-/// text. Tick a role and clear it: the error comes back as soon as the last tick is cleared, because each press on a row
-/// checks the field.
+/// Press "Invite" with nothing ticked: the box is in error, and the rule's message stands in the place of the
+/// supporting text. Tick a role and clear it: the error comes back as soon as the last tick is cleared, because each
+/// press on a row checks the field.
 private struct MultiSelectInAFormSample: View {
     @Environment(\.pantrixTheme) private var theme
     @Environment(\.exampleLog) private var log

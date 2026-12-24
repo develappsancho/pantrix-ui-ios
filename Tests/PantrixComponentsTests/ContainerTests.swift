@@ -53,12 +53,30 @@ struct ContainerTests {
                 PantrixButton("View", variant: .text, size: .small) {}
             }
         }
-        #expect(stage.said.contains("Storage") && stage.said.contains("Almost full"))
+        #expect(stage.said.contains("Storage, Almost full"), "\(stage.said)")
         #expect(stage.has("Button_manage"))
         try await stage.activate("AlertClose_storage")
         #expect(!isShown.value)
         #expect(stage.told.contains("Alert.dismiss(Alert_storage)"))
         #expect(!stage.has("Alert_storage"))
+    }
+
+    @Test func `an alert is left with a screen reader's own gesture, and a link in it is reached`() async throws {
+        let isShown = Box(true)
+        var message = AttributedString("Read the ")
+        var link = AttributedString("terms")
+        link.link = URL(string: "https://example.com/terms")
+        message += link
+        let stage = try await Stage {
+            if isShown.value {
+                PantrixAlert(message, title: "New", tagKey: "terms", onDismiss: { isShown.value = false })
+            }
+        }
+        #expect(stage.said.contains("New"))
+        let alert = try stage.element("AlertClose_terms")
+        #expect(alert.isEnabled)
+        try await stage.view.escape("Alert_terms")
+        #expect(!isShown.value)
     }
 
     @Test func `a card is a button where it has an action`() async throws {
@@ -154,6 +172,18 @@ struct ContainerTests {
         #expect(theme.written(on: nil, otherwise: .red) == nil)
         #expect(theme.written(on: .purple, otherwise: .red) == .red)
         #expect(theme.written(on: theme.primary.color, otherwise: .red) == theme.primary.onColor)
+    }
+
+    @Test(arguments: [0, 1]) func `a collapsing bar's title is heard, open and closed, and once`(
+        _ fraction: CGFloat
+    ) async throws {
+        let bar = PantrixTopBarState(collapsedFraction: fraction)
+        let stage = try await Stage { PantrixTopBar("Inbox", state: bar, tagKey: "inbox") }
+        bar.collapsedFraction = fraction
+        await stage.view.settle()
+        let titles = stage.view.elements.filter { $0.label == "Inbox" }
+        #expect(titles.count == 1 && titles.first?.traits.contains(.header) == true)
+        #expect(stage.has("TopBar_inbox.Title_large") == (fraction == 0))
     }
 
     @Test func `the large title of a collapsing bar is set in what it is given`() async throws {

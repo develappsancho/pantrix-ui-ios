@@ -114,6 +114,7 @@ struct PageFrame<Body: View>: View {
                         header: parts.header.map { AnyView($0().scoped(by: parts.tagKey)) }
                     )
                 )
+                .environment(\.handsBarButtonsOver, false)
                 .onScrollGeometryChange(for: Bool.self) {
                     $0.contentOffset.y + $0.contentInsets.top > 0.5
                 } action: { _, now in

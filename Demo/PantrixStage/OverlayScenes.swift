@@ -7,6 +7,7 @@ struct OverlaysScene: View {
     @State private var hasDialog = false
     @State private var hasMenu = false
     @State private var hasSheet = false
+    @State private var hasHalfSheet = false
     @State private var hasPalette = false
     @State private var ran: [String] = []
 
@@ -19,6 +20,21 @@ struct OverlaysScene: View {
             PantrixButton("Sheet", tagKey: "sheet") { hasSheet = true }
                 .pantrixSheet(visible: $hasSheet, title: "Details", tagKey: "details") {
                     PantrixText("It is on its way.").padding(24)
+                }
+            PantrixButton("Half sheet", tagKey: "half") { hasHalfSheet = true }
+                .pantrixSheet(
+                    visible: $hasHalfSheet,
+                    title: "Orders",
+                    halfOpen: true,
+                    overscrollMovesSheet: false,
+                    scrollContent: false,
+                    tagKey: "half"
+                ) {
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            ForEach(1..<41) { PantrixText("Order \($0)").frame(maxWidth: .infinity, minHeight: 44) }
+                        }
+                    }
                 }
             PantrixMenu(visible: $hasMenu, presentation: .popover, tagKey: "file") {
                 PantrixButton("Menu", tagKey: "menu") { hasMenu = true }

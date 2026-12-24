@@ -126,6 +126,7 @@ struct SelectControl: View {
         }
         // A form that is not valid brings the box into view: its list would open over what is wrong with it.
         .modifier(FormFieldAnchor(field: field, place: place) {})
+        .environment(\.isOfAField, true)
         .onChange(of: around.isEnabled) { isOpen = false }
         .onChange(of: isShown) { if isShown { around.track(component, "open", tag: tag) } }
     }

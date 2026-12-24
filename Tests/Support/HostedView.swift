@@ -116,6 +116,14 @@ final class HostedView {
         await settle()
     }
 
+    /// Does the same from an element of the view, for what is left by its own.
+    ///
+    /// - Parameter tag: The automation tag of the element.
+    func escape(_ tag: String) async throws {
+        guard try element(tagged: tag).object.accessibilityPerformEscape() else { throw Missing.change }
+        await settle()
+    }
+
     /// Gives the window another size, as a device that is turned or opened does.
     func resize(to size: CGSize) async {
         window.frame = CGRect(origin: .zero, size: size)

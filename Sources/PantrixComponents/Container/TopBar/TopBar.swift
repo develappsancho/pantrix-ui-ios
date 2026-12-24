@@ -130,6 +130,7 @@ public struct PantrixTopBar<Title: View, NavigationIcon: View, Actions: View>: V
             }
             .padding(.vertical, titleRoom)
             .opacity(state?.rowTitleOpacity ?? 1)
+            .accessibilityHidden(state?.isBandRead ?? false)
         } else {
             title.environment(\.pantrixContentColor, paint.title).padding(.vertical, titleRoom)
         }
@@ -252,7 +253,8 @@ private struct TitleBand: View {
                 words.title,
                 style: words.expandedTitleStyle ?? theme.typography.headline,
                 color: words.expandedTitleStyle?.color ?? words.titleStyle?.color ?? paint.title,
-                maxLines: 1
+                maxLines: 1,
+                role: .heading(level: 1)
             )
             if let subtitle = words.subtitle {
                 PantrixText(
@@ -270,9 +272,9 @@ private struct TitleBand: View {
         .frame(height: height, alignment: .bottom)
         .background(paint.container)
         .clipped()
+        .accessibilityElement(children: .contain)
         .pantrixTestTag(tag)
-        // The row's title is what a screen reader hears.
-        .accessibilityHidden(true)
+        .accessibilityHidden(!state.isBandRead)
         .onChange(of: open, initial: true) { state.collapseRange = open }
     }
 }
@@ -360,7 +362,8 @@ extension EnvironmentValues {
     /// The style the bar around was given, for the back button in it.
     @Entry fileprivate var topBarCallStyle: PantrixTopBarStyle?
 
-    /// Whether a bar hands its buttons over to the column the system keeps for bars.
+    /// Whether a bar hands its buttons over to the column the system keeps for bars: a screen's own bar does, and one
+    /// among what a page or a dialog holds does not.
     @Entry var handsBarButtonsOver = false
 
     /// Whether a bar's actions stand in that column, one above another.

@@ -5,7 +5,7 @@ import SwiftUI
 /// The pages the demo had before each component had one of its own: a page for a whole group of them. Each goes when
 /// the last of its components has its page.
 enum EarlierPage: String, CaseIterable, Identifiable, Codable {
-    case containers, overlays, data, charts, foundation
+    case screens, data, charts, foundation
 
     static let key = "earlier"
     static var title: String { String(localized: "Being written") }
@@ -18,8 +18,7 @@ enum EarlierPage: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .containers: String(localized: "Containers")
-        case .overlays: String(localized: "Overlays")
+        case .screens: String(localized: "Screens")
         case .data: String(localized: "Data")
         case .charts: String(localized: "Charts")
         case .foundation: String(localized: "Foundation")
@@ -28,8 +27,7 @@ enum EarlierPage: String, CaseIterable, Identifiable, Codable {
 
     @ViewBuilder var view: some View {
         switch self {
-        case .containers: ContainersPage()
-        case .overlays: OverlaysPage()
+        case .screens: ScreensPage()
         case .data: DataPage()
         case .charts: ChartsPage()
         case .foundation: FoundationPage()

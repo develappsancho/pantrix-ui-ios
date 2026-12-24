@@ -1,0 +1,46 @@
+# Surface: every example's card and its code.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "surface"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfaceplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfaceonarole"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfaceongrounds"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfacegroundonafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfacereadcontentcolor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfaceshapes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfaceborder"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfaceelevation"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "surfacebox"

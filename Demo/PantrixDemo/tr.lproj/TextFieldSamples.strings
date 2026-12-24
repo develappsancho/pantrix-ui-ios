@@ -34,7 +34,7 @@
 "As it appears on your card" = "Kartınızda yazdığı gibi";
 "Enter a valid email address" = "Geçerli bir e-posta adresi yazın";
 "Email" = "E-posta";
-"name@example.com" = "ad@ornek.com";
+"name@example.com" = "ad@example.com";
 "Save" = "Kaydet";
 "Details saved" = "Bilgiler kaydedildi";
 "Disabled" = "Devre dışı";

@@ -1,0 +1,38 @@
+# Diagnostics Inspector: every example's card and its code, and the inspector counts what it found on the screen, lists
+# it and outlines a finding chosen in the list.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - overlays
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "diagnostics-inspector"
+# A tag keeps 32 letters, so the example's key is cut to its first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsinspectoroverasc"
+# Over a screen: the findings come a moment after it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_orders_send"
+- extendedWaitUntil:
+    visible:
+      id: "Button_orders_findings"
+    timeout: 5000
+- tapOn:
+    id: "Button_orders_findings"
+- assertVisible:
+    id: "Sheet_orders_list"
+- tapOn:
+    id: "Card_orders_finding_1"
+- assertNotVisible:
+    id: "Sheet_orders_list"
+# A tag keeps 32 letters, so the example's key is cut to its first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsinspectorattheto"

@@ -1,0 +1,40 @@
+# Showcase Scaffold: every example's card and its code, and in a phone's narrow room the showcase is left out and only
+# the form is shown.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "showcase-scaffold"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "showcasescaffoldadmin"
+# Signing in to an admin panel
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ShowcaseScaffold_admin_sign_in.Pane_form"
+- assertVisible:
+    id: "ShowcaseScaffold_admin_sign_in.Pane_form"
+- assertNotVisible:
+    id: "ShowcaseScaffold_admin_sign_in.Pane_showcase"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "showcasescaffoldslides"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "showcasescaffoldsignup"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "showcasescaffoldreset"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "showcasescaffoldnotfound"

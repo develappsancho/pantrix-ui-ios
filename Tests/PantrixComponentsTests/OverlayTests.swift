@@ -38,6 +38,37 @@ struct OverlayTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `a field is typed into again once a dialog goes, and not once a select does`() async throws {
+        let isOpen = Box(false)
+        let plan = Box<Int?>(nil)
+        let stage = try await Stage {
+            PantrixTextField(text: .constant("Ada"), label: "Name", tagKey: "name")
+                .pantrixDialog(visible: Bindable(isOpen).value, title: "Delete?", tagKey: "delete") {
+                    PantrixButton("Cancel", tagKey: "cancel") { isOpen.value = false }
+                }
+            PantrixSelect(
+                options: [.init(value: 1, label: "One", tagKey: "one")],
+                selected: Bindable(plan).value,
+                label: "Plan",
+                tagKey: "plan"
+            )
+        }
+        let field = try #require(stage.view.fields.first)
+        field.becomeFirstResponder()
+        await stage.view.settle()
+        isOpen.value = true
+        try await stage.view.settle { stage.has("Button_cancel") && !field.isFirstResponder }
+        try await stage.activate("Button_cancel")
+        try await stage.view.settle { field.isFirstResponder }
+        // The keyboard would cover what was chosen.
+        try await stage.activate("Select_plan")
+        try await stage.view.settle { stage.has("Select_plan.SelectOption_one") && !field.isFirstResponder }
+        try await stage.activate("Select_plan.SelectOption_one")
+        try await stage.view.settle { !stage.has("Select_plan.SelectOption_one") }
+        await stage.view.settle()
+        #expect(plan.value == 1 && !field.isFirstResponder)
+    }
+
     @Test func `a modal and a sheet hold what they are given`() async throws {
         let isModal = Box(false)
         let isSheet = Box(false)

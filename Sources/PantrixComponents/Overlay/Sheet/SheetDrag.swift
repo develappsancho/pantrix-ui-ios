@@ -123,6 +123,8 @@ struct SheetPan: UIGestureRecognizerRepresentable {
     let isRightToLeft: Bool
     /// Whether a drag down on content that is at its top goes on to move the sheet.
     let followsContent: Bool
+    /// Whether a drag down is no way of its own to move the sheet.
+    var isOnlyUp = false
     /// Runs as the finger lets go, with its speed towards the sheet's edge.
     let onRelease: (CGFloat) -> Void
 
@@ -167,7 +169,7 @@ struct SheetPan: UIGestureRecognizerRepresentable {
 
     private func move(by step: CGFloat, _ coordinator: Coordinator) {
         guard let scroll = coordinator.scroll, isAlongTheBottom else {
-            drag.move(by: step)
+            if step < 0 || !isOnlyUp { drag.move(by: step) }
             return
         }
         if step < 0 {

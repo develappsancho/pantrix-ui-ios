@@ -12,7 +12,7 @@
 "Still too short" = "Henüz kısa";
 "Enter a valid email address" = "Geçerli bir e-posta adresi yazın";
 "Email" = "E-posta";
-"name@example.com" = "ad@ornek.com";
+"name@example.com" = "ad@example.com";
 "The password must be at least 8 characters long" = "Şifre en az 8 karakter olmalı";
 "Password" = "Şifre";
 "At least 8 characters" = "En az 8 karakter";

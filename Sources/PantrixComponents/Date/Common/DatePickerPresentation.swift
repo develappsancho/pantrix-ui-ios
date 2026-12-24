@@ -94,6 +94,7 @@ struct PickerHost<Picker: View>: ViewModifier {
                     picker(false).frame(maxWidth: .infinity)
                 }
             )
+            .environment(\.isOfAField, true)
     }
 
     /// Whether the picker is open in one of its ways.

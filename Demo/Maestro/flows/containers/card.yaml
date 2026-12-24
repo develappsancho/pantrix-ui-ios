@@ -1,0 +1,65 @@
+# Card: every example's card and its code, cards of one height in a row, and a card that is a button is pressed and says
+# so.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - containers
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "card"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardvariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardslots"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardsofoneheight"
+# Cards of one height: the shorter plan's button stands at its card's foot, beside the longer one's.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Card_plan_team"
+- assertVisible:
+    id: "Button_plan_solo"
+- assertVisible:
+    id: "Button_plan_team"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardasabutton"
+# The whole card as one button.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Card_order_1043"
+- tapOn:
+    id: "Card_order_1043"
+- assertVisible:
+    id: "Snackbar_order_opened"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardshapepaddingandstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardskeleton"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "cardskeletonlist"

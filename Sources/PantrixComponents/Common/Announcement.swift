@@ -6,9 +6,11 @@ import SwiftUI
 /// - Parameters:
 ///   - words: What is said.
 ///   - isUrgent: Whether it interrupts what the screen reader is saying: something failed.
-package func announce(_ words: String, isUrgent: Bool) {
+///   - waits: Whether it waits for what is being said to end: for what nobody asked for. What answers a key does not,
+///     or a key held down would leave a queue behind.
+package func announce(_ words: String, isUrgent: Bool, waits: Bool = false) {
     var words = AttributedString(words)
-    words.accessibilitySpeechAnnouncementPriority = isUrgent ? .high : .default
+    words.accessibilitySpeechAnnouncementPriority = isUrgent ? .high : waits ? .low : .default
     AccessibilityNotification.Announcement(words).post()
 }
 

@@ -11,6 +11,8 @@ struct SnackbarBar: View {
     private var around = Surroundings()
     @State private var swiped: CGFloat = 0
     @State private var width: CGFloat = 0
+    /// Whether a finger is on it, moving or not.
+    @GestureState private var isHeld = false
     @State private var isDragged = false
     @State private var isHovered = false
     @Environment(\.layoutDirection) private var direction
@@ -44,6 +46,7 @@ struct SnackbarBar: View {
         .onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
         .onHover { isHovered = $0 }
         .gesture(swipe)
+        .simultaneousGesture(DragGesture(minimumDistance: 0).updating($isHeld) { _, isHeld, _ in isHeld = true })
         .accessibilityAction(.escape) { leave("back") }
         .pantrixTestTag(tag)
         .padding(style.margin ?? 0)
@@ -59,8 +62,8 @@ struct SnackbarBar: View {
         )
         .onAppear(perform: opened)
         // A finger or a pointer on it holds it. Once they are gone its whole time starts again.
-        .task(id: isDragged || isHovered) {
-            guard !isDragged, !isHovered, let seconds = snackbar.duration.seconds else { return }
+        .task(id: isDragged || isHeld || isHovered) {
+            guard !isDragged, !isHeld, !isHovered, let seconds = snackbar.duration.seconds else { return }
             try? await Task.sleep(for: .seconds(seconds))
             if !Task.isCancelled { leave("timeout") }
         }
@@ -94,7 +97,7 @@ struct SnackbarBar: View {
                 "tone": "\(snackbar.tone)"
             ]
         )
-        announce(snackbar.message, isUrgent: snackbar.tone == .danger)
+        announce(snackbar.message, isUrgent: snackbar.tone == .danger, waits: true)
     }
 
     private func act() {

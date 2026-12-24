@@ -80,6 +80,7 @@ struct ChipBadgeTests {
             PantrixBadge(count: 120, maxCount: 999, accessibilityLabel: "120 unread", tagKey: "said")
             PantrixBadge(count: -4, accessibilityLabel: "Unread", tagKey: "less")
             PantrixBadge(count: 1, accessibilityLabel: "Unread in room 12", tagKey: "other")
+            PantrixBadge(count: 120, accessibilityLabel: "More than 99 unread", tagKey: "more")
             PantrixBadge(count: 7)
             PantrixBadge(accessibilityLabel: "New", pulse: true, tagKey: "dot")
         }
@@ -87,6 +88,7 @@ struct ChipBadgeTests {
         #expect(try stage.element("Badge_said").label == "120 unread")
         #expect(try stage.element("Badge_said").value.isEmpty, "the words say how many themselves")
         #expect(try stage.element("Badge_other").value == "1")
+        #expect(try stage.element("Badge_more").value.isEmpty)
         #expect(try stage.element("Badge_less").value == "0")
         #expect(!stage.view.elements.contains { $0.value == "7" }, "one without a name is for the eye alone")
         #expect(try stage.element("Badge_dot").label == "New")
