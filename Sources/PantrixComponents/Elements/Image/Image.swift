@@ -23,12 +23,14 @@ public struct PantrixImage: View {
     private let tagKey: String?
 
     /// - Parameters:
-    ///   - image: The picture.
+    ///   - image: The picture. A system symbol is drawn in the content colour of where it stands, but for the parts
+    ///     that have a colour of their own.
     ///   - accessibilityLabel: What the picture shows, for a screen reader, or nil for one that is decoration, which
     ///     hides it from them.
     ///   - tint: A colour the whole picture is drawn in, or nil for its own colours.
     ///   - alignment: Where the picture stands in its room, or which part of it is seen where it fills it.
-    ///   - contentMode: Whether the whole picture is seen, or it fills its room and is cut at its edges.
+    ///   - contentMode: Whether the whole picture is seen, or it fills its room and is cut at its edges: give one that
+    ///     fills its room both a width and a height.
     ///   - alpha: How much of what is under it the picture covers.
     ///   - interpolation: How smooth the picture is drawn at another size than its own.
     ///   - tagKey: The picture's automation key: it is `Image_<tagKey>`. Without one it has no tag.
@@ -60,7 +62,8 @@ public struct PantrixImage: View {
     ///     hides it from them.
     ///   - tint: What the drawing is drawn in: the content colour of where it stands unless given.
     ///   - alignment: Where the picture stands in its room, or which part of it is seen where it fills it.
-    ///   - contentMode: Whether the whole picture is seen, or it fills its room and is cut at its edges.
+    ///   - contentMode: Whether the whole picture is seen, or it fills its room and is cut at its edges: give one that
+    ///     fills its room both a width and a height.
     ///   - alpha: How much of what is under it the picture covers.
     ///   - tagKey: The picture's automation key: it is `Image_<tagKey>`. Without one it has no tag.
     public init(
@@ -93,6 +96,9 @@ public struct PantrixImage: View {
             .pantrixTestTag(around.tag("Image", tagKey))
     }
 
+    /// What is drawn in one colour: a drawing, and of a system symbol the parts that have no colour of their own.
+    private var ink: Color { tint ?? around.contentColor ?? around.colors.textPrimary }
+
     @ViewBuilder
     private var placed: some View {
         switch contentMode {
@@ -107,9 +113,9 @@ public struct PantrixImage: View {
         switch picture {
         case .image(let image):
             image.renderingMode(tint == nil ? .original : .template).interpolation(interpolation).resizable()
-                .foregroundStyle(tint ?? .clear)
+                .foregroundStyle(ink)
         case .vector(let vector):
-            vector.fill(tint ?? around.contentColor ?? around.colors.textPrimary).aspectRatio(1, contentMode: .fit)
+            vector.fill(ink).aspectRatio(1, contentMode: .fit)
         }
     }
 }

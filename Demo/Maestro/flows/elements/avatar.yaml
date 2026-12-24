@@ -1,0 +1,63 @@
+# Avatar: every example's card and its code, and an avatar's initials are taken from a name.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "avatar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarbesideaname"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatartones"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarinitials"
+# Avatars given a whole name, and a single letter.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Avatar_first_two"
+- assertVisible:
+    id: "Avatar_first_two"
+- assertVisible:
+    id: "Avatar_one_letter"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarphoto"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatariconandempty"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarroundedshape"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatartransparentlogo"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avataredgeandweight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "avatarowncolors"

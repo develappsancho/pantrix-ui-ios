@@ -19,19 +19,33 @@ struct ElementTests {
         #expect(!stage.view.elements.contains { $0.label == "ornament" })
     }
 
-    @Test func `a text is cut, or as tall as its least lines`() async throws {
+    @Test func `a text is cut at its most lines`() async throws {
         let heights = Box<[String: CGFloat]>([:])
         let long = String(repeating: "word ", count: 80)
         let stage = try await Stage {
             PantrixText("a").sized { heights.value["one"] = $0.height }
-            PantrixText("a", minLines: 3).sized { heights.value["least"] = $0.height }
             PantrixText(long, maxLines: 2).sized { heights.value["most"] = $0.height }
             PantrixText(long, maxLines: 1, softWrap: false).sized { heights.value["line"] = $0.height }
         }
         let one = try #require(heights.value["one"])
-        #expect(abs((heights.value["least"] ?? 0) - one * 3) < 3)
         #expect(abs((heights.value["most"] ?? 0) - one * 2) < 3)
         #expect(heights.value["line"] == one)
+        _ = stage
+    }
+
+    @Test(arguments: [PantrixTextStyle(size: 18, lineHeight: 28), .init(size: 28, lineHeight: 34)])
+    func `the room of the least lines is that of as many lines`(_ style: PantrixTextStyle) async throws {
+        let heights = Box<[Int: CGFloat]>([:])
+        let stage = try await Stage {
+            PantrixText("a", style: style, minLines: 3).sized { heights.value[0] = $0.height }
+            PantrixText("a\nb\nc", style: style, minLines: 3).sized { heights.value[1] = $0.height }
+            PantrixText("a\nb\nc", style: style).sized { heights.value[2] = $0.height }
+            PantrixText("a", style: style, minLines: 3, softWrap: false).sized { heights.value[3] = $0.height }
+        }
+        let real = try #require(heights.value[2])
+        #expect(abs((heights.value[0] ?? 0) - real) < 0.5)
+        #expect(abs((heights.value[1] ?? 0) - real) < 0.5)
+        #expect(abs((heights.value[3] ?? 0) - real) < 0.5)
         _ = stage
     }
 
@@ -95,6 +109,13 @@ struct ElementTests {
         #expect(try stage.element("Avatar_ada").label == "Ada")
         #expect(try stage.element("Avatar_photo").traits.contains(.image))
         #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a system symbol without a tint is drawn in the content colour`() throws {
+        let ink = try #require(
+            Ink { PantrixTestTheme { PantrixImage(Image(systemName: "photo")).frame(width: 60, height: 60) } }
+        )
+        #expect(ink.bounds.width > 50)
     }
 
     @Test(arguments: PantrixAvatarTone.allCases) func `an avatar's letters stand in its middle and read`(

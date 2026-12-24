@@ -1,0 +1,115 @@
+# Chip: every example's card and its code, a filter is chosen and let go of, and the count of filters follows; a filter
+# with a dot in its slot is let go of too, one of several is chosen, and a condition is taken out by its cross.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "chip"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipactions"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipfilters"
+# Filters: each is on or off by itself.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chip_filter_sale"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Chip_filter_stock"
+- tapOn:
+    id: "Chip_filter_sale"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Chip_filter_sale"
+- assertVisible:
+    id: "Text_filters_on"
+    text: ".*2.*"
+- tapOn:
+    id: "Chip_filter_sale"
+- assertVisible:
+    id: "Text_filters_on"
+    text: ".*1.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipdotfilters"
+# Filters with a dot and a count in their slots: one that is on is let go of by a press.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chip_type_custom"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Chip_type_custom"
+- tapOn:
+    id: "Chip_type_custom"
+- assertVisible:
+    id: "Chip_type_custom"
+    selected: false
+- assertVisible:
+    id: "Text_types_on"
+    text: ".*1.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipchoices"
+# Chips for one choice.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chip_choice_paused"
+- tapOn:
+    id: "Chip_choice_paused"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Chip_choice_paused"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chiprecipients"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipconditions"
+# A condition is taken out by its cross.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ChipRemove_condition_2"
+- tapOn:
+    id: "ChipRemove_condition_2"
+- assertNotVisible:
+    id: "Chip_condition_2"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipvaluesonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chiplonglabelandwidechip"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipdisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chipshapeandstyle"

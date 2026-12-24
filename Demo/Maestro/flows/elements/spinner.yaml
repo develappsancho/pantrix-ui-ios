@@ -1,0 +1,53 @@
+# Spinner: every example's card and its code, and a spinner stands where a page is loading until it is done.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "spinner"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinnerplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinnersizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinnerinothercolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinneronafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinnerloadingapage"
+# While a page loads: the spinner goes when the content comes, and is back when it is loaded again.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_toggle_orders"
+- assertVisible:
+    id: "Spinner_orders_loading"
+- tapOn:
+    id: "Button_toggle_orders"
+- assertNotVisible:
+    id: "Spinner_orders_loading"
+- tapOn:
+    id: "Button_toggle_orders"
+- assertVisible:
+    id: "Spinner_orders_loading"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinnerbesideitstext"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spinnerstyleoverride"

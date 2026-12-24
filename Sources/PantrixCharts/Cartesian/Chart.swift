@@ -181,7 +181,7 @@ public struct PantrixChart: View {
                         ZoomButtons(zoom: zoom, state: state, report: report, look: look, isTurned: axes.isTurned)
                     }
                     if let export {
-                        ExportButton(export: export, look: look, report: report) {
+                        ExportButton(export: export, look: look, report: report, isInARow: zoom?.buttons == true) {
                             picture(chart, writing, legend == nil ? [] : entries)
                         }
                     }

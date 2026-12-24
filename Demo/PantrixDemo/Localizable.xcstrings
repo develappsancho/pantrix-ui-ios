@@ -41,16 +41,6 @@
         }
       }
     },
-    "A name may be empty." : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ad boş olabilir."
-          }
-        }
-      }
-    },
     "A page with a large title" : {
       "localizations" : {
         "tr" : {
@@ -161,16 +151,6 @@
         }
       }
     },
-    "After" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sonra"
-          }
-        }
-      }
-    },
     "Alarm" : {
       "localizations" : {
         "tr" : {
@@ -207,16 +187,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutar"
-          }
-        }
-      }
-    },
-    "Appearance" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Görünüm"
           }
         }
       }
@@ -281,16 +251,6 @@
         }
       }
     },
-    "Before" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Önce"
-          }
-        }
-      }
-    },
     "Birthday" : {
       "localizations" : {
         "tr" : {
@@ -317,16 +277,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sayfa yolları"
-          }
-        }
-      }
-    },
-    "Buttons" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Düğmeler"
           }
         }
       }
@@ -387,16 +337,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giriş"
-          }
-        }
-      }
-    },
-    "Chips and badges" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çipler ve rozetler"
           }
         }
       }
@@ -491,26 +431,6 @@
         }
       }
     },
-    "Colours" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Renkler"
-          }
-        }
-      }
-    },
-    "Comfortable" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rahat"
-          }
-        }
-      }
-    },
     "Commands" : {
       "localizations" : {
         "tr" : {
@@ -531,32 +451,12 @@
         }
       }
     },
-    "Compact" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sıkışık"
-          }
-        }
-      }
-    },
     "Containers" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapsayıcılar"
-          }
-        }
-      }
-    },
-    "Continue" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Devam et"
           }
         }
       }
@@ -597,16 +497,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Müşteri"
-          }
-        }
-      }
-    },
-    "Dark" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koyu"
           }
         }
       }
@@ -707,16 +597,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teslim günü"
-          }
-        }
-      }
-    },
-    "Density" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yoğunluk"
           }
         }
       }
@@ -921,26 +801,6 @@
         }
       }
     },
-    "Find in the code" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kodda bul"
-          }
-        }
-      }
-    },
-    "Fit" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sığdır"
-          }
-        }
-      }
-    },
     "Folded like a book" : {
       "localizations" : {
         "tr" : {
@@ -967,16 +827,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Katlanan iPhone, kapalı"
-          }
-        }
-      }
-    },
-    "Forgot your password?" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şifreni mi unuttun?"
           }
         }
       }
@@ -1051,16 +901,6 @@
         }
       }
     },
-    "Icons" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simgeler"
-          }
-        }
-      }
-    },
     "In a sheet" : {
       "localizations" : {
         "tr" : {
@@ -1111,16 +951,6 @@
         }
       }
     },
-    "Language" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dil"
-          }
-        }
-      }
-    },
     "Late" : {
       "localizations" : {
         "tr" : {
@@ -1141,16 +971,6 @@
         }
       }
     },
-    "Light" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Açık"
-          }
-        }
-      }
-    },
     "List" : {
       "localizations" : {
         "tr" : {
@@ -1167,16 +987,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yükle"
-          }
-        }
-      }
-    },
-    "Loading" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yükleniyor"
           }
         }
       }
@@ -1207,16 +1017,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ay"
-          }
-        }
-      }
-    },
-    "More" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daha fazla"
           }
         }
       }
@@ -1331,16 +1131,6 @@
         }
       }
     },
-    "Online" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çevrimiçi"
-          }
-        }
-      }
-    },
     "Open days" : {
       "localizations" : {
         "tr" : {
@@ -1357,16 +1147,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bütün ekranda aç"
-          }
-        }
-      }
-    },
-    "or" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "veya"
           }
         }
       }
@@ -1431,16 +1211,6 @@
         }
       }
     },
-    "Paste" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yapıştır"
-          }
-        }
-      }
-    },
     "PDF or a picture, up to 10 MB" : {
       "localizations" : {
         "tr" : {
@@ -1477,16 +1247,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teslim alma saati"
-          }
-        }
-      }
-    },
-    "Pictures" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resimler"
           }
         }
       }
@@ -1571,22 +1331,12 @@
         }
       }
     },
-    "Pressed %lld times" : {
+    "Presses: %lld (⌘J)" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld kez basıldı"
-          }
-        }
-      }
-    },
-    "Presses: %lld (⌘K)" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Basma: %lld (⌘K)"
+            "value" : "Basma: %lld (⌘J)"
           }
         }
       }
@@ -1851,16 +1601,6 @@
         }
       }
     },
-    "Shapes and shadows" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şekiller ve gölgeler"
-          }
-        }
-      }
-    },
     "Share" : {
       "localizations" : {
         "tr" : {
@@ -1891,12 +1631,12 @@
         }
       }
     },
-    "Show the city" : {
+    "Shortcuts" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Şehri göster"
+            "value" : "Kısayollar"
           }
         }
       }
@@ -2001,32 +1741,12 @@
         }
       }
     },
-    "Spacious" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ferah"
-          }
-        }
-      }
-    },
     "Span" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aralık"
-          }
-        }
-      }
-    },
-    "Star" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yıldız"
           }
         }
       }
@@ -2291,16 +2011,6 @@
         }
       }
     },
-    "Type" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yazı"
-          }
-        }
-      }
-    },
     "Undo" : {
       "localizations" : {
         "tr" : {
@@ -2311,32 +2021,12 @@
         }
       }
     },
-    "Unread" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Okunmamış"
-          }
-        }
-      }
-    },
     "Use at least 8 characters" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "En az 8 karakter kullan"
-          }
-        }
-      }
-    },
-    "Vegan" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vegan"
           }
         }
       }

@@ -1,0 +1,58 @@
+# Skeleton: every example's card and its code, and a skeleton stands where a profile is loading, and the profile takes
+# its place when it comes.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "skeleton"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletonparagraph"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletonowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletonshapes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletonlineheight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletonannouncedonce"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletononafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "skeletonuntilcontentarrives"
+# Until the content arrives.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_toggle_profile"
+- assertVisible:
+    id: "SkeletonText_profile"
+- assertNotVisible:
+    id: "Text_profile_name"
+- tapOn:
+    id: "Button_toggle_profile"
+- assertNotVisible:
+    id: "SkeletonText_profile"
+- assertVisible:
+    id: "Text_profile_name"
+- tapOn:
+    id: "Button_toggle_profile"
+- assertVisible:
+    id: "SkeletonText_profile"

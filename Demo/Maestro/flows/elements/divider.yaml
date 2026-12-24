@@ -1,0 +1,63 @@
+# Divider: every example's card and its code, and the buttons a labelled divider stands between are there.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "divider"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerbetweenrows"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerwithalabel"
+# Labelled: the two ways in, over the line and under it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_email"
+- assertVisible:
+    id: "Button_email"
+- assertVisible:
+    id: "Button_phone"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerlabelalign"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerthickness"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerdashed"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerstartindent"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividervertical"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerbyorientation"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerowncolor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "divideronafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "dividerrighttoleft"

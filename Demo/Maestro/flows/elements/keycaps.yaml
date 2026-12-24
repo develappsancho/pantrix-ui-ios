@@ -1,0 +1,30 @@
+# Keycaps: every example's card and its code, and a command's shortcut is read as one.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "keycaps"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "keycapscommands"
+# The two caps are one item, which says the shortcut as it is written.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Keycaps_palette"
+- assertVisible:
+    id: "Keycaps_palette"
+    text: ".*⌘K.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "keycapsinasentence"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "keycapsownlook"

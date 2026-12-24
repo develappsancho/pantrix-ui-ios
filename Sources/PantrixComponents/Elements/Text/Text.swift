@@ -129,11 +129,12 @@ public struct PantrixText: View {
 
     public var body: some View {
         text
-            .modifier(Lines(min: minLines, max: softWrap ? maxLines : 1))
+            .lineLimit(softWrap ? maxLines.map { max(minLines, $0) } : 1)
             .truncationMode(overflow)
             .modifier(Alignment(textAlign: textAlign))
             .modifier(Direction())
             .pantrixTextStyle(resolvedStyle)
+            .modifier(LeastLines(count: minLines, style: resolvedStyle))
             .modifier(Selection(isOn: selectable))
             .modifier(Reading(role: role))
             .pantrixTestTag(around.tag("Text", tagKey))
@@ -163,16 +164,22 @@ extension AttributedString {
     }
 }
 
-private struct Lines: ViewModifier {
-    let min: Int
-    let max: Int?
+/// Keeps the room of a number of lines, as far from each other as the style says. SwiftUI's `lineLimit(_:)` would keep
+/// that of the font's own lines, and a text of one line would stand lower than one beside it that has them all.
+private struct LeastLines: ViewModifier {
+    let count: Int
+    let style: PantrixTextStyle
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     func body(content: Content) -> some View {
-        if min > 1 {
-            if let max { content.lineLimit(min...Swift.max(min, max)) } else { content.lineLimit(min...) }
-        } else {
-            content.lineLimit(max)
-        }
+        if count > 1 { content.frame(minHeight: height, alignment: .top) } else { content }
+    }
+
+    private var height: CGFloat {
+        let style = style.resolved(for: typeSize)
+        // Before iOS 26 lines do not come closer to each other than the font has them.
+        let line = if #available(iOS 26, *) { style.lineHeight } else { max(style.lineHeight, style.naturalLineHeight) }
+        return style.naturalLineHeight + CGFloat(count - 1) * line
     }
 }
 

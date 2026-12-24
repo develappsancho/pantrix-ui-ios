@@ -1,0 +1,68 @@
+# Text: every example's card and its code, and a heading and a cut text are there.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "text"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textwithoutastyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "texttypescale"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textroles"
+# A heading is there.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_heading_account"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textcolours"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textmaxlinesandoverflow"
+# A text of two lines at the most is there.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_two_lines"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textmiddleandstartellipsis"
+# A text cut in its middle is found by the whole of it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_middle_cut"
+- assertVisible:
+    id: "Text_middle_cut"
+    text: ".*\\.pdf"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textminlines"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textalignment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textselectable"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "textannotated"

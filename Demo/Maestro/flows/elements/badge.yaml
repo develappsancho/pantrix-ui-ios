@@ -1,0 +1,84 @@
+# Badge: every example's card and its code, and the count of a badge on an icon goes up, goes when it is read and comes
+# back, as the icon's name says.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "badge"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgedotandcount"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgemaxcount"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgecompact"
+# A count written short: the badge that has a label is read by what it says.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Badge_requests"
+- assertVisible:
+    id: "Badge_requests"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgetones"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgeonanicon"
+# The badge here has no label, and so is hidden from a screen reader: the icon's name carries the count.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_one_more"
+- assertVisible:
+    id: "Icon_inbox"
+    text: ".*5.*"
+- tapOn:
+    id: "Button_one_more"
+- assertVisible:
+    id: "Icon_inbox"
+    text: ".*6.*"
+- tapOn:
+    id: "Button_read"
+- assertNotVisible:
+    id: "Icon_inbox"
+    text: ".*[0-9].*"
+- tapOn:
+    id: "Button_many_more"
+- assertVisible:
+    id: "Icon_inbox"
+    text: ".*50.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgeonavatars"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgeowncolors"
+# A colour and a label of its own.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Badge_described"
+- assertVisible:
+    id: "Badge_described"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgebesidetext"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "badgelive"

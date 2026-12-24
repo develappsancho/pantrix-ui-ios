@@ -258,6 +258,31 @@ struct ChartViewTests {
         #expect(throws: Never.self) { try view.element(tagged: "ProgressCircle_done.Export") }
     }
 
+    @Test func `a chart's own buttons are not reported to the app`() async throws {
+        let findings = PantrixFindings()
+        let view = try await HostedView {
+            PantrixTestTheme(findings: findings) {
+                VStack {
+                    PantrixProgressCircle(value: 40, accessibilityLabel: "Done", tagKey: "done")
+                        .exporting(PantrixChartExport { _ in })
+                    PantrixLineChart(
+                        data: Month.all,
+                        x: { $0.name },
+                        values: Month.values,
+                        zoom: PantrixChartZoom(),
+                        export: PantrixChartExport { _ in },
+                        accessibilityLabel: "Visits",
+                        tagKey: "visits"
+                    )
+                    .frame(height: 300)
+                }
+            }
+        }
+        #expect(throws: Never.self) { try view.element(tagged: "Chart_visits.Export") }
+        let found = await findings.settled()
+        #expect(found.isEmpty, "\(found.map(\.message))")
+    }
+
     // MARK: What a finger, a pointer and the keys do
 
     /// The parts of a chart as they lie in a box, with a hand on them.

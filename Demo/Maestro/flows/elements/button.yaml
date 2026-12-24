@@ -1,0 +1,72 @@
+# Button: every example's card and its code, a disabled one is told as disabled, and a button with content of its own
+# counts each press.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "button"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonvariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonicons"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonloadinganddisabled"
+# A button that cannot be used is told as one.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_disabled"
+- assertVisible:
+    id: "Button_disabled"
+    enabled: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttoninline"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonfullwidth"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonrolesandowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonshapeandstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonowncontent"
+# Content of its own: the name it is read by counts with it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_like"
+- assertVisible:
+    id: "Button_like"
+    text: ".*12.*"
+- tapOn:
+    id: "Button_like"
+- assertVisible:
+    id: "Button_like"
+    text: ".*13.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttonsubmitsaform"

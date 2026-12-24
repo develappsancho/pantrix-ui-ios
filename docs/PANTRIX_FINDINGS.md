@@ -72,3 +72,21 @@ yazılır.
     *   Ne: ayarlarda "Ferah", sayfanın seçicisinde "Geniş" yazıyor; "Geniş" aynı demo'da pencere genişliğinin de adı.
     *   Öneri: ikisi de "Ferah" olsun.
     *   Durum: açık, karar sahibinin. Buradaki demo'da ikisi de "Ferah".
+*   [ ] **Demo'da "Kaydedildi" haberi görünmeden siliniyor (2026-12-24, 1.0.0'da).**
+    *   Nerede: demo'nun "Button" sayfası, `ButtonLoadingAndDisabled`.
+    *   Ne: snackbar `LaunchedEffect(saving)`'in içinden, `saving = false` yazıldıktan sonra gösteriliyor. Anahtar değişince o
+        coroutine iptal olur, iptal de snackbar'ı kaldırır. Kodu okunarak bulundu, çalıştırılarak denenmedi.
+    *   Öneri: haber `rememberCoroutineScope()` ile gösterilsin.
+    *   Durum: açık, karar sahibinin. Buradaki örnekte haber görünüyor.
+*   [ ] **Demo'da form düğmesi, snackbar kapanana kadar yükleniyor kalıyor (2026-12-24, 1.0.0'da).**
+    *   Nerede: demo'nun "Button" sayfası, `ButtonSubmitsAForm`.
+    *   Ne: `snackbars.show` `form.submit`'in içinde bekleniyor ve snackbar kalkmadan dönmüyor; form da o sürede gönderiliyor
+        sayılıyor. Kodu okunarak bulundu, çalıştırılarak denenmedi.
+    *   Öneri: haber `submit`'ten sonra gösterilsin.
+    *   Durum: açık, karar sahibinin. Buradaki örnek öyle.
+*   [ ] **Demo'nun öğe sayfalarında metniyle uyuşmayan dört yer (2026-12-24, 1.0.0'da).**
+    *   Nerede ve ne: `ImagePlain`, resmin açıklaması olmadığını söylüyor, kodunda var. "Skeleton" sayfası bandı "açık" diye
+        anlatıyor, koyu temada band bloktan koyu. `ChipChoices` "ilk satır" diyor, örnekte tek satır var.
+        `ButtonGroupShapeAndStyle`'da "İleri"nin İngilizcesi "Next", yanındaki düğme "Back".
+    *   Öneri: metinler koda uydurulsun; "İleri" "Forward" olsun.
+    *   Durum: açık, karar sahibinin. Buradaki sayfalarda dördü de doğru.

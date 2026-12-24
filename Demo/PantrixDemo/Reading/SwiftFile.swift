@@ -56,6 +56,32 @@ nonisolated struct SwiftFile: Sendable {
         declarations = reader.declarations(from: 0, to: reader.count)
     }
 
+    /// The code of one declaration, and after it what else of the file it is built with, in the file's order.
+    ///
+    /// A type is there where its name is, and an extension where one of its members is: `scale.shades` says nothing of
+    /// the type `shades` was given to.
+    func code(of name: String) -> String {
+        let own = Set(declarations.filter { $0.kind != .extended }.map(\.name))
+        var used: Set<Int> = []
+        var codes = declarations.enumerated().filter { $1.name == name }.map { ($0, $1.code) }
+        used.formUnion(codes.map(\.0))
+        while let (_, code) = codes.popLast() {
+            for (place, declared) in declarations.enumerated() where !used.contains(place) {
+                let isNamed = Self.isNamed(declared.name, in: code)
+                let isUsed =
+                    declared.kind == .extended
+                    ? own.contains(declared.name) && isNamed
+                        || declared.members.contains { Self.isNamed($0.name, in: code) }
+                    : isNamed
+                guard isUsed else { continue }
+                used.insert(place)
+                codes.append((place, declared.code))
+            }
+        }
+        return used.sorted { (declarations[$0].name == name ? 0 : 1, $0) < (declarations[$1].name == name ? 0 : 1, $1) }
+            .map { declarations[$0].code }.joined(separator: "\n\n")
+    }
+
     /// The name in the text, and nothing longer that holds it.
     static func isNamed(_ name: String, in code: String) -> Bool {
         var from = code.startIndex

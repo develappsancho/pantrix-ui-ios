@@ -1,0 +1,58 @@
+# Icon Button: every example's card and its code, and a press is counted.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "icon-button"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonplain"
+# At its plainest: each press is counted.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "IconButton_refresh"
+- tapOn:
+    id: "IconButton_refresh"
+- assertVisible:
+    id: "Text_refreshed"
+    text: ".*1.*"
+- tapOn:
+    id: "IconButton_refresh"
+- assertVisible:
+    id: "Text_refreshed"
+    text: ".*2.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonvariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonshapeandstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttondisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonrolesandowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonowncontent"
+# A tag carries 32 letters of a key at the most: the last two of this one's are cut.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconbuttonwithoutadescripti"

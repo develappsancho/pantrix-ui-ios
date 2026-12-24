@@ -41,6 +41,29 @@ struct ChipBadgeTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `a mark before a chip's label takes no room from it`() async throws {
+        let widths = Box<[String: CGFloat]>([:])
+        func chip(_ side: CGFloat) -> some View {
+            PantrixChoiceChip("Active", selected: false) {
+            } leading: {
+                Circle().frame(width: side, height: side)
+            } trailing: {
+                PantrixText("9")
+            }
+        }
+        let stage = try await Stage {
+            chip(6).sized { widths.value["asked"] = $0.width }.fixedSize()
+            HStack { chip(6).sized { widths.value["drawn"] = $0.width } }
+            chip(10).sized { widths.value["larger"] = $0.width }
+            chip(200).sized { widths.value["bound"] = $0.width }
+        }
+        let asked = try #require(widths.value["asked"])
+        #expect(widths.value["drawn"] == asked)
+        #expect(widths.value["larger"] == asked + 4)
+        #expect((widths.value["bound"] ?? 0) < asked + 20)
+        _ = stage
+    }
+
     @Test func `a disabled chip does nothing`() async throws {
         let presses = Box(0)
         let stage = try await Stage {
@@ -56,12 +79,14 @@ struct ChipBadgeTests {
             PantrixBadge(count: 120, accessibilityLabel: "Unread", tagKey: "many")
             PantrixBadge(count: 120, maxCount: 999, accessibilityLabel: "120 unread", tagKey: "said")
             PantrixBadge(count: -4, accessibilityLabel: "Unread", tagKey: "less")
+            PantrixBadge(count: 1, accessibilityLabel: "Unread in room 12", tagKey: "other")
             PantrixBadge(count: 7)
             PantrixBadge(accessibilityLabel: "New", pulse: true, tagKey: "dot")
         }
         #expect(try stage.element("Badge_many").value == "99+")
         #expect(try stage.element("Badge_said").label == "120 unread")
-        #expect(try stage.element("Badge_said").value == "120")
+        #expect(try stage.element("Badge_said").value.isEmpty, "the words say how many themselves")
+        #expect(try stage.element("Badge_other").value == "1")
         #expect(try stage.element("Badge_less").value == "0")
         #expect(!stage.view.elements.contains { $0.value == "7" }, "one without a name is for the eye alone")
         #expect(try stage.element("Badge_dot").label == "New")

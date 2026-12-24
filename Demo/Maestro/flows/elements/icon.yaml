@@ -1,0 +1,52 @@
+# Icon: every example's card and its code, and an icon with a name is there, and a disabled button with an icon is told
+# as disabled.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "icon"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "icondecorativeandnamed"
+# An icon that says what it means is there.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Icon_alert"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "icontintandcontentcolour"
+# The button that may not be pressed says so.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_refresh_disabled"
+- assertVisible:
+    id: "Button_refresh_disabled"
+    enabled: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconsources"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconrighttoleft"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "icongallery"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconstyleoverride"

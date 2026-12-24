@@ -82,6 +82,13 @@ struct DemoCheckTests {
         #expect(rules(findings(page, text, flow: "")) == ["Untried"])
         // A longer name does not stand for a shorter one.
         #expect(rules(findings(page, text, flow: flow.replacing("variants", with: "variantsmore"))) == ["Untried"])
+        // A tag keeps 32 letters, `view_` among them.
+        let long = (
+            page: page.replacing("ButtonVariants", with: "ButtonWithAVeryLongNameOfItsOwn"),
+            key: "buttonwithaverylongnameofit"
+        )
+        let turkish = text.replacing("ButtonVariants", with: "ButtonWithAVeryLongNameOfItsOwn")
+        #expect(findings(long.page, turkish, flow: "KEY: \"\(long.key)\"").isEmpty)
         #expect(rules(findings(page, text + "\n## Other: Başka\nMetin.")) == ["PageText"])
         #expect(rules(findings(page, text.replacing("\nDevamı.", with: ""))) == ["PageText"])
         #expect(rules(findings(page, text.replacing("- **Bir.** Özellik.", with: ""))) == ["PageText"])

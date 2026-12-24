@@ -314,9 +314,7 @@ private struct ChipFrame<Leading: View, Trailing: View>: View {
         let count = style.count(in: theme.typography)
         return HStack(spacing: 0) {
             if hasLeading {
-                leading
-                    .frame(maxWidth: isLeadingBound ? iconSize : nil, maxHeight: isLeadingBound ? iconSize : nil)
-                    .padding(.horizontal, beside)
+                Slot(largest: isLeadingBound ? iconSize : nil) { ZStack { leading } }.padding(.horizontal, beside)
             } else if let leadingIcon {
                 PantrixIcon(leadingIcon, size: iconSize, tint: paint.icon).padding(.horizontal, beside)
             }
@@ -363,6 +361,26 @@ private struct ChipFrame<Leading: View, Trailing: View>: View {
         )
         .accessibilityLabel(theme.strings.remove(label))
         .pantrixTestTag(removeTag)
+    }
+}
+
+/// What the caller puts in a chip: as large as it is, up to a size.
+///
+/// A `frame(maxWidth:)` would do with a dot's own six points where the chip asks how wide it wants to be, and take all
+/// it may have where the chip is drawn: the label would pay for the rest.
+private struct Slot: Layout {
+    let largest: CGFloat?
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let view = subviews.first else { return .zero }
+        guard let largest else { return view.sizeThatFits(proposal) }
+        let size = view.sizeThatFits(.init(width: largest, height: largest))
+        return CGSize(width: min(size.width, largest), height: min(size.height, largest))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let room = largest.map { ProposedViewSize(width: $0, height: $0) } ?? ProposedViewSize(bounds.size)
+        subviews.first?.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: room)
     }
 }
 

@@ -1,0 +1,68 @@
+# Image: every example's card and its code, and a picture is shown and hidden, and a described one is there.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "image"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imageplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imageownsize"
+# The picture is shown, and hidden again.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_toggle_image"
+- tapOn:
+    id: "Button_toggle_image"
+- assertVisible:
+    id: "Image_landscape"
+- tapOn:
+    id: "Button_toggle_image"
+- assertNotVisible:
+    id: "Image_landscape"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagedescribedanddecorative"
+# A picture that says what it shows is there.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Image_picture"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagecontentscale"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagealignment"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagecolorfilterandalpha"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagefromavector"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagefromabitmap"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imageshapeandground"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "imagebehindcontent"

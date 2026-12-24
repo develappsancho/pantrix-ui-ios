@@ -75,6 +75,22 @@ extension DemoPage {
         case .density: DensitySamples.self
         case .componentStyles: ComponentStylesSamples.self
         case .themeInsideAnother: NestedThemeSamples.self
+        case .button: ButtonSamples.self
+        case .iconButton: IconButtonSamples.self
+        case .buttonGroup: ButtonGroupSamples.self
+        case .link: LinkSamples.self
+        case .text: TextSamples.self
+        case .autoText: AutoTextSamples.self
+        case .icon: IconSamples.self
+        case .image: ImageSamples.self
+        case .avatar: AvatarSamples.self
+        case .badge: BadgeSamples.self
+        case .keycaps: KeycapsSamples.self
+        case .chip: ChipSamples.self
+        case .divider: DividerSamples.self
+        case .spinner: SpinnerSamples.self
+        case .progressCircle: ProgressCircleSamples.self
+        case .skeleton: SkeletonSamples.self
         default: nil
         }
     }

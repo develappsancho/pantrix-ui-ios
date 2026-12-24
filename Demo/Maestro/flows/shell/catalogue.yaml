@@ -9,20 +9,24 @@ tags:
 - tapOn:
     id: "Button_browse"
 - tapOn:
-    id: "Chip_foundations"
+    id: "Chip_elements"
 - runFlow:
     file: ../../subflows/assert_chosen.yaml
     env:
-      ID: "Chip_foundations"
+      ID: "Chip_elements"
 - assertVisible:
+    id: "Card_button"
+- assertNotVisible:
     id: "Card_colors"
 - tapOn:
     id: "Chip_all"
+- assertVisible:
+    id: "Card_colors"
 - tapOn:
     id: "TextField_search"
-- inputText: "PantrixElevation"
+- inputText: "PantrixIconButton"
 - assertVisible:
-    id: "Card_elevation"
+    id: "Card_iconbutton"
 - assertNotVisible:
     id: "Card_colors"
 - eraseText

@@ -1,7 +1,7 @@
 "A design system and adaptive UI library for SwiftUI. Built on Apple's frameworks and nothing else, with the components of Pantrix UI for Compose Multiplatform." = "SwiftUI için bir tasarım sistemi ve uyarlanabilir arayüz kütüphanesi. Yalnızca Apple'ın çatılarının üstüne kuruludur; bileşenleri Pantrix UI'ın Compose Multiplatform kütüphanesindekilerdir.";
 "iPhone · iPad · iPhone Duo" = "iPhone · iPad · iPhone Duo";
 "Browse the components" = "Bileşenlere göz at";
-"Start with Colours" = "Renkler ile başla";
+"Start with Button" = "Button ile başla";
 "components" = "bileşen";
 "pages" = "sayfa";
 "live examples" = "canlı örnek";

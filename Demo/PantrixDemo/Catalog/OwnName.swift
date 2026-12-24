@@ -15,7 +15,12 @@ struct OwnName: Hashable, Identifiable {
         [
             OwnName(name: "exampleLog", description: String(localized: "writes the last event under the example")),
             OwnName(name: "ownColor", description: String(localized: "a purple that is in none of the theme's roles")),
-            OwnName(name: "poppins", description: String(localized: "Poppins, from the demo's own files"))
+            OwnName(name: "poppins", description: String(localized: "Poppins, from the demo's own files")),
+            OwnName(
+                name: "FlowRow",
+                description: String(localized: "a layout that goes on in another row where there is no more room")
+            ),
+            OwnName(name: "landscape", description: String(localized: "a picture among the demo's assets"))
         ]
             + ["sliders", "layers", "compass", "globe", "mail", "lock", "letters"]
             .map { OwnName(name: $0, description: String(localized: "an icon of the demo's")) }

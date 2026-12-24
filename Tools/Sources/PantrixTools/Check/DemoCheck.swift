@@ -193,8 +193,9 @@ public enum DemoCheck {
             } else {
                 add(example, "PageText", "\(key) has no `## \(key): …` in its Turkish text")
             }
-            if !flows.contains("KEY: \"\(key.lowercased())\"") {
-                add(example, "Untried", "no flow in Demo/Maestro opens the card \(key.lowercased())")
+            let tagged = taggedKey(key)
+            if !flows.contains("KEY: \"\(tagged)\"") {
+                add(example, "Untried", "no flow in Demo/Maestro opens the card \(tagged)")
             }
         }
         if let turkish {
@@ -206,6 +207,11 @@ public enum DemoCheck {
             found += head(of: file, turkish)
         }
         return found
+    }
+
+    /// An example's key as its card's tags have it: `view_<key>`, of which a tag keeps 32 letters.
+    private static func taggedKey(_ key: String) -> String {
+        String("view_\(key.lowercased())".prefix(32).dropFirst("view_".count))
     }
 
     /// Whether the page's own text says as much in Turkish as in English: its paragraphs, and its features.

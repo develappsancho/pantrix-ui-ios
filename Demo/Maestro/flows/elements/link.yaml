@@ -1,0 +1,56 @@
+# Link: every example's card and its code, and a link's press reaches the analytics with its tag.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "link"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkrunsanaction"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkopensanaddress"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkowncolor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkonafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linktextstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkinsideasentence"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linktouchtarget"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkdisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linkreportsitsclick"
+# Reporting a click: the event carries the link's tag.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Link_help"
+- tapOn:
+    id: "Link_help"
+- assertVisible:
+    id: "Text_link_event"
+    text: ".*Link_help.*"

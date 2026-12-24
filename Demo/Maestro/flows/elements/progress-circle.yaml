@@ -1,0 +1,37 @@
+# Progress circle: every example's card and its code, and its ring is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "progress-circle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "progresscircleplain"
+# A share of a whole.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ProgressCircle_plain"
+- assertVisible:
+    id: "ProgressCircle_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "progresscirclewithshare"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "progresscirclesizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "progresscirclecolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "progresscircleexported"

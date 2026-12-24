@@ -149,6 +149,8 @@ struct ExportButton: View {
     let export: PantrixChartExport
     let look: ChartLook
     let report: ChartReport
+    /// Whether it stands beside the buttons that look closer.
+    var isInARow = false
     /// Makes the picture, or nil for a chart that has not been laid out yet.
     let picture: () -> ChartPicture?
     @State private var chooses = false
@@ -175,6 +177,7 @@ struct ExportButton: View {
             name: theme.strings.exportChart,
             look: look,
             tag: look.tag.map { "\($0).Export" },
+            isInARow: isInARow,
             action: action
         )
     }

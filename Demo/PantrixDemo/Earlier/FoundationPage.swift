@@ -1,107 +1,15 @@
 import PantrixFoundation
 import SwiftUI
 
-/// What the components stand on: the theme's colours, type, shapes and icons, the window, the words and the services.
+/// What the components stand on: the window, shortcuts, the words and the services.
 struct FoundationPage: View {
     var body: some View {
         Page("Foundation") {
             Part("Window") { WindowFacts() }
-            Part("Colours") { Colours() }
-            Part("Type") { TypeScale() }
-            Part("Icons") { Icons() }
-            Part("Shapes and shadows") { Surfaces() }
+            Part("Shortcuts") { PressableRow() }
             Part("Words") { Words() }
             Part("Services") { Services() }
         }
-    }
-}
-
-private struct Colours: View {
-    @Environment(\.pantrixTheme) private var theme
-
-    var body: some View {
-        let colors = theme.colors
-        let roles = zip(["primary", "success", "info", "warning", "danger", "neutral"], colors.roles)
-        VStack(spacing: theme.spacing.xs) {
-            ForEach(Array(roles), id: \.0) { name, role in
-                HStack(spacing: theme.spacing.xs) {
-                    Swatch(name: name, fill: role.color, content: role.onColor)
-                    Swatch(name: name, fill: role.container, content: role.onContainer)
-                }
-            }
-            HStack(spacing: 0) {
-                ForEach(colors.chart.indices, id: \.self) { colors.chartColor($0).frame(height: 24) }
-            }
-            .clipShape(theme.shapes.md)
-        }
-    }
-}
-
-private struct Swatch: View {
-    let name: String
-    let fill: Color
-    let content: Color
-    @Environment(\.pantrixTheme) private var theme
-
-    var body: some View {
-        Text(verbatim: name)
-            .frame(maxWidth: .infinity, minHeight: 36)
-            .foregroundStyle(content)
-            .background(fill, in: theme.shapes.md)
-    }
-}
-
-private struct TypeScale: View {
-    @Environment(\.pantrixTheme) private var theme
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: theme.spacing.xs) {
-            ForEach(PantrixTypeRole.allCases, id: \.self) { role in
-                Text(verbatim: "\(role) ıİğŞ 0123").pantrixTextStyle(theme.typography[role])
-                    .background(theme.colors.neutral.container)
-            }
-        }
-    }
-}
-
-private struct Icons: View {
-    @Environment(\.pantrixTheme) private var theme
-
-    private let icons: [PantrixVector] = [
-        PantrixVector.check, PantrixVector.search, PantrixVector.chevronForward, PantrixVector.info, PantrixVector.copy,
-        PantrixVector.warning, PantrixVector.calendar
-    ]
-
-    var body: some View {
-        ForEach([theme.iconSizes.sm, theme.iconSizes.xl, 40], id: \.self) { size in
-            HStack(spacing: theme.spacing.md) {
-                ForEach(icons, id: \.self) { icon in
-                    icon.fill(theme.colors.onSurface).frame(width: size, height: size)
-                }
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
-private struct Surfaces: View {
-    @Environment(\.pantrixTheme) private var theme
-
-    var body: some View {
-        let steps: [(PantrixShapeRole, PantrixShadowRole)] = [
-            (.extraSmall, .extraSmall), (.small, .small), (.medium, .medium), (.large, .large),
-            (.extraLarge, .extraLarge)
-        ]
-        HStack(spacing: theme.spacing.lg) {
-            ForEach(steps, id: \.0) { shape, shadow in
-                let outline = theme.shape(.role(shape))
-                outline.fill(theme.colors.surface)
-                    .frame(height: 56)
-                    .pantrixShadow(theme.shadow(.role(shadow)), in: outline)
-            }
-        }
-        .accessibilityHidden(true)
-        PressableRow()
     }
 }
 
@@ -115,7 +23,7 @@ private struct PressableRow: View {
         Button {
             presses += 1
         } label: {
-            Text("Presses: \(presses) (⌘K)")
+            Text("Presses: \(presses) (⌘J)")
                 .frame(maxWidth: .infinity)
                 .minTouchTarget(theme.platform.minTouchTarget)
                 .background(theme.colors.surface, in: theme.shapes.lg)
@@ -128,7 +36,7 @@ private struct PressableRow: View {
             color: theme.colors.focusRing,
             width: theme.platform.focusRingWidth
         )
-        .onShortcut(PantrixShortcut("k", command: true), title: String(localized: "Press the row")) { presses += 1 }
+        .onShortcut(PantrixShortcut("j", command: true), title: String(localized: "Press the row")) { presses += 1 }
         .pantrixTestTag("Row_press")
     }
 }

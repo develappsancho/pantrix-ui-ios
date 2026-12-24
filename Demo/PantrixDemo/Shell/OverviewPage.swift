@@ -52,8 +52,8 @@ private struct Hero: View {
         } trailingIcon: {
             PantrixIcon(.arrowForward)
         }
-        PantrixButton(String(localized: "Start with Colours"), variant: .outline, tagKey: "start") {
-            navigator.open(.colors)
+        PantrixButton(String(localized: "Start with Button"), variant: .outline, tagKey: "start") {
+            navigator.open(.button)
         }
     }
 }

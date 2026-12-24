@@ -1,0 +1,77 @@
+# Button Group: every example's card and its code, and a stepper's buttons count up and down, and its minus is disabled
+# at one.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "button-group"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongrouptoolbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupstepper"
+# A stepper of icons alone: it counts up and down, and not below one.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ButtonGroup_stepper.IconButton_plus"
+- assertVisible:
+    id: "ButtonGroup_stepper.IconButton_minus"
+    enabled: false
+- tapOn:
+    id: "ButtonGroup_stepper.IconButton_plus"
+- assertVisible:
+    id: "Text_stepper_count"
+    text: ".*2.*"
+- tapOn:
+    id: "ButtonGroup_stepper.IconButton_minus"
+- assertVisible:
+    id: "Text_stepper_count"
+    text: ".*1.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupdescribedlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupvariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupcolumn"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupapartandequal"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupnarrowroom"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongrouprolecolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupshapeandstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buttongroupdisabled"

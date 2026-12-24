@@ -37,6 +37,9 @@ struct ChartReport {
 
 /// A button of a chart's own, small beside the plot. One that cannot be used is faint and does nothing, and stays where
 /// the keys find it.
+///
+/// One that stands alone is pressed in all the room a finger needs. In a row it is pressed down to there, and across
+/// half the way to the next one: six of them as wide as a finger needs would not fit over a small chart.
 struct ToolButton: View {
     let icon: PantrixVector
     let name: String
@@ -45,6 +48,7 @@ struct ToolButton: View {
     var isEnabled = true
     /// How far its picture is turned, in degrees.
     var turn: Double = 0
+    var isInARow = true
     let action: () -> Void
     @Environment(\.pantrixTheme) private var theme
 
@@ -66,7 +70,8 @@ struct ToolButton: View {
                     .background { PressCover(state: state, ink: ink, shape: theme.shapes.sm) }
                     .pressReach(
                         min: theme.platform.minTouchTarget,
-                        beyond: CGSize(width: Self.gap / 2, height: Self.size / 2)
+                        beyond: CGSize(width: isInARow ? Self.gap / 2 : Self.size / 2, height: Self.size / 2),
+                        isChecked: !isInARow
                     )
                     .focusRing(
                         state.isFocused,

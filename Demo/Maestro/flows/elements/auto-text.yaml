@@ -1,0 +1,52 @@
+# Auto Text: every example's card and its code, and a balance that grows by a digit is still written whole.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - elements
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "auto-text"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autotextfitsitsroom"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autotextbalance"
+# A digit more, and the whole of the balance is still told.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_add_digit"
+- assertVisible:
+    id: "AutoText_balance"
+    text: "1.000.*"
+- tapOn:
+    id: "Button_add_digit"
+- assertVisible:
+    id: "AutoText_balance"
+    text: "10.000.*"
+- tapOn:
+    id: "Button_remove_digit"
+- assertVisible:
+    id: "AutoText_balance"
+    text: "1.000.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autotexttwolines"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autotextinabox"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autotextminfontsize"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "autotextintiles"

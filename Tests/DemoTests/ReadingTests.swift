@@ -93,6 +93,27 @@ struct ReadingTests {
         #expect(SwiftParameter.all(in: "public var colors: PantrixColors").isEmpty)
     }
 
+    @Test func `the code of an example has what it is built with`() {
+        let file = SwiftFile(
+            """
+            struct OneSample: View { let a = Row(shades: scale.shades) }
+            struct TwoSample: View { let b = String(localized: "Row") }
+            struct Row: View { let c = Cell() }
+            struct Cell {}
+            extension Scale { var shades: [Int] { [] } }
+            extension String { var folded: String { self } }
+            extension Row { func wide() {} }
+            """
+        )
+        #expect(
+            file.code(of: "OneSample").components(separatedBy: "\n\n").map { $0.prefix(15) } == [
+                "struct OneSampl", "struct Row: Vie", "struct Cell {}", "extension Scale", "extension Row {"
+            ]
+        )
+        // The name in a text counts too: a scan does not tell it from code, and shows a little too much.
+        #expect(!file.code(of: "TwoSample").contains("extension String"))
+    }
+
     @Test func `what stands after a name is told without its value`() {
         let source = """
             struct Colors {

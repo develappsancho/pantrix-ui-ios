@@ -576,7 +576,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | Parça | İçerik | Sayfa |
 | :--- | :--- | ---: |
 | 1 (tamamlandı, 2026-12-24) | Kabuk ve Temeller | 10 |
-| 2 | Öğeler | 16 |
+| 2 (tamamlandı, 2026-12-24) | Öğeler | 16 |
 | 3 | Form, Tarih ve Saat | 23 |
 | 4 | Kapsayıcılar, Gezinme, Katmanlar | 25 |
 | 5 | Veri, Grafikler | 32 |
@@ -591,6 +591,16 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e, iPad mini (dik, yatay, küçük pencere), iPhone Duo (kapalı ve açık); Türkçe, İngilizce, koyu tema, sağdan sola. Bütün Maestro akışları iPhone 17e'de.
 *   **Boyut ve kapsama:** bileşenler 6.789 KB kod, %91,3; grafikler 1.966 KB, %90,2; temel 1.050 KB, %90,4. 539 test, dışarıdan basan 27 test, 15 Maestro akışı ve araçların 74 testi.
 *   **Eski sayfalar** "Yazılmakta olanlar" adıyla duruyor; her biri kendi bileşenleri yazıldıkça gider.
+
+2\. parçanın sonucu:
+
+*   **Öğeler:** 16 sayfa, 136 örnek, iki dilde; sıra, sözler, etiketler ve akışlar ölçününkiler.
+*   **Gelmeyen üç örnek:** bir metnin içine konan bileşen (`inlineContent` yok; SwiftUI'da bir `Text`'in içine `Image` konur), yalnızca imleçle altı çizilen bağlantı, kısayolların Windows'taki yazılışı.
+*   **Başka anlatılanlar:** resim her zaman yeri kadardır, kendi boyutu yoktur; `contentMode` iki seçenektir; tek renkli bir çizim içerik renginde çizilir. Compose'un logosunun yerinde demo'nun kendi manzarası durur.
+*   **Demo'nun kütüphanede bulup düzelttirdikleri:** yana kayan bir satırda çipin adı kesiliyordu; rengi verilmeyen bir sistem simgesi `PantrixImage`'da görünmüyordu; `minLines` istenenden alçak yer ayırıyordu; bir rozetin sayısı iki kez okunuyordu; tek başına duran dışa aktarma düğmesi bir parmaktan dar basılıyordu. Her birinin testi var.
+*   **Açık kalan:** seçim bileşenlerinin salt okunur hâli ve içeriğinden geniş çip (`OPEN_ITEMS.md`).
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 16 sayfanın hepsi, sekizi Türkçe, sekizi İngilizce; iPhone Duo'nun kapağında dördü, koyu temada. Akışların 16'sı iPhone 17e ile iPad mini arasında bölünerek koşturuldu.
+*   **Boyut ve kapsama:** bileşenler 6.795 KB kod, %91,3; grafikler 1.966 KB, %90,2; temel 1.050 KB, %90,4. 544 test, araçların 74 testi.
 
 13.4'ün aşamaları:
 

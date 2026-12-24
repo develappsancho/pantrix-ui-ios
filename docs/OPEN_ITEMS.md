@@ -130,6 +130,39 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: bir cümlenin yalnız bir parçasını temanın `code` ailesiyle yazmak isteyen uygulama, sistemin eş aralıklısını
         kendisi seçiyor (`TypographyCodeSample`): stilin `Font`'u dışarıya kapalı.
     *   Öneri: `PantrixTextStyle.font(for: DynamicTypeSize)` gibi bir okuma. 1.0.0'dan önce sahibinin kararıyla.
+*   [x] **Rengi verilmeyen tek renkli bir sistem simgesi `PantrixImage`'da hiç görünmüyor (2026-12-24).** Kapandı (2026-12-24,
+    13.6): bulunduğu yerin içerik rengiyle çizilir; `ElementTests` tutar.
+*   [x] **Bir rozetin sayısı iki kez okunuyor (2026-12-24).** Kapandı (2026-12-24, 13.6): "3 okunmamış" diyen bir rozetten
+    sonra VoiceOver "3" de diyordu. Adı sayıyı söylüyorsa sayı ayrıca okunmaz; `ChipBadgeTests` tutar.
+*   [x] **Yana kayan bir satırda, önünde işareti olan bir çipin adı kesiliyor (2026-12-24).** Kapandı (2026-12-24, 13.6):
+    altı puntoluk bir nokta, çip çizilirken bir ikonun yerini alıyor, farkı ad ödüyordu ("Active" yerine "Ac…"). İşaret
+    kendi boyu kadar yer alır; `ChipBadgeTests` tutar.
+*   [x] **`minLines` istenen satırlardan alçak bir yer ayırıyor (2026-12-24).** Kapandı (2026-12-24, 13.6): SwiftUI stilin satır
+    yüksekliğini değil yazı tipininkini sayıyordu; yan yana iki kutunun boyu tutmuyordu. `ElementTests` tutar.
+*   [x] **Tek başına duran dışa aktarma düğmesi 32 punto genişliğinde basılıyor (2026-12-24).** Kapandı (2026-12-24, 13.6): 44
+    puntoda basılır. Yakınlaştırma düğmelerinin arasında 32'de kalır, çünkü altısı küçük bir grafiğin üstüne 44'er punto
+    sığmaz; uygulama bunu değiştiremediği için denetim de bildirmez. `ChartViewTests` tutar.
+*   [ ] **Dışarıdan basan imleç testleri, ekranda gösterilmeyen bir simülatörde düşüyor (2026-12-24).**
+    *   Nerede: `UITests/PointerTests.swift`, `./pantrix uitest`.
+    *   Ne: iOS, hiçbir pencerede gösterilmeyen bir simülatöre imlecin üstüne gelişini iletmiyor; ipucu, grafik ve sütun kenarı
+        testleri düşüyor. Cihaz bir pencerede açıkken beşi de geçiyor. Commit'lenmiş kodda da aynı.
+    *   Öneri: `CLAUDE.md`'nin denetimler bölümüne bir cümle; istenirse `uitest` cihaz görünmüyorsa baştan söyler.
+*   [ ] **Seçim bileşenlerinin salt okunur hâli yok (2026-12-24).**
+    *   Nerede: `PantrixChip(selected:)`, `PantrixChoiceChip`, `PantrixCheckbox`, `PantrixRadioButton`, `PantrixSwitchButton`.
+    *   Ne: Compose Multiplatform kütüphanesinde `onCheckedChange = null` bileşeni salt okunur yapar: soluk çizilmez, basılmaz,
+        durumunu söyler. Burada bağ her zaman verilir; `.constant(true)` basışı ve titreşimi alır, `.disabled(true)` soluk çizer.
+    *   Öneri: metin alanlarındaki `readOnly: Bool = false` bunlara da gelsin; 13.6'nın 3. parçasıyla, form sayfalarından önce.
+        "Chip" sayfasındaki "Yalnızca üyelere" örneği de o zaman ölçüdeki gibi bir filtre olur.
+*   [ ] **Bir çip içeriğinden geniş çizilemiyor (2026-12-24).**
+    *   Nerede: `PantrixChip`, `ChipFrame`.
+    *   Ne: Compose Multiplatform kütüphanesinde genişliği verilen çip etiketini ortalar, çarpısını sona koyar; burada
+        `.frame(width:)` yalnızca çevresine boşluk katar.
+    *   Öneri: istenirse `PantrixButton`'daki gibi bir `fullWidth`.
+*   [ ] **Beliren bir `PantrixSpinner` kendini duyurmuyor (2026-12-24).**
+    *   Ne: Compose Multiplatform kütüphanesinde spinner nazik bir canlı bölgedir. SwiftUI'da bir görünüm VoiceOver'dan
+        gizlendiğini bilemez; kendini duyursa, yükleniyor görünen bir düğmenin içindeki spinner da duyururdu. iOS'un kendi
+        `ProgressView`'u da duyurmaz.
+    *   Öneri: olduğu gibi kalır; duyurmak isteyen ekran `AccessibilityNotification.Announcement` ile söyler.
 
 ## 2. Eşitlik
 

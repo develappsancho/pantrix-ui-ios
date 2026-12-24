@@ -61,7 +61,13 @@ struct MarksChart: View {
                         )
                     }
                     if let export = frame.export {
-                        ExportButton(export: export, look: look, report: report, picture: picture)
+                        ExportButton(
+                            export: export,
+                            look: look,
+                            report: report,
+                            isInARow: pointing.zoom?.buttons == true,
+                            picture: picture
+                        )
                     }
                 }
                 .chartSlot(.tools)

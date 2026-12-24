@@ -62,8 +62,9 @@ public struct PantrixBadge: View {
     ///   - tone: What the badge says by its colour.
     ///   - colors: The badge's own colours, in place of its tone's.
     ///   - style: This badge's own changes to the theme's `PantrixBadgeStyle`.
-    ///   - accessibilityLabel: What a screen reader says for the badge: "3 unread". A badge without it is hidden from
-    ///     them, for one whose meaning is in the name of what it stands on.
+    ///   - accessibilityLabel: What a screen reader says for the badge: "3 unread", or "Unread", after which it reads
+    ///     the number. A badge without it is hidden from them, for one whose meaning is in the name of what it stands
+    ///     on.
     ///   - compact: Whether a large number is written short, `1.2K`, in place of `99+`.
     ///   - pulse: Whether a dot has a ring that grows out from it, for something that is going on now.
     ///   - tagKey: The badge's automation key: the badge is `Badge_<tagKey>`. Without one it has no tag.
@@ -104,7 +105,7 @@ public struct PantrixBadge: View {
             .background { if pulse, number == nil { Pulse(color: container) } }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityLabel ?? "")
-            .accessibilityValue(number ?? "")
+            .accessibilityValue(isSaid(number, theme.strings) ? "" : number ?? "")
             .accessibilityHidden(accessibilityLabel == nil)
             .checkName("Badge", name: accessibilityLabel)
             // A number is read on the badge. A dot is a mark of its colour on what it stands on.
@@ -114,6 +115,17 @@ public struct PantrixBadge: View {
                     : [.init("content on container", content, on: container, need: .text)]
             }
             .pantrixTestTag(around.tag("Badge", tagKey))
+    }
+
+    /// Whether the badge's words say how many themselves, as "3 unread" does: the number is not read a second time.
+    private func isSaid(_ number: String?, _ strings: PantrixStrings) -> Bool {
+        guard let number, let count, let words = accessibilityLabel else { return false }
+        return [number, strings.number(count), "\(count)"].contains { digits in
+            // The 1 of "12 unread" is not a 1.
+            words.ranges(of: digits).contains { place in
+                words[..<place.lowerBound].last?.isNumber != true && words[place.upperBound...].first?.isNumber != true
+            }
+        }
     }
 
     @ViewBuilder

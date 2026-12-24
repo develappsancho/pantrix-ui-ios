@@ -92,11 +92,11 @@ final class PageTexts {
         let key = Key(page: page, language: language)
         if let known = examples[key]?[example.key] { return known }
         guard let samples = page.samples else { return ExampleText(title: example.title) }
-        let declared = SwiftFile(source(of: samples)).declarations
+        let file = SwiftFile(source(of: samples))
         let translated = translation(of: samples, in: language).map(Self.sections) ?? [:]
         let read = page.examples.map { example in
-            let code = Self.code(of: example.name, in: declared)
-            let docs = declared.first { $0.name == example.name }?.docs ?? []
+            let code = file.code(of: example.name)
+            let docs = file.declarations.first { $0.name == example.name }?.docs ?? []
             let text = ExampleText(
                 title: translated[example.key]?.title ?? example.title,
                 description: DocText(translated[example.key]?.lines ?? docs).blocks,
@@ -136,20 +136,5 @@ final class PageTexts {
             }
         }
         return sections
-    }
-
-    /// The code of an example: its `struct`, and what else of the file it is built with, in the order of the file.
-    private static func code(of name: String, in declared: [SwiftDeclaration]) -> String {
-        var names = [name]
-        var used: Set<Int> = []
-        while let next = names.popLast() {
-            for (place, declaration) in declared.enumerated() where !used.contains(place) {
-                guard declaration.name == next else { continue }
-                used.insert(place)
-                names += declared.filter { SwiftFile.isNamed($0.name, in: declaration.code) }.map(\.name)
-            }
-        }
-        let own = used.sorted { (declared[$0].name == name ? 0 : 1, $0) < (declared[$1].name == name ? 0 : 1, $1) }
-        return own.map { declared[$0].code }.joined(separator: "\n\n")
     }
 }
