@@ -1,0 +1,130 @@
+# Data table: every example's card and its code, the chosen cell follows a press on a row, and a press on a column's
+# header sorts the table by that column, and a second press turns the order round.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "data-table"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableselectedcell"
+# The chosen cell: a press on a row moves it there.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "DataTable_cell.Row_1041"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "DataTable_cell.Cell_1043/total"
+- tapOn:
+    id: "DataTable_cell.Row_1041"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "DataTable_cell.Cell_1041/total"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablesorted"
+# Sorting by a press on a header. On a phone the names of the columns stand in the strip over the records, with the same
+# tags.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "DataTable_sorted.Header_customer"
+- tapOn:
+    id: "DataTable_sorted.Header_customer"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_datatablesorted"
+- assertVisible:
+    id: "Text_log_datatablesorted"
+    text: ".*customer ↑.*"
+- runFlow:
+    file: ../../subflows/show_up.yaml
+    env:
+      ID: "DataTable_sorted.Header_customer"
+- tapOn:
+    id: "DataTable_sorted.Header_customer"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_datatablesorted"
+- assertVisible:
+    id: "Text_log_datatablesorted"
+    text: ".*customer ↓.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableselected"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableexpandable"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablepinned"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablepaged"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableempty"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablevariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableaslist"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatabletones"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablecolumnschosen"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableedgequietspan"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablereport"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableaccents"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatableprojects"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablecrashgroups"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "datatablerequests"

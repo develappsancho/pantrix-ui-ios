@@ -89,9 +89,6 @@ public struct PantrixTreeNode: Hashable, Sendable {
         self.childCount = childCount
         self.tagKey = tagKey
     }
-
-    /// The end of the tags of what belongs to the node's row.
-    var tagPart: String { tagKey ?? key }
 }
 
 /// What a row of a tree does besides being chosen, for the node it is given: open the link a value holds, show a file

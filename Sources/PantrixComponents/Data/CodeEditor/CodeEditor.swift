@@ -61,7 +61,8 @@ public struct PantrixCodeEditor: View {
     ///     given.
     ///   - softWrap: Whether a line too long for the editor goes on under itself.
     ///   - tagKey: The editor's automation key: its text is `CodeEditor_<tagKey>`, a mark's message
-    ///     `CodeEditor_<tagKey>.Note_<number>`, and the row's keys `CodeEditor_<tagKey>.IconButton_<name>` and
+    ///     `CodeEditor_<tagKey>.Note_<number>` with its actions `NoteAction_<place>`, the search's field
+    ///     `TextField_find`, and the row's keys `CodeEditor_<tagKey>.IconButton_<name>` and
     ///     `CodeEditor_<tagKey>.Button_text<place>`.
     public init(
         _ state: PantrixCodeEditorState,

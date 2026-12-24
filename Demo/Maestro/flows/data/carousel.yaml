@@ -1,0 +1,49 @@
+# Carousel: every example's card and its code, and a carousel turned by a button of the screen's shows the next page.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "carousel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouselfeatured"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouseloffers"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouselintroduction"
+# An introduction that goes on by its own button
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_introduction_next"
+- assertVisible:
+    id: "Carousel_introduction.Page_0"
+- tapOn:
+    id: "Button_introduction_next"
+- assertVisible:
+    id: "Carousel_introduction.Page_1"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouselonafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouselgallery"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouselnotes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "carouselowncolors"

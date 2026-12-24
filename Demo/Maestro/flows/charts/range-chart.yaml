@@ -1,0 +1,49 @@
+# Range chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "range-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartplain"
+# The lowest and the highest of the day
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_plain"
+- assertVisible:
+    id: "Chart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartkinds"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangecharthorizontal"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartwithline"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartpress"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "rangechartmissing"

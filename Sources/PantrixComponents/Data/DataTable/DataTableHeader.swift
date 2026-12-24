@@ -98,6 +98,8 @@ struct HeaderLabel: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(isInATable ? .isHeader : [])
                 .pantrixTestTag(look.tag("Header", ofColumn: header.key))
+                // The column of a row's buttons has no name to be read.
+                .accessibilityHidden(header.name.isEmpty && header.subtitle == nil)
         }
     }
 

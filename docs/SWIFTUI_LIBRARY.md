@@ -579,7 +579,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 2 (tamamlandı, 2026-12-24) | Öğeler | 16 |
 | 3 (tamamlandı, 2026-12-24) | Form, Tarih ve Saat | 23 |
 | 4 (tamamlandı, 2026-12-25) | Kapsayıcılar, Gezinme, Katmanlar | 25 |
-| 5 | Veri, Grafikler | 32 |
+| 5 (tamamlandı, 2026-12-25) | Veri, Grafikler | 32 |
 | 6 | Platform ve servisler, Uyarlanabilir; analitik örneği | 21 |
 
 1\. parçanın sonucu:
@@ -634,6 +634,24 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 25 sayfanın hepsi, on üçü Türkçe, on ikisi İngilizce, açık temada. 25 akış iPhone 17e, iPad mini ve iPhone Duo'nun kapağı arasında paylaşıldı. Yarı açık sheet'i açan parmak, tuşlar ve VoiceOver iPad mini'de altı testle denendi.
 *   **Denenmedi:** bir sayfanın içindeki üst çubuğun, iPhone Duo'nun kapağındaki düzeltilmiş hâli; demo'nun bu sayfaları koyu temada ve sağdan sola.
 *   **Testler:** değişen bileşenlerin dokuz sınıfı (113 test) ve sekiz bileşenin resimleri; bütün denetim koşturulmadı.
+
+5\. parçanın sonucu:
+
+*   **Veri, Grafikler:** 32 sayfa, 265 örnek, iki dilde. Eski "Veri" ve "Grafikler" sayfaları kalktı. Ölçünün örneklerinden hiçbiri dışarıda kalmadı.
+*   **Demo'nun kütüphanede bulup düzelttirdikleri:**
+    *   Veri tablosunda kapalı bir satırın oku da basılmıyordu; artık açılıyor. Yüklenirken çizilen satırlar verilen yükseklikten taşmıyor, adsız bir başlık (düğmelerin kolonu) VoiceOver'a okunmuyor.
+    *   Dar ekranda, kayıt listesine dönen tabloda seçili hücrenin çerçevesi üstteki satırın yazısına binmiyor.
+    *   JSON ve fark görünümü bir satıra gidince yalnız kendisi kayıyor; önce içinde durduğu sayfayı da kaydırıyordu. Tembel ağaç, dalı o anda açılan bir satıra da tam gidiyor; önce yarı yolda kalıyordu.
+    *   Ağaç satırlarının otomasyon etiketi ölçününkiyle aynı yazılıyor: `Node_app/src/App.kt` değil `Node_app_src_app_kt`.
+    *   Bir grafiğin gezgin şeridine değen parmak yukarı aşağı gidince sayfa kayıyor; önce şerit her hareketi kendine alıyordu.
+    *   Bir grafikte ekran okuyucu her serinin değerine basabiliyor; önce yalnız ilkine basabiliyordu.
+    *   Grafta Control ya da Command basılıyken tekerlek yakınlaştırıyor.
+    *   Kısa sayfalama satırı, sayfa değişince nerede olunduğunu söylüyor; kapatılmışken renkleri okunabilirlik denetimine takılmıyor.
+    *   Belgede yanlış yazılan birkaç şey: grafiğin dosyasını kimin sakladığı, çizgilerin neye göre inceltildiği, düzenleyicinin etiketleri.
+*   **Demo'da:** bir grafiğin ürettiği dosyayı gösteren parça ortak (`ExportedFile`).
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 32 sayfanın hepsi, on altısı Türkçe, on altısı İngilizce, açık temada. 32 akış iPhone 17e, iPad mini ve iPhone 18 Pro Max arasında paylaşıldı.
+*   **Denenmedi:** sayfaların koyu teması ve sağdan sola düzeni; imleç ve klavyeyle gezilmesi; grafta tuşla tekerlek (kuralını bir test tutar).
+*   **Testler:** değişen bileşenlerin altı sınıfı ve resimleri; bütün denetim koşturulmadı.
 
 13.4'ün aşamaları:
 

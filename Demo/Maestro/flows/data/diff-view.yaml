@@ -1,0 +1,73 @@
+# Diff View: every example's card and its code, a change of a long text brought into view by its button, and a finding's
+# action under its line.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "diff-view"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewtwoversions"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewunified"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewchanges"
+# Going to the changes: the third is far down the log, and its button brings it into view. The page is swiped in its
+# gutter, beside the cards: a swipe over the log would scroll the log and show the change by itself. A phone sets the
+# texts out in one column, where the line the change put in is its own row, Row_51_after; a wide window sets them side by
+# side, where it stands in Row_51. Maestro sees a line that is scrolled out of the log too: that the log goes there is
+# held by DataTests.
+- swipe:
+    start: "98%, 60%"
+    end: "98%, 40%"
+    duration: 500
+- scrollUntilVisible:
+    element:
+      id: "Button_change_2"
+    direction: DOWN
+- waitForAnimationToEnd:
+    timeout: 1500
+- tapOn:
+    id: "Button_change_2"
+- waitForAnimationToEnd:
+    timeout: 1500
+- assertVisible:
+    id: "DiffView_log\\.Row_51(_after)?"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewownlines"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewmarks"
+# The finding under the line the change put in: its action, a button of its own, says what it did under the card. The
+# line is the sixth of the comparison in either layout, and its mark is of the text after.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "DiffView_marks.NoteAction_5_after_1"
+- tapOn:
+    id: "DiffView_marks.NoteAction_5_after_1"
+- scrollUntilVisible:
+    element:
+      id: "Text_log_diffviewmarks"
+      text: ".*(Issue opened|Sorun açıldı).*"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewwhitespace"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diffviewownlook"

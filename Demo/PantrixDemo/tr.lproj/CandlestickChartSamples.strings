@@ -1,0 +1,15 @@
+"Price (TL)" = "Fiyat (TL)";
+"A share's daily price over three weeks" = "Bir hissenin üç haftalık günlük fiyatı";
+"OHLC bars" = "OHLC çubukları";
+"A share's daily price over three weeks, as OHLC bars" = "Bir hissenin üç haftalık günlük fiyatı, OHLC çubuklarıyla";
+"Support" = "Destek";
+"A share's daily price over three weeks, in its own colours and with a support level" = "Bir hissenin üç haftalık günlük fiyatı, kendi renkleriyle ve bir destek seviyesiyle";
+"Three-day average" = "Üç günlük ortalama";
+"A share's daily price and the three-day average of its closes" = "Bir hissenin günlük fiyatı ve kapanışlarının üç günlük ortalaması";
+"Hollow candles" = "İçi boş mumlar";
+"Volume (thousand lots)" = "Hacim (bin lot)";
+"A share's daily price and trading volume over three weeks" = "Bir hissenin üç haftalık günlük fiyatı ve işlem hacmi";
+"Without weekends" = "Hafta sonları olmadan";
+"A share's daily price in the first three weeks of June 2026, on the days of the calendar" = "Bir hissenin Haziran 2026'nın ilk üç haftasındaki günlük fiyatı, takvimdeki günlerinde";
+"Day %@: moved %@ TL, %@ TL at the close" = "%1$@. gün: %2$@ TL oynadı, kapanışta %3$@ TL";
+"Press a candle" = "Bir muma bas";

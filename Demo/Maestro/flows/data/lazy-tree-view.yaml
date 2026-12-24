@@ -1,0 +1,129 @@
+# Lazy Tree View: every example's card and its code; a press opens order 73 and brings its item 42 into view, chosen,
+# and a press on the tree's rows chooses another. The trees scroll in rooms of their own and take a swipe that starts on
+# them, as Maestro's in the middle of the screen can: past them the page is swiped in its margin, beside the cards,
+# until what is looked for is there, and a little further, clear of the bar at the foot.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "lazy-tree-view"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "lazytreevieworders"
+# A document of ten thousand rows
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "Button_jump"
+    commands:
+      - swipe:
+          start: "98%, 70%"
+          end: "98%, 35%"
+          duration: 500
+- swipe:
+    start: "98%, 60%"
+    end: "98%, 40%"
+    duration: 500
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_jump"
+- assertNotVisible:
+    id: "LazyTreeView_orders.Node_order73_item42"
+- tapOn:
+    id: "Button_jump"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "LazyTreeView_orders.Node_order73_item42"
+- tapOn:
+    id: "LazyTreeView_orders.Node_order73_item41"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "LazyTreeView_orders.Node_order73_item41"
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "SegmentButton_view_lazytreeviewdocument.Segment_code"
+    commands:
+      - swipe:
+          start: "98%, 70%"
+          end: "98%, 35%"
+          duration: 500
+- swipe:
+    start: "98%, 75%"
+    end: "98%, 40%"
+    duration: 500
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "lazytreeviewdocument"
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "SegmentButton_view_lazytreeviewfiltered.Segment_code"
+    commands:
+      - swipe:
+          start: "98%, 70%"
+          end: "98%, 35%"
+          duration: 500
+- swipe:
+    start: "98%, 75%"
+    end: "98%, 40%"
+    duration: 500
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "lazytreeviewfiltered"
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "SegmentButton_view_lazytreeviewsource.Segment_code"
+    commands:
+      - swipe:
+          start: "98%, 70%"
+          end: "98%, 35%"
+          duration: 500
+- swipe:
+    start: "98%, 75%"
+    end: "98%, 40%"
+    duration: 500
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "lazytreeviewsource"
+# A tree of a source: a record far down is brought into view by its key.
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: "Button_go_to_record"
+    commands:
+      - swipe:
+          start: "98%, 70%"
+          end: "98%, 35%"
+          duration: 500
+- swipe:
+    start: "98%, 60%"
+    end: "98%, 40%"
+    duration: 500
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_go_to_record"
+- assertNotVisible:
+    id: "LazyTreeView_records.Node_record_49999"
+- tapOn:
+    id: "Button_go_to_record"
+- assertVisible:
+    id: "LazyTreeView_records.Node_record_49999"

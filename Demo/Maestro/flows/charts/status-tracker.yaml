@@ -1,0 +1,46 @@
+# Status tracker: every example's card and its code, its row is drawn and named, and a press on a block is reported.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "status-tracker"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statustrackerplain"
+# The days of a service.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "StatusTracker_plain"
+- assertVisible:
+    id: "StatusTracker_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statustrackerpressed"
+# A press on the day of the outage is told under the example.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_statustrackerpressed"
+- assertVisible:
+    id: "Text_log_statustrackerpressed"
+    text: ".*(none yet|henüz yok).*"
+- tapOn:
+    id: "StatusTracker_pressed.Block_14"
+- assertNotVisible:
+    id: "Text_log_statustrackerpressed"
+    text: ".*(none yet|henüz yok).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statustrackerownlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "statustrackerexported"

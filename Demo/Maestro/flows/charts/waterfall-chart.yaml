@@ -1,0 +1,45 @@
+# Waterfall chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "waterfall-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallchartplain"
+# From opening to closing
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_plain"
+- assertVisible:
+    id: "Chart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallchartsubtotals"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallchartlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallcharthorizontal"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallchartowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallchartpress"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "waterfallchartasseries"

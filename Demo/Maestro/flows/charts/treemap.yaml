@@ -1,0 +1,51 @@
+# Treemap: every example's card and its code, and its chart is drawn and named, and a press on a tile reports what it was
+# on.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "treemap"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treemapplain"
+# What fills a disk
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Treemap_plain"
+- assertVisible:
+    id: "Treemap_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treemapgrouped"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treemapshaded"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treemappressed"
+# Pressing a tile
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_treemappressed"
+- assertVisible:
+    id: "Text_log_treemappressed"
+    text: ".*(none yet|henüz yok).*"
+- tapOn:
+    id: "Treemap_pressed.Tile_1"
+- assertNotVisible:
+    id: "Text_log_treemappressed"
+    text: ".*(none yet|henüz yok).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treemapexported"

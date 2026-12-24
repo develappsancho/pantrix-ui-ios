@@ -1,0 +1,72 @@
+# Tag: every example's card and its code, a tag with a dot is there, and a status that is a tag opens a menu of the
+# statuses and changes as one is chosen.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "tag"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagtonesandvariants"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagiconsanddots"
+# Icon and dot
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tag_online"
+- assertVisible:
+    id: "Tag_online"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "taginarow"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagtopics"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagonafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagwithamenu"
+# A status that opens a menu of the statuses, and changes as one is chosen.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tag_status"
+- tapOn:
+    id: "Tag_status"
+- assertVisible:
+    text: "(Status|Durum)"
+- tapOn:
+    id: "Menu_status.MenuItem_success"
+- assertVisible:
+    id: "Tag_status"
+    text: "(Published|Yayında)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagownstyle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "tagmarkandlive"

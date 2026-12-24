@@ -1,0 +1,8 @@
+"Status of the last thirty days" = "Son otuz günün durumu";
+"Day %lld" = "%lld. gün";
+"%@: Slow" = "%@: Yavaş";
+"%@: Outage" = "%@: Kesinti";
+"%@: No record" = "%@: Kayıt yok";
+"%@: No problems" = "%@: Sorunsuz";
+"Status of the last two weeks" = "Son iki haftanın durumu";
+"last-thirty-days" = "son-otuz-gun";

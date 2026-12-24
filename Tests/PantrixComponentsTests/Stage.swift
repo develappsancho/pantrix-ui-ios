@@ -44,6 +44,12 @@ final class Stage {
     /// Whether something with a tag is on the screen.
     func has(_ tag: String) -> Bool { view.elements.contains { $0.tag == tag } }
 
+    /// Whether something with a tag is seen in a part of the screen: at least half of it.
+    func inSight(_ tag: String, of room: CGRect) -> Bool {
+        guard let frame = try? element(tag).frame, !frame.isEmpty else { return false }
+        return frame.intersection(room).height >= frame.height / 2
+    }
+
     /// The tags on the screen, in the order a screen reader comes to them.
     var tags: [String] { view.elements.map(\.tag).filter { !$0.isEmpty } }
 

@@ -1,0 +1,75 @@
+# Pagination: every example's card and its code, and its next step goes to the next page and its previous step back to
+# the first, where there is none before it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "pagination"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationplain"
+# Moving between pages
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Pagination_plain.Step_next"
+# What it shows between its steps follows its room: the page numbers on a wider phone, the page it is on on a narrower
+# one. Its first step tells the page it is on either way.
+- assertVisible:
+    id: "Pagination_plain.Step_previous"
+    enabled: false
+- tapOn:
+    id: "Pagination_plain.Step_next"
+- assertVisible:
+    id: "Pagination_plain.Step_previous"
+    enabled: true
+- tapOn:
+    id: "Pagination_plain.Step_previous"
+- assertVisible:
+    id: "Pagination_plain.Step_previous"
+    enabled: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationorders"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationsiblings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationfirstlast"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationnarrow"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationcompact"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationdisabled"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationfoot"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationarabic"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "paginationsizes"

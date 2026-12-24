@@ -1,0 +1,19 @@
+# Moves the page on until what is tagged ID stands clear of the bar at the foot. Maestro takes what is behind the bar for
+# seen, and a press on it opens another section of the app. The page is swiped in its margin: what stands under a finger
+# in the middle, a tree or a chart, may scroll by itself.
+appId: com.pantrixui.ios.demo
+---
+- repeat:
+    times: 4
+    while:
+      visible:
+        id: "${ID}"
+        below:
+          id: "NavigationBar_demo.Item_settings"
+    commands:
+      - swipe:
+          start: "98%, 60%"
+          end: "98%, 45%"
+          duration: 400
+- waitForAnimationToEnd:
+    timeout: 1500

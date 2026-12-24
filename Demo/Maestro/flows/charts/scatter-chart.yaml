@@ -1,0 +1,59 @@
+# Scatter Chart: every example's card and its code, and its chart is drawn and named; a press on a bubble reports the
+# product it is.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "scatter-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartplain"
+# Two values, two groups
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ScatterChart_plain"
+- assertVisible:
+    id: "ScatterChart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartbubbles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartmarks"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartmarkers"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartpressed"
+# Pressing a point: the monitor, the fourth row, whose bubble stands by itself.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_scatterchartpressed"
+- assertVisible:
+    id: "Text_log_scatterchartpressed"
+    text: ".*(none yet|henüz yok).*"
+- tapOn:
+    id: "ScatterChart_pressed.Point_products_4"
+- assertVisible:
+    id: "Text_log_scatterchartpressed"
+    text: ".*310.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartexported"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "scatterchartzoomed"

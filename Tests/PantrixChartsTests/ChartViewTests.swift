@@ -70,6 +70,29 @@ struct ChartViewTests {
         #expect(state.hidden.isEmpty)
     }
 
+    @Test func `every series of a place is pressed by a screen reader`() async throws {
+        let state = PantrixChartState()
+        let pressed = Pressed()
+        let view = try await host {
+            PantrixBarChart(
+                data: Month.all,
+                x: { $0.name },
+                values: Month.values,
+                tooltip: PantrixChartTooltip(shared: false),
+                state: state,
+                accessibilityLabel: "Visits",
+                tagKey: "apart",
+                onSelect: { pressed.points.append($0) }
+            )
+            .frame(height: 300)
+        }
+        try await view.activate("Chart_apart.Point_2")
+        #expect(state.selection?.series == "desktop")
+        try await view.act("Mobile", on: "Chart_apart.Point_2")
+        #expect(state.selection?.series == "mobile")
+        #expect(pressed.points.map(\.series) == ["desktop", "mobile"])
+    }
+
     @Test func `the buttons of a chart look closer, move along and show all again`() async throws {
         let state = PantrixChartState()
         let view = try await host {

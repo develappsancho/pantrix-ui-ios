@@ -104,3 +104,29 @@ yazılır.
         söylüyor, `StarFilled` ve ötekiler var. İngilizce saatlerin kimi "09:00", kimi "14.00" yazılmış.
     *   Öneri: metinler koda uydurulsun; palet örneğinde arama bitince yükleme de bitsin.
     *   Durum: açık, karar sahibinin. Buradaki sayfalarda beşi de doğru.
+*   [ ] **Demo'nun veri ve grafik sayfalarında metniyle uyuşmayan yerler (2026-12-25, 1.0.0'da).** Kodu okunarak bulundu.
+    *   Grafikler: `LineChartNumeric`, zirvenin çizgisinin hiçbir ölçümün yerinde olmadığını söylüyor; 9,6 km satırlarda var.
+        `AreaChartPlain` değerlerin kısa yazıldığını söylüyor, `format` yalnız " GB" ekliyor. `SparklineExport`'un adı "son on
+        iki gün", verisi on iki hafta. Bir ölçek örneği, uç verilmese iki çizginin aynı yükseklikte görüneceğini söylüyor;
+        `reference` ucu zaten ona çekiyor. `BarChartLongNames`'te "ucları" yazılmış, doğrusu "uçları".
+    *   Veri: "Code Block" sekiz tür parça olduğunu söylüyor, `CodeTokenKind`'da on tane var. "Diff View"ün ilk örneğinde
+        `active` satırı da değişiyor, metin "geri kalanı aynı" diyor. "Data Table" sabit kolonların tablonun yarısından çoğunu
+        kaplayınca kaydığını söylüyor, sınır 0,6; ok da satırın başında değil sonunda. "Tag" sayfası basılan şeyin çip
+        olduğunu söylüyor, `TagWithAMenu` bir etikete bastırıyor.
+    *   Kod: `TreeViewOwnColors` kılavuz çizgisinin rengini veriyor, çizgiler kapalı. `Graph`'ın düzey düğmelerinin etiketi
+        Türkçe sözden geliyor (`level_Tümü`), dil değişince değişmese de bir testin yazacağı şey değil.
+        `JsonViewSearchControlled`'da arama açıkken basılan satır, aramanın açtıklarını da ekranın kendi kümesine katıyor.
+    *   Öneri: metinler ve örnekler koda uydurulsun.
+    *   Durum: açık, karar sahibinin. Buradaki sayfalarda hepsi doğru.
+*   [ ] **Serileri ayrı okunan bir grafikte ekran okuyucu yalnız ilk seriye basabiliyor (2026-12-25, 1.0.0'da).**
+    *   Nerede: `chart/cartesian/PlotCanvas.kt`, `PlotStrips`.
+    *   Ne: bir yerin basışı hep ilk serinin değerini veriyor; `ChartTooltip(shared = false)` iken ikinci serininkine ekran
+        okuyucuyla ulaşılamıyor, seçim de hangi seri olduğunu söylemiyor. Kodu okunarak bulundu.
+    *   Öneri: öteki seriler, o yerin öğesinde birer eylem (`customActions`) olsun.
+    *   Durum: açık, karar sahibinin. Burada öyle yapıldı (2026-12-25).
+*   [ ] **Kayıt listesine dönen tabloda seçili hücrenin çerçevesi üstteki satırın yazısına biniyor (2026-12-25, 1.0.0'da).**
+    *   Nerede: `data/datatable/DataTableList.kt`, `RecordLine`; `framedAround(around = cellPadding / 2)`.
+    *   Ne: çerçeve dört yana 8 dp taşıyor, bir kaydın satırları arasında 4 dp var. Dar bir ekranda "Data Table" sayfasının "Seçili hücre"
+        örneğinde görünüyor; burada aynı ölçüyle çizilince ekranda görüldü, orada kodu okunarak bulundu.
+    *   Öneri: dikeyde satırların arasından fazla taşmasın.
+    *   Durum: açık, karar sahibinin. Burada düzeltildi (2026-12-25).

@@ -1,6 +1,7 @@
 import PantrixFoundation
 import SwiftUI
 import Testing
+import UIKit
 
 @testable import PantrixComponents
 
@@ -183,6 +184,30 @@ struct DataLogicTests {
         let wide = (1..<3000).map { PantrixGraphLink(from: "0", to: "\($0)") }
         let two = GraphPlan(GraphShape(deep, wide, expanded: nil), room, sizes: sizes)
         #expect(two.size == CGSize(width: 30, height: 59970))
+    }
+
+    /// A wheel or a drag, with the keys that are held.
+    @MainActor
+    private final class Pan: UIPanGestureRecognizer {
+        var fingers = 0
+        var keys: UIKeyModifierFlags = []
+
+        override var numberOfTouches: Int { fingers }
+        override var modifierFlags: UIKeyModifierFlags { keys }
+        override func velocity(in view: UIView?) -> CGPoint { CGPoint(x: 0, y: 100) }
+    }
+
+    @MainActor
+    @Test func `a wheel with control or command held looks closer at a graph, and otherwise is the page's`() {
+        let judge = GraphPan.Judge(PantrixGraphState())
+        let wheel = Pan()
+        #expect(!judge.gestureRecognizerShouldBegin(wheel), "a graph that shows all of itself does not move")
+        for keys: UIKeyModifierFlags in [.command, .control] {
+            wheel.keys = keys
+            #expect(judge.gestureRecognizerShouldBegin(wheel))
+        }
+        wheel.fingers = 1
+        #expect(!judge.gestureRecognizerShouldBegin(wheel), "a finger is no wheel")
     }
 
     @Test func `a graph is looked at closer about a point, and no further than its edge`() throws {

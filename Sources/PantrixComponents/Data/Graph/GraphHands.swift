@@ -1,7 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// A finger or two that drag a graph, and a mouse, a trackpad and a wheel that move it.
+/// A finger or two that drag a graph, and a mouse, a trackpad and a wheel that move it. A wheel turned while Control or
+/// Command is held looks closer instead, or further off, about the pointer.
 struct GraphPan: UIGestureRecognizerRepresentable {
     let state: PantrixGraphState
     let panning: PantrixGraphPanning
@@ -25,9 +26,15 @@ struct GraphPan: UIGestureRecognizerRepresentable {
         case .began, .changed:
             if pan.state == .began { state.halt() }
             let moved = pan.translation(in: pan.view)
-            state.move(by: CGSize(width: moved.x, height: moved.y))
             pan.setTranslation(.zero, in: pan.view)
-        case .ended:
+            if Judge.isZooming(pan) {
+                // A wheel's notch is some ten points: turned away from the reader it looks closer. A flick of a
+                // trackpad is not a leap: one event counts for three notches at the most.
+                state.zoom(by: pow(1.2, min(max(moved.y / 10, -3), 3)), about: context.converter.localLocation)
+            } else {
+                state.move(by: CGSize(width: moved.x, height: moved.y))
+            }
+        case .ended where !Judge.isZooming(pan):
             let speed = pan.velocity(in: pan.view)
             state.fling(at: CGSize(width: speed.x, height: speed.y))
         default: state.halt()
@@ -47,9 +54,14 @@ struct GraphPan: UIGestureRecognizerRepresentable {
         }
 
         func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
-            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            guard let pan = recognizer as? UIPanGestureRecognizer, !Self.isZooming(pan) else { return true }
             let speed = pan.velocity(in: pan.view)
             return pan.numberOfTouches > 1 || state.canMove(by: CGSize(width: speed.x, height: speed.y))
+        }
+
+        /// Whether a wheel is turned while the key is held that it looks closer with.
+        static func isZooming(_ pan: UIPanGestureRecognizer) -> Bool {
+            pan.numberOfTouches == 0 && !pan.modifierFlags.isDisjoint(with: [.command, .control])
         }
 
         func gestureRecognizer(_ recognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {

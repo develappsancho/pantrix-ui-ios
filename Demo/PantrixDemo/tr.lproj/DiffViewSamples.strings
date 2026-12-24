@@ -1,0 +1,9 @@
+"Line %lld" = "Satır %lld";
+"Change %lld: +%lld −%lld" = "Değişiklik %1$lld: +%2$lld −%3$lld";
+"The reviewer was sent here." = "İnceleyen buraya yönlendirildi.";
+"The team was put in without a review." = "Ekip, incelemeden geçmeden eklenmiş.";
+"Open the issue" = "Sorunu aç";
+"Issue opened: team" = "Sorun açıldı: team";
+"Ignore spaces: 1 changed line" = "Boşlukları yok say: 1 değişen satır";
+"Ignore spaces: %lld changed lines" = "Boşlukları yok say: %lld değişen satır";
+"Wrap the lines" = "Satırlar bölünsün";

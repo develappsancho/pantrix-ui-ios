@@ -22,5 +22,7 @@ appId: com.pantrixui.ios.demo
     element:
       id: "${ID}"
     direction: DOWN
-- waitForAnimationToEnd:
-    timeout: 1500
+- runFlow:
+    file: clear_of_bar.yaml
+    env:
+      ID: "${ID}"

@@ -96,8 +96,10 @@ public struct PantrixPagination: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(theme.strings.pagination)
-        .checkContrast("Pagination") {
-            [
+        .checkContrast("Pagination") { [isEnabled = around.isEnabled] in
+            // What is turned off is faint on purpose.
+            guard isEnabled else { return [] }
+            return [
                 .init("content on its ground", paint.content, on: .clear, need: .text),
                 .init("control on its ground", paint.control, on: .clear, need: .mark),
                 .init(
@@ -166,6 +168,8 @@ public struct PantrixPagination: View {
                 .padding(.horizontal, around.theme.spacing.sm)
             steps(back: false, look).layoutPriority(1)
         }
+        // No page is chosen here for a screen reader to tell: the words between the buttons change, and are said.
+        .onChange(of: current) { announce(strings.pageOf(current, count: pageCount), isUrgent: false) }
     }
 
     /// The buttons before the pages, previous and the one to the first page, or the ones after them.

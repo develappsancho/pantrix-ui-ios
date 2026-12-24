@@ -136,7 +136,9 @@ struct TreeCore: View {
                 .scrollBounceBehavior(.basedOnSize)
                 // As tall as its rows, up to the room it has.
                 .frame(maxHeight: rowHeight.map { $0 * CGFloat(shape.count) } ?? .infinity)
-                .animation(motion.animation(motion.normal), value: shape.open)
+                // A branch that opens for a row that is asked for opens at once: rows on their way are not yet where
+                // the scroll looks for them.
+                .animation(state.wanted == nil ? motion.animation(motion.normal) : nil, value: shape.open)
                 .onChange(of: state.wanted, initial: true) { reveal(state, scroll) }
                 .onChange(of: shape.count) { reveal(state, scroll) }
             }

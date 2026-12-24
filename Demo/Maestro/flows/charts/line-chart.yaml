@@ -1,0 +1,41 @@
+# Line chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "line-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linechartplain"
+# Lines from the same rows
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_plain"
+- assertVisible:
+    id: "Chart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linechartnumeric"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linechartcurves"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linecharttoldapart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linechartlabelpriority"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "linechartbare"

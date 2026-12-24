@@ -1,0 +1,93 @@
+# Code Editor: every example's card and its code; the comparison's buttons go from one change to the next and back, the
+# app's button that finishes every TODO leaves none, and its button that opens the find bar shows the bar's search field.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "code-editor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorjson"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorfind"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorquery"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorappstate"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorreadonly"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorcompare"
+# Going from one change of the comparison to the next and back, from its card, where the visit left the page: the change
+# shown is said under the editor. Opened again at its top, the page would be swiped over the editors above, which scroll
+# themselves and not the page.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_nextChange"
+- tapOn:
+    id: "Button_nextChange"
+- tapOn:
+    id: "Button_nextChange"
+- scrollUntilVisible:
+    element:
+      text: ".*(Fark 3 / 8|Change 3 of 8).*"
+    direction: DOWN
+- tapOn:
+    id: "Button_previousChange"
+- scrollUntilVisible:
+    element:
+      text: ".*(Fark 2 / 8|Change 2 of 8).*"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorsoftwrap"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorownlook"
+# The large document last: a swipe over it scrolls its fifty thousand lines and not the page.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeeditorlarge"
+# Finding and replacing from the app's own buttons, on the page opened again at its top.
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "code-editor"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_doneAll"
+- tapOn:
+    id: "Button_doneAll"
+- scrollUntilVisible:
+    element:
+      text: ".*(Kalan TODO|TODOs left): 0.*"
+    direction: DOWN
+# Last, as the find bar's field takes the focus and, on a phone, the keyboard comes up.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_find"
+- tapOn:
+    id: "Button_find"
+- assertVisible:
+    id: "CodeEditor_tasks.TextField_find"

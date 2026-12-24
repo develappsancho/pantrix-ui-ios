@@ -1,0 +1,145 @@
+# Chart: every example's card and its code, and its chart is drawn; a press on a chart reports what it was on, and a
+# tooltip that is held open is closed.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "charttwoseries"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_two_series"
+- assertVisible:
+    id: "Chart_two_series"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartownrows"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartbarsandline"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "charttwoaxes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartmarks"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartaxes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartlegendplace"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "charttooltipkinds"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartowntooltip"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartsharedstate"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartpressed"
+# Pressing a value: the row under the chart says what was pressed.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_chartpressed"
+- assertVisible:
+    id: "Text_log_chartpressed"
+    text: ".*(none yet|henüz yok).*"
+- tapOn:
+    id: "Chart_pressed.Plot"
+- assertNotVisible:
+    id: "Text_log_chartpressed"
+    text: ".*(none yet|henüz yok).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartmissingvalues"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartwithnodata"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartmanyplaces"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "charttimeaxis"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartzoomed"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartnavigated"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartzoomedtogether"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartzoomfromscreen"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartmanypoints"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartexported"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartexportedpart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartpatterns"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartownlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartplacelabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "chartpinnedtooltip"
+# The screen opens March with its tooltip held open, and its close closes it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_pinned.Plot"
+- assertVisible:
+    id: "Chart_pinned.Tooltip"
+- tapOn:
+    id: "Chart_pinned.Tooltip.Close"
+- assertNotVisible:
+    id: "Chart_pinned.Tooltip"

@@ -360,6 +360,19 @@ struct ChartHandTests {
         override func velocity(in view: UIView?) -> CGPoint { speed }
     }
 
+    @Test func `a drag across the strip of all the places is the page's`() {
+        let judge = StripPan.Judge(isTurned: false)
+        let pan = Pan()
+        pan.speed = CGPoint(x: 10, y: 100)
+        #expect(!judge.gestureRecognizerShouldBegin(pan))
+        pan.speed = CGPoint(x: -100, y: 10)
+        #expect(judge.gestureRecognizerShouldBegin(pan))
+        judge.isTurned = true
+        #expect(!judge.gestureRecognizerShouldBegin(pan))
+        pan.speed = CGPoint(x: 10, y: 100)
+        #expect(judge.gestureRecognizerShouldBegin(pan))
+    }
+
     @Test func `a drag the chart has no use for is the page's`() {
         let (state, pressed) = (PantrixChartState(), Pressed())
         let judge = ChartPan.Judge(plot(state, pressed, zoom: PantrixChartZoom()))

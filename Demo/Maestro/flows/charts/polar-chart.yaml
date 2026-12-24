@@ -1,0 +1,41 @@
+# Polar chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "polar-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "polarchartplain"
+# The hours of a day.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "PolarChart_plain"
+- assertVisible:
+    id: "PolarChart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "polarchartgrouped"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "polarchartstacked"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "polarchartpolygon"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "polarchartownlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "polarchartexported"

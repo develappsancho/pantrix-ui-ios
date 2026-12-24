@@ -139,6 +139,38 @@ extension DemoPage {
         case .snackbar: SnackbarSamples.self
         case .commandPalette: CommandPaletteSamples.self
         case .diagnosticsInspector: DiagnosticsInspectorSamples.self
+        case .carousel: CarouselSamples.self
+        case .codeBlock: CodeBlockSamples.self
+        case .codeEditor: CodeEditorSamples.self
+        case .dataTable: DataTableSamples.self
+        case .diffView: DiffViewSamples.self
+        case .graph: GraphSamples.self
+        case .jsonView: JsonViewSamples.self
+        case .listItem: ListItemSamples.self
+        case .pagination: PaginationSamples.self
+        case .treeView: TreeViewSamples.self
+        case .lazyTreeView: LazyTreeViewSamples.self
+        case .tag: TagSamples.self
+        case .chart: ChartSamples.self
+        case .lineChart: LineChartSamples.self
+        case .areaChart: AreaChartSamples.self
+        case .rangeChart: RangeChartSamples.self
+        case .barChart: BarChartSamples.self
+        case .waterfallChart: WaterfallChartSamples.self
+        case .candlestickChart: CandlestickChartSamples.self
+        case .pieChart: PieChartSamples.self
+        case .gauge: GaugeSamples.self
+        case .meterGroup: MeterGroupSamples.self
+        case .statusTracker: StatusTrackerSamples.self
+        case .sparkline: SparklineSamples.self
+        case .scatterChart: ScatterChartSamples.self
+        case .radarChart: RadarChartSamples.self
+        case .polarChart: PolarChartSamples.self
+        case .heatmap: HeatmapSamples.self
+        case .treemap: TreemapSamples.self
+        case .funnelChart: FunnelChartSamples.self
+        case .sankeyChart: SankeyChartSamples.self
+        case .ganttChart: GanttChartSamples.self
         default: nil
         }
     }

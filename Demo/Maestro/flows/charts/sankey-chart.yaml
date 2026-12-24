@@ -1,0 +1,41 @@
+# Sankey Chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "sankey-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sankeychartplain"
+# Where visitors come from and where they go
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Sankey_plain"
+- assertVisible:
+    id: "Sankey_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sankeychartbudget"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sankeychartpress"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sankeychartalign"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sankeychartownsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sankeychartexported"

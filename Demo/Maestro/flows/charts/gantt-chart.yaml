@@ -1,0 +1,49 @@
+# Gantt Chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "gantt-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartplain"
+# The plan of a release
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Gantt_plain"
+- assertVisible:
+    id: "Gantt_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttcharthours"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartpress"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartgroups"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartrows"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartexported"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "ganttchartzoomed"

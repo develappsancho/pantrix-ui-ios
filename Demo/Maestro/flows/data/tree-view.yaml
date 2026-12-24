@@ -1,0 +1,66 @@
+# Tree View: every example's card and its code, and a file is chosen in place of the one that was, and a folder closes
+# on its files.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "tree-view"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewfiles"
+# Folders and files
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "TreeView_files.Node_app_src_theme_kt"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "TreeView_files.Node_app_src_app_kt"
+- tapOn:
+    id: "TreeView_files.Node_app_src_theme_kt"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "TreeView_files.Node_app_src_theme_kt"
+# A press on a folder's row chooses the folder. What opens and closes it is the chevron, which has no tag of its own: it
+# is pressed at the row's start.
+- tapOn:
+    id: "TreeView_files.Node_app_src"
+    point: "4%,50%"
+- assertNotVisible:
+    id: "TreeView_files.Node_app_src_theme_kt"
+- tapOn:
+    id: "TreeView_files.Node_app_src"
+    point: "4%,50%"
+- assertVisible:
+    id: "TreeView_files.Node_app_src_theme_kt"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewpermissions"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewfiltered"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewlazy"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewoutline"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewonafill"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "treeviewowncolors"

@@ -1,0 +1,13 @@
+"The token may be null here; `!!` brings the app down." = "Jeton burada boş olabilir; `!!` uygulamayı çökertir.";
+"The length of time belongs in a named constant." = "Süre sabiti bir ada alınmalı.";
+"Added" = "Eklendi";
+"Removed" = "Çıkarıldı";
+"1. Signature" = "1. İmza";
+"2. State" = "2. Durum";
+"3. Drawing" = "3. Çizim";
+"Let a long line go on under itself" = "Uzun satır kendi altında sürsün";
+"Code copied to the clipboard" = "Kod panoya kopyalandı";
+"The code could not be copied" = "Kod panoya kopyalanamadı";
+"4 lines" = "4 satır";
+"Setup" = "Kurulum";
+"# Run the tests" = "# Testleri çalıştır";

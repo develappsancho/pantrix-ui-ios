@@ -120,6 +120,14 @@ struct PlotView: View {
                     .accessibilityElement()
                     .accessibilityLabel(chart.said(at: index))
                     .modifier(Pressed(action: press(index, points.first)))
+                    .accessibilityActions {
+                        // A finger presses the series it is nearest to: here each of the others has its own name.
+                        if pointing.onSelect != nil {
+                            ForEach(points.dropFirst(), id: \.series) { point in
+                                Button(point.name) { press(index, point)?() }
+                            }
+                        }
+                    }
                     .pantrixTestTag(chart.look.tag.map { "\($0).Point_\(index + 1)" })
                     .offset(x: strip.minX, y: strip.minY)
                     .allowsHitTesting(false)
@@ -130,7 +138,10 @@ struct PlotView: View {
     private func press(_ index: Int, _ point: PantrixChartPoint?) -> (() -> Void)? {
         guard let onSelect = pointing.onSelect, let point else { return nil }
         return {
-            pointing.state.selection = PantrixChartSelection(x: chart.model.places[index])
+            pointing.state.selection = PantrixChartSelection(
+                x: chart.model.places[index],
+                series: pointing.isShared ? nil : point.series
+            )
             onSelect(point)
             pointing.report.selected(point.series)
         }

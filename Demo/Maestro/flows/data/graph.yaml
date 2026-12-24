@@ -1,0 +1,52 @@
+# Graph: every example's card and its code; the graph's own Fit shows a phone all of the order, and an item's card is
+# chosen in place of the customer's. A graph takes a swipe that lands on it only as far as its ground goes: the next one
+# scrolls the page.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "graph"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "graphdocument"
+# A document's structure: at its own size it is wider than a phone, so it is fitted first.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "order.IconButton_fit"
+- tapOn:
+    id: "order.IconButton_fit"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Graph_order.Node_customer"
+- tapOn:
+    id: "Graph_order.Node_item_0"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Graph_order.Node_item_0"
+- assertVisible:
+    id: "Graph_order.Node_customer"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "graphteam"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "graphpipeline"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "graphlarge"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "graphownlook"

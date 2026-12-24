@@ -1,0 +1,60 @@
+# Funnel Chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "funnel-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartplain"
+# From a visit to a payment
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Funnel_plain"
+- assertVisible:
+    id: "Funnel_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartshape"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartsteps"
+# Steps with their losses: each step's head and foot stand about it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Funnel_steps.Stage_2"
+- assertVisible:
+    text: "2. (Üyelik|Sign-ups)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartrates"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartpress"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartwidening"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "funnelchartexported"

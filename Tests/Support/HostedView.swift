@@ -99,6 +99,22 @@ final class HostedView {
         await settle()
     }
 
+    /// Does one of the things an element offers besides being pressed, as a screen reader does it.
+    ///
+    /// - Parameters:
+    ///   - name: What the action is called.
+    ///   - tag: The automation tag of the element.
+    func act(_ name: String, on tag: String) async throws {
+        let actions = try element(tagged: tag).object.accessibilityCustomActions ?? []
+        guard let action = actions.first(where: { $0.name == name }) else { throw Missing.element("\(tag): \(name)") }
+        if let handler = action.actionHandler {
+            guard handler(action) else { throw Missing.change }
+        } else {
+            _ = action.target?.perform(action.selector, with: action)
+        }
+        await settle()
+    }
+
     /// Makes an element that is adjusted, a handle or a slider, larger or smaller by a step.
     ///
     /// - Parameters:

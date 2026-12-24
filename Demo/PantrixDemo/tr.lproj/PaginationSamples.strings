@@ -1,0 +1,7 @@
+"Page %lld was asked for" = "%lld. sayfa istendi";
+"%lld–%lld of %lld orders" = "%3$lld siparişten %1$lld–%2$lld arası";
+"Order #%@" = "Sipariş #%@";
+"Items: %lld" = "%lld ürün";
+"Neither is given: one page on each side, one at each end" = "İkisi de verilmedi: yanlarda birer, uçlarda birer sayfa";
+"The list is loading" = "Liste yükleniyor";
+"%lld orders to a page: page %lld was opened" = "Sayfada %1$lld sipariş: %2$lld. sayfa açıldı";

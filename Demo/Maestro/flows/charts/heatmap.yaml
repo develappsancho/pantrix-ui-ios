@@ -1,0 +1,55 @@
+# Heatmap: every example's card and its code, and its chart is drawn and named, and a press on a cell reports what it
+# was on.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "heatmap"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "heatmapplain"
+# A week by the hour
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Heatmap_plain"
+- assertVisible:
+    id: "Heatmap_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "heatmapsteps"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "heatmaptwocolours"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "heatmappressed"
+# Pressing a cell: Thursday at one o'clock, in the middle of the chart.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_heatmappressed"
+- assertVisible:
+    id: "Text_log_heatmappressed"
+    text: ".*(none yet|henüz yok).*"
+- tapOn:
+    id: "Heatmap_pressed.Cell_21"
+- assertVisible:
+    id: "Text_log_heatmappressed"
+    text: ".*, 13: 35.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "heatmapexported"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "heatmapbands"

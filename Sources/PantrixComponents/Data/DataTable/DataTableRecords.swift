@@ -50,7 +50,7 @@ struct TableRecords<Row>: View {
     }
 
     private var loading: some View {
-        VStack(spacing: 0) {
+        DocumentScroll(isLong: false) {
             ForEach(0..<options.loadingRows, id: \.self) { record in
                 PantrixSkeletonText(lines: min(3, table.columns.count))
                     .padding(look.cellPadding)
@@ -218,7 +218,10 @@ private struct TableRecord<Row>: View {
         .modifier(InAPressedRow(press: row.isEnabled ? press : nil, isWords: column.words != nil))
         .overlay {
             if isChosen {
-                Rectangle().inset(by: 1 - look.cellPadding / 2).stroke(look.paint.cellFrame, lineWidth: cellFrameWidth)
+                // Above and under it is another line: the frame goes no further than the gap between the two.
+                Rectangle().strokeBorder(look.paint.cellFrame, lineWidth: cellFrameWidth)
+                    .padding(.horizontal, -look.cellPadding / 2)
+                    .padding(.vertical, -lineGap)
             }
         }
         .accessibilityElement(children: .combine)

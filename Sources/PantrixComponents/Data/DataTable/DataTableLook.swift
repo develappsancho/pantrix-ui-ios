@@ -150,10 +150,13 @@ private struct TableRowButton: ViewModifier {
     let paint: TableRowPaint
     let said: String
     let press: (() -> Void)?
+    @Environment(\.isEnabled) private var isTableEnabled
 
     func body(content: Content) -> some View {
         if let press {
-            content.modifier(
+            // A closed row is not pressed, and what stands in it still is: the chevron that opens it, a button in a
+            // cell.
+            content.environment(\.isEnabled, isTableEnabled).modifier(
                 RowPress(
                     paint: RowPaint(fill: nil, ink: paint.ink, ring: paint.ring),
                     label: said,

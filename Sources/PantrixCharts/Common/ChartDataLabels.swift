@@ -86,12 +86,12 @@ public enum PantrixChartDataLabelPosition: Hashable, Sendable, CaseIterable {
 
 /// How a line with more points in view than its plot has room for is drawn through fewer of them.
 public enum PantrixChartDecimationAlgorithm: Hashable, Sendable, CaseIterable {
-    /// Of the points that stand in one column of the plot's pixels, the first, the highest, the lowest and the last:
-    /// the line covers every pixel the whole line would, its peaks and its dips among them.
+    /// Of the values that stand in one column of the plot, a point wide, the first, the highest, the lowest and the
+    /// last: the line goes as high and as low there as the whole line would, its peaks and its dips among them.
     case minMax
-    /// As many points as the plot is pixels wide, each the one of its share of the points that makes the largest
-    /// triangle with the point kept before it and the share after it (Largest-Triangle-Three-Buckets, Steinarsson,
-    /// 2013): the line keeps its shape with a point to a pixel, though a peak between two kept points is cut off.
+    /// As many values as the plot is points wide, each the one of its share of the values that makes the largest
+    /// triangle with the one kept before it and the share after it (Largest-Triangle-Three-Buckets, Steinarsson,
+    /// 2013): the line keeps its shape with a value to a point, though a peak between two kept ones is cut off.
     case lttb
 }
 
@@ -104,7 +104,7 @@ public enum PantrixChartDecimationAlgorithm: Hashable, Sendable, CaseIterable {
 ///     decimation: PantrixChartDecimation(threshold: 2000))
 /// ```
 public struct PantrixChartDecimation: Hashable, Sendable {
-    /// How many places of a line may be in view before it is thinned. Left out, twice as many as the plot is pixels
+    /// How many places of a line may be in view before it is thinned. Left out, twice as many as the plot is points
     /// wide.
     public let threshold: Int?
     /// Which of the points are kept.
@@ -112,7 +112,7 @@ public struct PantrixChartDecimation: Hashable, Sendable {
 
     /// - Parameters:
     ///   - threshold: How many places of a line may be in view before it is thinned, or nil for twice as many as the
-    ///     plot is pixels wide.
+    ///     plot is points wide.
     ///   - algorithm: Which of the points are kept.
     public init(threshold: Int? = nil, algorithm: PantrixChartDecimationAlgorithm = .minMax) {
         precondition(threshold ?? 0 >= 0, "A line is thinned past a count of its points: \(threshold ?? 0)")

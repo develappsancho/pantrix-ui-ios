@@ -32,18 +32,37 @@ struct BroughtIntoView: UIViewRepresentable {
         }
 
         private func show() {
+            // How far what is in view will have gone up once every scroll inside the next has come to its end: a scroll
+            // that is on its way still says where it was.
+            var gone: CGFloat = 0
             var around = superview
             while let next = around {
                 if let scroll = next as? UIScrollView {
-                    var row = convert(bounds, to: scroll)
-                    // Up and down alone: a row may be wider than what it scrolls in.
-                    row.origin.x = scroll.contentOffset.x
-                    row.size.width = 1
-                    scroll.scrollRectToVisible(row, animated: !UIAccessibility.isReduceMotionEnabled)
+                    let row = convert(bounds, to: scroll).offsetBy(dx: 0, dy: -gone)
+                    let way = scroll.way(to: row)
+                    if way != 0 {
+                        let to = CGPoint(x: scroll.contentOffset.x, y: scroll.contentOffset.y + way)
+                        scroll.setContentOffset(to, animated: !UIAccessibility.isReduceMotionEnabled)
+                    }
+                    gone += way
                 }
                 around = next.superview
             }
             done()
         }
+    }
+}
+
+extension UIScrollView {
+    /// How far the view has to scroll for a row to be in sight, no further than it has to go and than there is: down
+    /// for one below, up for one above, and nothing for one in sight already.
+    fileprivate func way(to row: CGRect) -> CGFloat {
+        let seen = bounds.inset(by: adjustedContentInset)
+        let way =
+            row.minY < seen.minY || row.height > seen.height
+            ? row.minY - seen.minY : max(0, row.maxY - seen.maxY)
+        let least = -adjustedContentInset.top
+        let most = max(least, contentSize.height + adjustedContentInset.bottom - bounds.height)
+        return min(max(contentOffset.y + way, least), most) - contentOffset.y
     }
 }

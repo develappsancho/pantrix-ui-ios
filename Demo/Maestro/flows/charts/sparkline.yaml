@@ -1,0 +1,45 @@
+# Sparkline: every example's card and its code, and its line is drawn.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "sparkline"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklineplain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklinekinds"
+# A line, an area and bars.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Sparkline_line"
+- assertVisible:
+    id: "Sparkline_line"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklinegapsandbelowzero"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklineownlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklinecurveandtarget"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklinesharedscale"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "sparklineexported"

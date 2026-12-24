@@ -1,0 +1,66 @@
+# Code Block: every example's card and its code; a block that copies has its copy button and says it copied, and one that
+# does not copy has none.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "code-block"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblocksnippet"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockfile"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockfinding"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockchanges"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblocksteps"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockwrapped"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockcopy"
+# Copying, and the end of the header
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "CodeBlock_copied.Button_copy"
+- assertNotVisible:
+    id: "CodeBlock_plain.Button_copy"
+- tapOn:
+    id: "CodeBlock_copied.Button_copy"
+# The line stands under the second block, which a phone can leave under the bottom bar.
+- scrollUntilVisible:
+    element:
+      id: "Text_log_codeblockcopy"
+      text: ".*(Code copied|panoya kopyalandı).*"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblocktabs"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockinacard"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "codeblockhandtokens"

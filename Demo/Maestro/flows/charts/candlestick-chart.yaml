@@ -1,0 +1,45 @@
+# Candlestick Chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "candlestick-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartplain"
+# Three weeks of a price
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_plain"
+- assertVisible:
+    id: "Chart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartohlc"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartwithaverage"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartwithvolume"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartintime"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "candlestickchartpress"

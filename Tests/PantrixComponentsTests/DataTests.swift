@@ -43,6 +43,7 @@ struct DataTests {
         let jumped = Box(0)
         let stage = try await Stage {
             PantrixPagination(page: Bindable(page).value, pageCount: 9, firstAndLast: true, tagKey: "rows")
+            PantrixPagination(page: .constant(4), pageCount: 9, tagKey: "waiting").disabled(true)
             PantrixPageSize(pageSize: Bindable(size).value, tagKey: "rows")
             PantrixPageJump(pageCount: 9, tagKey: "rows") { jumped.value = $0 }
         }
@@ -109,13 +110,13 @@ struct DataTests {
                 trailing: { node in if node.key == "docs" { PantrixTag("2") } }
             )
         }
-        #expect(!stage.has("TreeView_files.Node_app/a"))
+        #expect(!stage.has("TreeView_files.Node_app_a"))
         #expect(try stage.element("TreeView_files.Node_app").value.contains("Collapsed"))
         open.value = ["app"]
-        try await stage.view.settle { stage.has("TreeView_files.Node_app/a") }
-        try await stage.activate("TreeView_files.Node_app/a")
+        try await stage.view.settle { stage.has("TreeView_files.Node_app_a") }
+        try await stage.activate("TreeView_files.Node_app_a")
         #expect(chosen.value == ["app/a"])
-        #expect(try stage.element("TreeView_files.Node_app/a").traits.contains(.selected))
+        #expect(try stage.element("TreeView_files.Node_app_a").traits.contains(.selected))
         #expect(stage.told == ["TreeView.select(TreeView_files)"])
         #expect(await stage.findings.settled().isEmpty)
     }
@@ -134,7 +135,7 @@ struct DataTests {
         }
         try await stage.activate("TreeView_files.Node_app")
         #expect(chosen.value.isSuperset(of: ["app/a", "app/b"]))
-        try await stage.activate("TreeView_files.Node_app/a")
+        try await stage.activate("TreeView_files.Node_app_a")
         #expect(!chosen.value.contains("app/a"))
     }
 
@@ -158,11 +159,39 @@ struct DataTests {
             }
         }
         let shown = try #require(stage)
-        #expect(shown.has("LazyTreeView_many.Node_1/2"))
+        #expect(shown.has("LazyTreeView_many.Node_1_2"))
         #expect(shown.tags.count < 60)
         state.scrollToKey("50000")
         try await shown.view.settle { shown.has("LazyTreeView_many.Node_50000") }
         #expect(time < .seconds(5), "\(time)")
+    }
+
+    @Test func `a branch opened and a row in it asked for at once is scrolled to`() async throws {
+        let orders = (0..<60).map { order in
+            PantrixTreeNode(
+                key: "o\(order)",
+                label: "Order \(order)",
+                children: (0..<60).map { PantrixTreeNode(key: "o\(order)i\($0)", label: "Item \($0)") }
+            )
+        }
+        let state = PantrixTreeViewState()
+        let open = Box<Set<String>>([])
+        let room = Box(CGRect.zero)
+        let stage = try await Stage {
+            // With the motion the test theme leaves out: the rows of the branch are on their way as the tree scrolls.
+            PantrixTheme(motion: PantrixMotion(reduceMotion: false)) {
+                PantrixLazyTreeView(nodes: orders, expanded: Bindable(open).value, state: state, tagKey: "orders")
+                    .frame(height: 360)
+                    .placed { room.value = $0 }
+            }
+        }
+        for key in ["o40i42", "o3i50", "o59i59"] {
+            open.value.insert(String(key.prefix { $0 != "i" }))
+            state.scrollToKey(key)
+            try await stage.view.settle { stage.inSight("LazyTreeView_orders.Node_\(key)", of: room.value) }
+            try await Task.sleep(for: .milliseconds(400))
+            #expect(stage.inSight("LazyTreeView_orders.Node_\(key)", of: room.value), "\(key) stays")
+        }
     }
 
     // MARK: Code
@@ -257,6 +286,29 @@ struct DataTests {
         #expect(state.wanted == nil)
         #expect(stage.has("JsonView_b.Note_fault"))
         #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a document scrolls in its own height, and the page round it stands still`() async throws {
+        let orders = (0..<40).map { #"{"id": \#($0), "status": "sent", "total": 1}"# }
+        let json = "[\(orders.joined(separator: ","))]"
+        let state = PantrixJsonViewState()
+        let room = Box(CGRect.zero)
+        let stage = try await Stage {
+            ScrollView {
+                VStack(spacing: 0) {
+                    PantrixJsonView(json, expandedDepth: 1, state: state, tagKey: "orders")
+                        .frame(height: 240)
+                        .placed { room.value = $0 }
+                    Color.clear.frame(height: 2000)
+                }
+            }
+        }
+        let stood = room.value
+        state.scrollToPath("/36/status")
+        try await stage.view.settle { stage.inSight("JsonView_orders.Row_/36/status", of: stood) }
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(room.value == stood)
+        #expect(stage.inSight("JsonView_orders.Row_/36/status", of: stood))
     }
 
     @Test func `a JSON view asks its caller to open a value`() async throws {
@@ -391,11 +443,14 @@ struct DataTests {
         #expect(open.value == ["Grace"])
         try await stage.activate("DataTable_guests.Row_Grace")
         #expect(pressed.all == ["Grace"])
+        #expect(try !stage.element("DataTable_guests.Row_Alan").isEnabled)
+        try await stage.activate("DataTable_guests.Toggle_Alan")
+        #expect(open.value == ["Alan"], "what a closed row holds is read all the same")
         #expect(try stage.element("DataTable_guests.Cell_Ada/city").traits.contains(.selected))
         #expect(stage.has("DataTable_guests.Slot_toolbar") && stage.has("DataTable_guests.Slot_footer"))
         #expect(
             stage.told
-                == ["sort", "selectAll", "select", "expand", "expand", "open"].map {
+                == ["sort", "selectAll", "select", "expand", "expand", "open", "expand"].map {
                     "DataTable.\($0)(DataTable_guests)"
                 }
         )
@@ -425,9 +480,13 @@ struct DataTests {
             PantrixDataTable(rows: guests, columns: columns, loading: true, loadingRows: 2, layout: .list, tagKey: "b")
             PantrixDataTable(rows: [], columns: columns, tagKey: "c")
             PantrixDataTable(rows: [], columns: columns, tagKey: "d", empty: { PantrixText("Nobody yet") })
+            PantrixDataTable(rows: guests, columns: columns, loading: true, loadingRows: 40, layout: .list, tagKey: "e")
+                .frame(height: 200)
+                .pantrixTestTag("room")
         }
         #expect(try stage.element("DataTable_a.State_loading").label == "Loading")
         #expect(try stage.element("DataTable_b.State_loading").label == "Loading")
+        #expect(try stage.element("DataTable_e.State_loading").frame.height <= 200, "they keep to the room they have")
         #expect(stage.said.contains("No rows") && stage.said.contains("Nobody yet"))
     }
 

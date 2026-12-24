@@ -39,7 +39,8 @@ public struct PantrixChartTooltip {
     ///   - format: How a value is written in the tooltip and to a screen reader, or nil for the axis' way.
     ///   - pin: Whether a press holds the tooltip open until the reader closes it.
     ///   - content: The card's own content, in the place of the heading and the rows: given the values at the place,
-    ///     the one pointed at where the series are told apart. The card around it stays the chart's.
+    ///     the one pointed at where the series are told apart. The card around it stays the chart's. Written with its
+    ///     name, `PantrixChartTooltip(content: { … })`: a closure alone after the call is `format`.
     public init<Content: View>(
         shared: Bool = true,
         crosshair: Bool = true,

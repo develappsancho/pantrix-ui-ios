@@ -1,0 +1,45 @@
+# Gauge: every example's card and its code, and its gauge is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "gauge"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugeplain"
+# A value on a scale.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Gauge_plain"
+- assertVisible:
+    id: "Gauge_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugesegments"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugeneedle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugebelowzero"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugeowncenter"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugeownlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "gaugeexported"

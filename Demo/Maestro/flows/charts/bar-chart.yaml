@@ -1,0 +1,69 @@
+# Bar chart: every example's card and its code, and its chart is drawn and named.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "bar-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartplain"
+# A single amount
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Chart_plain"
+- assertVisible:
+    id: "Chart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartstacked"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartbelowzero"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartonebyone"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartmanyplaces"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartlongnames"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barcharthorizontal"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barcharthorizontalstacked"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartlongranking"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartshares"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartsecondaxis"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "barchartownlook"

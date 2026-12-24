@@ -1,0 +1,49 @@
+# List Item: every example's card and its code, and a press on an inbox's row chooses it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - data
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "list-item"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listiteminbox"
+# An inbox: a press chooses the row. The one after it is brought into sight, so that the row is clear of the bar at the
+# foot.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ListItem_mail_2"
+- tapOn:
+    id: "ListItem_mail_1"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "ListItem_mail_1"
+- assertVisible:
+    id: "ListItem_mail_0"
+    selected: false
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listitemsettings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listitemthreelines"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listitemfound"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listitemsizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listitemown"

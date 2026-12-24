@@ -129,7 +129,7 @@ struct TreeRow: View {
         .overlay(alignment: .trailing) {
             if let action = scene.action(of: node) { button(action, padding, quiet) }
         }
-        .pantrixTestTag(scene.tag.map { "\($0).Node_\(node.tagPart)" })
+        .pantrixTestTag(scene.tag.map { "\($0).\(pantrixTestTagOf("Node", tagKey: node.tagKey ?? node.key))" })
     }
 
     /// Whether the row is chosen, or its checkbox checked.
@@ -244,7 +244,7 @@ struct TreeRow: View {
             }
         )
         .accessibilityHidden(true)
-        .pantrixTestTag(scene.tag.map { "\($0).Action_\(node.tagPart)" })
+        .pantrixTestTag(scene.tag.map { "\($0).\(pantrixTestTagOf("Action", tagKey: node.tagKey ?? node.key))" })
     }
 }
 

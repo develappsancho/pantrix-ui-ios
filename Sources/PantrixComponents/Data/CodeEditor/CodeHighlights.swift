@@ -11,7 +11,7 @@ final class CodeHighlights {
     /// The first line whose reading may be of another text, and how many lines before an edit were read right.
     private var cursor = 0
     private var known = 0
-    /// The most of a line that is read: a line longer than that is written in one colour from there.
+    /// How far into a line its brackets are paired: a line longer than this is no code somebody reads.
     static let longLine = 10_000
 
     init(_ highlighter: AnyHighlighter, of document: CodeDocument) {

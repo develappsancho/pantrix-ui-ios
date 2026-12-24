@@ -1,0 +1,16 @@
+"1 level" = "1 düzey";
+"2 levels" = "2 düzey";
+"All" = "Hepsi";
+"Search the orders" = "Siparişlerde ara";
+"A long line goes on under itself" = "Uzun satır kendi altında sürsün";
+"Document copied to the clipboard" = "Belge panoya kopyalandı";
+"The document could not be copied" = "Belge panoya kopyalanamadı";
+"Open all" = "Hepsini aç";
+"All opened, open paths: %lld" = "Hepsi açıldı, açık yol: %lld";
+"Close all" = "Hepsini kapat";
+"All closed, open paths: %lld" = "Hepsi kapatıldı, açık yol: %lld";
+"Line pressed, open paths: %lld" = "Satıra basıldı, açık yol: %lld";
+"Search the settings" = "Ayarlarda ara";
+"root" = "kök";
+"Selected path: %@" = "Seçilen yol: %@";
+"Last order" = "Son sipariş";

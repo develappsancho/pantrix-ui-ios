@@ -58,10 +58,10 @@ struct TableColumns<Row>: View {
         .onChange(of: geometry, initial: true) { state.shows(geometry, keys: table.columns.map(\.key)) }
     }
 
-    /// Blocks where the values will be, in the table's columns, so that the page does not jump when they come. They say
-    /// once, together, that the table is loading.
+    /// Blocks where the values will be, in the table's columns, so that the page does not jump when they come. They
+    /// keep to the height the table is given, as the rows do, and say once, together, that the table is loading.
     private func loading(_ frame: TableFrame) -> some View {
-        VStack(spacing: 0) {
+        DocumentScroll(isLong: false) {
             ForEach(0..<options.loadingRows, id: \.self) { row in
                 TableRow(frame: frame, minHeight: look.rowMinHeight) { _ in
                     Color.clear.frame(width: look.boxWidth, height: 0)

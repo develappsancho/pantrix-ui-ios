@@ -218,6 +218,40 @@ yarım kalan ya da doğrulanamayan bir şey.
         okla gezilir; sekmelerde Home ve End ilk ve son sekmeye gider, Delete kapatılabilen sekmeyi kapatır. Burada
         sekmelerde yalnız oklar var, öteki ikisinde hiçbiri yok.
     *   Öneri: klavyesi olan bir iPad için, 1.0.0'dan önce, imleç ve odak maddesiyle birlikte.
+*   [x] **Veri ve grafiklerde demo'nun bulduğu on bir eksik (2026-12-25).** Kapandı (2026-12-25, 13.6): tabloda kapalı bir satırın oku
+    basılmıyordu, yüklenen satırlar verilen yükseklikten taşıyordu, adsız bir başlık okunuyordu, listede seçili hücrenin
+    çerçevesi üstteki yazıya biniyordu; JSON ve fark görünümü bir satıra giderken sayfayı da kaydırıyordu; tembel ağaç,
+    dalı o anda açılan bir satıra gidemiyordu; ağaç satırlarının etiketi ölçününkinden ayrıydı; grafikte ekran okuyucu yalnız ilk
+    seriye basabiliyordu, gezgin şeridi sayfayı kaydıran parmağı da alıyordu; grafta tuşla tekerlek yakınlaştırmıyordu; kısa sayfalama satırı sayfanın değiştiğini söylemiyordu.
+    `DataTests`, `DataLogicTests`, `ChartViewTests` ve `ChartHandTests` tutar; çerçeveye, adsız başlığa ve sayfalamanın söylediğine ekranda ve
+    kodda bakıldı.
+*   [ ] **Veri bileşenlerinde klavye ve imleç (2026-12-25).** Hepsi kodu okunarak bulundu.
+    *   Nerede: `Sources/PantrixComponents/Data`.
+    *   Ne: tabloda klavyenin odağı görünmeyen bir kolondaki düğmeye gelince tablo oraya kaymıyor, ok ve Page tuşları da onu
+        kaydırmıyor. Sayfalamada son sayfaya klavyeyle gelince basılamaz olan düğmenin odağı kayboluyor; "sayfaya git"
+        alanı Return'den sonra odağını bırakıyor. Slaytta düğmeler, imleç gittikten sonra da duruyor ve klavye için hiç
+        çıkmıyor; bir noktaya tıklamak o slayta değil bir sonrakine götürüyor. Compose Multiplatform kütüphanesinde hepsi var.
+    *   Öneri: yukarıdaki maddeyle birlikte.
+*   [ ] **Bir dalı açan eylemin adı bir durum sözü (2026-12-25).**
+    *   Nerede: `Data/Common/TreeRow.swift`, `Data/JsonView/JsonRow.swift`, `Data/Graph/GraphCard.swift`.
+    *   Ne: VoiceOver'ın eylemler listesinde "Genişlet" ve "Daralt" yerine "Genişletildi" ve "Daraltıldı" yazıyor; kütüphanenin
+        sözlerinde eylemin kendisi yok. Compose Multiplatform'da onu ekran okuyucu söyler.
+    *   Öneri: `PantrixStrings`'e üç dilde iki söz.
+*   [ ] **Tablo, VoiceOver'a hücrenin satırını ve kolonunu söylemiyor (2026-12-25).**
+    *   Ne: Compose Multiplatform kütüphanesi tablonun boyutunu ve her hücrenin yerini bildirir. SwiftUI'da bunun değiştiricisi yok.
+    *   Öneri: `UIAccessibilityContainerDataTable` ile denensin.
+*   [ ] **Yüksekliği verilen kısa tablo o yüksekliği doldurmuyor (2026-12-25).**
+    *   Ne: üç satırlık bir tabloya 320 punto verilince satırları kadar kalıyor, altlığı da yukarı çıkıyor; Compose Multiplatform
+        kütüphanesinde altlık yerinde durur. SwiftUI'da bir görünüm, verilen yerin kesin mi en çok mu olduğunu bilmiyor.
+    *   Öneri: tablonun `State`'ine ya da stiline bir seçenek; demo'nun örneği `alignment: .top` ile yazıldı.
+*   [ ] **Kod düzenleyicide iki eksik (2026-12-25).** İkisi de kodu okunarak bulundu.
+    *   Nerede: `Sources/PantrixComponents/Data/CodeEditor`.
+    *   Ne: bir satırın işaretine verilen açıklama (`PantrixCodeMark.description`) VoiceOver'a söylenmiyor; kod bloğu ile fark
+        görünümü söylüyor. İmleçle açılan bir ileti, imleç onun üstüne gidince büyük ihtimalle kapanıyor, düğmelerine imleçle
+        ulaşılamıyor. Compose Multiplatform kütüphanesinde ikisi de çalışıyor.
+    *   Öneri: açıklama satırın değerine eklensin; ileti, imleç onun üstündeyken dursun.
+*   [ ] **Kendi düğmelerinden dar kalan sayfalama yerinden taşıyor (2026-12-25).** Compose Multiplatform kütüphanesi kısa satırı
+    küçülterek çizer. Kodu okunarak bulundu.
 *   [ ] **Kendiliğinden daralan yan menü pencerenin genişliğine bakıyor (2026-12-25).**
     *   Nerede: `Sources/PantrixComponents/Navigation/Sidebar`, `adaptive`.
     *   Ne: Compose Multiplatform kütüphanesinde menü, içinde durduğu yerin genişliğine bakar; burada pencereninkine. Menü bir

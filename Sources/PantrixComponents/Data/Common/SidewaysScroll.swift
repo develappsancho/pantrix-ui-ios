@@ -224,8 +224,7 @@ private struct SidewaysBar: View {
 }
 
 extension View {
-    /// Lets a drag, a trackpad and the left and right keys of a keyboard scroll the parts of the view that move
-    /// together, and shows how far they are.
+    /// Lets a drag, a trackpad and a wheel scroll the parts of the view that move together, and shows how far they are.
     ///
     /// - Parameters:
     ///   - scroll: How far the parts are.

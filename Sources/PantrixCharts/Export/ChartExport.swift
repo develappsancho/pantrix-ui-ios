@@ -23,8 +23,8 @@ public enum PantrixChartExportFormat: String, Hashable, Sendable, CaseIterable {
 /// What lets a reader take a chart out of the app as a file: given to a chart as its `export`, it puts a button among
 /// the chart's own, which makes the file and hands it to `onExport`.
 ///
-/// The chart makes the file and does nothing with it: where a file goes is the app's to say. `PantrixShareSheet` shares
-/// it.
+/// The chart makes the file and does nothing with it: where a file goes is the app's to say. The environment's
+/// `pantrixFileSaver` hands it to the reader to keep.
 ///
 /// The file shows the chart as it is on the screen, with what the reader has done to it: the series they have taken out
 /// are out, and of a chart that is looked at closer it shows the part in view. The place that is pointed at and its
@@ -32,7 +32,7 @@ public enum PantrixChartExportFormat: String, Hashable, Sendable, CaseIterable {
 ///
 /// ```swift
 /// let export = PantrixChartExport(fileName: "revenue") { file in
-///     share(file.name, file.data)
+///     Task { await saver?.save(PantrixFile(name: file.name, data: file.data, mimeType: file.mimeType)) }
 /// }
 /// PantrixLineChart(data: months, x: { $0.name }, values: revenue, export: export)
 /// ```

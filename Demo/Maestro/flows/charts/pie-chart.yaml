@@ -1,0 +1,74 @@
+# Pie chart: every example's card and its code, its chart is drawn and named, and a press on a slice is reported.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - charts
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "pie-chart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartplain"
+# The shares of a whole.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "PieChart_plain"
+- assertVisible:
+    id: "PieChart_plain"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartring"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartlabels"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartlabelplace"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piecharthalf"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartgathered"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartlegendplace"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartpressed"
+# A press on the first slice is told under the example.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_log_piechartpressed"
+- assertVisible:
+    id: "Text_log_piechartpressed"
+    text: ".*(none yet|henüz yok).*"
+- tapOn:
+    id: "PieChart_pressed.Slice_1"
+- assertNotVisible:
+    id: "Text_log_piechartpressed"
+    text: ".*(none yet|henüz yok).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartchanging"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartownlook"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "piechartexported"

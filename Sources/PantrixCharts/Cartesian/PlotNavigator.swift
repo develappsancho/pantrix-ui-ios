@@ -1,6 +1,7 @@
 import PantrixComponents
 import PantrixFoundation
 import SwiftUI
+import UIKit
 
 /// The strip all the places of a chart lie on: the first place at its start, which is its right in a language read from
 /// the right, and the last at its end. The strip of a chart whose places go down its side goes down too, and is a strip
@@ -86,20 +87,11 @@ struct PlotNavigator: View {
             SheetView(sheet: sheet(track, proxy.size))
         }
         .contentShape(.rect)
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { drag in
-                    let (at, by) =
-                        isTurned
-                        ? (drag.startLocation.y, drag.translation.height)
-                        : (drag.startLocation.x, drag.translation.width)
-                    move(track, from: at, by: by)
-                }
-                .onEnded { _ in
-                    held = nil
-                    dragged = 0
-                }
-        )
+        .onTapGesture { place in
+            move(track, from: isTurned ? place.y : place.x, by: 0)
+            letGo()
+        }
+        .gesture(StripPan(isTurned: isTurned, move: { move(track, from: $0, by: $1) }, end: letGo))
         .takesKeys(true, holds: $holdsKeys, keys: $keys) { take(ChartKey($0), isTurned: isTurned) }
         .focusRing(
             keys.isShown,
@@ -143,6 +135,11 @@ struct PlotNavigator: View {
         case .end: state.show(state.window.endMoved(by: along, least: zoom.least))
         case .part, nil: state.show(state.window.moved(by: along))
         }
+    }
+
+    private func letGo() {
+        held = nil
+        dragged = 0
     }
 
     private func take(_ press: ChartKey, isTurned: Bool) -> Bool {
@@ -210,6 +207,47 @@ struct PlotNavigator: View {
             sheet.part(pointing.state.window, track, room.height, look)
         }
         return sheet
+    }
+}
+
+/// A drag along the strip, by a finger or a pointer. One that goes across it is the page's, which scrolls under it.
+struct StripPan: UIGestureRecognizerRepresentable {
+    /// Whether the strip goes down the chart's side.
+    let isTurned: Bool
+    /// Told where on the strip the drag began, and how far along it has come since.
+    let move: (_ start: CGFloat, _ way: CGFloat) -> Void
+    let end: () -> Void
+
+    @MainActor
+    final class Judge: NSObject, UIGestureRecognizerDelegate {
+        var isTurned: Bool
+
+        init(isTurned: Bool) { self.isTurned = isTurned }
+
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            let speed = pan.velocity(in: pan.view)
+            return isTurned ? abs(speed.y) > abs(speed.x) : abs(speed.x) > abs(speed.y)
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Judge { Judge(isTurned: isTurned) }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func updateUIGestureRecognizer(_ pan: UIPanGestureRecognizer, context: Context) {
+        context.coordinator.isTurned = isTurned
+    }
+
+    func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        guard pan.state == .began || pan.state == .changed else { return end() }
+        let (place, way) = (context.converter.localLocation, pan.translation(in: pan.view))
+        if isTurned { move(place.y - way.y, way.y) } else { move(place.x - way.x, way.x) }
     }
 }
 

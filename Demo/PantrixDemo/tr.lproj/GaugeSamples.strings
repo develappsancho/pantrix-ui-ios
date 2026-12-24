@@ -1,0 +1,10 @@
+"Storage used" = "Kullanılan depolama";
+"Processor load" = "İşlemci yükü";
+"Normal" = "Olağan";
+"High" = "Yüksek";
+"Critical" = "Kritik";
+"Outside temperature" = "Dış sıcaklık";
+"%lld km/h" = "%lld km/sa";
+"Speed" = "Hız";
+"km/h" = "km/sa";
+"storage" = "depolama";
