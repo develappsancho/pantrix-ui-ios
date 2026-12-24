@@ -1,3 +1,5 @@
+Array.comparator(_:) | @MainActor func comparator<Row>(_ columns: [PantrixDataTableColumn<Row>]) -> (Row, Row) -> Bool
+EnvironmentValues.pantrixGraphCard | var pantrixGraphCard: PantrixGraphCard? { get set }
 EnvironmentValues.pantrixSnackbars | var pantrixSnackbars: PantrixSnackbarState? { get set }
 PantrixAccordion | @MainActor struct PantrixAccordion
 PantrixAccordion.body | @MainActor var body: some View { get }
@@ -278,6 +280,41 @@ PantrixCardVariant | enum PantrixCardVariant
 PantrixCardVariant.elevated | case elevated
 PantrixCardVariant.filled | case filled
 PantrixCardVariant.outlined | case outlined
+PantrixCarousel | @MainActor struct PantrixCarousel<Page> where Page : View
+PantrixCarousel.body | @MainActor var body: some View { get }
+PantrixCarousel.init(pageCount:currentPage:accessibilityLabel:swipeEnabled:loop:autoAdvanceMillis:style:colors:tagKey:page:) | @MainActor init(pageCount: Int, currentPage: Binding<Int>, accessibilityLabel: String? = nil, swipeEnabled: Bool = true, loop: Bool = false, autoAdvanceMillis: Int = 0, style: PantrixCarouselStyle? = nil, colors: PantrixCarouselColors? = nil, tagKey: String? = nil, @ViewBuilder page: @escaping (_ index: Int) -> Page)
+PantrixCarouselColors | struct PantrixCarouselColors
+PantrixCarouselColors.control | var control: Color?
+PantrixCarouselColors.indicator | var indicator: Color?
+PantrixCarouselColors.indicatorTrack | var indicatorTrack: Color?
+PantrixCarouselColors.init(indicator:indicatorTrack:control:overlay:) | init(indicator: Color? = nil, indicatorTrack: Color? = nil, control: Color? = nil, overlay: Color? = nil)
+PantrixCarouselColors.overlay | var overlay: Color?
+PantrixCarouselControls | enum PantrixCarouselControls
+PantrixCarouselControls.always | case always
+PantrixCarouselControls.never | case never
+PantrixCarouselControls.withoutTouch | case withoutTouch
+PantrixCarouselIndicator | enum PantrixCarouselIndicator
+PantrixCarouselIndicator.count | case count
+PantrixCarouselIndicator.dots | case dots
+PantrixCarouselIndicator.none | case none
+PantrixCarouselPlacement | enum PantrixCarouselPlacement
+PantrixCarouselPlacement.below | case below
+PantrixCarouselPlacement.overlaid | case overlaid
+PantrixCarouselStyle | struct PantrixCarouselStyle
+PantrixCarouselStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixCarouselStyle?
+PantrixCarouselStyle.controls | var controls: PantrixCarouselControls?
+PantrixCarouselStyle.indicator | var indicator: PantrixCarouselIndicator?
+PantrixCarouselStyle.indicatorGap | var indicatorGap: CGFloat?
+PantrixCarouselStyle.indicatorSize | var indicatorSize: CGFloat?
+PantrixCarouselStyle.indicatorSpacing | var indicatorSpacing: CGFloat?
+PantrixCarouselStyle.init(pageSpacing:peek:indicatorSize:indicatorGap:indicatorSpacing:indicator:controls:placement:) | init(pageSpacing: CGFloat? = nil, peek: CGFloat? = nil, indicatorSize: CGFloat? = nil, indicatorGap: CGFloat? = nil, indicatorSpacing: CGFloat? = nil, indicator: PantrixCarouselIndicator? = nil, controls: PantrixCarouselControls? = nil, placement: PantrixCarouselPlacement? = nil)
+PantrixCarouselStyle.merged(with:) | func merged(with other: PantrixCarouselStyle?) -> PantrixCarouselStyle
+PantrixCarouselStyle.name | static let name: String
+PantrixCarouselStyle.pageSpacing | var pageSpacing: CGFloat?
+PantrixCarouselStyle.peek | var peek: CGFloat?
+PantrixCarouselStyle.placement | var placement: PantrixCarouselPlacement?
+PantrixCarouselStyle.preset | static let preset: PantrixCarouselStyle
+PantrixCarouselStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixCarouselStyle
 PantrixCheckbox | @MainActor struct PantrixCheckbox
 PantrixCheckbox.body | @MainActor var body: some View { get }
 PantrixCheckbox.init(checked:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:tagKey:) | @MainActor init(checked: Binding<Bool>, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil)
@@ -339,6 +376,205 @@ PantrixChipStyle.shape | var shape: PantrixShapeSpec?
 PantrixChoiceChip | @MainActor struct PantrixChoiceChip<Leading, Trailing> where Leading : View, Trailing : View
 PantrixChoiceChip.body | @MainActor var body: some View { get }
 PantrixChoiceChip.init(_:selected:leadingIcon:style:colors:tagKey:action:leading:trailing:) | @MainActor init(_ label: String, selected: Bool, leadingIcon: PantrixVector? = nil, style: PantrixChipStyle? = nil, colors: PantrixChipColors? = nil, tagKey: String? = nil, action: @escaping () -> Void, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixCodeBlock | @MainActor struct PantrixCodeBlock<Leading, Trailing> where Leading : View, Trailing : View
+PantrixCodeBlock.body | @MainActor var body: some View { get }
+PantrixCodeBlock.init(_:tokens:title:language:icon:lineNumbers:firstLineNumber:softWrap:selectable:copyable:style:colors:textStyle:tagKey:onCopy:leading:trailing:) | @MainActor init(_ code: String, tokens: [PantrixCodeToken] = [], title: String? = nil, language: String? = nil, icon: PantrixVector? = nil, lineNumbers: Bool = false, firstLineNumber: Int = 1, softWrap: Bool = false, selectable: Bool = true, copyable: Bool = true, style: PantrixCodeBlockStyle? = nil, colors: PantrixCodeBlockColors? = nil, textStyle: PantrixTextStyle? = nil, tagKey: String? = nil, onCopy: ((_ copied: Bool) -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixCodeBlock.init(lines:title:language:icon:lineNumbers:firstLineNumber:softWrap:selectable:copyable:style:colors:textStyle:tagKey:onCopy:leading:trailing:) | @MainActor init(lines: [PantrixCodeLine], title: String? = nil, language: String? = nil, icon: PantrixVector? = nil, lineNumbers: Bool = false, firstLineNumber: Int = 1, softWrap: Bool = false, selectable: Bool = true, copyable: Bool = true, style: PantrixCodeBlockStyle? = nil, colors: PantrixCodeBlockColors? = nil, textStyle: PantrixTextStyle? = nil, tagKey: String? = nil, onCopy: ((_ copied: Bool) -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixCodeBlockColors | struct PantrixCodeBlockColors
+PantrixCodeBlockColors.annotation | var annotation: Color?
+PantrixCodeBlockColors.border | var border: Color?
+PantrixCodeBlockColors.comment | var comment: Color?
+PantrixCodeBlockColors.container | var container: Color?
+PantrixCodeBlockColors.init(container:text:comment:keyword:type:string:number:punctuation:annotation:lineNumber:border:property:tag:) | init(container: Color? = nil, text: Color? = nil, comment: Color? = nil, keyword: Color? = nil, type: Color? = nil, string: Color? = nil, number: Color? = nil, punctuation: Color? = nil, annotation: Color? = nil, lineNumber: Color? = nil, border: Color? = nil, property: Color? = nil, tag: Color? = nil)
+PantrixCodeBlockColors.keyword | var keyword: Color?
+PantrixCodeBlockColors.lineNumber | var lineNumber: Color?
+PantrixCodeBlockColors.number | var number: Color?
+PantrixCodeBlockColors.property | var property: Color?
+PantrixCodeBlockColors.punctuation | var punctuation: Color?
+PantrixCodeBlockColors.string | var string: Color?
+PantrixCodeBlockColors.tag | var tag: Color?
+PantrixCodeBlockColors.text | var text: Color?
+PantrixCodeBlockColors.type | var type: Color?
+PantrixCodeBlockStyle | struct PantrixCodeBlockStyle
+PantrixCodeBlockStyle.barWidth | var barWidth: CGFloat?
+PantrixCodeBlockStyle.borderWidth | var borderWidth: CGFloat?
+PantrixCodeBlockStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixCodeBlockStyle?
+PantrixCodeBlockStyle.gutterGap | var gutterGap: CGFloat?
+PantrixCodeBlockStyle.headerHeight | var headerHeight: CGFloat?
+PantrixCodeBlockStyle.headerHorizontalPadding | var headerHorizontalPadding: CGFloat?
+PantrixCodeBlockStyle.headerLineWidth | var headerLineWidth: CGFloat?
+PantrixCodeBlockStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixCodeBlockStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixCodeBlockStyle.init(shape:horizontalPadding:verticalPadding:linePadding:headerHeight:gutterGap:iconSize:borderWidth:barWidth:headerLineWidth:headerHorizontalPadding:) | init(shape: PantrixShapeSpec? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, linePadding: CGFloat? = nil, headerHeight: CGFloat? = nil, gutterGap: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, barWidth: CGFloat? = nil, headerLineWidth: CGFloat? = nil, headerHorizontalPadding: CGFloat? = nil)
+PantrixCodeBlockStyle.linePadding | var linePadding: CGFloat?
+PantrixCodeBlockStyle.merged(with:) | func merged(with other: PantrixCodeBlockStyle?) -> PantrixCodeBlockStyle
+PantrixCodeBlockStyle.name | static let name: String
+PantrixCodeBlockStyle.preset | static let preset: PantrixCodeBlockStyle
+PantrixCodeBlockStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixCodeBlockStyle
+PantrixCodeBlockStyle.shape | var shape: PantrixShapeSpec?
+PantrixCodeBlockStyle.verticalPadding | var verticalPadding: CGFloat?
+PantrixCodeEditor | @MainActor struct PantrixCodeEditor
+PantrixCodeEditor.body | @MainActor var body: some View { get }
+PantrixCodeEditor.init(_:highlighter:syntax:lineMarks:rangeMarks:indent:closesPairs:keyRow:lineNumbers:readOnly:textStyle:style:colors:accessibilityLabel:softWrap:tagKey:) | @MainActor init(_ state: PantrixCodeEditorState, highlighter: (any PantrixCodeHighlighter)? = nil, syntax: PantrixCodeSyntax = PantrixCodeSyntax(), lineMarks: [Int : PantrixCodeMark] = [:], rangeMarks: [PantrixCodeRangeMark] = [], indent: String = " ", closesPairs: Bool = true, keyRow: [PantrixCodeKey] = PantrixCodeKey.standardRow, lineNumbers: Bool = true, readOnly: Bool = false, textStyle: PantrixTextStyle? = nil, style: PantrixCodeEditorStyle? = nil, colors: PantrixCodeEditorColors? = nil, accessibilityLabel: String? = nil, softWrap: Bool = false, tagKey: String? = nil)
+PantrixCodeEditorBuffer | @MainActor struct PantrixCodeEditorBuffer
+PantrixCodeEditorBuffer.length | @MainActor var length: Int { get }
+PantrixCodeEditorBuffer.line(_:) | @MainActor func line(_ index: Int) -> String
+PantrixCodeEditorBuffer.lineCount | @MainActor var lineCount: Int { get }
+PantrixCodeEditorBuffer.lineOf(_:) | @MainActor func lineOf(_ offset: Int) -> Int
+PantrixCodeEditorBuffer.lineStart(_:) | @MainActor func lineStart(_ index: Int) -> Int
+PantrixCodeEditorBuffer.replace(_:with:) | @MainActor mutating func replace(_ range: Range<Int>, with text: String)
+PantrixCodeEditorBuffer.selection | @MainActor var selection: Range<Int>
+PantrixCodeEditorColors | struct PantrixCodeEditorColors
+PantrixCodeEditorColors.annotation | var annotation: Color?
+PantrixCodeEditorColors.border | var border: Color?
+PantrixCodeEditorColors.comment | var comment: Color?
+PantrixCodeEditorColors.container | var container: Color?
+PantrixCodeEditorColors.currentLine | var currentLine: Color?
+PantrixCodeEditorColors.cursor | var cursor: Color?
+PantrixCodeEditorColors.focusedBorder | var focusedBorder: Color?
+PantrixCodeEditorColors.init(container:text:comment:keyword:type:string:number:punctuation:annotation:property:tag:lineNumber:border:focusedBorder:currentLine:cursor:selection:matchingBracket:match:) | init(container: Color? = nil, text: Color? = nil, comment: Color? = nil, keyword: Color? = nil, type: Color? = nil, string: Color? = nil, number: Color? = nil, punctuation: Color? = nil, annotation: Color? = nil, property: Color? = nil, tag: Color? = nil, lineNumber: Color? = nil, border: Color? = nil, focusedBorder: Color? = nil, currentLine: Color? = nil, cursor: Color? = nil, selection: Color? = nil, matchingBracket: Color? = nil, match: Color? = nil)
+PantrixCodeEditorColors.keyword | var keyword: Color?
+PantrixCodeEditorColors.lineNumber | var lineNumber: Color?
+PantrixCodeEditorColors.match | var match: Color?
+PantrixCodeEditorColors.matchingBracket | var matchingBracket: Color?
+PantrixCodeEditorColors.number | var number: Color?
+PantrixCodeEditorColors.property | var property: Color?
+PantrixCodeEditorColors.punctuation | var punctuation: Color?
+PantrixCodeEditorColors.selection | var selection: Color?
+PantrixCodeEditorColors.string | var string: Color?
+PantrixCodeEditorColors.tag | var tag: Color?
+PantrixCodeEditorColors.text | var text: Color?
+PantrixCodeEditorColors.type | var type: Color?
+PantrixCodeEditorState | @MainActor final class PantrixCodeEditorState
+PantrixCodeEditorState.canRedo | @MainActor var canRedo: Bool { get }
+PantrixCodeEditorState.canUndo | @MainActor var canUndo: Bool { get }
+PantrixCodeEditorState.edit(_:) | @MainActor func edit(_ changes: (inout PantrixCodeEditorBuffer) -> Void)
+PantrixCodeEditorState.find | @MainActor let find: PantrixCodeFind
+PantrixCodeEditorState.findAll(_:limit:) | @MainActor func findAll(_ search: PantrixCodeSearch, limit: Int = .max) -> [Range<Int>]
+PantrixCodeEditorState.findNext(_:backwards:) | @discardableResult @MainActor func findNext(_ search: PantrixCodeSearch, backwards: Bool = false) -> Range<Int>?
+PantrixCodeEditorState.init(_:selection:) | @MainActor init(_ text: String = "", selection: Range<Int> = 0..<0)
+PantrixCodeEditorState.length | @MainActor var length: Int { get }
+PantrixCodeEditorState.line(_:) | @MainActor func line(_ index: Int) -> String
+PantrixCodeEditorState.lineCount | @MainActor var lineCount: Int { get }
+PantrixCodeEditorState.lineOf(_:) | @MainActor func lineOf(_ offset: Int) -> Int
+PantrixCodeEditorState.lineStart(_:) | @MainActor func lineStart(_ index: Int) -> Int
+PantrixCodeEditorState.redo() | @MainActor func redo()
+PantrixCodeEditorState.replace(_:with:) | @MainActor func replace(_ range: Range<Int>, with text: String)
+PantrixCodeEditorState.replaceAll(_:with:) | @discardableResult @MainActor func replaceAll(_ search: PantrixCodeSearch, with replacement: String) -> Int
+PantrixCodeEditorState.replaceNext(_:with:) | @discardableResult @MainActor func replaceNext(_ search: PantrixCodeSearch, with replacement: String) -> Range<Int>?
+PantrixCodeEditorState.revealLines(_:) | @MainActor func revealLines(_ lines: Range<Int>)
+PantrixCodeEditorState.revision | @MainActor var revision: Int { get set }
+PantrixCodeEditorState.selection | @MainActor var selection: Range<Int> { get set }
+PantrixCodeEditorState.setText(_:) | @MainActor func setText(_ text: String)
+PantrixCodeEditorState.text | @MainActor var text: String { get }
+PantrixCodeEditorState.undo() | @MainActor func undo()
+PantrixCodeEditorStyle | struct PantrixCodeEditorStyle
+PantrixCodeEditorStyle.barWidth | var barWidth: CGFloat?
+PantrixCodeEditorStyle.borderWidth | var borderWidth: CGFloat?
+PantrixCodeEditorStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixCodeEditorStyle?
+PantrixCodeEditorStyle.focusedBorderWidth | var focusedBorderWidth: CGFloat?
+PantrixCodeEditorStyle.gutterGap | var gutterGap: CGFloat?
+PantrixCodeEditorStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixCodeEditorStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixCodeEditorStyle.init(shape:horizontalPadding:verticalPadding:linePadding:gutterGap:borderWidth:focusedBorderWidth:barWidth:iconSize:) | init(shape: PantrixShapeSpec? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, linePadding: CGFloat? = nil, gutterGap: CGFloat? = nil, borderWidth: CGFloat? = nil, focusedBorderWidth: CGFloat? = nil, barWidth: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil)
+PantrixCodeEditorStyle.linePadding | var linePadding: CGFloat?
+PantrixCodeEditorStyle.merged(with:) | func merged(with other: PantrixCodeEditorStyle?) -> PantrixCodeEditorStyle
+PantrixCodeEditorStyle.name | static let name: String
+PantrixCodeEditorStyle.preset | static let preset: PantrixCodeEditorStyle
+PantrixCodeEditorStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixCodeEditorStyle
+PantrixCodeEditorStyle.shape | var shape: PantrixShapeSpec?
+PantrixCodeEditorStyle.verticalPadding | var verticalPadding: CGFloat?
+PantrixCodeFind | @MainActor final class PantrixCodeFind
+PantrixCodeFind.close() | @MainActor func close()
+PantrixCodeFind.isOpen | @MainActor var isOpen: Bool { get set }
+PantrixCodeFind.open(replacing:) | @MainActor func open(replacing: Bool = false)
+PantrixCodeFind.replacement | @MainActor var replacement: String { get set }
+PantrixCodeFind.replacing | @MainActor var replacing: Bool { get set }
+PantrixCodeFind.search | @MainActor var search: PantrixCodeSearch { get set }
+PantrixCodeHighlight | struct PantrixCodeHighlight<State> where State : Equatable, State : Sendable
+PantrixCodeHighlight.init(_:state:) | init(_ tokens: [PantrixCodeToken], state: State)
+PantrixCodeHighlight.state | var state: State
+PantrixCodeHighlight.tokens | var tokens: [PantrixCodeToken]
+PantrixCodeHighlighter | protocol PantrixCodeHighlighter : Sendable
+PantrixCodeHighlighter.State | associatedtype State : Equatable, Sendable
+PantrixCodeHighlighter.highlight(_:from:) | func highlight(_ line: String, from state: State) -> PantrixCodeHighlight<State>
+PantrixCodeHighlighter.initialState | var initialState: State { get }
+PantrixCodeKey | enum PantrixCodeKey
+PantrixCodeKey.down | case down
+PantrixCodeKey.left | case left
+PantrixCodeKey.redo | case redo
+PantrixCodeKey.right | case right
+PantrixCodeKey.standardRow | static let standardRow: [PantrixCodeKey]
+PantrixCodeKey.tab | case tab
+PantrixCodeKey.text(_:) | case text(String)
+PantrixCodeKey.undo | case undo
+PantrixCodeKey.up | case up
+PantrixCodeLine | struct PantrixCodeLine
+PantrixCodeLine.init(_:tokens:mark:) | init(_ text: String, tokens: [PantrixCodeToken] = [], mark: PantrixCodeMark? = nil)
+PantrixCodeLine.lines(of:tokens:) | static func lines(of code: String, tokens: [PantrixCodeToken] = []) -> [PantrixCodeLine]
+PantrixCodeLine.mark | var mark: PantrixCodeMark?
+PantrixCodeLine.text | var text: String
+PantrixCodeLine.tokens | var tokens: [PantrixCodeToken]
+PantrixCodeMark | struct PantrixCodeMark
+PantrixCodeMark.actions | var actions: [PantrixCodeMarkAction]
+PantrixCodeMark.bar | var bar: PantrixCodeTone?
+PantrixCodeMark.description | var description: String?
+PantrixCodeMark.gutter | var gutter: String?
+PantrixCodeMark.init(_:message:source:bar:gutter:showBar:description:actions:) | init(_ tone: PantrixCodeTone, message: String? = nil, source: String? = nil, bar: PantrixCodeTone? = nil, gutter: String? = nil, showBar: Bool = true, description: String? = nil, actions: [PantrixCodeMarkAction] = [])
+PantrixCodeMark.message | var message: String?
+PantrixCodeMark.showBar | var showBar: Bool
+PantrixCodeMark.source | var source: String?
+PantrixCodeMark.tone | var tone: PantrixCodeTone
+PantrixCodeMarkAction | struct PantrixCodeMarkAction
+PantrixCodeMarkAction.action | let action: @MainActor () -> Void
+PantrixCodeMarkAction.init(_:action:) | init(_ label: String, action: @escaping @MainActor () -> Void)
+PantrixCodeMarkAction.label | let label: String
+PantrixCodeRangeMark | struct PantrixCodeRangeMark
+PantrixCodeRangeMark.init(_:_:style:) | init(_ range: Range<Int>, _ mark: PantrixCodeMark, style: PantrixCodeRangeStyle = .underline)
+PantrixCodeRangeMark.mark | var mark: PantrixCodeMark
+PantrixCodeRangeMark.range | var range: Range<Int>
+PantrixCodeRangeMark.style | var style: PantrixCodeRangeStyle
+PantrixCodeRangeStyle | enum PantrixCodeRangeStyle
+PantrixCodeRangeStyle.current | case current
+PantrixCodeRangeStyle.highlight | case highlight
+PantrixCodeRangeStyle.underline | case underline
+PantrixCodeSearch | struct PantrixCodeSearch
+PantrixCodeSearch.init(_:matchCase:wholeWord:regex:) | init(_ text: String = "", matchCase: Bool = false, wholeWord: Bool = false, regex: Bool = false)
+PantrixCodeSearch.isValid | var isValid: Bool { get }
+PantrixCodeSearch.matchCase | var matchCase: Bool
+PantrixCodeSearch.regex | var regex: Bool
+PantrixCodeSearch.text | var text: String
+PantrixCodeSearch.wholeWord | var wholeWord: Bool
+PantrixCodeSyntax | struct PantrixCodeSyntax
+PantrixCodeSyntax.blockCommentEnd | var blockCommentEnd: String?
+PantrixCodeSyntax.blockCommentStart | var blockCommentStart: String?
+PantrixCodeSyntax.brackets | var brackets: String
+PantrixCodeSyntax.init(brackets:quotes:lineComment:blockCommentStart:blockCommentEnd:) | init(brackets: String = "()[]{}", quotes: String = "\"'", lineComment: String? = nil, blockCommentStart: String? = nil, blockCommentEnd: String? = nil)
+PantrixCodeSyntax.lineComment | var lineComment: String?
+PantrixCodeSyntax.quotes | var quotes: String
+PantrixCodeToken | struct PantrixCodeToken
+PantrixCodeToken.end | var end: Int
+PantrixCodeToken.init(start:end:kind:) | init(start: Int, end: Int, kind: PantrixCodeTokenKind)
+PantrixCodeToken.kind | var kind: PantrixCodeTokenKind
+PantrixCodeToken.start | var start: Int
+PantrixCodeTokenKind | enum PantrixCodeTokenKind
+PantrixCodeTokenKind.annotation | case annotation
+PantrixCodeTokenKind.comment | case comment
+PantrixCodeTokenKind.keyword | case keyword
+PantrixCodeTokenKind.number | case number
+PantrixCodeTokenKind.plain | case plain
+PantrixCodeTokenKind.property | case property
+PantrixCodeTokenKind.punctuation | case punctuation
+PantrixCodeTokenKind.stringLiteral | case stringLiteral
+PantrixCodeTokenKind.tag | case tag
+PantrixCodeTokenKind.type | case type
+PantrixCodeTone | enum PantrixCodeTone
+PantrixCodeTone.danger | case danger
+PantrixCodeTone.info | case info
+PantrixCodeTone.neutral | case neutral
+PantrixCodeTone.primary | case primary
+PantrixCodeTone.success | case success
+PantrixCodeTone.warning | case warning
 PantrixColor.buttonColors(_:) | func buttonColors(_ variant: PantrixButtonVariant = .solid) -> PantrixButtonColors
 PantrixCommand | struct PantrixCommand
 PantrixCommand.alwaysListed | let alwaysListed: Bool
@@ -392,6 +628,115 @@ PantrixCommandPaletteStyle.topSpace | var topSpace: CGFloat?
 PantrixControlPosition | enum PantrixControlPosition
 PantrixControlPosition.end | case end
 PantrixControlPosition.start | case start
+PantrixDataTable | @MainActor struct PantrixDataTable<Row>
+PantrixDataTable.body | @MainActor var body: some View { get }
+PantrixDataTable.init(rows:columns:rowKey:rowLabel:rowEnabled:rowTone:sort:multiSort:selected:selection:expanded:expansion:loading:loadingRows:variant:striped:layout:headerTextStyle:state:style:colors:selectedCell:rowQuiet:rowFill:sortedHeaderTextStyle:rowAccent:tagKey:onRowClick:rowDetail:empty:toolbar:footer:listContent:) | @MainActor init<Empty, Toolbar, Footer>(rows: [Row], columns: [PantrixDataTableColumn<Row>], rowKey: ((Row) -> String)? = nil, rowLabel: ((Row) -> String)? = nil, rowEnabled: ((Row) -> Bool)? = nil, rowTone: ((Row) -> PantrixDataTableTone?)? = nil, sort: Binding<[PantrixDataTableSort]>? = nil, multiSort: Bool = false, selected: Binding<Set<String>>? = nil, selection: PantrixDataTableSelection = .multiple, expanded: Binding<Set<String>>? = nil, expansion: PantrixDataTableExpansion = .multiple, loading: Bool = false, loadingRows: Int = 5, variant: PantrixDataTableVariant = .plain, striped: Bool = false, layout: PantrixDataTableLayout = .auto, headerTextStyle: PantrixTextStyle? = nil, state: PantrixDataTableState? = nil, style: PantrixDataTableStyle? = nil, colors: PantrixDataTableColors? = nil, selectedCell: PantrixDataTableCell? = nil, rowQuiet: ((Row) -> Bool)? = nil, rowFill: ((Row) -> Color?)? = nil, sortedHeaderTextStyle: PantrixTextStyle? = nil, rowAccent: ((Row) -> PantrixDataTableTone?)? = nil, tagKey: String? = nil, onRowClick: ((Row) -> Void)? = nil, @PantrixSlotBuilder rowDetail: @escaping (Row) -> AnyView? = noSlot, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }, @ViewBuilder toolbar: @escaping () -> Toolbar = { EmptyView() }, @ViewBuilder footer: @escaping () -> Footer = { EmptyView() }, @PantrixSlotBuilder listContent: @escaping (Row) -> AnyView? = noSlot) where Empty : View, Toolbar : View, Footer : View
+PantrixDataTableCell | struct PantrixDataTableCell
+PantrixDataTableCell.column | var column: String
+PantrixDataTableCell.init(row:column:) | init(row: String, column: String)
+PantrixDataTableCell.row | var row: String
+PantrixDataTableChevron | enum PantrixDataTableChevron
+PantrixDataTableChevron.along | case along
+PantrixDataTableChevron.down | case down
+PantrixDataTableColors | struct PantrixDataTableColors
+PantrixDataTableColors.container | var container: Color?
+PantrixDataTableColors.content | var content: Color?
+PantrixDataTableColors.divider | var divider: Color?
+PantrixDataTableColors.headerContainer | var headerContainer: Color?
+PantrixDataTableColors.headerContent | var headerContent: Color?
+PantrixDataTableColors.init(container:content:headerContainer:headerContent:stripe:selected:divider:sortedHeaderContent:) | init(container: Color? = nil, content: Color? = nil, headerContainer: Color? = nil, headerContent: Color? = nil, stripe: Color? = nil, selected: Color? = nil, divider: Color? = nil, sortedHeaderContent: Color? = nil)
+PantrixDataTableColors.selected | var selected: Color?
+PantrixDataTableColors.sortedHeaderContent | var sortedHeaderContent: Color?
+PantrixDataTableColors.stripe | var stripe: Color?
+PantrixDataTableColumn | @MainActor struct PantrixDataTableColumn<Row>
+PantrixDataTableColumn.alignment | @MainActor let alignment: HorizontalAlignment
+PantrixDataTableColumn.cell | @MainActor let cell: (Row) -> AnyView
+PantrixDataTableColumn.comparator | @MainActor let comparator: ((Row, Row) -> Bool)?
+PantrixDataTableColumn.fitsContent | @MainActor let fitsContent: Bool
+PantrixDataTableColumn.header | @MainActor let header: String
+PantrixDataTableColumn.init(key:header:width:weight:minWidth:alignment:sortable:comparator:pin:resizable:showInList:tone:subtitle:span:fitsContent:cell:) | @MainActor init(key: String, header: String, width: CGFloat? = nil, weight: CGFloat = 1, minWidth: CGFloat? = nil, alignment: HorizontalAlignment = .leading, sortable: Bool = false, comparator: ((Row, Row) -> Bool)? = nil, pin: PantrixDataTablePin = .none, resizable: Bool = false, showInList: Bool = true, tone: PantrixDataTableTone? = nil, subtitle: String? = nil, span: ((Row) -> Int)? = nil, fitsContent: Bool = false, @ViewBuilder cell: @escaping (Row) -> some View)
+PantrixDataTableColumn.key | @MainActor let key: String
+PantrixDataTableColumn.minWidth | @MainActor let minWidth: CGFloat?
+PantrixDataTableColumn.pin | @MainActor let pin: PantrixDataTablePin
+PantrixDataTableColumn.resizable | @MainActor let resizable: Bool
+PantrixDataTableColumn.showInList | @MainActor let showInList: Bool
+PantrixDataTableColumn.sortable | @MainActor let sortable: Bool
+PantrixDataTableColumn.span | @MainActor let span: ((Row) -> Int)?
+PantrixDataTableColumn.subtitle | @MainActor let subtitle: String?
+PantrixDataTableColumn.text(key:header:width:weight:minWidth:alignment:sortable:comparator:pin:resizable:showInList:tone:maxLines:textOrder:subtitle:fitsContent:text:) | @MainActor static func text(key: String, header: String, width: CGFloat? = nil, weight: CGFloat = 1, minWidth: CGFloat? = nil, alignment: HorizontalAlignment = .leading, sortable: Bool = false, comparator: ((Row, Row) -> Bool)? = nil, pin: PantrixDataTablePin = .none, resizable: Bool = false, showInList: Bool = true, tone: PantrixDataTableTone? = nil, maxLines: Int = 1, textOrder: ((String, String) -> ComparisonResult)? = nil, subtitle: String? = nil, fitsContent: Bool = false, text: @escaping (Row) -> String) -> PantrixDataTableColumn
+PantrixDataTableColumn.tone | @MainActor let tone: PantrixDataTableTone?
+PantrixDataTableColumn.weight | @MainActor let weight: CGFloat
+PantrixDataTableColumn.width | @MainActor let width: CGFloat?
+PantrixDataTableExpander | enum PantrixDataTableExpander
+PantrixDataTableExpander.end | case end
+PantrixDataTableExpander.start | case start
+PantrixDataTableExpansion | enum PantrixDataTableExpansion
+PantrixDataTableExpansion.multiple | case multiple
+PantrixDataTableExpansion.single | case single
+PantrixDataTableLayout | enum PantrixDataTableLayout
+PantrixDataTableLayout.auto | case auto
+PantrixDataTableLayout.list | case list
+PantrixDataTableLayout.table | case table
+PantrixDataTablePin | enum PantrixDataTablePin
+PantrixDataTablePin.end | case end
+PantrixDataTablePin.none | case none
+PantrixDataTablePin.start | case start
+PantrixDataTableSelection | enum PantrixDataTableSelection
+PantrixDataTableSelection.multiple | case multiple
+PantrixDataTableSelection.single | case single
+PantrixDataTableSort | struct PantrixDataTableSort
+PantrixDataTableSort.columnKey | var columnKey: String
+PantrixDataTableSort.descending | var descending: Bool
+PantrixDataTableSort.init(_:descending:) | init(_ columnKey: String, descending: Bool = false)
+PantrixDataTableSortArrowPlace | enum PantrixDataTableSortArrowPlace
+PantrixDataTableSortArrowPlace.afterName | case afterName
+PantrixDataTableSortArrowPlace.inner | case inner
+PantrixDataTableSortMark | enum PantrixDataTableSortMark
+PantrixDataTableSortMark.always | case always
+PantrixDataTableSortMark.onHover | case onHover
+PantrixDataTableState | @MainActor final class PantrixDataTableState
+PantrixDataTableState.columnScroll | @MainActor var columnScroll: CGFloat { get }
+PantrixDataTableState.columnScrollRange | @MainActor var columnScrollRange: CGFloat { get }
+PantrixDataTableState.columnWidths | @MainActor var columnWidths: [String : CGFloat] { get set }
+PantrixDataTableState.init() | @MainActor init()
+PantrixDataTableState.scrollColumns(by:animated:) | @MainActor func scrollColumns(by points: CGFloat, animated: Bool = true)
+PantrixDataTableState.scrollToColumn(_:animated:) | @MainActor func scrollToColumn(_ columnKey: String, animated: Bool = true)
+PantrixDataTableState.scrollToRow(_:) | @MainActor func scrollToRow(_ rowKey: String)
+PantrixDataTableStyle | struct PantrixDataTableStyle
+PantrixDataTableStyle.accentCorner | var accentCorner: CGFloat?
+PantrixDataTableStyle.accentInset | var accentInset: CGFloat?
+PantrixDataTableStyle.accentWidth | var accentWidth: CGFloat?
+PantrixDataTableStyle.borderWidth | var borderWidth: CGFloat?
+PantrixDataTableStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixDataTableStyle?
+PantrixDataTableStyle.cellPadding | var cellPadding: CGFloat?
+PantrixDataTableStyle.cellVerticalPadding | var cellVerticalPadding: CGFloat?
+PantrixDataTableStyle.columnMinWidth | var columnMinWidth: CGFloat?
+PantrixDataTableStyle.compactWidth | var compactWidth: CGFloat?
+PantrixDataTableStyle.edgePadding | var edgePadding: CGFloat?
+PantrixDataTableStyle.expander | var expander: PantrixDataTableExpander?
+PantrixDataTableStyle.expanderChevron | var expanderChevron: PantrixDataTableChevron?
+PantrixDataTableStyle.headerMinHeight | var headerMinHeight: CGFloat?
+PantrixDataTableStyle.init(shape:headerMinHeight:rowMinHeight:cellPadding:cellVerticalPadding:columnMinWidth:sortIconSize:borderWidth:compactWidth:expander:edgePadding:rowDash:sortMark:sortArrowPlace:expanderChevron:accentWidth:accentInset:accentCorner:) | init(shape: PantrixShapeSpec? = nil, headerMinHeight: CGFloat? = nil, rowMinHeight: CGFloat? = nil, cellPadding: CGFloat? = nil, cellVerticalPadding: CGFloat? = nil, columnMinWidth: CGFloat? = nil, sortIconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, compactWidth: CGFloat? = nil, expander: PantrixDataTableExpander? = nil, edgePadding: CGFloat? = nil, rowDash: PantrixDividerDash? = nil, sortMark: PantrixDataTableSortMark? = nil, sortArrowPlace: PantrixDataTableSortArrowPlace? = nil, expanderChevron: PantrixDataTableChevron? = nil, accentWidth: CGFloat? = nil, accentInset: CGFloat? = nil, accentCorner: CGFloat? = nil)
+PantrixDataTableStyle.merged(with:) | func merged(with other: PantrixDataTableStyle?) -> PantrixDataTableStyle
+PantrixDataTableStyle.name | static let name: String
+PantrixDataTableStyle.preset | static let preset: PantrixDataTableStyle
+PantrixDataTableStyle.rowDash | var rowDash: PantrixDividerDash?
+PantrixDataTableStyle.rowMinHeight | var rowMinHeight: CGFloat?
+PantrixDataTableStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixDataTableStyle
+PantrixDataTableStyle.shape | var shape: PantrixShapeSpec?
+PantrixDataTableStyle.sortArrowPlace | var sortArrowPlace: PantrixDataTableSortArrowPlace?
+PantrixDataTableStyle.sortIconSize | var sortIconSize: PantrixIconSizeSpec?
+PantrixDataTableStyle.sortMark | var sortMark: PantrixDataTableSortMark?
+PantrixDataTableTone | enum PantrixDataTableTone
+PantrixDataTableTone.danger | case danger
+PantrixDataTableTone.info | case info
+PantrixDataTableTone.neutral | case neutral
+PantrixDataTableTone.success | case success
+PantrixDataTableTone.warning | case warning
+PantrixDataTableVariant | enum PantrixDataTableVariant
+PantrixDataTableVariant.bordered | case bordered
+PantrixDataTableVariant.grid | case grid
+PantrixDataTableVariant.plain | case plain
 PantrixDateFieldFormat | struct PantrixDateFieldFormat
 PantrixDateFieldFormat.dayMonthYearDots | static let dayMonthYearDots: PantrixDateFieldFormat
 PantrixDateFieldFormat.dayMonthYearSlashes | static let dayMonthYearSlashes: PantrixDateFieldFormat
@@ -482,6 +827,84 @@ PantrixDialogStyle.preset | static let preset: PantrixDialogStyle
 PantrixDialogStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixDialogStyle
 PantrixDialogStyle.shadow | var shadow: PantrixShadowSpec?
 PantrixDialogStyle.shape | var shape: PantrixShapeSpec?
+PantrixDiffChange | struct PantrixDiffChange
+PantrixDiffChange.added | var added: Int { get }
+PantrixDiffChange.afterLines | let afterLines: Range<Int>
+PantrixDiffChange.beforeLines | let beforeLines: Range<Int>
+PantrixDiffChange.firstLine | let firstLine: Int
+PantrixDiffChange.init(firstLine:lineCount:beforeLines:afterLines:) | init(firstLine: Int, lineCount: Int, beforeLines: Range<Int>, afterLines: Range<Int>)
+PantrixDiffChange.lineCount | let lineCount: Int
+PantrixDiffChange.removed | var removed: Int { get }
+PantrixDiffKind | enum PantrixDiffKind
+PantrixDiffKind.added | case added
+PantrixDiffKind.changed | case changed
+PantrixDiffKind.removed | case removed
+PantrixDiffKind.unchanged | case unchanged
+PantrixDiffLayout | enum PantrixDiffLayout
+PantrixDiffLayout.adaptive | case adaptive
+PantrixDiffLayout.sideBySide | case sideBySide
+PantrixDiffLayout.unified | case unified
+PantrixDiffLine | struct PantrixDiffLine
+PantrixDiffLine.after | var after: String?
+PantrixDiffLine.afterMark | var afterMark: PantrixCodeMark?
+PantrixDiffLine.afterMarks | var afterMarks: [Range<Int>]
+PantrixDiffLine.afterNumber | var afterNumber: Int?
+PantrixDiffLine.before | var before: String?
+PantrixDiffLine.beforeMark | var beforeMark: PantrixCodeMark?
+PantrixDiffLine.beforeMarks | var beforeMarks: [Range<Int>]
+PantrixDiffLine.beforeNumber | var beforeNumber: Int?
+PantrixDiffLine.init(_:before:after:beforeNumber:afterNumber:beforeMarks:afterMarks:beforeMark:afterMark:) | init(_ kind: PantrixDiffKind, before: String?, after: String?, beforeNumber: Int? = nil, afterNumber: Int? = nil, beforeMarks: [Range<Int>] = [], afterMarks: [Range<Int>] = [], beforeMark: PantrixCodeMark? = nil, afterMark: PantrixCodeMark? = nil)
+PantrixDiffLine.kind | var kind: PantrixDiffKind
+PantrixDiffLine.lines(from:to:ignoreWhitespace:) | static func lines(from before: String, to after: String, ignoreWhitespace: Bool = false) -> [PantrixDiffLine]
+PantrixDiffView | @MainActor struct PantrixDiffView
+PantrixDiffView.body | @MainActor var body: some View { get }
+PantrixDiffView.init(before:after:layout:context:ignoreWhitespace:softWrap:lineNumbers:selectable:highlighter:beforeTitle:afterTitle:state:style:colors:tagKey:) | @MainActor init(before: String, after: String, layout: PantrixDiffLayout = .adaptive, context: Int? = 3, ignoreWhitespace: Bool = false, softWrap: Bool = true, lineNumbers: Bool = true, selectable: Bool = true, highlighter: (any PantrixCodeHighlighter)? = nil, beforeTitle: String? = nil, afterTitle: String? = nil, state: PantrixDiffViewState? = nil, style: PantrixDiffViewStyle? = nil, colors: PantrixDiffViewColors? = nil, tagKey: String? = nil)
+PantrixDiffView.init(lines:layout:context:softWrap:lineNumbers:selectable:highlighter:beforeTitle:afterTitle:state:style:colors:tagKey:) | @MainActor init(lines: [PantrixDiffLine], layout: PantrixDiffLayout = .adaptive, context: Int? = 3, softWrap: Bool = true, lineNumbers: Bool = true, selectable: Bool = true, highlighter: (any PantrixCodeHighlighter)? = nil, beforeTitle: String? = nil, afterTitle: String? = nil, state: PantrixDiffViewState? = nil, style: PantrixDiffViewStyle? = nil, colors: PantrixDiffViewColors? = nil, tagKey: String? = nil)
+PantrixDiffViewColors | struct PantrixDiffViewColors
+PantrixDiffViewColors.added | var added: Color?
+PantrixDiffViewColors.addedContent | var addedContent: Color?
+PantrixDiffViewColors.addedWord | var addedWord: Color?
+PantrixDiffViewColors.annotation | var annotation: Color?
+PantrixDiffViewColors.border | var border: Color?
+PantrixDiffViewColors.comment | var comment: Color?
+PantrixDiffViewColors.container | var container: Color?
+PantrixDiffViewColors.fold | var fold: Color?
+PantrixDiffViewColors.foldContent | var foldContent: Color?
+PantrixDiffViewColors.gap | var gap: Color?
+PantrixDiffViewColors.init(container:text:comment:keyword:type:string:number:punctuation:annotation:property:tag:lineNumber:border:removed:removedContent:removedWord:added:addedContent:addedWord:gap:fold:foldContent:shown:) | init(container: Color? = nil, text: Color? = nil, comment: Color? = nil, keyword: Color? = nil, type: Color? = nil, string: Color? = nil, number: Color? = nil, punctuation: Color? = nil, annotation: Color? = nil, property: Color? = nil, tag: Color? = nil, lineNumber: Color? = nil, border: Color? = nil, removed: Color? = nil, removedContent: Color? = nil, removedWord: Color? = nil, added: Color? = nil, addedContent: Color? = nil, addedWord: Color? = nil, gap: Color? = nil, fold: Color? = nil, foldContent: Color? = nil, shown: Color? = nil)
+PantrixDiffViewColors.keyword | var keyword: Color?
+PantrixDiffViewColors.lineNumber | var lineNumber: Color?
+PantrixDiffViewColors.number | var number: Color?
+PantrixDiffViewColors.property | var property: Color?
+PantrixDiffViewColors.punctuation | var punctuation: Color?
+PantrixDiffViewColors.removed | var removed: Color?
+PantrixDiffViewColors.removedContent | var removedContent: Color?
+PantrixDiffViewColors.removedWord | var removedWord: Color?
+PantrixDiffViewColors.shown | var shown: Color?
+PantrixDiffViewColors.string | var string: Color?
+PantrixDiffViewColors.tag | var tag: Color?
+PantrixDiffViewColors.text | var text: Color?
+PantrixDiffViewColors.type | var type: Color?
+PantrixDiffViewState | @MainActor final class PantrixDiffViewState
+PantrixDiffViewState.changes | @MainActor var changes: [PantrixDiffChange] { get set }
+PantrixDiffViewState.init() | @MainActor init()
+PantrixDiffViewState.scrollToChange(_:) | @MainActor func scrollToChange(_ index: Int)
+PantrixDiffViewState.shownChange | @MainActor var shownChange: Int? { get set }
+PantrixDiffViewStyle | struct PantrixDiffViewStyle
+PantrixDiffViewStyle.barWidth | var barWidth: CGFloat?
+PantrixDiffViewStyle.borderWidth | var borderWidth: CGFloat?
+PantrixDiffViewStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixDiffViewStyle?
+PantrixDiffViewStyle.gutterGap | var gutterGap: CGFloat?
+PantrixDiffViewStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixDiffViewStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixDiffViewStyle.init(shape:horizontalPadding:verticalPadding:linePadding:gutterGap:borderWidth:barWidth:iconSize:) | init(shape: PantrixShapeSpec? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, linePadding: CGFloat? = nil, gutterGap: CGFloat? = nil, borderWidth: CGFloat? = nil, barWidth: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil)
+PantrixDiffViewStyle.linePadding | var linePadding: CGFloat?
+PantrixDiffViewStyle.merged(with:) | func merged(with other: PantrixDiffViewStyle?) -> PantrixDiffViewStyle
+PantrixDiffViewStyle.name | static let name: String
+PantrixDiffViewStyle.preset | static let preset: PantrixDiffViewStyle
+PantrixDiffViewStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixDiffViewStyle
+PantrixDiffViewStyle.shape | var shape: PantrixShapeSpec?
+PantrixDiffViewStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixDivider | @MainActor struct PantrixDivider
 PantrixDivider.body | @MainActor var body: some View { get }
 PantrixDivider.init(orientation:color:label:align:thickness:startIndent:dash:) | @MainActor init(orientation: PantrixDividerOrientation = .horizontal, color: Color? = nil, label: String? = nil, align: PantrixDividerAlign = .center, thickness: CGFloat = 1, startIndent: CGFloat = 0, dash: PantrixDividerDash? = nil)
@@ -698,6 +1121,89 @@ PantrixFormState.requestSubmit() | @MainActor func requestSubmit()
 PantrixFormState.reset() | @MainActor func reset()
 PantrixFormState.submit(_:) | @MainActor func submit(_ submission: () async throws -> Void) async rethrows
 PantrixFormState.validateAll() | @discardableResult @MainActor func validateAll() -> Bool
+PantrixGraph | @MainActor struct PantrixGraph<Content> where Content : View
+PantrixGraph.body | @MainActor var body: some View { get }
+PantrixGraph.expandedToLevel(_:_:level:) | @MainActor static func expandedToLevel(_ nodes: [PantrixGraphNode], _ links: [PantrixGraphLink], level: Int) -> Set<String> where Content == EmptyView
+PantrixGraph.init(nodes:links:state:direction:selectedKey:expanded:ground:zoomButtons:style:colors:panning:tagKey:onSelect:content:) | @MainActor init(nodes: [PantrixGraphNode], links: [PantrixGraphLink], state: PantrixGraphState? = nil, direction: PantrixGraphDirection = .startToEnd, selectedKey: String? = nil, expanded: Binding<Set<String>>? = nil, ground: PantrixGraphGround = .dots, zoomButtons: Bool = true, style: PantrixGraphStyle? = nil, colors: PantrixGraphColors? = nil, panning: PantrixGraphPanning = .oneFinger, tagKey: String? = nil, onSelect: ((_ key: String) -> Void)? = nil, @ViewBuilder content: @escaping (PantrixGraphNode) -> Content)
+PantrixGraphCard | struct PantrixGraphCard
+PantrixGraphCard.expanded | let expanded: Bool
+PantrixGraphCard.focused | let focused: Bool
+PantrixGraphCard.hasChildren | let hasChildren: Bool
+PantrixGraphCard.selected | let selected: Bool
+PantrixGraphCard.toggle() | @MainActor func toggle()
+PantrixGraphColors | struct PantrixGraphColors
+PantrixGraphColors.border | var border: Color?
+PantrixGraphColors.content | var content: Color?
+PantrixGraphColors.dots | var dots: Color?
+PantrixGraphColors.focusRing | var focusRing: Color?
+PantrixGraphColors.ground | var ground: Color?
+PantrixGraphColors.init(ground:dots:node:content:border:selectedBorder:link:linkLabel:focusRing:) | init(ground: Color? = nil, dots: Color? = nil, node: Color? = nil, content: Color? = nil, border: Color? = nil, selectedBorder: Color? = nil, link: Color? = nil, linkLabel: Color? = nil, focusRing: Color? = nil)
+PantrixGraphColors.link | var link: Color?
+PantrixGraphColors.linkLabel | var linkLabel: Color?
+PantrixGraphColors.node | var node: Color?
+PantrixGraphColors.selectedBorder | var selectedBorder: Color?
+PantrixGraphDirection | enum PantrixGraphDirection
+PantrixGraphDirection.startToEnd | case startToEnd
+PantrixGraphDirection.topToBottom | case topToBottom
+PantrixGraphFoldButton | @MainActor struct PantrixGraphFoldButton
+PantrixGraphFoldButton.body | @MainActor var body: some View { get }
+PantrixGraphFoldButton.init() | @MainActor init()
+PantrixGraphGround | enum PantrixGraphGround
+PantrixGraphGround.dots | case dots
+PantrixGraphGround.plain | case plain
+PantrixGraphLink | struct PantrixGraphLink
+PantrixGraphLink.from | var from: String
+PantrixGraphLink.init(from:to:label:) | init(from: String, to: String, label: String? = nil)
+PantrixGraphLink.label | var label: String?
+PantrixGraphLink.to | var to: String
+PantrixGraphLinkShape | enum PantrixGraphLinkShape
+PantrixGraphLinkShape.curve | case curve
+PantrixGraphLinkShape.elbow | case elbow
+PantrixGraphLinkShape.straight | case straight
+PantrixGraphNode | struct PantrixGraphNode
+PantrixGraphNode.init(key:label:size:tagKey:) | init(key: String, label: String, size: CGSize? = nil, tagKey: String? = nil)
+PantrixGraphNode.key | var key: String
+PantrixGraphNode.label | var label: String
+PantrixGraphNode.size | var size: CGSize?
+PantrixGraphNode.tagKey | var tagKey: String?
+PantrixGraphPanning | enum PantrixGraphPanning
+PantrixGraphPanning.oneFinger | case oneFinger
+PantrixGraphPanning.twoFingers | case twoFingers
+PantrixGraphState | @MainActor final class PantrixGraphState
+PantrixGraphState.bringIntoView(_:) | @MainActor func bringIntoView(_ key: String)
+PantrixGraphState.canZoomIn | @MainActor var canZoomIn: Bool { get }
+PantrixGraphState.canZoomOut | @MainActor var canZoomOut: Bool { get }
+PantrixGraphState.fit() | @MainActor func fit()
+PantrixGraphState.init(initialZoom:zoomRange:) | @MainActor init(initialZoom: CGFloat = 1, zoomRange: ClosedRange<CGFloat> = 0.25...2)
+PantrixGraphState.zoom | @MainActor var zoom: CGFloat { get set }
+PantrixGraphState.zoomIn() | @MainActor func zoomIn()
+PantrixGraphState.zoomOut() | @MainActor func zoomOut()
+PantrixGraphState.zoomRange | @MainActor let zoomRange: ClosedRange<CGFloat>
+PantrixGraphState.zoomTo(_:) | @MainActor func zoomTo(_ zoom: CGFloat)
+PantrixGraphStyle | struct PantrixGraphStyle
+PantrixGraphStyle.arrowSize | var arrowSize: CGFloat?
+PantrixGraphStyle.borderWidth | var borderWidth: CGFloat?
+PantrixGraphStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixGraphStyle?
+PantrixGraphStyle.contentPadding | var contentPadding: CGFloat?
+PantrixGraphStyle.dotSize | var dotSize: CGFloat?
+PantrixGraphStyle.dotSpacing | var dotSpacing: CGFloat?
+PantrixGraphStyle.elevation | var elevation: CGFloat?
+PantrixGraphStyle.init(shape:elevation:borderWidth:selectedBorderWidth:layerGap:siblingGap:contentPadding:linkWidth:linkShape:arrowSize:dotSpacing:dotSize:zoomPadding:labelRole:) | init(shape: PantrixShapeSpec? = nil, elevation: CGFloat? = nil, borderWidth: CGFloat? = nil, selectedBorderWidth: CGFloat? = nil, layerGap: CGFloat? = nil, siblingGap: CGFloat? = nil, contentPadding: CGFloat? = nil, linkWidth: CGFloat? = nil, linkShape: PantrixGraphLinkShape? = nil, arrowSize: CGFloat? = nil, dotSpacing: CGFloat? = nil, dotSize: CGFloat? = nil, zoomPadding: CGFloat? = nil, labelRole: PantrixTypeRole? = nil)
+PantrixGraphStyle.labelRole | var labelRole: PantrixTypeRole?
+PantrixGraphStyle.layerGap | var layerGap: CGFloat?
+PantrixGraphStyle.linkShape | var linkShape: PantrixGraphLinkShape?
+PantrixGraphStyle.linkWidth | var linkWidth: CGFloat?
+PantrixGraphStyle.merged(with:) | func merged(with other: PantrixGraphStyle?) -> PantrixGraphStyle
+PantrixGraphStyle.name | static let name: String
+PantrixGraphStyle.preset | static let preset: PantrixGraphStyle
+PantrixGraphStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixGraphStyle
+PantrixGraphStyle.selectedBorderWidth | var selectedBorderWidth: CGFloat?
+PantrixGraphStyle.shape | var shape: PantrixShapeSpec?
+PantrixGraphStyle.siblingGap | var siblingGap: CGFloat?
+PantrixGraphStyle.zoomPadding | var zoomPadding: CGFloat?
+PantrixGraphZoom | @MainActor struct PantrixGraphZoom
+PantrixGraphZoom.body | @MainActor var body: some View { get }
+PantrixGraphZoom.init(_:tagKey:) | @MainActor init(_ state: PantrixGraphState, tagKey: String? = nil)
 PantrixGroupButton | struct PantrixGroupButton
 PantrixGroupButton.accessibilityLabel | let accessibilityLabel: String?
 PantrixGroupButton.action | let action: () -> Void
@@ -761,6 +1267,44 @@ PantrixItemBadge.count | let count: Int?
 PantrixItemBadge.init(accessibilityLabel:count:tone:colors:maxCount:compact:) | init(accessibilityLabel: String?, count: Int? = nil, tone: PantrixBadgeTone = .danger, colors: PantrixBadgeColors? = nil, maxCount: Int = 99, compact: Bool = false)
 PantrixItemBadge.maxCount | let maxCount: Int
 PantrixItemBadge.tone | let tone: PantrixBadgeTone
+PantrixJsonView | @MainActor struct PantrixJsonView
+PantrixJsonView.body | @MainActor var body: some View { get }
+PantrixJsonView.init(_:expanded:search:softWrap:lineNumbers:selectable:copyable:style:colors:selectedPath:state:tagKey:onCopy:onSelect:) | @MainActor init(_ json: String, expanded: Binding<Set<String>>, search: String = "", softWrap: Bool = true, lineNumbers: Bool = false, selectable: Bool = true, copyable: Bool = true, style: PantrixJsonViewStyle? = nil, colors: PantrixJsonViewColors? = nil, selectedPath: String? = nil, state: PantrixJsonViewState? = nil, tagKey: String? = nil, onCopy: ((_ copied: Bool) -> Void)? = nil, onSelect: ((_ path: String) -> Void)? = nil)
+PantrixJsonView.init(_:expandedDepth:search:softWrap:lineNumbers:selectable:copyable:style:colors:selectedPath:state:tagKey:onCopy:onSelect:) | @MainActor init(_ json: String, expandedDepth: Int = .max, search: String = "", softWrap: Bool = true, lineNumbers: Bool = false, selectable: Bool = true, copyable: Bool = true, style: PantrixJsonViewStyle? = nil, colors: PantrixJsonViewColors? = nil, selectedPath: String? = nil, state: PantrixJsonViewState? = nil, tagKey: String? = nil, onCopy: ((_ copied: Bool) -> Void)? = nil, onSelect: ((_ path: String) -> Void)? = nil)
+PantrixJsonView.paths(of:depth:) | @MainActor static func paths(of json: String, depth: Int = .max) -> Set<String>
+PantrixJsonView.paths(of:holding:language:) | @MainActor static func paths(of json: String, holding search: String, language: String = "") -> Set<String>
+PantrixJsonViewColors | struct PantrixJsonViewColors
+PantrixJsonViewColors.border | var border: Color?
+PantrixJsonViewColors.container | var container: Color?
+PantrixJsonViewColors.guide | var guide: Color?
+PantrixJsonViewColors.init(container:key:string:number:literal:punctuation:border:guide:match:selectedContainer:selectedContent:) | init(container: Color? = nil, key: Color? = nil, string: Color? = nil, number: Color? = nil, literal: Color? = nil, punctuation: Color? = nil, border: Color? = nil, guide: Color? = nil, match: Color? = nil, selectedContainer: Color? = nil, selectedContent: Color? = nil)
+PantrixJsonViewColors.key | var key: Color?
+PantrixJsonViewColors.literal | var literal: Color?
+PantrixJsonViewColors.match | var match: Color?
+PantrixJsonViewColors.number | var number: Color?
+PantrixJsonViewColors.punctuation | var punctuation: Color?
+PantrixJsonViewColors.selectedContainer | var selectedContainer: Color?
+PantrixJsonViewColors.selectedContent | var selectedContent: Color?
+PantrixJsonViewColors.string | var string: Color?
+PantrixJsonViewState | @MainActor final class PantrixJsonViewState
+PantrixJsonViewState.init() | @MainActor init()
+PantrixJsonViewState.scrollToPath(_:) | @MainActor func scrollToPath(_ path: String)
+PantrixJsonViewStyle | struct PantrixJsonViewStyle
+PantrixJsonViewStyle.borderWidth | var borderWidth: CGFloat?
+PantrixJsonViewStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixJsonViewStyle?
+PantrixJsonViewStyle.chevronGap | var chevronGap: CGFloat?
+PantrixJsonViewStyle.chevronSize | var chevronSize: PantrixIconSizeSpec?
+PantrixJsonViewStyle.guideWidth | var guideWidth: CGFloat?
+PantrixJsonViewStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixJsonViewStyle.indent | var indent: CGFloat?
+PantrixJsonViewStyle.init(shape:horizontalPadding:verticalPadding:linePadding:indent:chevronSize:chevronGap:borderWidth:guideWidth:) | init(shape: PantrixShapeSpec? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, linePadding: CGFloat? = nil, indent: CGFloat? = nil, chevronSize: PantrixIconSizeSpec? = nil, chevronGap: CGFloat? = nil, borderWidth: CGFloat? = nil, guideWidth: CGFloat? = nil)
+PantrixJsonViewStyle.linePadding | var linePadding: CGFloat?
+PantrixJsonViewStyle.merged(with:) | func merged(with other: PantrixJsonViewStyle?) -> PantrixJsonViewStyle
+PantrixJsonViewStyle.name | static let name: String
+PantrixJsonViewStyle.preset | static let preset: PantrixJsonViewStyle
+PantrixJsonViewStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixJsonViewStyle
+PantrixJsonViewStyle.shape | var shape: PantrixShapeSpec?
+PantrixJsonViewStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixKeycapSizeStyle | struct PantrixKeycapSizeStyle
 PantrixKeycapSizeStyle.horizontalPadding | var horizontalPadding: CGFloat?
 PantrixKeycapSizeStyle.init(minWidth:horizontalPadding:verticalPadding:) | init(minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil)
@@ -794,6 +1338,10 @@ PantrixKeycapsStyle.small | var small: PantrixKeycapSizeStyle
 PantrixLazyPageScaffold | @MainActor struct PantrixLazyPageScaffold<Content> where Content : View
 PantrixLazyPageScaffold.body | @MainActor var body: some View { get }
 PantrixLazyPageScaffold.init(_:subtitle:onBack:actions:onAction:titlePlacement:largeTitle:width:spacing:pinnedViews:style:titleStyle:subtitleStyle:colors:tagKey:content:trailing:header:stickyHeader:overline:heading:) | @MainActor init(_ title: String, subtitle: String? = nil, onBack: (() -> Void)? = nil, actions: [PantrixPageAction] = [], onAction: @escaping (_ key: String) -> Void = { _ in }, titlePlacement: PantrixPageTitlePlacement = .bar, largeTitle: Bool = false, width: PantrixPageWidth = .full, spacing: CGFloat = 0, pinnedViews: PinnedScrollableViews = [], style: PantrixPageScaffoldStyle? = nil, titleStyle: PantrixTextStyle? = nil, subtitleStyle: PantrixTextStyle? = nil, colors: PantrixPageScaffoldColors? = nil, tagKey: String? = nil, @ViewBuilder content: () -> Content, @ViewBuilder trailing: @escaping () -> some View = { EmptyView() }, @ViewBuilder header: @escaping () -> some View = { EmptyView() }, @ViewBuilder stickyHeader: @escaping () -> some View = { EmptyView() }, @ViewBuilder overline: @escaping () -> some View = { EmptyView() }, @ViewBuilder heading: @escaping () -> some View = { EmptyView() })
+PantrixLazyTreeView | @MainActor struct PantrixLazyTreeView<Trailing> where Trailing : View
+PantrixLazyTreeView.body | @MainActor var body: some View { get }
+PantrixLazyTreeView.init(nodes:expanded:state:selection:selected:loading:filter:guides:style:colors:tagKey:rowAction:trailing:) | @MainActor init(nodes: [PantrixTreeNode], expanded: Binding<Set<String>>, state: PantrixTreeViewState? = nil, selection: PantrixTreeSelection = .none, selected: Binding<Set<String>>? = nil, loading: Set<String> = [], filter: String = "", guides: Bool = false, style: PantrixTreeViewStyle? = nil, colors: PantrixTreeViewColors? = nil, tagKey: String? = nil, rowAction: ((_ node: PantrixTreeNode) -> PantrixTreeRowAction?)? = nil, @ViewBuilder trailing: @escaping (_ node: PantrixTreeNode) -> Trailing = emptySlot)
+PantrixLazyTreeView.init(source:expanded:state:selection:selected:loading:guides:style:colors:tagKey:rowAction:trailing:) | @MainActor init(source: some PantrixTreeSource, expanded: Binding<Set<String>>, state: PantrixTreeViewState? = nil, selection: PantrixTreeSelection = .none, selected: Binding<Set<String>>? = nil, loading: Set<String> = [], guides: Bool = false, style: PantrixTreeViewStyle? = nil, colors: PantrixTreeViewColors? = nil, tagKey: String? = nil, rowAction: ((_ node: PantrixTreeNode) -> PantrixTreeRowAction?)? = nil, @ViewBuilder trailing: @escaping (_ node: PantrixTreeNode) -> Trailing = emptySlot)
 PantrixLink | @MainActor struct PantrixLink
 PantrixLink.body | @MainActor var body: some View { get }
 PantrixLink.init(_:style:color:tagKey:action:) | @MainActor init(_ text: String, style: PantrixTextStyle? = nil, color: Color? = nil, tagKey: String? = nil, action: @escaping () -> Void)
@@ -830,6 +1378,52 @@ PantrixListDetailState.listWidth | @MainActor var listWidth: CGFloat? { get set 
 PantrixListDetailState.select(_:) | @MainActor func select(_ key: String)
 PantrixListDetailState.selectedKey | @MainActor var selectedKey: String? { get set }
 PantrixListDetailState.showExtra() | @MainActor func showExtra()
+PantrixListItem | @MainActor struct PantrixListItem<Leading, Trailing> where Leading : View, Trailing : View
+PantrixListItem.body | @MainActor var body: some View { get }
+PantrixListItem.init(_:supportingText:overline:trailingText:chevron:selected:divider:supportingMaxLines:style:colors:headlineStyle:supportingTextStyle:trailingTextStyle:size:headlineMaxLines:tagKey:action:leading:trailing:) | @MainActor init(_ headline: AttributedString, supportingText: String? = nil, overline: String? = nil, trailingText: String? = nil, chevron: Bool = false, selected: Bool = false, divider: PantrixListItemDivider = .none, supportingMaxLines: Int = 2, style: PantrixListItemStyle? = nil, colors: PantrixListItemColors? = nil, headlineStyle: PantrixTextStyle? = nil, supportingTextStyle: PantrixTextStyle? = nil, trailingTextStyle: PantrixTextStyle? = nil, size: PantrixListItemSize = .medium, headlineMaxLines: Int? = nil, tagKey: String? = nil, action: (() -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixListItem.init(_:supportingText:overline:trailingText:chevron:selected:divider:supportingMaxLines:style:colors:headlineStyle:supportingTextStyle:trailingTextStyle:size:headlineMaxLines:tagKey:action:leading:trailing:) | @MainActor init(_ headline: String, supportingText: String? = nil, overline: String? = nil, trailingText: String? = nil, chevron: Bool = false, selected: Bool = false, divider: PantrixListItemDivider = .none, supportingMaxLines: Int = 2, style: PantrixListItemStyle? = nil, colors: PantrixListItemColors? = nil, headlineStyle: PantrixTextStyle? = nil, supportingTextStyle: PantrixTextStyle? = nil, trailingTextStyle: PantrixTextStyle? = nil, size: PantrixListItemSize = .medium, headlineMaxLines: Int? = nil, tagKey: String? = nil, action: (() -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() })
+PantrixListItemColors | struct PantrixListItemColors
+PantrixListItemColors.container | var container: Color?
+PantrixListItemColors.content | var content: Color?
+PantrixListItemColors.divider | var divider: Color?
+PantrixListItemColors.init(container:content:supportingContent:selectedContainer:selectedContent:divider:) | init(container: Color? = nil, content: Color? = nil, supportingContent: Color? = nil, selectedContainer: Color? = nil, selectedContent: Color? = nil, divider: Color? = nil)
+PantrixListItemColors.selectedContainer | var selectedContainer: Color?
+PantrixListItemColors.selectedContent | var selectedContent: Color?
+PantrixListItemColors.supportingContent | var supportingContent: Color?
+PantrixListItemDivider | enum PantrixListItemDivider
+PantrixListItemDivider.full | case full
+PantrixListItemDivider.inset | case inset
+PantrixListItemDivider.none | case none
+PantrixListItemSize | enum PantrixListItemSize
+PantrixListItemSize.extraSmall | case extraSmall
+PantrixListItemSize.large | case large
+PantrixListItemSize.medium | case medium
+PantrixListItemSize.small | case small
+PantrixListItemSizeStyle | struct PantrixListItemSizeStyle
+PantrixListItemSizeStyle.init(oneLineHeight:twoLineHeight:threeLineHeight:) | init(oneLineHeight: CGFloat? = nil, twoLineHeight: CGFloat? = nil, threeLineHeight: CGFloat? = nil)
+PantrixListItemSizeStyle.merged(with:) | func merged(with other: PantrixListItemSizeStyle?) -> PantrixListItemSizeStyle
+PantrixListItemSizeStyle.oneLineHeight | var oneLineHeight: CGFloat?
+PantrixListItemSizeStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixListItemSizeStyle
+PantrixListItemSizeStyle.threeLineHeight | var threeLineHeight: CGFloat?
+PantrixListItemSizeStyle.twoLineHeight | var twoLineHeight: CGFloat?
+PantrixListItemStyle | struct PantrixListItemStyle
+PantrixListItemStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixListItemStyle?
+PantrixListItemStyle.chevronSize | var chevronSize: PantrixIconSizeSpec?
+PantrixListItemStyle.extraSmall | var extraSmall: PantrixListItemSizeStyle
+PantrixListItemStyle.gap | var gap: CGFloat?
+PantrixListItemStyle.headlineRole | var headlineRole: PantrixTypeRole?
+PantrixListItemStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixListItemStyle.init(horizontalPadding:verticalPadding:gap:shape:chevronSize:headlineRole:supportingRole:extraSmall:small:medium:large:) | init(horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, gap: CGFloat? = nil, shape: PantrixShapeSpec? = nil, chevronSize: PantrixIconSizeSpec? = nil, headlineRole: PantrixTypeRole? = nil, supportingRole: PantrixTypeRole? = nil, extraSmall: PantrixListItemSizeStyle = PantrixListItemSizeStyle(), small: PantrixListItemSizeStyle = PantrixListItemSizeStyle(), medium: PantrixListItemSizeStyle = PantrixListItemSizeStyle(), large: PantrixListItemSizeStyle = PantrixListItemSizeStyle())
+PantrixListItemStyle.large | var large: PantrixListItemSizeStyle
+PantrixListItemStyle.medium | var medium: PantrixListItemSizeStyle
+PantrixListItemStyle.merged(with:) | func merged(with other: PantrixListItemStyle?) -> PantrixListItemStyle
+PantrixListItemStyle.name | static let name: String
+PantrixListItemStyle.preset | static let preset: PantrixListItemStyle
+PantrixListItemStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixListItemStyle
+PantrixListItemStyle.shape | var shape: PantrixShapeSpec?
+PantrixListItemStyle.small | var small: PantrixListItemSizeStyle
+PantrixListItemStyle.supportingRole | var supportingRole: PantrixTypeRole?
+PantrixListItemStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixMenu | @MainActor struct PantrixMenu<Anchor, Content, TitleTrailing> where Anchor : View, Content : View, TitleTrailing : View
 PantrixMenu.body | @MainActor var body: some View { get }
 PantrixMenu.init(visible:side:alignment:style:colors:presentation:title:tagKey:anchor:content:titleTrailing:) | @MainActor init(visible: Binding<Bool>, side: PantrixPopoverSide = .bottom, alignment: PantrixPopoverAlignment = .start, style: PantrixMenuStyle? = nil, colors: PantrixMenuColors? = nil, presentation: PantrixOverlayPresentation = .adaptive, title: String? = nil, tagKey: String? = nil, @ViewBuilder anchor: () -> Anchor, @ViewBuilder content: @escaping () -> Content, @ViewBuilder titleTrailing: @escaping () -> TitleTrailing = { EmptyView() })
@@ -968,6 +1562,9 @@ PantrixPageActionsAlignment | enum PantrixPageActionsAlignment
 PantrixPageActionsAlignment.bottom | case bottom
 PantrixPageActionsAlignment.center | case center
 PantrixPageActionsAlignment.top | case top
+PantrixPageJump | @MainActor struct PantrixPageJump
+PantrixPageJump.body | @MainActor var body: some View { get }
+PantrixPageJump.init(pageCount:label:tagKey:onPageChange:) | @MainActor init(pageCount: Int, label: String? = nil, tagKey: String? = nil, onPageChange: @escaping (_ page: Int) -> Void)
 PantrixPageScaffold | @MainActor struct PantrixPageScaffold<Content> where Content : View
 PantrixPageScaffold.body | @MainActor var body: some View { get }
 PantrixPageScaffold.init(_:subtitle:onBack:actions:onAction:titlePlacement:largeTitle:width:scroll:style:titleStyle:subtitleStyle:colors:tagKey:content:trailing:header:stickyHeader:overline:heading:) | @MainActor init(_ title: String, subtitle: String? = nil, onBack: (() -> Void)? = nil, actions: [PantrixPageAction] = [], onAction: @escaping (_ key: String) -> Void = { _ in }, titlePlacement: PantrixPageTitlePlacement = .bar, largeTitle: Bool = false, width: PantrixPageWidth = .full, scroll: PantrixPageScroll = .page, style: PantrixPageScaffoldStyle? = nil, titleStyle: PantrixTextStyle? = nil, subtitleStyle: PantrixTextStyle? = nil, colors: PantrixPageScaffoldColors? = nil, tagKey: String? = nil, @ViewBuilder content: () -> Content, @ViewBuilder trailing: @escaping () -> some View = { EmptyView() }, @ViewBuilder header: @escaping () -> some View = { EmptyView() }, @ViewBuilder stickyHeader: @escaping () -> some View = { EmptyView() }, @ViewBuilder overline: @escaping () -> some View = { EmptyView() }, @ViewBuilder heading: @escaping () -> some View = { EmptyView() })
@@ -992,6 +1589,10 @@ PantrixPageScaffoldStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixPageScroll | enum PantrixPageScroll
 PantrixPageScroll.none | case none
 PantrixPageScroll.page | case page
+PantrixPageSize | @MainActor struct PantrixPageSize
+PantrixPageSize.body | @MainActor var body: some View { get }
+PantrixPageSize.defaultPageSizes | @MainActor static let defaultPageSizes: [Int]
+PantrixPageSize.init(pageSize:pageSizes:label:tagKey:) | @MainActor init(pageSize: Binding<Int>, pageSizes: [Int] = PantrixPageSize.defaultPageSizes, label: String? = nil, tagKey: String? = nil)
 PantrixPageTitlePlacement | enum PantrixPageTitlePlacement
 PantrixPageTitlePlacement.adaptive | case adaptive
 PantrixPageTitlePlacement.bar | case bar
@@ -1000,6 +1601,29 @@ PantrixPageWidth | enum PantrixPageWidth
 PantrixPageWidth.centered | case centered
 PantrixPageWidth.content | case content
 PantrixPageWidth.full | case full
+PantrixPagination | @MainActor struct PantrixPagination
+PantrixPagination.body | @MainActor var body: some View { get }
+PantrixPagination.init(page:pageCount:siblingCount:boundaryCount:firstAndLast:textStyle:style:colors:tagKey:) | @MainActor init(page: Binding<Int>, pageCount: Int, siblingCount: Int = 1, boundaryCount: Int = 1, firstAndLast: Bool = false, textStyle: PantrixTextStyle? = nil, style: PantrixPaginationStyle? = nil, colors: PantrixPaginationColors? = nil, tagKey: String? = nil)
+PantrixPaginationColors | struct PantrixPaginationColors
+PantrixPaginationColors.content | var content: Color?
+PantrixPaginationColors.control | var control: Color?
+PantrixPaginationColors.init(content:control:selectedContainer:selectedContent:) | init(content: Color? = nil, control: Color? = nil, selectedContainer: Color? = nil, selectedContent: Color? = nil)
+PantrixPaginationColors.selectedContainer | var selectedContainer: Color?
+PantrixPaginationColors.selectedContent | var selectedContent: Color?
+PantrixPaginationLayout | enum PantrixPaginationLayout
+PantrixPaginationLayout.compact | case compact
+PantrixPaginationLayout.numbered | case numbered
+PantrixPaginationStyle | struct PantrixPaginationStyle
+PantrixPaginationStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixPaginationStyle?
+PantrixPaginationStyle.init(layout:itemSize:itemShape:itemGap:) | init(layout: PantrixPaginationLayout? = nil, itemSize: CGFloat? = nil, itemShape: PantrixShapeSpec? = nil, itemGap: CGFloat? = nil)
+PantrixPaginationStyle.itemGap | var itemGap: CGFloat?
+PantrixPaginationStyle.itemShape | var itemShape: PantrixShapeSpec?
+PantrixPaginationStyle.itemSize | var itemSize: CGFloat?
+PantrixPaginationStyle.layout | var layout: PantrixPaginationLayout?
+PantrixPaginationStyle.merged(with:) | func merged(with other: PantrixPaginationStyle?) -> PantrixPaginationStyle
+PantrixPaginationStyle.name | static let name: String
+PantrixPaginationStyle.preset | static let preset: PantrixPaginationStyle
+PantrixPaginationStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixPaginationStyle
 PantrixPaneHandleColors | struct PantrixPaneHandleColors
 PantrixPaneHandleColors.bar | var bar: Color?
 PantrixPaneHandleColors.focusedBar | var focusedBar: Color?
@@ -1339,6 +1963,13 @@ PantrixSkeletonColors.init(base:highlight:) | init(base: Color? = nil, highlight
 PantrixSkeletonText | @MainActor struct PantrixSkeletonText
 PantrixSkeletonText.body | @MainActor var body: some View { get }
 PantrixSkeletonText.init(lines:lineHeight:colors:accessibilityLabel:tagKey:) | @MainActor init(lines: Int, lineHeight: CGFloat? = nil, colors: PantrixSkeletonColors? = nil, accessibilityLabel: String? = nil, tagKey: String? = nil)
+PantrixSlotBuilder | @resultBuilder enum PantrixSlotBuilder
+PantrixSlotBuilder.buildBlock(_:) | static func buildBlock<Content>(_ content: Content) -> Content where Content : View
+PantrixSlotBuilder.buildBlock(_:) | static func buildBlock<each Content>(_ content: repeat each Content) -> TupleView<(repeat each Content)> where repeat each Content : View
+PantrixSlotBuilder.buildEither(first:) | static func buildEither<First, Second>(first: First) -> _ConditionalContent<First, Second> where First : View, Second : View
+PantrixSlotBuilder.buildEither(second:) | static func buildEither<First, Second>(second: Second) -> _ConditionalContent<First, Second> where First : View, Second : View
+PantrixSlotBuilder.buildFinalResult(_:) | static func buildFinalResult(_ content: some View) -> AnyView?
+PantrixSlotBuilder.buildOptional(_:) | static func buildOptional<Content>(_ content: Content?) -> Content? where Content : View
 PantrixSnackbarColors | struct PantrixSnackbarColors
 PantrixSnackbarColors.container | var container: Color?
 PantrixSnackbarColors.content | var content: Color?
@@ -1552,6 +2183,56 @@ PantrixTabsStyle.name | static let name: String
 PantrixTabsStyle.preset | static let preset: PantrixTabsStyle
 PantrixTabsStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTabsStyle
 PantrixTabsStyle.selectedLabelWeight | var selectedLabelWeight: Font.Weight?
+PantrixTag | @MainActor struct PantrixTag<Leading> where Leading : View
+PantrixTag.body | @MainActor var body: some View { get }
+PantrixTag.init(_:tone:variant:icon:dot:accessibilityLabel:style:colors:textStyle:trailingIcon:size:pulse:tagKey:action:leading:) | @MainActor init(_ text: String, tone: PantrixTagTone = .neutral, variant: PantrixTagVariant = .soft, icon: PantrixVector? = nil, dot: Bool = false, accessibilityLabel: String? = nil, style: PantrixTagStyle? = nil, colors: PantrixTagColors? = nil, textStyle: PantrixTextStyle? = nil, trailingIcon: PantrixVector? = nil, size: PantrixTagSize = .medium, pulse: Bool = false, tagKey: String? = nil, action: (() -> Void)? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() })
+PantrixTagColors | struct PantrixTagColors
+PantrixTagColors.border | var border: Color?
+PantrixTagColors.container | var container: Color?
+PantrixTagColors.content | var content: Color?
+PantrixTagColors.dot | var dot: Color?
+PantrixTagColors.init(container:content:border:dot:) | init(container: Color? = nil, content: Color? = nil, border: Color? = nil, dot: Color? = nil)
+PantrixTagSize | enum PantrixTagSize
+PantrixTagSize.extraSmall | case extraSmall
+PantrixTagSize.large | case large
+PantrixTagSize.medium | case medium
+PantrixTagSize.small | case small
+PantrixTagSizeStyle | struct PantrixTagSizeStyle
+PantrixTagSizeStyle.dotSize | var dotSize: CGFloat?
+PantrixTagSizeStyle.height | var height: CGFloat?
+PantrixTagSizeStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixTagSizeStyle.iconPadding | var iconPadding: CGFloat?
+PantrixTagSizeStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixTagSizeStyle.init(height:horizontalPadding:iconPadding:iconSize:dotSize:textRole:textWeight:) | init(height: CGFloat? = nil, horizontalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, dotSize: CGFloat? = nil, textRole: PantrixTypeRole? = nil, textWeight: Font.Weight? = nil)
+PantrixTagSizeStyle.merged(with:) | func merged(with other: PantrixTagSizeStyle?) -> PantrixTagSizeStyle
+PantrixTagSizeStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTagSizeStyle
+PantrixTagSizeStyle.textRole | var textRole: PantrixTypeRole?
+PantrixTagSizeStyle.textWeight | var textWeight: Font.Weight?
+PantrixTagStyle | struct PantrixTagStyle
+PantrixTagStyle.borderDash | var borderDash: PantrixDividerDash?
+PantrixTagStyle.borderWidth | var borderWidth: CGFloat?
+PantrixTagStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixTagStyle?
+PantrixTagStyle.extraSmall | var extraSmall: PantrixTagSizeStyle
+PantrixTagStyle.init(shape:borderWidth:extraSmall:small:medium:large:borderDash:) | init(shape: PantrixShapeSpec? = nil, borderWidth: CGFloat? = nil, extraSmall: PantrixTagSizeStyle = PantrixTagSizeStyle(), small: PantrixTagSizeStyle = PantrixTagSizeStyle(), medium: PantrixTagSizeStyle = PantrixTagSizeStyle(), large: PantrixTagSizeStyle = PantrixTagSizeStyle(), borderDash: PantrixDividerDash? = nil)
+PantrixTagStyle.large | var large: PantrixTagSizeStyle
+PantrixTagStyle.medium | var medium: PantrixTagSizeStyle
+PantrixTagStyle.merged(with:) | func merged(with other: PantrixTagStyle?) -> PantrixTagStyle
+PantrixTagStyle.name | static let name: String
+PantrixTagStyle.preset | static let preset: PantrixTagStyle
+PantrixTagStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTagStyle
+PantrixTagStyle.shape | var shape: PantrixShapeSpec?
+PantrixTagStyle.small | var small: PantrixTagSizeStyle
+PantrixTagTone | enum PantrixTagTone
+PantrixTagTone.danger | case danger
+PantrixTagTone.info | case info
+PantrixTagTone.neutral | case neutral
+PantrixTagTone.primary | case primary
+PantrixTagTone.success | case success
+PantrixTagTone.warning | case warning
+PantrixTagVariant | enum PantrixTagVariant
+PantrixTagVariant.outline | case outline
+PantrixTagVariant.soft | case soft
+PantrixTagVariant.solid | case solid
 PantrixText | @MainActor struct PantrixText
 PantrixText.body | @MainActor var body: some View { get }
 PantrixText.init(_:style:color:textAlign:maxLines:minLines:overflow:softWrap:role:selectable:tagKey:) | @MainActor init(_ text: AttributedString, style: PantrixTextStyle? = nil, color: Color? = nil, textAlign: TextAlignment? = nil, maxLines: Int? = nil, minLines: Int = 1, overflow: Text.TruncationMode = .tail, softWrap: Bool = true, role: PantrixTextRole = .paragraph, selectable: Bool = false, tagKey: String? = nil)
@@ -1737,6 +2418,61 @@ PantrixTopBarStyle.titleInset | var titleInset: CGFloat?
 PantrixTopBarTitleAlignment | enum PantrixTopBarTitleAlignment
 PantrixTopBarTitleAlignment.center | case center
 PantrixTopBarTitleAlignment.start | case start
+PantrixTreeNode | struct PantrixTreeNode
+PantrixTreeNode.childCount | let childCount: Int?
+PantrixTreeNode.children | let children: [PantrixTreeNode]
+PantrixTreeNode.enabled | let enabled: Bool
+PantrixTreeNode.hasChildren | let hasChildren: Bool
+PantrixTreeNode.icon | let icon: PantrixVector?
+PantrixTreeNode.init(key:label:children:icon:trailing:enabled:hasChildren:styledLabel:childCount:tagKey:) | init(key: String, label: String, children: [PantrixTreeNode] = [], icon: PantrixVector? = nil, trailing: String? = nil, enabled: Bool = true, hasChildren: Bool? = nil, styledLabel: AttributedString? = nil, childCount: Int? = nil, tagKey: String? = nil)
+PantrixTreeNode.key | let key: String
+PantrixTreeNode.label | let label: String
+PantrixTreeNode.styledLabel | let styledLabel: AttributedString?
+PantrixTreeNode.tagKey | let tagKey: String?
+PantrixTreeNode.trailing | let trailing: String?
+PantrixTreeRowAction | struct PantrixTreeRowAction
+PantrixTreeRowAction.action | let action: @MainActor () -> Void
+PantrixTreeRowAction.icon | let icon: PantrixVector
+PantrixTreeRowAction.init(_:label:action:) | init(_ icon: PantrixVector, label: String, action: @escaping @MainActor () -> Void)
+PantrixTreeRowAction.label | let label: String
+PantrixTreeSelection | enum PantrixTreeSelection
+PantrixTreeSelection.checkbox | case checkbox
+PantrixTreeSelection.none | case none
+PantrixTreeSelection.single | case single
+PantrixTreeSource | protocol PantrixTreeSource : Equatable
+PantrixTreeSource.child(of:at:) | func child(of parent: PantrixTreeNode?, at index: Int) -> PantrixTreeNode
+PantrixTreeSource.childCount(of:) | func childCount(of parent: PantrixTreeNode?) -> Int
+PantrixTreeSource.index(of:under:) | func index(of key: String, under parent: PantrixTreeNode?) -> Int?
+PantrixTreeSource.index(of:under:) | func index(of key: String, under parent: PantrixTreeNode?) -> Int?
+PantrixTreeView | @MainActor struct PantrixTreeView<Trailing> where Trailing : View
+PantrixTreeView.body | @MainActor var body: some View { get }
+PantrixTreeView.init(nodes:expanded:selection:selected:loading:filter:guides:style:colors:tagKey:rowAction:trailing:) | @MainActor init(nodes: [PantrixTreeNode], expanded: Binding<Set<String>>, selection: PantrixTreeSelection = .none, selected: Binding<Set<String>>? = nil, loading: Set<String> = [], filter: String = "", guides: Bool = false, style: PantrixTreeViewStyle? = nil, colors: PantrixTreeViewColors? = nil, tagKey: String? = nil, rowAction: ((_ node: PantrixTreeNode) -> PantrixTreeRowAction?)? = nil, @ViewBuilder trailing: @escaping (_ node: PantrixTreeNode) -> Trailing = emptySlot)
+PantrixTreeViewColors | struct PantrixTreeViewColors
+PantrixTreeViewColors.container | var container: Color?
+PantrixTreeViewColors.content | var content: Color?
+PantrixTreeViewColors.guide | var guide: Color?
+PantrixTreeViewColors.init(container:content:selectedContainer:selectedContent:guide:match:) | init(container: Color? = nil, content: Color? = nil, selectedContainer: Color? = nil, selectedContent: Color? = nil, guide: Color? = nil, match: Color? = nil)
+PantrixTreeViewColors.match | var match: Color?
+PantrixTreeViewColors.selectedContainer | var selectedContainer: Color?
+PantrixTreeViewColors.selectedContent | var selectedContent: Color?
+PantrixTreeViewState | @MainActor final class PantrixTreeViewState
+PantrixTreeViewState.init() | @MainActor init()
+PantrixTreeViewState.scrollToKey(_:) | @MainActor func scrollToKey(_ key: String)
+PantrixTreeViewStyle | struct PantrixTreeViewStyle
+PantrixTreeViewStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixTreeViewStyle?
+PantrixTreeViewStyle.gap | var gap: CGFloat?
+PantrixTreeViewStyle.guideWidth | var guideWidth: CGFloat?
+PantrixTreeViewStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixTreeViewStyle.iconSize | var iconSize: PantrixIconSizeSpec?
+PantrixTreeViewStyle.indent | var indent: CGFloat?
+PantrixTreeViewStyle.init(shape:rowHeight:indent:iconSize:gap:horizontalPadding:guideWidth:labelRole:) | init(shape: PantrixShapeSpec? = nil, rowHeight: CGFloat? = nil, indent: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, gap: CGFloat? = nil, horizontalPadding: CGFloat? = nil, guideWidth: CGFloat? = nil, labelRole: PantrixTypeRole? = nil)
+PantrixTreeViewStyle.labelRole | var labelRole: PantrixTypeRole?
+PantrixTreeViewStyle.merged(with:) | func merged(with other: PantrixTreeViewStyle?) -> PantrixTreeViewStyle
+PantrixTreeViewStyle.name | static let name: String
+PantrixTreeViewStyle.preset | static let preset: PantrixTreeViewStyle
+PantrixTreeViewStyle.rowHeight | var rowHeight: CGFloat?
+PantrixTreeViewStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixTreeViewStyle
+PantrixTreeViewStyle.shape | var shape: PantrixShapeSpec?
 PantrixTriStateCheckbox | @MainActor struct PantrixTriStateCheckbox
 PantrixTriStateCheckbox.body | @MainActor var body: some View { get }
 PantrixTriStateCheckbox.init(state:label:supportingText:error:style:colors:accessibilityLabel:controlPosition:tagKey:action:) | @MainActor init(state: PantrixCheckboxState, label: String? = nil, supportingText: String? = nil, error: Bool = false, style: PantrixCheckboxStyle? = nil, colors: PantrixCheckboxColors? = nil, accessibilityLabel: String? = nil, controlPosition: PantrixControlPosition = .start, tagKey: String? = nil, action: @escaping () -> Void)

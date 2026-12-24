@@ -74,7 +74,7 @@ struct SelectionRow<Control: View>: View {
                 }
             )
             .modifier(AccessibilityName(words.accessibilityLabel))
-            .accessibilityValue(state.joined(separator: ", "))
+            .accessibilityValue(state.joined(separator: theme.strings.listSeparator))
             .checkName(component, name: words.accessibilityLabel ?? words.label ?? "")
             .pantrixTestTag(tag)
     }

@@ -225,7 +225,7 @@ private struct RangeEnds: View {
                 .edge(model.panel == end.panel ? model.paint.active : nil, width: hairline, in: shape)
         }
         .padding(.vertical, theme.spacing.xs)
-        .accessibilityLabel("\(end.name(in: strings)), \(words)")
+        .accessibilityLabel(strings.listed(end.name(in: strings), words))
         .accessibilityValue(problem)
         .modifier(
             ElasticPanel(model: model, kind: end.panel, look: .end(in: theme)) {
@@ -263,7 +263,7 @@ private struct AutoRefreshField: View {
         .background(model.isEnabled ? model.paint.container : model.paint.disabledContainer)
         .clipShape(shape)
         .edge(model.edge, width: hairline, in: shape)
-        .accessibilityLabel("\(strings.autoRefresh), \(often)")
+        .accessibilityLabel(strings.listed(strings.autoRefresh, often))
         .modifier(ElasticPanel(model: model, kind: .quickMenu, look: .quickMenu) { AnyView(QuickMenu(model: model)) })
     }
 }

@@ -15,9 +15,10 @@ Which library to take depends on the project:
 | iOS alone, with SwiftUI | Pantrix UI iOS, this package |
 
 **Status:** being written, and not released yet. `PantrixFoundation` and `PantrixTesting` are written: the theme, the
-tokens, the words, the adaptive window and the services. 74 of the 108 components are too: buttons, choices, forms, chips,
+tokens, the words, the adaptive window and the services. 88 of the 108 components are too: buttons, choices, forms, chips,
 badges, avatars, texts, progress, files, the text fields, the containers and scaffolds, the navigation, what opens over a
-screen, and the dates and times. The data components and the charts come in two more stages.
+screen, the dates and times, and the data: lists, trees, tables, code and graphs. The charts come last, as a product of their
+own.
 [The design](./docs/SWIFTUI_LIBRARY.md), in Turkish, has the whole plan.
 
 ## Getting started

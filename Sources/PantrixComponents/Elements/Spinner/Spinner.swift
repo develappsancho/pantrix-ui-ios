@@ -51,7 +51,7 @@ private struct TurningArc: View {
         // around it that is animated carries it along.
         TimelineView(.animation(paused: isStill)) { time in
             let turns = isStill ? 0 : time.date.timeIntervalSinceReferenceDate / Self.secondsATurn
-            Arc().rotationEffect(.degrees(turns.truncatingRemainder(dividingBy: 1) * 360))
+            Arc().turned(by: turns.truncatingRemainder(dividingBy: 1) * 360)
         }
     }
 

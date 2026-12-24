@@ -82,7 +82,7 @@ struct NavigationDestination: View {
             .buttonStyle(PressStyle { _, state in drawn(state) })
             .accessibilityElement(children: .ignore)
             // The name first, and what the badge on the icon says after it.
-            .accessibilityLabel([item.label, item.badge?.accessibilityLabel].compactMap(\.self).joined(separator: ", "))
+            .accessibilityLabel(theme.strings.listed(item.label, item.badge?.accessibilityLabel))
             .accessibilityAddTraits(isCurrent ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction { if item.enabled { select() } }
             .disabled(!item.enabled)

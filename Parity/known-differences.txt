@@ -125,3 +125,12 @@ PantrixComponents/PantrixAlert(showIcon) # Kotlin's icon is null for none; nil i
 PantrixComponents/PantrixLazyPageScaffold(pinnedViews) # Kotlin's list has a sticky header of its own
 PantrixComponents/PantrixPageActionsAlignment # Compose's Alignment.Vertical
 PantrixComponents/PantrixTopBar(title) # The slot of the bar that is given its title drawn
+
+# The data components.
+com.pantrixui.components.data.*/*.listState # Compose's LazyListState: a state here brings a row into view by its key
+com.pantrixui.components.data.*/*State(listState) # Compose's LazyListState: a state here brings a row into view by its key
+com.pantrixui.components.data.datatable/DataTableState.Companion.saver # @SceneStorage keeps `columnWidths` where a screen wants it kept
+com.pantrixui.components.data.diffview/DiffLine.copy # A line is a value whose parts are set
+PantrixComponents/PantrixSlotBuilder* # Builds a table's slots that are told a row
+PantrixComponents/PantrixDataTableState.scrollToRow # Kotlin's `listState` does it
+PantrixComponents/EnvironmentValues.pantrixGraphCard # Kotlin's `node` is written in the card's scope

@@ -15,9 +15,10 @@ Hangi kütüphanenin alınacağı projeye bağlıdır:
 | Yalnızca iOS, SwiftUI ile | Pantrix UI iOS, bu paket |
 
 **Durum:** yazılıyor, henüz bir sürümü yok. `PantrixFoundation` ve `PantrixTesting` yazıldı: tema, token'lar,
-sözcükler, uyarlanabilir pencere ve hizmetler. 108 bileşenin 74'ü de yazıldı: düğmeler, seçimler, formlar, çipler,
+sözcükler, uyarlanabilir pencere ve hizmetler. 108 bileşenin 88'i de yazıldı: düğmeler, seçimler, formlar, çipler,
 rozetler, avatarlar, metinler, ilerleme, dosyalar, metin alanları, kapsayıcılar ve iskeletler, gezinme, bir ekranın
-üstünde açılanlar, tarihler ve saatler. Veri bileşenleri ve grafikler iki aşamada gelir. Bütün plan
+üstünde açılanlar, tarihler ve saatler, ve veri: listeler, ağaçlar, tablolar, kod ve graflar. Grafikler en son, kendi
+ürünü olarak gelir. Bütün plan
 [kurguda](./docs/SWIFTUI_LIBRARY.md).
 
 ## Başlarken

@@ -9,7 +9,7 @@ extension Scene {
             Scene("PantrixSnackbarHost", hasFields: true, gaps: 2) { SnackbarHostScene() },
             Scene("PantrixDialog", hasFields: true, gaps: 5) { DialogScene() },
             Scene("PantrixCommandPalette", hasFields: true) { CommandPaletteScene() },
-            Scene("PantrixModal", differs: "It has no list item yet") { ModalScene() },
+            Scene("PantrixModal") { ModalScene() },
             Scene("PantrixSheet", hasFields: true) { SheetScene() },
             Scene("PantrixPopover", hasFields: true) { PopoverScene() },
             Scene("PantrixTooltip") { TooltipScene() }, Scene("PantrixMenu", hasFields: true) { MenuScene() },
@@ -147,14 +147,31 @@ private struct ModalScene: View {
     @Environment(\.pantrixTheme) private var theme
 
     var body: some View {
-        PantrixSurface(shape: theme.shapes.lg) {
-            PantrixText("Accept the terms of use to go on.").padding(theme.spacing.lg)
+        VStack(spacing: 0) {
+            onTheScrim(.top) {
+                PantrixSurface(shape: theme.shapes.lg, elevation: theme.elevation.lg) {
+                    VStack(spacing: 0) {
+                        PantrixListItem("Installation", action: {}, leading: { PantrixIcon(.file) })
+                        PantrixListItem("Themes", selected: true, action: {}, leading: { PantrixIcon(.file) })
+                    }
+                    .padding(theme.spacing.sm)
+                }
+            }
+            onTheScrim(.center) {
+                PantrixSurface(shape: theme.shapes.lg) {
+                    PantrixText("Accept the terms of use to go on.").padding(theme.spacing.lg)
+                }
+            }
         }
-        .padding(theme.spacing.xl)
-        .frame(maxWidth: .infinity)
-        .frame(height: 200)
-        .background(theme.colors.scrim)
         .background(theme.colors.background)
+    }
+
+    private func onTheScrim(_ alignment: Alignment, @ViewBuilder _ content: () -> some View) -> some View {
+        content()
+            .padding(theme.spacing.xl)
+            .frame(maxWidth: .infinity)
+            .frame(height: 200, alignment: alignment)
+            .background(theme.colors.scrim)
     }
 }
 

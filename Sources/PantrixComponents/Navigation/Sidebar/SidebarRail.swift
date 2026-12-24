@@ -41,7 +41,12 @@ struct SidebarRailRow: View {
             PantrixBadgedBox {
                 mark(ink)
             } badge: {
-                if let badge = item.badge { ItemBadgeMark(badge: badge) }
+                if let badge = item.badge {
+                    let icon = theme.iconSize(look.style.collapsedIconSize ?? .extraLarge)
+                    KeptInTheRail(room: max(0, ((look.style.collapsedWidth ?? 0) - icon) / 2)) {
+                        ItemBadgeMark(badge: badge)
+                    }
+                }
             }
             .frame(width: square, height: square)
         }
@@ -62,7 +67,7 @@ struct SidebarRailRow: View {
             }
         )
         .disabled(!item.enabled)
-        .accessibilityLabel([item.label, item.badge?.accessibilityLabel].compactMap(\.self).joined(separator: ", "))
+        .accessibilityLabel(theme.strings.listed(item.label, item.badge?.accessibilityLabel))
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
         .checkContrast("Sidebar") { [container = look.paint.container, isEnabled = item.enabled] in
             isEnabled ? [.init("icon on its fill", ink, on: fill ?? container, need: .mark)] : []
@@ -92,6 +97,22 @@ struct SidebarRailRow: View {
             )
             .frame(width: size, height: size)
         }
+    }
+}
+
+/// Keeps a badge on the corner of a rail's icon inside the rail, which has some room past the icon's end: a badged box
+/// puts the badge's round end on the corner, and a count so long that it would run over the rail's edge from there is
+/// drawn nearer the icon's start by as much.
+struct KeptInTheRail: Layout {
+    let room: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(.unspecified) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let over = max(0, bounds.width - min(bounds.width, bounds.height) / 2 - room)
+        subviews.first?.place(at: CGPoint(x: bounds.minX - over, y: bounds.minY), proposal: .unspecified)
     }
 }
 

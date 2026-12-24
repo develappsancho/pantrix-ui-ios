@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-23):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te tamamlandı. Sırada 5. aşama var: `data`. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-24):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. aşaması, `data`, 2026-12-24'te tamamlandı. Sırada 6. aşama var: `chart`, ayrı bir ürün olarak (`PantrixCharts`). Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -515,6 +515,26 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Boyut:** bileşenler 4.524 KB kod; sahibi aşamanın başında 4.200 KB demişti. Aşama 400–500 KB sanılıyordu, 884 KB geldi: Elastic seçici 290, dört alan 113, takvim 105, saat seçici 63 KB; gerisi tiplerin tanımları ve ortak parçalar. İzlenen değişiklikler 33 KB. Elastic seçicinin parçaları tek bir nesneyi paylaşınca 170 KB azaldı. Sahibi bütçeyi 4.600 KB'a çıkardı (2026-12-23).
 *   **Kapsama:** temel %89,9, bileşenler %91,2. 376 test.
 
+**13.4, 5. aşamada yazılanlar (2026-12-24):**
+
+*   **14 bileşen:** `PantrixTag`, `PantrixListItem`, `PantrixPagination` ile `PantrixPageSize` ve `PantrixPageJump`, `PantrixCarousel`, `PantrixTreeView`, `PantrixLazyTreeView`, `PantrixCodeBlock`, `PantrixJsonView`, `PantrixDiffView`, `PantrixCodeEditor`, `PantrixDataTable`, `PantrixGraph`.
+*   **Eşitleme önce yapıldı:** rayın sayı rozeti rayda kalır, ekran okuyucuya söylenen adlar dilin kendi işaretiyle birleşir, izlenen commit `v1.0.0`'dır ve orada kalır. Görüntüler o commit'in görüntüleriyle karşılaştırılır (`ParityStore.takePictures`), o deponun çalışma ağacıyla değil.
+*   **Yana kayan her şey tek bir sayıyla yerleşir** (`SidewaysScroll`): kodun satırları, tablonun başlığı ve bütün satırları. Bir `ScrollView` değildir, çünkü hepsi kaymaz: satır numaraları ve sabitlenen sütunlar yerinde durur. Parmağı UIKit'in tanıyıcısı okur, fırlatılınca iOS'un kendi listeleri gibi yavaşlar.
+*   **Kod düzenleyici UIKit'in metin görünümüdür** (`CodeTextView`), arkasında bir tuval ve üstünde satır numaralarıyla. Doğru olan durumdur (`PantrixCodeEditorState`): yazılan, yazıldığı anda onun bir değişikliği olur; geri alma onundur. Renklendirme iki kare arasında, azar azar ilerler. Tuş sırası klavyenin üstündedir (`inputAccessoryView`), editörün altında değil: iOS'un yolu.
+*   **Uzun olan yalnızca görüneni yapar:** 300'den çok satırı olan kod, belge ve karşılaştırma, 100'den çok satırı olan tablo, ve ağaçların tembel olanı. Yükseklik verilmezse pencereden uzun olmazlar.
+*   **Swift'in kendi yolu:** değer ile geri çağrısı tek bir bağlamadır (`sort: $sort`, `selected: $chosen`, `expanded: $open`); tek yönlü seçim iki parametredir (`selectedPath`, `onSelect`). Yerler `NSRange` gibi UTF-16 sayılır. Dosya düzeyindeki işlevler tiplerin üyesidir: `PantrixCodeLine.lines(of:)`, `PantrixDiffLine.lines(from:to:)`, `PantrixJsonView.paths(of:)`. Tablonun satır alan yuvaları için bir `PantrixSlotBuilder` var.
+*   **Grafikler ayrı bir ürün olur** (sahibi, 2026-12-23): `PantrixCharts`, 6. aşamada.
+*   **Hız** (simülatörde, geliştirme derlemesiyle): 10.000 satırlık bir tablo 0,9, 100.000 satırlık bir ağaç 0,4 saniyede açılıyor; 10.000 satırlık kod bloğu, 10.000 öğeli belge ve 10.000 satırlık düzenleyici üçü birlikte 0,5 saniyede. Testler 5 saniyelik bir sınırla tutar.
+*   **Eşitlik:** `data`'nın on iki paketi `Parity/complete.txt`'de. Yazılacak yalnızca `chart` kaldı: 514 bildirim.
+*   **Görüntüler:** 15 yeni sahne, 30 görüntü. Üçünde pay ayrıca yazıldı: iOS uzun bir satırı başka yerden böler (kod bloğu, JSON), düzenleyicinin işaretli satırı orada tek renk değil. Slayt sahnesi yalnızca kendi kaydıyla karşılaştırılır, çünkü oradaki görüntü kesik. Durum çubuğu ile modal artık oradakilerle de karşılaştırılıyor.
+*   **Compose Multiplatform kütüphanesinde görülenler** `PANTRIX_FINDINGS.md`'de: slayt sahnesinin yarım görüntüsü, düzenleyicinin işaretli satırı.
+*   **Yakalananlar:** durum çubuğu ve araç çubuğu, iki grubun arasında iki aralık istediği için bir şeyi bir aralık erken menüye kaldırıyordu (3. aşamadan; etiketli sahne artık karşılaştırılınca görüldü). Eğik bir yazı UIKit'in çizdiği yerlerde (alanlar, düzenleyici) dik duruyordu, çünkü yazı tipinin eğik dosyası yok; SwiftUI onu kendisi eğer, artık UIKit'te de eğiliyor. Ray simgesinin uzun sayısı rayın dışına taşıyordu. İki parmak isteyen bir graf farenin sürüklemesini de almıyordu. Arapça'da ağacın ve grafın açık oku yukarıya bakıyor, tablonun sıralama oku ters duruyor, dönen halka ters yöne dönüyordu: SwiftUI, sağdan okunan ekranda döndürme açısını kendisi çevirir; işaretler artık `turned(by:)` ile her dilde aynı yöne döner.
+*   **Denendi (iOS 27.3 simülatörleri):** iPhone 17e'de bütün bölümler, açık temada Türkçe, koyu temada İngilizce ve Arapça: tabloyu yana kaydırmak, sıralamak ve seçmek; belgede arama ve bir değere gitmek; düzenleyicide yazmak, tuş sırası, geri alma, bulma ve değiştirme çubuğu; grafı iki parmakla kaydırmak, büyütmek ve sığdırmak. iPad mini'de aynı sayfa Türkçe: tablo ve sayfa numaraları bütün, karşılaştırma yan yana.
+*   **Denenmedi:** VoiceOver'ın kendisiyle dinlemek; farenin sürüklemesi ve imlecin üstüne gelişi; bağlı klavyenin düzenleyicideki kısayolları; iPhone Duo'da veri sayfası; bir cihazda hız. `OPEN_ITEMS.md`'de.
+*   **Boyut:** bileşenler 6.752 KB kod, bütçe 4.600 KB; aşama 2.228 KB getirdi. En büyükleri tablo 425, düzenleyici 378, graf 284 KB. Ağırlık dağınık: tek bir parça 10 KB'ı bulmuyor. Beş bileşenin görünüş değerlerini birer nesnede tutmak 124 KB kazandırdı. Yeni bütçe sahibine soruldu.
+*   **Bir uygulamaya gelen:** bütün bileşenleri kullanan demo'nun sürüm derlemesi, hata ayıklama adları çıkarılınca 9,7 MB, sıkıştırılınca 4,0 MB.
+*   **Kapsama:** temel %90,0, bileşenler %91,3. 453 test.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |
@@ -523,10 +543,21 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 2 (tamamlandı, 2026-12-23) | `inputs` | 8 | Maske, seçim, form |
 | 3 (tamamlandı, 2026-12-23) | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
 | 4 (tamamlandı, 2026-12-23) | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
-| 5 | `data` | 14 | Tablo, kod editörü, uzun ağaç |
-| 6 | `chart` | 20 | Yakınlaştırma, dışa aktarma |
+| 5 (tamamlandı, 2026-12-24) | `data` | 14 | Tablo, kod editörü, uzun ağaç |
+| 6 | `chart`, ayrı ürün: `PantrixCharts` | 20 | Yakınlaştırma, dışa aktarma |
 
 *   Her aşama bir teslimdir, tek bir commit mesajıyla.
+
+**1.0.0'a göre plan (2026-12-23):** Compose Multiplatform kütüphanesinin 1.0.0'ı çıktı (`v1.0.0`, commit `3a3cef7b`) ve bu kütüphane ona göre tamamlanır.
+
+*   **Ölçü:** etiket okunur, o deponun çalışma ağacı değil; orada artık 1.1.0 yazılıyor. API, izlenen `6d145020`'den beri değişmedi: iki commit var, tek kod değişikliği saat seçici ile sayı kutuları, ikisi de burada yapıldı.
+*   **Biten gruplar karşılaştırıldı:** 1.0.0'ın değişiklik günlüğündeki satırlar tek tek arandı. Eksik olan: yan menünün rayında çok uzun bir sayı rozeti rayın kenarından taşıyor. Küçük bir fark: ekran okuyucuya söylenen birkaç ad Arapçada Latin virgülüyle birleşiyor. Karşılığı iOS'ta başka olan: araç çubuğunda ve gezinmede ok tuşları (Tam Klavye Erişimi). Android, web ve masaüstü satırlarının burada karşılığı yok.
+*   **Eşitleme, 5. aşamanın ilk işi:** iki fark kapanır, izlenen commit `v1.0.0` olur, görüntüler o deponun çalışma ağacıyla değil izlenen commit'in görüntüleriyle karşılaştırılır.
+*   **5. aşama (`data`), 1.0.0'ın getirdikleriyle:** grafın iki parmakla kaydırılması ve kartlarının yakınlaştırma düğmelerinin üstünde kalmaması; iki ağaçta `trailing` ve `rowAction`'ın `style`'dan önceki yeri; kopyalama düğmelerinin ipucu ve ikinci kopyanın söylenmesi; listeye dönen tablonun sıralama adlarının altındaki kaydırma çubuğu ve kaydın bütün değerlerinin okunması; kod renklerinde `annotation`; editörde imlecin satırının bütünüyle görünmesi; hızlı basılan ok tuşları.
+*   **6. aşama (`chart`), 1.0.0'ın adlarıyla:** `stacking`, `orientation`, `sizes` (`BubbleSizes`), `SankeyAlign.Start` ve `End`, `RadialGrid`, `ChartColorScale`, `ChartColorBand`, `ChartDecimationAlgorithm`; her grafikte tek parametre sırası; `ChartDataLabels`'ın `priority`'si; ok tuşlarının gittiği yerin söylenmesi; on binlerce noktanın hızı; değer etiketlerinin, ipucunun ve adların çakışma kuralları.
+*   **13.5:** yukarıdaki ölçüyle bütün bileşenler bir kez daha gezilir; uygulamalar için lint, `onSelect` verilip `tagKey` verilmeyen grafiği de bildirir.
+*   **13.7:** rehberler ve MCP 1.0.0'ın belgelerini ölçü alır.
+*   **13.8:** bu kütüphanenin 1.0.0'ı öteki 1.0.0'ı izler. 1.1.0'ın getirdikleri sonraki sürümle gelir. Yayın sahibinin açık sözüyle yapılır.
 *   Android'de bileşenler Kotlin'den Kotlin'e yazılmıştı; burada dil, yerleşim ve test araçları da değişiyor. Bu yüzden her adım Android'deki karşılığından büyüktür.
 *   3. aşama en geniş ve en belirsiz olandı: açılan pencerelerin çözümüyle başladı.
 
@@ -534,7 +565,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 
 *   **Hareket ve tuş testleri** Android'deki kadar sık olmayacak (9. bölüm). Karşılığı, hesabı görünümden ayırmak ve cihaz turlarıdır.
 *   **Açılan pencereler** sistemin sayfalarıyla birlikte denendi (6. bölüm); iOS'un bir sürümü sayfalarını başka bir pencereye taşırsa katman yeniden bakılır.
-*   **Hız:** 37 parametreli bir tablo, binlerce satır ve uzun kod SwiftUI'da ölçülmedi. 5. aşama ölçümle başlar.
+*   **Hız:** tablo, ağaç ve uzun kod 5. aşamada simülatörde ölçüldü (14. bölüm). Bir cihazda ve sürüm derlemesiyle ölçülmedi: 13.5'te.
 *   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
 *   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Xcode 27.3 iOS 18'inkini indirmiyor. Sahibi daha eski bir simülatör istemedi (2026-12-23): en düşük sürüm derlenerek tutulur.
 *   **Testteki özel anahtar** bir iOS sürümünde çalışmayabilir; o zaman o testler XCUITest'e geçer.

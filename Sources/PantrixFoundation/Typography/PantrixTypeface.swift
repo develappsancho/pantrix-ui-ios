@@ -105,6 +105,11 @@ public enum PantrixFontFamily: Hashable, Sendable {
 
     /// The font as UIKit measures it, for the height of its lines and the width of a text.
     package func uiFont(size: CGFloat, weight: Font.Weight, isItalic: Bool) -> UIFont {
+        let font = file(size: size, weight: weight, isItalic: isItalic)
+        return isItalic && !isDrawnSlanted(weight: weight) ? font.slanted : font
+    }
+
+    private func file(size: CGFloat, weight: Font.Weight, isItalic: Bool) -> UIFont {
         switch self {
         case .system: return .systemFont(ofSize: size, weight: weight.uiWeight)
         case .monospaced: return .monospacedSystemFont(ofSize: size, weight: weight.uiWeight)
@@ -123,6 +128,22 @@ public enum PantrixFontFamily: Hashable, Sendable {
 
     /// The name of a variable font's weight axis, `wght`, as a number.
     private static let weightAxis = 0x7767_6874
+}
+
+extension UIFont {
+    /// The font's own slanted face, or its upright one leaning, as SwiftUI draws a family that has none.
+    fileprivate var slanted: UIFont {
+        let traits = fontDescriptor.symbolicTraits.union(.traitItalic)
+        if let descriptor = fontDescriptor.withSymbolicTraits(traits) {
+            let own = UIFont(descriptor: descriptor, size: pointSize)
+            if own.familyName == familyName, own.fontDescriptor.symbolicTraits.contains(.traitItalic) { return own }
+        }
+        let leaning = CGAffineTransform(a: 1, b: 0, c: Self.lean, d: 1, tx: 0, ty: 0)
+        return UIFont(descriptor: fontDescriptor.withMatrix(leaning), size: pointSize)
+    }
+
+    /// How far a letter leans for each point of its height.
+    private static var lean: CGFloat { 0.25 }
 }
 
 /// The font files the process has read, each registered once.

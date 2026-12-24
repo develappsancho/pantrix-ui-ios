@@ -16,11 +16,8 @@ struct ScreenshotTests {
         static let changed = root.appending(path: "build/screenshots")
         static let isRecording = ProcessInfo.processInfo.environment["PANTRIX_RECORD"] == "1"
 
-        /// The Compose Multiplatform library's pictures of iOS.
-        static let compose = URL(
-            filePath: ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"] ?? "../pantrix-ui-cmp",
-            relativeTo: root
-        ).appending(path: "ui/components/screenshots/iosSimulatorArm64")
+        /// The Compose Multiplatform library's pictures of iOS, as `./pantrix` takes them out of the followed commit.
+        static let compose = root.appending(path: "build/compose")
 
         static let hasCompose = FileManager.default.fileExists(atPath: compose.path)
 

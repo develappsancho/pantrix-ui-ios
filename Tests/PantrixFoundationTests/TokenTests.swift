@@ -389,6 +389,20 @@ struct TextStyleTests {
         #expect(abs(try size(text, style).width - measured) < 0.7)
     }
 
+    @Test(arguments: [PantrixFontFamily.system, .monospaced, .typeface(.standard)], [Font.Weight.regular, .bold])
+    func `a slanted text leans in UIKit too, and is as wide as SwiftUI draws it`(
+        _ family: PantrixFontFamily,
+        _ weight: Font.Weight
+    ) throws {
+        let style = PantrixTextStyle(family: family, weight: weight, size: 16, letterSpacing: 0, isItalic: true)
+        let font = style.uiFont(for: .large)
+        #expect(font.fontDescriptor.symbolicTraits.contains(.traitItalic) || CTFontGetMatrix(font).c > 0)
+        #expect(font.familyName == family.uiFont(size: 16, weight: weight, isItalic: false).familyName)
+        let text = "// Says hello, 12 times"
+        let measured = (text as NSString).size(withAttributes: [.font: font]).width
+        #expect(abs(try size(text, style).width - measured) < 0.7)
+    }
+
     @Test func `letters stand apart as the style says`() throws {
         let body = PantrixTypography.standard.body
         let wide = try size("Total", body.merged(with: PantrixTextStyle(letterSpacing: 2))).width

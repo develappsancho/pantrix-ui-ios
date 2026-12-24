@@ -196,4 +196,21 @@ struct NavigationTests {
             #expect(stage.told == ["expand", "select"].map { "Sidebar.\($0)(Sidebar_main)" })
         }
     }
+
+    @Test func `a long count on a rail's icon stays in the rail`() async throws {
+        let (outside, inside) = (Box(CGRect.zero), Box(CGRect.zero))
+        func badge(_ width: CGFloat) -> some View {
+            KeptInTheRail(room: 12) {
+                Color.clear.frame(width: width, height: 16)
+                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { inside.value = $0 }
+            }
+            .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { outside.value = $0 }
+        }
+        let short = try await Stage { badge(20) }
+        #expect(inside.value == outside.value, "it ends 12 points past the corner")
+        let long = try await Stage { badge(44) }
+        // Its round end stands on the icon's corner, 8 points in: 36 are past it, and there is room for 12.
+        #expect(inside.value.minX == outside.value.minX - 24)
+        _ = (short, long)
+    }
 }

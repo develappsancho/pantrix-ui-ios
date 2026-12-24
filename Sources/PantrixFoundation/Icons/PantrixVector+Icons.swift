@@ -462,6 +462,23 @@ extension PantrixVector {
         .ring(12, 12, 3)
     ]
 
+    /// A column that sorts while the rows are not in its order: up and down.
+    package static let sortBothWays = PantrixVector(
+        "sortBothWays",
+        .line("M 7 9 L 12 4 L 17 9 M 7 15 L 12 20 L 17 15")
+    )
+
+    /// The signs of a code editor's own keys: Tab, an arrow up to a bar; undo, an arrow back from a turn; and redo.
+    package static let codeTab = PantrixVector("codeTab", .line("M 4 12 L 16 12 M 12 8 L 16 12 L 12 16 M 20 6 L 20 18"))
+    package static let codeUndo = PantrixVector(
+        "codeUndo",
+        .line("M 9 4 L 4 9 L 9 14 M 4 9 L 14.5 9 a 5.5 0 1 5.5 5.5 M 20 14.5 a 5.5 0 1 -5.5 5.5 L 11 20")
+    )
+    package static let codeRedo = PantrixVector(
+        "codeRedo",
+        .line("M 15 4 L 20 9 L 15 14 M 20 9 L 9.5 9 a 5.5 0 0 -5.5 5.5 M 4 14.5 a 5.5 0 0 5.5 5.5 L 13 20")
+    )
+
     /// Every icon of this set, in the order it is documented: for a gallery, a picker or a test.
     public static let all = [
         check, close, chevronDown, chevronForward, chevronBack, firstPage, lastPage, arrowBack, arrowForward,

@@ -287,3 +287,70 @@ name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.Custo
 name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.Panel PantrixElasticQuickMenu.panel
 name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.QuickSelect PantrixElasticQuickMenu.quickSelect
 name com.pantrixui.components.date.elasticdatepicker/ElasticQuickMenuScope.RecentlyUsed PantrixElasticQuickMenu.recentlyUsed
+
+# The data components.
+pair currentPage onPageChange currentPage
+pair pageSize onPageSizeChange pageSize
+label com.pantrixui.components.data.pagination/PantrixPageJump onPageChange onPageChange # it holds no page: it goes to one
+label com.pantrixui.components.data.tag/PantrixTag text _
+label com.pantrixui.components.data.listitem/PantrixListItem headline _
+label com.pantrixui.components.data.treeview/TreeNode enabled enabled # a node is no view: `.disabled()` is not its own
+label com.pantrixui.components.data.treeview/TreeRowAction icon _
+label com.pantrixui.components.data.lazytreeview/TreeSource.childAt parent of
+label com.pantrixui.components.data.lazytreeview/TreeSource.childAt index at
+label com.pantrixui.components.data.lazytreeview/TreeSource.childCount parent of
+label com.pantrixui.components.data.lazytreeview/TreeSource.indexOf parent under
+label com.pantrixui.components.data.lazytreeview/TreeSource.indexOf key of
+name com.pantrixui.components.data.pagination/DefaultPageSizes PantrixPageSize.defaultPageSizes
+name com.pantrixui.components.data.lazytreeview/TreeSource.childAt PantrixTreeSource.child
+name com.pantrixui.components.data.lazytreeview/TreeSource.indexOf PantrixTreeSource.index
+label com.pantrixui.components.data.codeblock/PantrixCodeBlock code _
+label com.pantrixui.components.data.codeblock/CodeLine text _
+label com.pantrixui.components.data.codeblock/CodeMark tone _
+label com.pantrixui.components.data.codeblock/CodeMarkAction label _
+label com.pantrixui.components.data.codeblock/codeLines code of
+name com.pantrixui.components.data.codeblock/codeLines PantrixCodeLine.lines
+label com.pantrixui.components.data.jsonview/PantrixJsonView json _
+label com.pantrixui.components.data.jsonview/jsonViewPaths json of
+label com.pantrixui.components.data.jsonview/jsonViewSearchPaths json of
+label com.pantrixui.components.data.jsonview/jsonViewSearchPaths search holding
+name com.pantrixui.components.data.jsonview/jsonViewPaths PantrixJsonView.paths
+name com.pantrixui.components.data.jsonview/jsonViewSearchPaths PantrixJsonView.paths
+label com.pantrixui.components.data.diffview/DiffLine kind _
+label com.pantrixui.components.data.diffview/diffLines before from
+label com.pantrixui.components.data.diffview/diffLines after to
+name com.pantrixui.components.data.diffview/diffLines PantrixDiffLine.lines
+label com.pantrixui.components.data.codeeditor/PantrixCodeEditor state _
+label com.pantrixui.components.data.codeeditor/CodeEditorState initialText _
+label com.pantrixui.components.data.codeeditor/CodeEditorState initialSelection selection
+label com.pantrixui.components.data.codeeditor/CodeHighlight tokens _
+label com.pantrixui.components.data.codeeditor/CodeHighlighter.highlight state from
+label com.pantrixui.components.data.codeeditor/CodeRangeMark start _ # the two ends are one range
+label com.pantrixui.components.data.codeeditor/CodeRangeMark end -
+label com.pantrixui.components.data.codeeditor/CodeRangeMark mark _
+label com.pantrixui.components.data.codeeditor/CodeEditorState.replace start _ # the two ends are one range
+label com.pantrixui.components.data.codeeditor/CodeEditorState.replace end -
+label com.pantrixui.components.data.codeeditor/CodeEditorState.replace text with
+label com.pantrixui.components.data.codeeditor/CodeEditorBuffer.replace start _ # the two ends are one range
+label com.pantrixui.components.data.codeeditor/CodeEditorBuffer.replace end -
+label com.pantrixui.components.data.codeeditor/CodeEditorBuffer.replace text with
+label com.pantrixui.components.data.codeeditor/CodeEditorState.replaceNext replacement with
+label com.pantrixui.components.data.codeeditor/CodeEditorState.replaceAll replacement with
+label com.pantrixui.components.data.codeeditor/CodeSearch text _
+name com.pantrixui.components.data.codeeditor/CodeKey.Companion.DefaultRow PantrixCodeKey.standardRow
+name com.pantrixui.components.data.codeeditor/CodeRangeMark.start PantrixCodeRangeMark.range
+name com.pantrixui.components.data.codeeditor/CodeRangeMark.end PantrixCodeRangeMark.range
+label com.pantrixui.components.data.datatable/DataTableSort columnKey _
+name com.pantrixui.components.data.datatable/DataTableState.scrollColumnsBy PantrixDataTableState.scrollColumns
+name com.pantrixui.components.data.datatable/DataTableState.animateScrollColumnsBy PantrixDataTableState.scrollColumns # animated:
+name com.pantrixui.components.data.datatable/DataTableState.animateScrollToColumn PantrixDataTableState.scrollToColumn # animated:
+label com.pantrixui.components.data.datatable/DataTableState.* pixels by
+label com.pantrixui.components.data.graph/PantrixGraph node content
+label com.pantrixui.components.data.graph/PantrixGraphZoom state _
+name com.pantrixui.components.data.graph/expandedToLevel PantrixGraph.expandedToLevel
+label com.pantrixui.components.data.graph/expandedToLevel nodes _
+label com.pantrixui.components.data.graph/expandedToLevel links _
+name com.pantrixui.components.data.graph/GraphNodeScope PantrixGraphCard # read with @Environment(\.pantrixGraphCard)
+name com.pantrixui.components.data.graph/GraphNodeScope.* PantrixGraphCard.*
+name com.pantrixui.components.data.graph/GraphNodeScope.GraphFoldButton PantrixGraphFoldButton
+name com.pantrixui.components.data.graph/GraphFoldButton PantrixGraphFoldButton

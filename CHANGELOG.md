@@ -52,6 +52,18 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   order, and open the same pickers in a popover, a sheet or a dialog.
 - `PantrixElasticDatePicker` chooses a range of time that moves with the clock, as a dashboard is filtered by: the last 15
   minutes, this week, or from one moment to another. It has the ranges used lately and refreshes by itself where it is asked to.
+- The data components of a list: `PantrixTag`, `PantrixListItem`, `PantrixPagination`, `PantrixPageSize`, `PantrixPageJump`
+  and `PantrixCarousel`.
+- `PantrixTreeView` and `PantrixLazyTreeView` show nested rows that open, are chosen or checked, and are filtered. The lazy
+  one takes a `PantrixTreeSource`, and shows a tree of a hundred thousand rows as fast as a short one.
+- `PantrixDataTable` shows records in columns that are ordered, resized, pinned and scrolled sideways, with rows that are
+  chosen and opened, and becomes a list of records where there is no room for a table.
+- `PantrixCodeBlock` shows code to be read and copied, with marks on its lines; `PantrixJsonView` a JSON text that folds and is
+  searched; and `PantrixDiffView` what changed between two texts, side by side or in one column.
+- `PantrixCodeEditor` is where code is written: a `PantrixCodeHighlighter` colours it, and it numbers its lines, closes
+  brackets, indents, finds and replaces, marks what a check found, and has a row of keys on a phone's keyboard.
+- `PantrixGraph` lays out nodes and the links between them, as a tree or in layers, on a ground that is dragged and looked at
+  closer. `PantrixGraphZoom` has its buttons for a screen's own toolbar.
 - What opens over a screen: `pantrixDialog`, `pantrixModal`, `pantrixSheet` and `pantrixCommandPalette` on any view, and
   `PantrixPopover`, `PantrixMenu` and `PantrixTooltip` beside a control. They stand over a sheet of the system's as well.
   `PantrixOverlayWindow` tells an overlay of an app's own where it is shown and where its folds are.

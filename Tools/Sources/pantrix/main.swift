@@ -90,9 +90,9 @@ do {
     case "measure":
         passed = try await check.measure(on: device)
     case "parity" where arguments.first == "follow":
-        let folder = ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"] ?? "../pantrix-ui-cmp"
-        let checkout = URL(filePath: folder, relativeTo: repository.root)
-        try ParityStore(repository: repository).follow(arguments.dropFirst().first, in: checkout).forEach { print($0) }
+        try ParityStore(repository: repository).follow(arguments.dropFirst().first, in: repository.compose).forEach {
+            print($0)
+        }
     case "parity":
         let outcome = try check.parity(with: builtSymbols())
         passed = check.report("Parity", outcome.findings)

@@ -86,13 +86,20 @@ struct FoldingRow<More: View, Trailing: View>: View {
     }
 
     private func row(_ plan: FoldPlan) -> some View {
-        HStack(spacing: gap) {
-            entries(plan.shown(of: start), plan)
-            if !end.isEmpty, fills { Spacer(minLength: 0) }
+        let head = plan.shown(of: start)
+        let isParted = !end.isEmpty && fills
+        return HStack(spacing: gap) {
+            // What is left of the room is the first group's, and no space of its own: that would ask for a gap on both
+            // its sides, and something would fold a gap too early.
+            if !head.isEmpty {
+                HStack(spacing: gap) { entries(head, plan) }
+                    .frame(maxWidth: isParted ? .infinity : nil, alignment: .leading)
+            }
             entries(plan.shown(of: end), plan)
             if plan.hasMenu { more(plan.folded) }
             if Trailing.self != EmptyView.self { trailing() }
         }
+        .frame(maxWidth: isParted ? .infinity : nil, alignment: .trailing)
     }
 
     private func entries(_ shown: [FoldEntry], _ plan: FoldPlan) -> some View {

@@ -35,3 +35,22 @@ yazılır.
         aşamanın sonunda izlenir.
     *   Kural: üç kutu da dilin rakamlarıyla açılır. Yazılan, hangi yazının rakamıyla olursa olsun dilin rakamlarına çevrilir:
         rakam olmayanlar atılır, en çok dört rakam kalır, baştaki sıfır durur. Türkçede "٤٥" 45, Arapçada "4x5" ٤٥ olur.
+*   [ ] **Arapçada bazı adlar ekran okuyucuya Latin virgülüyle söyleniyor (2026-12-23, 1.0.0'da).**
+    *   Nerede: saat alanının yer tutucusu ("saat, dakika"), `PantrixElasticDatePicker`'ın kutuları ile yenilemesinin adı, rozetli
+        bir gezinme hedefi; burada da aynı, ayrıca seçim listesi ve seçim satırlarında.
+    *   Ne: 1.0.0 ekran okuyucuya söylenenleri dilin kendi işaretiyle (`strings.listSeparator`, Arapçada "،") birleştiriyor. Tarih
+        alanı bunu yapıyor; saat alanı ve yukarıdakiler ", " yazıyor.
+    *   Öneri: buralarda da `strings.listSeparator`.
+    *   Durum: açık, karar sahibinin. Burada düzeltildi (2026-12-24).
+*   [ ] **Slayt sahnesinin iOS görüntüsü yarım (2026-12-24, 1.0.0'da).**
+    *   Nerede: `PantrixCarousel`'in kaydedilen iOS görüntüsü.
+    *   Ne: sahne çizildiği pencereden uzun; son örneğin slaydı görüntüde yok, yalnızca altındaki düğmeler duruyor. Bir
+        değişiklik onu bozsa görüntü söylemez.
+    *   Öneri: sahne kısaltılsın ya da iki sahneye bölünsün.
+    *   Durum: açık, karar sahibinin. Burada görüntü bütün.
+*   [ ] **Düzenleyicide işaretli satır iOS'ta tek renkle yazılmıyor (2026-12-24, 1.0.0'da).**
+    *   Nerede: `PantrixCodeEditor`, `lineMarks`.
+    *   Ne: belgesi, işaretli bir satırın işaretin zemininde okunan tek renkle yazıldığını söylüyor. iOS görüntüsünde satırın
+        parçaları kendi renklerinde duruyor: sarı zeminde turuncu sayı, yeşil metin. `PantrixCodeBlock` tek renkle yazıyor.
+    *   Öneri: işaretin rengi satırın parçalarının üstüne gelsin.
+    *   Durum: açık, karar sahibinin. Burada satır tek renkle yazılır.

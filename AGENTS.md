@@ -20,8 +20,9 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
   else are in `CONTRIBUTING.md`.
 - **Written by hand, from scratch.** The Compose Multiplatform library is the measure; its files are never converted by a
   tool, and nothing of it is a dependency. Only `./pantrix parity follow` reads it, by git.
-- **Its changes come in at the end of each stage** of the plan: the pin moves on purpose then, and the difference goes into
-  that stage's hand-over.
+- **The measure is that library's `v1.0.0`.** The pin stays there until this library's own 1.0.0 is out; what the other's
+  later versions bring comes after it, on purpose, with the difference in the hand-over. Read the tag
+  (`git show v1.0.0:<file>`) and not its working tree, which is at a later version.
 - **Open items.** What catches your eye and is outside the work at hand goes into `docs/OPEN_ITEMS.md`, under its
   heading, and gets a line in the report. A closed item is ticked and dated, never deleted. A small thing inside the work
   at hand is fixed at once instead.
@@ -36,7 +37,7 @@ something surprising — flag it, even if it is unrelated to the task at hand. I
 | :--- | :--- |
 | `Package.swift` | The package an app takes: three modules, no dependency |
 | `Sources/PantrixFoundation` | The theme and presets, the tokens, accessibility, the adaptive window, languages, dates, the platform's services |
-| `Sources/PantrixComponents` | The components, a folder for each group and in it one for each component: the view, its `…Style.swift` and its `…Previews.swift`. `Common` has what they share: what a component reads around it (`Surroundings`), how it is pressed (`Press`). Written so far: `Elements`, `Inputs`, `Container`, `Navigation`, `Overlay` and `Date`. Every text field is a `FieldCore` (`Inputs/Common`) with parameters of its own, and one that opens a picker is a `PickerField` over it (`Date/Common`). What opens over a screen is drawn in a layer put on the app's own window (`Overlay/Common`, on `WindowLayer` in the foundation), and a bar with too little room is a `FoldingRow` (`Container/Common`) |
+| `Sources/PantrixComponents` | The components, a folder for each group and in it one for each component: the view, its `…Style.swift` and its `…Previews.swift`. `Common` has what they share: what a component reads around it (`Surroundings`), how it is pressed (`Press`). Written so far: `Elements`, `Inputs`, `Container`, `Navigation`, `Overlay`, `Date` and `Data`. Every text field is a `FieldCore` (`Inputs/Common`) with parameters of its own, and one that opens a picker is a `PickerField` over it (`Date/Common`). What opens over a screen is drawn in a layer put on the app's own window (`Overlay/Common`, on `WindowLayer` in the foundation), and a bar with too little room is a `FoldingRow` (`Container/Common`). What scrolls sideways together, the lines of code or a table's rows, is placed by one `SidewaysScroll` (`Data/Common`), and the code editor is UIKit's text view with a canvas behind it (`Data/CodeEditor/CodeEditorView`) |
 | `Sources/PantrixTesting` | Helpers for an app's tests: the test theme, what stands in for the services, the tags |
 | `Tests` | The library's tests. `Support/HostedView.swift` shows a view on a screen, finds things in it by their tag and presses them; `Support/Ink.swift` looks at what a view draws. `Screenshots` has the scenes and lays each over the picture that is kept |
 | `Screenshots` | The pictures of every component, light and dark, a pixel a point |
@@ -55,7 +56,7 @@ are on the main actor by default.
 - `./pantrix check`: everything a change has to pass, each module's coverage and size among it (`Measure`), a few minutes with every picture drawn. Its logs and reports are
   in `build/`, which git ignores: `parity.txt` lists what is still to be written.
 - `./pantrix screenshots` draws every component and lays it over the picture kept in `Screenshots/`, and over the Compose
-  Multiplatform library's where its checkout stands beside this one; `--record` keeps the ones that changed. What sets them
+  Multiplatform library's of the pinned commit where its checkout stands beside this one; `--record` keeps the ones that changed. What sets them
   apart goes to `build/screenshots`. `TEST_RUNNER_PANTRIX_SCENES=Keycaps` before it draws only the scenes with that in their
   name.
 - `swift test --package-path Tools` when the tools changed.

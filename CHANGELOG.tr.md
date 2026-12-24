@@ -53,6 +53,19 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   ve aynı seçicileri popover, sayfa ya da dialog olarak açar.
 - `PantrixElasticDatePicker`, bir panonun süzüldüğü gibi, saatle birlikte ilerleyen bir zaman aralığı seçtirir: son 15 dakika,
   bu hafta ya da bir andan ötekine. Son kullanılan aralıkları taşır, istenirse kendiliğinden yeniler.
+- Bir listenin veri bileşenleri: `PantrixTag`, `PantrixListItem`, `PantrixPagination`, `PantrixPageSize`, `PantrixPageJump`
+  ve `PantrixCarousel`.
+- `PantrixTreeView` ve `PantrixLazyTreeView` iç içe satırları gösterir: açılır, seçilir ya da işaretlenir ve süzülürler.
+  Tembel olanı bir `PantrixTreeSource` alır ve yüz bin satırlık bir ağacı kısa bir ağaç kadar hızlı gösterir.
+- `PantrixDataTable` kayıtları sütunlarda gösterir: sütunlar sıralar, genişler, kenara sabitlenir ve yana kayar; satırlar
+  seçilir ve açılır. Tabloya yer olmayan yerde bir kayıt listesine döner.
+- `PantrixCodeBlock` okunacak ve kopyalanacak kodu, satırlarındaki işaretlerle gösterir; `PantrixJsonView` katlanan ve aranan
+  bir JSON metnini; `PantrixDiffView` iki metnin arasında değişeni, yan yana ya da tek sütunda.
+- `PantrixCodeEditor` kodun yazıldığı yerdir: onu bir `PantrixCodeHighlighter` renklendirir; satırları numaralar, parantezleri
+  kapatır, girintiyi sürdürür, arar ve değiştirir, bir denetimin bulduğunu işaretler ve telefonda klavyenin üstünde bir tuş
+  sırası vardır.
+- `PantrixGraph` düğümleri ve aralarındaki bağları bir ağaç gibi ya da katmanlar hâlinde yerleştirir; zemini sürüklenir ve
+  yakınlaştırılır. `PantrixGraphZoom`, düğmelerini ekranın kendi araç çubuğuna verir.
 - Bir ekranın üstünde açılanlar: her görünümde `pantrixDialog`, `pantrixModal`, `pantrixSheet` ve `pantrixCommandPalette`,
   bir denetimin yanında `PantrixPopover`, `PantrixMenu` ve `PantrixTooltip`. Sistemin bir sayfasının üstünde de dururlar.
   `PantrixOverlayWindow`, bir uygulamanın kendi açılan penceresine nerede gösterildiğini ve katlanma çizgilerini söyler.

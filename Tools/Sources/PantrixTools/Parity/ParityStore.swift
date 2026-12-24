@@ -104,6 +104,27 @@ public struct ParityStore {
         ]
     }
 
+    /// Puts the followed library's own pictures of iOS where the tests lay the components over them, `build/compose`:
+    /// the ones of the pinned commit, whatever its checkout is at. Without a checkout there are none to compare with.
+    ///
+    /// - Parameter checkout: A checkout of the library. It is only read, by git.
+    public func takePictures(from checkout: URL) throws {
+        let folder = repository.build.appending(path: "compose")
+        let (taken, wanted) = (folder.appending(path: "commit"), try pin().commit)
+        guard FileManager.default.fileExists(atPath: checkout.path),
+            (try? String(contentsOf: taken, encoding: .utf8)) != wanted
+        else { return }
+        try? FileManager.default.removeItem(at: folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let (archive, pictures) = (
+            folder.appending(path: "pictures.tar"), "ui/components/screenshots/iosSimulatorArm64"
+        )
+        try Shell.run(["git", "archive", "--output", archive.path, wanted, pictures], in: checkout)
+        try Shell.run(["tar", "-xf", archive.path, "--strip-components", "4", "-C", folder.path])
+        try FileManager.default.removeItem(at: archive)
+        try wanted.write(to: taken, atomically: true, encoding: .utf8)
+    }
+
     static func declarations(under folder: URL) throws -> [KotlinDeclaration] {
         var files: [URL] = []
         let walk = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)

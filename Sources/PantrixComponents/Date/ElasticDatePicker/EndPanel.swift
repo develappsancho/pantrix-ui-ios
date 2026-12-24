@@ -270,7 +270,7 @@ private struct RelativeTab: View {
             AmountField(
                 amount: abs(count),
                 typed: $typed,
-                name: "\(name), \(strings.timeValue)",
+                name: strings.listed(name, strings.timeValue),
                 tagKey: model.key("\(end.rawValue)_amount")
             ) {
                 if let amount = typed.flatMap({ Int($0) }) { edit(amount, direction, rounds: roundTo != nil) }
@@ -293,7 +293,7 @@ private struct RelativeTab: View {
                 } set: {
                     edit(amount ?? abs(count), $0, rounds: roundTo != nil)
                 },
-                accessibilityLabel: "\(name), \(strings.timeUnit)",
+                accessibilityLabel: strings.listed(name, strings.timeUnit),
                 tagKey: model.key("\(end.rawValue)_unit")
             )
         }

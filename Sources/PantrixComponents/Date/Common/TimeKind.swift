@@ -84,7 +84,7 @@ struct TimeKind: PickerKind {
 
     func pattern(in strings: PantrixStrings) -> String { "\(strings.hourLetters):\(strings.minuteLetters)" }
 
-    func partsSaid(in strings: PantrixStrings) -> String { "\(strings.hour), \(strings.minute)" }
+    func partsSaid(in strings: PantrixStrings) -> String { strings.listed(strings.hour, strings.minute) }
 
     func buttonName(in strings: PantrixStrings) -> String { strings.chooseTime }
 

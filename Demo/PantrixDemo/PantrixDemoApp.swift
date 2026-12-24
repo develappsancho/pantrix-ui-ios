@@ -34,6 +34,9 @@ struct PantrixDemoApp: App {
                     Tab("Dates", systemImage: "calendar", value: "dates") {
                         PantrixTestScope("Dates") { DatesPage() }
                     }
+                    Tab("Data", systemImage: "tablecells", value: "data") {
+                        PantrixTestScope("Data") { DataPage() }
+                    }
                     Tab("Foundation", systemImage: "square.3.layers.3d", value: "foundation") {
                         PantrixTestScope("Foundation") { FoundationPage() }
                     }

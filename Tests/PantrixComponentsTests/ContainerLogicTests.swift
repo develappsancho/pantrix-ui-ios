@@ -169,4 +169,25 @@ struct ContainerLogicTests {
         #expect(PantrixTextStyle(weight: .black).aStepHeavier.weight == .black)
         #expect(PantrixTextStyle().aStepHeavier.weight == .medium)
     }
+
+    @Test func `a row keeps what fits with one gap between its two groups`() throws {
+        // The menu is taller than the two entries: it is seen by the drawing's height.
+        func height(in width: CGFloat) throws -> CGFloat {
+            let ink = Ink {
+                FoldingRow(start: [block("start")], end: [block("end")], gap: 16) { _ in
+                    Color.black.frame(width: 20, height: 30)
+                } trailing: {
+                    EmptyView()
+                }
+                .frame(width: width)
+            }
+            return try #require(ink).bounds.height
+        }
+        #expect(try height(in: 216) == 10)
+        #expect(try height(in: 215) == 30)
+    }
+
+    private func block(_ key: String) -> FoldEntry {
+        FoldEntry(key: key) { _ in AnyView(Color.black.frame(width: 100, height: 10)) }
+    }
 }

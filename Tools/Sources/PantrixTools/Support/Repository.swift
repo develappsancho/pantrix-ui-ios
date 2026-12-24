@@ -27,6 +27,12 @@ public struct Repository: Sendable {
     /// Where the tools write their reports and Xcode its products: never part of the repository.
     public var build: URL { root.appending(path: "build") }
 
+    /// Where a checkout of the Compose Multiplatform library stands, if there is one: beside this repository, or where
+    /// `PANTRIX_CMP_DIR` says.
+    public var compose: URL {
+        URL(filePath: ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"] ?? "../pantrix-ui-cmp", relativeTo: root)
+    }
+
     /// A path inside the repository, as a finding names it.
     ///
     /// - Parameter file: The file to name.

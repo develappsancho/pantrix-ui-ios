@@ -130,7 +130,7 @@ struct AutoRefreshSection: View {
                 typed: $typed,
                 error: made == nil,
                 horizontalPadding: theme.spacing.sm,
-                name: "\(strings.refreshEvery), \(strings.timeValue)",
+                name: strings.listed(strings.refreshEvery, strings.timeValue),
                 tagKey: model.key("auto_refresh_amount")
             ) {
                 handOver()
@@ -145,7 +145,7 @@ struct AutoRefreshSection: View {
                     unit = chosen
                     handOver()
                 },
-                accessibilityLabel: "\(strings.refreshEvery), \(strings.timeUnit)",
+                accessibilityLabel: strings.listed(strings.refreshEvery, strings.timeUnit),
                 tagKey: model.key("auto_refresh_unit")
             )
         }
@@ -179,6 +179,6 @@ struct AutoRefreshBadge: View {
             }
             .padding(.horizontal, model.style.padding)
         }
-        .accessibilityLabel("\(theme.strings.autoRefresh), \(theme.strings.inWords(refresh))")
+        .accessibilityLabel(theme.strings.listed(theme.strings.autoRefresh, theme.strings.inWords(refresh)))
     }
 }

@@ -218,7 +218,7 @@ struct SelectControl: View {
     /// What a screen reader calls the box: its name, and what is wrong with it.
     private var spoken: String {
         let wrong = isInError ? supportingText ?? around.theme.strings.invalidInput : nil
-        return [words.accessibilityLabel ?? words.label, wrong].compactMap(\.self).joined(separator: ", ")
+        return around.theme.strings.listed(words.accessibilityLabel ?? words.label, wrong)
     }
 
     // MARK: The list

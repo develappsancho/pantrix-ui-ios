@@ -45,7 +45,7 @@ nonisolated struct Scene: CustomTestStringConvertible, Sendable {
 
     /// Every scene, or the ones that `PANTRIX_SCENES` names a part of.
     static var all: [Scene] {
-        let all = elements + inputs + containers + navigation + overlays + dates
+        let all = elements + inputs + containers + navigation + overlays + dates + data
         guard let asked = ProcessInfo.processInfo.environment["PANTRIX_SCENES"] else { return all }
         return all.filter { $0.name.contains(asked) }
     }

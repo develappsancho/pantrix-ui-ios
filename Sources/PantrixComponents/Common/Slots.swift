@@ -20,3 +20,50 @@ func heldSlot<Content: View>(_ content: @escaping @MainActor () -> Content) -> (
 /// What stands in a slot that is told two things and was given nothing to show.
 @usableFromInline
 func emptySlot<First, Second>(_ first: First, _ second: Second) -> EmptyView { EmptyView() }
+
+/// What stands in a slot that is told a value of the caller's own type and was given nothing to show.
+@usableFromInline
+func noSlot<Value>(_ value: Value) -> AnyView? { nil }
+
+/// Builds what stands in a slot that is told a value of the caller's own type, such as a table's row: views as
+/// `ViewBuilder` takes them, and one type whatever they are, so that the slot can be left out.
+@resultBuilder
+public enum PantrixSlotBuilder {
+    /// Takes the views of a slot.
+    ///
+    /// - Parameter content: The views.
+    public static func buildBlock<each Content: View>(_ content: repeat each Content) -> TupleView<
+        (repeat each Content)
+    > {
+        TupleView((repeat each content))
+    }
+
+    /// Takes a slot's one view as it is.
+    ///
+    /// - Parameter content: The view.
+    public static func buildBlock<Content: View>(_ content: Content) -> Content { content }
+
+    /// Takes the views of an `if` that may have none.
+    ///
+    /// - Parameter content: The views, or nil.
+    public static func buildOptional<Content: View>(_ content: Content?) -> Content? { content }
+
+    /// Takes the views of an `if`'s first way.
+    ///
+    /// - Parameter first: The views.
+    public static func buildEither<First: View, Second: View>(first: First) -> _ConditionalContent<First, Second> {
+        ViewBuilder.buildEither(first: first)
+    }
+
+    /// Takes the views of an `else`.
+    ///
+    /// - Parameter second: The views.
+    public static func buildEither<First: View, Second: View>(second: Second) -> _ConditionalContent<First, Second> {
+        ViewBuilder.buildEither(second: second)
+    }
+
+    /// Takes the views of a slot as one.
+    ///
+    /// - Parameter content: The views.
+    public static func buildFinalResult(_ content: some View) -> AnyView? { AnyView(content) }
+}

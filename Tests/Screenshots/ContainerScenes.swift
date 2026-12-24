@@ -19,7 +19,7 @@ extension Scene {
             }, Scene("PantrixPageScaffold", hasFields: true) { PageScaffoldScene() },
             Scene("PantrixShowcaseScaffold", hasFields: true, gaps: 6) { ShowcaseScaffoldScene() },
             Scene("PantrixToolbar") { ToolbarScene() },
-            Scene("PantrixStatusBar", differs: "It has no tag yet", hasFields: true) { StatusBarScene() },
+            Scene("PantrixStatusBar", hasFields: true) { StatusBarScene() },
             Scene("PantrixCard") { CardScene() }, Scene("PantrixCardSkeleton") { CardSkeletonScene() },
             Scene("PantrixEmptyState") { EmptyStateScene() }, Scene("PantrixAlert", gaps: 2) { AlertScene() },
             Scene("PantrixTopBar") { TopBarScene() },
@@ -484,7 +484,7 @@ private struct StatusBarScene: View {
     private var bar: some View {
         PantrixStatusBar(
             start: [
-                .item(key: "valid", label: "Valid", priority: 3) { PantrixText("Valid") },
+                .item(key: "valid", label: "Valid", priority: 3) { PantrixTag("Valid", tone: .success) },
                 .button(key: "size", "742 B", selected: true, priority: 2) {},
                 .button(key: "lines", "41 lines", priority: 2) {}
             ],

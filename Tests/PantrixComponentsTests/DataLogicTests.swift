@@ -1,0 +1,225 @@
+import PantrixFoundation
+import SwiftUI
+import Testing
+
+@testable import PantrixComponents
+
+struct DataLogicTests {
+    // MARK: Pages
+
+    @Test func `the pages near the one on screen stay, and one alone is never folded`() {
+        let fold = PaginationFold(siblings: 1, boundaries: 1)
+        #expect(fold.items(page: 1, of: 9) == [1, 2, 3, 4, 5, nil, 9])
+        #expect(fold.items(page: 5, of: 9) == [1, nil, 4, 5, 6, nil, 9])
+        #expect(fold.items(page: 4, of: 9) == [1, 2, 3, 4, 5, nil, 9])
+        #expect(fold.items(page: 3, of: 5) == [1, 2, 3, 4, 5])
+        #expect(fold.count(of: 20) == 7)
+        #expect(PaginationFold(siblings: 2, boundaries: 2).narrower(than: 50).map(\.siblings) == [2, 1, 0, 0])
+    }
+
+    @Test func `slides that go round are counted on past the last`() {
+        let ring = CarouselRing(count: 3, loop: true)
+        #expect(ring.page(of: 0) % 3 == 0)
+        #expect(CarouselRing(count: 3, loop: false).page(of: 2) == 2)
+    }
+
+    // MARK: A table's columns
+
+    private func ask(
+        _ key: String,
+        _ fixed: CGFloat?,
+        min: CGFloat = 50,
+        weight: CGFloat = 1,
+        _ pin: PantrixDataTablePin = .none
+    )
+        -> ColumnAsk
+    { ColumnAsk(key: key, fixed: fixed, min: min, weight: weight, pin: pin) }
+
+    @Test func `columns share what the fixed ones leave, and none under its least`() {
+        let table = TableGeometry([ask("a", 100), ask("b", nil), ask("c", nil, weight: 2)], viewport: 400, controls: 44)
+        #expect(table.columns.map(\.width) == [100, 86, 170])
+        #expect(table.columns.map(\.x) == [0, 100, 186])
+        #expect(table.scrollRange == 0)
+        let short = TableGeometry([ask("a", nil, min: 120), ask("b", nil), ask("c", nil)], viewport: 300, controls: 0)
+        #expect(short.columns.map(\.width) == [120, 90, 90])
+    }
+
+    @Test func `columns that do not fit keep their least and scroll between the pinned ones`() {
+        let asks = [ask("a", 100, .end), ask("b", 200), ask("c", 200), ask("d", 80, .start)]
+        let table = TableGeometry(asks, viewport: 400, controls: 0, endControls: 0, edge: 0)
+        #expect(table.columns.map(\.index) == [3, 1, 2, 0])
+        #expect(table.startWidth == 80 && table.endWidth == 100)
+        #expect(table.middleViewport == 220 && table.scrollRange == 180)
+        #expect(table.linesDown(isGrid: false, gone: 0) == [300])
+        #expect(table.linesDown(isGrid: false, gone: 90) == [80, 300])
+        #expect(table.linesDown(isGrid: true, gone: 0) == [80, 300])
+        let narrow = TableGeometry(asks, viewport: 250, controls: 0)
+        #expect(narrow.startWidth == 0 && narrow.endWidth == 0, "too little would be left to scroll in")
+        #expect(narrow.columns(in: .middle).map(\.index) == [3, 1, 2, 0])
+    }
+
+    @Test func `a cell stands across the columns it spans`() {
+        let table = TableGeometry([ask("a", 50), ask("b", 60), ask("c", 70)], viewport: 180, controls: 0)
+        let spanned = table.columns(in: .middle).spanned([1: 9])
+        #expect(spanned.map(\.index) == [0, 1])
+        #expect(spanned.map(\.width) == [50, 130])
+    }
+
+    @Test func `a press on a header goes round its column's orders`() {
+        let (up, down) = (PantrixDataTableSort("a"), PantrixDataTableSort("a", descending: true))
+        let other = PantrixDataTableSort("b")
+        #expect([PantrixDataTableSort]().pressed("a", isMultiple: false) == [up])
+        #expect([up].pressed("a", isMultiple: false) == [down])
+        #expect([down].pressed("a", isMultiple: false).isEmpty)
+        #expect([other].pressed("a", isMultiple: false) == [up])
+        #expect([other].pressed("a", isMultiple: true) == [other, up])
+        #expect([other, up].pressed("a", isMultiple: true) == [other, down])
+        #expect([other, down].pressed("a", isMultiple: true) == [other])
+        #expect([other, down].nameToShow(before: nil) == "b")
+        #expect([other, down].nameToShow(before: [other, up]) == "a")
+        #expect([other].nameToShow(before: [other, up]) == nil)
+    }
+
+    @Test func `rows are ordered by the first column, and by the next where it holds them equal`() {
+        typealias Guest = (name: String, city: String, total: Int)
+        let columns: [PantrixDataTableColumn<Guest>] = [
+            .text(key: "city", header: "City", sortable: true) { $0.city },
+            .text(key: "total", header: "Total", comparator: { $0.total < $1.total }) { "\($0.total)" },
+            .text(key: "name", header: "Name", sortable: true, textOrder: PantrixLocale.turkish.textOrder) { $0.name }
+        ]
+        let rows: [Guest] = [("Çağrı", "paris", 2), ("Can", "Oslo", 3), ("Deniz", "Paris", 10)]
+        func sorted(_ sort: PantrixDataTableSort...) -> [String] {
+            rows.sorted(by: sort.comparator(columns)).map(\.name)
+        }
+        #expect(sorted() == ["Çağrı", "Can", "Deniz"])
+        #expect(sorted(.init("city"), .init("total", descending: true)) == ["Can", "Deniz", "Çağrı"])
+        #expect(sorted(.init("name")) == ["Can", "Çağrı", "Deniz"])
+        #expect(sorted(.init("nothing")) == ["Çağrı", "Can", "Deniz"])
+    }
+
+    // MARK: A graph
+
+    private func shape(_ keys: String, _ links: [String], open: Set<String>? = nil) -> GraphShape {
+        GraphShape(
+            keys.map { PantrixGraphNode(key: String($0), label: String($0)) },
+            links.map { PantrixGraphLink(from: String($0.prefix(1)), to: String($0.suffix(1))) },
+            expanded: open
+        )
+    }
+
+    private func plan(
+        _ shape: GraphShape,
+        _ direction: PantrixGraphDirection = .topToBottom,
+        fromTheRight: Bool = false
+    )
+        -> GraphPlan
+    {
+        let room = GraphRoom(direction: direction, layerGap: 20, siblingGap: 10, isFromTheRight: fromTheRight)
+        let sizes = shape.nodes.indices.map { ($0, CGSize(width: 40, height: 20)) }
+        return GraphPlan(shape, room, sizes: Dictionary(uniqueKeysWithValues: sizes))
+    }
+
+    @Test func `a reader goes through a graph depth first, and a closed node hides what it leads to`() {
+        let links = ["ab", "ac", "bd", "cd", "de"]
+        let all = shape("abcde", links)
+        #expect(all.reading == [0, 1, 3, 4, 2])
+        #expect(all.layer == [0, 1, 1, 2, 3])
+        #expect(!all.isTree)
+        #expect(all.position == [0, 0, 1, 0, 0] && all.siblings == [1, 2, 2, 1, 1])
+        let some = shape("abcde", links, open: ["a", "c"])
+        #expect(some.reading == [0, 1, 2, 3])
+        #expect(some.shownLinks == [0, 1, 3])
+        #expect(some.isTree)
+        #expect(PantrixGraph<EmptyView>.expandedToLevel(all.nodes, all.links, level: 2) == ["a", "b", "c"])
+    }
+
+    @Test func `a link that closes a circle lays nothing out`() {
+        let round = shape("abc", ["ab", "bc", "ca", "bb"])
+        #expect(round.isBack == [false, false, true, true])
+        #expect(round.cycles == ["c → a", "b → b"])
+        #expect(round.layer == [0, 1, 2])
+        #expect(shape("ab", ["ab", "ba"]).reading == [0, 1])
+    }
+
+    @Test func `a tree sets each parent across from the middle of its children`() throws {
+        let tree = plan(shape("abcdef", ["ab", "ac", "cd", "ce", "cf"]))
+        func middle(_ key: String) throws -> CGFloat { try #require(tree.box(of: key)).midX }
+        #expect(try middle("a") == (try middle("b") + middle("c")) / 2)
+        #expect(try middle("c") == middle("e"))
+        #expect(tree.size.height == 100)
+        #expect(tree.boxes.values.map(\.minX).min() == 0)
+        let across = plan(shape("ab", ["ab"]), .startToEnd, fromTheRight: true)
+        #expect(across.box(of: "a")?.minX == 60)
+        #expect(across.ways[0] == [CGPoint(x: 60, y: 10), CGPoint(x: 40, y: 10)])
+    }
+
+    @Test func `layers cross as few links as they can, and a long link goes beside the cards`() throws {
+        let graph = plan(shape("abcdef", ["ac", "ad", "bc", "bd", "ce", "df", "ae"]))
+        #expect(!graph.shape.isTree)
+        #expect(graph.layers.map(\.count) == [2, 2, 2])
+        let long = try #require(graph.ways[6])
+        #expect(long.count == 4, "it passes a layer")
+        for box in ["c", "d"].compactMap(graph.box) { #expect(!box.insetBy(dx: 1, dy: 1).contains(long[1])) }
+        for layer in graph.layers {
+            for (one, next) in zip(layer, layer.dropFirst()) {
+                let (one, next) = (try #require(graph.boxes[one]), try #require(graph.boxes[next]))
+                #expect(next.minX - one.maxX >= 9.99)
+            }
+        }
+        #expect(graph.step(.onward, from: 0) == 2)
+        #expect(graph.step(.back, from: 2) == 0)
+        #expect(graph.step(.after, from: graph.layers[0][0]) == graph.layers[0][1])
+        #expect(graph.step(.before, from: graph.layers[0][0]) == nil)
+        #expect(graph.links(in: CGRect(x: -50, y: -50, width: 10, height: 10)).isEmpty)
+    }
+
+    @Test func `a deep tree and a wide one are laid out`() {
+        let deep = (0..<3000).map { PantrixGraphNode(key: "\($0)", label: "") }
+        let down = (1..<3000).map { PantrixGraphLink(from: "\($0 - 1)", to: "\($0)") }
+        let sizes = Dictionary(uniqueKeysWithValues: (0..<3000).map { ($0, CGSize(width: 10, height: 10)) })
+        let room = GraphRoom(direction: .startToEnd, layerGap: 10, siblingGap: 10, isFromTheRight: false)
+        let one = GraphPlan(GraphShape(deep, down, expanded: nil), room, sizes: sizes)
+        #expect(one.size == CGSize(width: 59990, height: 10))
+        let wide = (1..<3000).map { PantrixGraphLink(from: "0", to: "\($0)") }
+        let two = GraphPlan(GraphShape(deep, wide, expanded: nil), room, sizes: sizes)
+        #expect(two.size == CGSize(width: 30, height: 59970))
+    }
+
+    @Test func `a graph is looked at closer about a point, and no further than its edge`() throws {
+        let state = PantrixGraphState(initialZoom: 9)
+        #expect(state.zoom == 2 && !state.canZoomIn)
+        state.zoomTo(1)
+        let tree = plan(shape("abcdefgh", ["ab", "ac", "ad", "ae", "af", "ag", "ah"]))
+        let view = CGSize(width: 200, height: 200)
+        state.laidOut(tree, in: view, padding: 16, foot: 0, isFromTheRight: false, anchor: nil)
+        #expect(state.pan == CGPoint(x: 16, y: 16))
+        #expect(state.move(by: CGSize(width: 50, height: 50)) == .zero, "it stands at its edge, and fits the other way")
+        #expect(state.move(by: CGSize(width: -9999, height: 0)) == CGSize(width: -172, height: 0))
+        state.zoom(by: 2, about: .zero)
+        #expect(state.zoom == 2)
+        state.fit()
+        #expect(abs(state.zoom - 168 / 340) < 0.001)
+        #expect(!state.canMove(by: CGSize(width: 10, height: 0)))
+        state.zoomTo(1)
+        state.bringIntoView("h")
+        state.show(try #require(tree.box(of: "h")))
+        #expect(state.pan?.x == -156)
+    }
+
+    // MARK: Trees
+
+    @Test func `a branch is checked as its leaves are`() {
+        let nodes = [
+            PantrixTreeNode(
+                key: "a",
+                label: "a",
+                children: [PantrixTreeNode(key: "b", label: "b"), PantrixTreeNode(key: "c", label: "c", enabled: false)]
+            )
+        ]
+        let none = TreeChecks(nodes, given: [])
+        #expect(none.state(of: "a") == .off)
+        let some = TreeChecks(nodes, given: ["b"])
+        #expect(some.state(of: "b") == .on)
+        #expect(some.state(of: "a") == .indeterminate)
+    }
+}

@@ -64,6 +64,92 @@ struct StyleAndLayoutTests {
         check(PantrixTopBarStyle.self)
     }
 
+    @Test func `every style of the data components keeps what it is not given`() {
+        check(PantrixCarouselStyle.self)
+        check(PantrixCodeBlockStyle.self)
+        check(PantrixCodeEditorStyle.self)
+        check(PantrixDataTableStyle.self)
+        check(PantrixDiffViewStyle.self)
+        check(PantrixGraphStyle.self)
+        check(PantrixJsonViewStyle.self)
+        check(PantrixListItemStyle.self)
+        check(PantrixPaginationStyle.self)
+        check(PantrixTagStyle.self)
+        check(PantrixTreeViewStyle.self)
+    }
+
+    @Test func `a brand can set each of the data components' measures`() {
+        checkBrand(
+            PantrixCarouselStyle.self,
+            dimensions: ["indicatorGap", "indicatorSize", "indicatorSpacing", "pageSpacing", "peek"]
+        )
+        checkBrand(
+            PantrixCodeBlockStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "barWidth", "borderWidth", "gutterGap", "headerHeight", "headerHorizontalPadding", "headerLineWidth",
+                "horizontalPadding", "linePadding", "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixCodeEditorStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "barWidth", "borderWidth", "focusedBorderWidth", "gutterGap", "horizontalPadding", "linePadding",
+                "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixDataTableStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "accentCorner", "accentInset", "accentWidth", "borderWidth", "cellPadding", "cellVerticalPadding",
+                "columnMinWidth", "compactWidth", "edgePadding", "headerMinHeight", "rowMinHeight"
+            ]
+        )
+        checkBrand(
+            PantrixDiffViewStyle.self,
+            shapes: ["shape"],
+            dimensions: ["barWidth", "borderWidth", "gutterGap", "horizontalPadding", "linePadding", "verticalPadding"]
+        )
+        checkBrand(
+            PantrixGraphStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "arrowSize", "borderWidth", "contentPadding", "dotSize", "dotSpacing", "elevation", "layerGap",
+                "linkWidth", "selectedBorderWidth", "siblingGap", "zoomPadding"
+            ]
+        )
+        checkBrand(
+            PantrixJsonViewStyle.self,
+            shapes: ["shape"],
+            dimensions: [
+                "borderWidth", "chevronGap", "guideWidth", "horizontalPadding", "indent", "linePadding",
+                "verticalPadding"
+            ]
+        )
+        checkBrand(
+            PantrixListItemStyle.self,
+            shapes: ["shape"],
+            dimensions: ["gap", "horizontalPadding", "verticalPadding"]
+        )
+        checkBrand(
+            PantrixPaginationStyle.self,
+            shapes: ["itemShape"],
+            dimensions: ["itemGap", "itemSize"]
+        )
+        checkBrand(
+            PantrixTagStyle.self,
+            shapes: ["shape"],
+            dimensions: ["borderWidth"]
+        )
+        checkBrand(
+            PantrixTreeViewStyle.self,
+            shapes: ["shape"],
+            dimensions: ["gap", "guideWidth", "horizontalPadding", "indent", "rowHeight"]
+        )
+    }
+
     /// Whether a brand's override at each of a style's paths changes the style.
     private func checkBrand<Style: PantrixStyleKey>(
         _ type: Style.Type,
@@ -358,5 +444,29 @@ struct StyleAndLayoutTests {
         #expect(places.value[80]?.minY == first.minY + 25)
         #expect(places.value[150]?.minX == first.minX + 90)
         _ = stage
+    }
+
+    @Test(arguments: [LayoutDirection.leftToRight, .rightToLeft])
+    func `a mark turns clockwise, and one along the row turns down, in every language`(
+        _ direction: LayoutDirection
+    ) throws {
+        // Ten points of black at the top of a square of twenty go to its right side.
+        let quarter = try #require(
+            Ink {
+                Color.black.frame(width: 20, height: 10).frame(height: 20, alignment: .top).turned(by: 90)
+                    .environment(\.layoutDirection, direction)
+            }
+        )
+        #expect(quarter.bounds == CGRect(x: 10, y: 0, width: 10, height: 20))
+        // The same black at the end of the row goes to the bottom.
+        func pointing(_ isDown: Bool) throws -> CGRect {
+            let ink = Ink {
+                Color.black.frame(width: 10, height: 20).frame(width: 20, alignment: .trailing).turnedDown(isDown)
+                    .environment(\.layoutDirection, direction)
+            }
+            return try #require(ink).bounds
+        }
+        #expect(try pointing(true) == CGRect(x: 0, y: 10, width: 20, height: 10))
+        #expect(try pointing(false).minX == (direction == .rightToLeft ? 0 : 10))
     }
 }

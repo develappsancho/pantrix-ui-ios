@@ -140,3 +140,9 @@ extension Color {
     /// Whether nothing is drawn in the colour.
     var isClear: Bool { ColorComponents(self).alpha == 0 }
 }
+
+extension PantrixStrings {
+    /// Names a screen reader is told one after the other, joined as the language joins a list. One that is not there is
+    /// left out.
+    func listed(_ names: String?...) -> String { names.compactMap(\.self).joined(separator: self.listSeparator) }
+}

@@ -24,13 +24,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
 *   [x] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).** Kapandı (2026-12-23): 74 bileşenin 4.524 KB'ı
     için sahibi bütçeyi 4.200'den 4.600 KB'a çıkardı. 5. aşamanın sonunda yeniden sorulur.
-*   [ ] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).**
-    *   Nerede: `Package.swift`: bileşenler tek bir modül.
-    *   Ne: ölçüldü (iOS, sürüm derlemesi, ayıklanmış): boş bir uygulama 1,1 MB; dört bileşenle 5,2 MB; hepsini kullanan demo
-        5,6 MB. Sıkıştırılmış 0,5, 2,3 ve 2,4 MB. Bağlayıcı kullanılmayan bir görünümü atmıyor, çünkü Swift protokole uyan her
-        tipi tutuyor. 41 bileşen daha geliyor, 20'si grafik.
-    *   Öneri: grafikler ayrı bir ürün olur (`PantrixCharts`), grafik çizmeyen uygulama onları taşımaz. 6. aşamadan önce
-        sahibine sorulur.
+*   [x] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).** Karar (sahibi, 2026-12-23): grafikler ayrı
+    bir ürün olur, `PantrixCharts`; 6. aşamada yazılır ve grafik çizmeyen bir uygulama onları taşımaz. Kalan bileşenler tek
+    modülde kalır. Ölçülen (74 bileşenle, sürüm derlemesi): boş uygulama 1,1 MB, dört bileşenle 5,2 MB.
 *   [x] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).** Kapandı (2026-12-22,
     13.3): eskisi gibi çağrılamayan her bildirimi adıyla söyler. Durdurmaz: 1.0.0'dan önce kırıcı değişiklik serbest.
 *   [ ] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).**
@@ -78,6 +74,21 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Nerede: `Sources/PantrixComponents/Date`.
     *   Ne: katlanan iPhone'da takvim ve Elastic seçicinin panelleri, VoiceOver'ın kendisiyle dinlemek, imlecin üstüne gelişi.
     *   Öneri: 13.5'in turunda.
+*   [ ] **Kod satırlarında bir parça değil, satırın bütünü seçiliyor (2026-12-24).**
+    *   Nerede: `PantrixCodeBlock`, `PantrixJsonView`, `PantrixDiffView`.
+    *   Ne: SwiftUI bir metnin yalnızca bütününü seçtirir; Compose Multiplatform kütüphanesinde satırların bir parçası ya da
+        birkaçı seçilebiliyor. Kopyalama düğmesi hepsini kopyalar.
+    *   Bugün: parça seçmek isteyen bir ekran `PantrixCodeEditor`'ı `readOnly` ile kullanır.
+    *   Öneri: olduğu gibi kalır; SwiftUI parça seçtirmeye başlarsa kendiliğinden gelir.
+*   [ ] **Graf yakından bakılınca kartların yazısı yumuşuyor (2026-12-24).**
+    *   Nerede: `Sources/PantrixComponents/Data/Graph/Graph.swift`, `OnTheGround`.
+    *   Ne: zemin bir bütün olarak büyütülüyor; SwiftUI kartları kendi boyunda çizip resmi büyütüyor, yazı yeniden çizilmiyor.
+    *   Öneri: 13.5'in turunda telefonda bakılır; rahatsız ederse kartlar durunca yakın hâliyle yeniden çizilir.
+*   [ ] **Veri bileşenlerinde denenmeyenler (2026-12-24).**
+    *   Nerede: `Sources/PantrixComponents/Data`.
+    *   Ne: VoiceOver'ın kendisiyle dinlemek; iPad'de farenin grafı ve sütun kenarını sürüklemesi, imlecin üstüne gelişi;
+        bağlı klavyenin düzenleyicideki kısayolları; iPhone Duo'da veri sayfası; bir cihazda ve sürüm derlemesiyle hız.
+    *   Öneri: 13.5'in turunda.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
@@ -110,10 +121,8 @@ yarım kalan ya da doğrulanamayan bir şey.
     etiketlerini süzer, `PantrixFindings.settled()` bulguları okur; gerisi `Parity/known-differences.txt`'de.
 *   [x] **`OverlayWindow` yazılmadı (2026-12-22).** Kapandı (2026-12-23, 13.4 3. aşama): `PantrixOverlayWindow`,
     `@Environment(\.pantrixOverlayWindow)` ile okunur; `foundation.adaptive` `Parity/complete.txt`'de.
-*   [ ] **İki sahne Compose Multiplatform kütüphanesinin görüntüsüyle karşılaştırılmıyor (2026-12-23).**
-    *   Nerede: `Tests/Screenshots`, `PantrixStatusBar` ve `PantrixModal`.
-    *   Ne: oradaki sahnelerde `PantrixTag` ve `PantrixListItem` var; ikisi de 5. aşamanın bileşeni.
-    *   Öneri: 5. aşamada sahneler tamamlanır, `differs` kalkar.
+*   [x] **İki sahne Compose Multiplatform kütüphanesinin görüntüsüyle karşılaştırılmıyor (2026-12-23).** Kapandı (2026-12-24,
+    13.4 5. aşama): durum çubuğunun ve modal'ın sahneleri `PantrixTag` ve `PantrixListItem` ile tamamlandı, karşılaştırılıyor.
 
 ## 3. Demo
 

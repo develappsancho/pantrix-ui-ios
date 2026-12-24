@@ -205,6 +205,25 @@ struct ParityTests {
         #expect(outcome.missing.values.reduce(0) { $0 + $1.count } > 3000)
     }
 
+    @Test func `the followed library's pictures are taken once for a commit, and only where it is`() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appending(path: "pictures-\(UUID().uuidString)")
+        defer { try? files.removeItem(at: root) }
+        let (taken, checkout) = (root.appending(path: "build/compose"), root.appending(path: "checkout"))
+        for folder in [root.appending(path: "Parity"), taken, checkout] {
+            try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        }
+        let kept = try #require(Repository.around(URL(filePath: #filePath))).root.appending(path: "Parity/pin.json")
+        try files.copyItem(at: kept, to: root.appending(path: "Parity/pin.json"))
+        let store = ParityStore(repository: Repository(root: root))
+        try store.pin().commit.write(to: taken.appending(path: "commit"), atomically: true, encoding: .utf8)
+        // The folder is no checkout: git would stop here, were it asked for them again.
+        try store.takePictures(from: checkout)
+        try files.removeItem(at: taken.appending(path: "commit"))
+        try store.takePictures(from: root.appending(path: "nowhere"))
+        #expect(throws: (any Error).self) { try store.takePictures(from: checkout) }
+    }
+
     @Test func `a mark that shows nothing is written as an escape`() {
         #expect(ParityStore.visible("a\u{00A0}b\u{061C} c") == "a\\u00a0b\\u061c c")
     }

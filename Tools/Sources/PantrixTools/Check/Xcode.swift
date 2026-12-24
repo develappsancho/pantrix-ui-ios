@@ -52,6 +52,7 @@ public struct Xcode: Sendable {
     ///   - device: The simulator's name or its identifier.
     ///   - tests: The one suite or test to run, such as `HostedViewTests`, or nil for all of them.
     public func test(on device: String, only tests: String? = nil) throws -> Outcome {
+        try ParityStore(repository: repository).takePictures(from: repository.compose)
         var command = [
             "test", "-project", project, "-scheme", "PantrixTests", "-destination", "id=\(try identifier(of: device))",
             // What they would collect after a test that failed takes a minute, and says nothing the log does not.
@@ -77,6 +78,7 @@ public struct Xcode: Sendable {
     ///
     /// - Parameter device: The simulator's name or its identifier.
     public func testWithCoverage(on device: String) throws -> Outcome {
+        try ParityStore(repository: repository).takePictures(from: repository.compose)
         try? FileManager.default.removeItem(at: covered.appending(path: "Build/ProfileData"))
         return try run(
             "coverage",
