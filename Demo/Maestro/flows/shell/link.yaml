@@ -1,0 +1,16 @@
+# A link opens a page: pantrixui-ios://page/<key>. A simulator hands it to the app, and may ask first whether to open it.
+appId: com.pantrixui.ios.demo
+tags:
+  - shell
+---
+- runFlow: ../../subflows/launch_fresh.yaml
+- openLink: "pantrixui-ios://page/density"
+- runFlow:
+    when:
+      visible: "Open|Aç"
+    commands:
+      - tapOn: "Open|Aç"
+- extendedWaitUntil:
+    visible:
+      id: "Breadcrumb_page.Item_density"
+    timeout: 10000

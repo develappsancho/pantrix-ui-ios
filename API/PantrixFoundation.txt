@@ -957,6 +957,7 @@ PantrixVector.image | static let image: PantrixVector
 PantrixVector.inbox | static let inbox: PantrixVector
 PantrixVector.inboxFilled | static let inboxFilled: PantrixVector
 PantrixVector.info | static let info: PantrixVector
+PantrixVector.init(_:isMirrored:lines:fills:) | init(_ name: String, isMirrored: Bool = false, lines: [String], fills: [String] = [])
 PantrixVector.isMirrored | let isMirrored: Bool
 PantrixVector.lastPage | static let lastPage: PantrixVector
 PantrixVector.layoutDirectionBehavior | var layoutDirectionBehavior: LayoutDirectionBehavior { get }

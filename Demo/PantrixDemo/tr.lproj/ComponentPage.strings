@@ -1,0 +1,9 @@
+"Examples (%lld)" = "Örnekler (%lld)";
+"The measures on this page are for the default density (%@). Heights, paddings, gaps and margins are drawn at this ratio right now; strokes, borders and icons stay as they are." = "Bu sayfadaki ölçüler varsayılan yoğunluk (%@) içindir. Yükseklikler, iç boşluklar, aralıklar ve kenar boşlukları şu an bu oranla çizilir; çizgiler, kenarlar ve ikonlar aynı kalır.";
+"Density: %@ (×%@)" = "Yoğunluk: %1$@ (×%2$@)";
+"1 example" = "1 örnek";
+"%lld examples" = "%lld örnek";
+"1 API declaration" = "1 API bildirimi";
+"%lld API declarations" = "%lld API bildirimi";
+"Features" = "Özellikler";
+"%lld items" = "%lld madde";

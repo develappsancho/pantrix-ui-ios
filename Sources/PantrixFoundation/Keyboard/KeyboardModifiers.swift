@@ -33,7 +33,11 @@ private struct ClearFocusOnTap: ViewModifier {
     @Environment(\.pantrixWindowRoot) private var root
 
     func body(content: Content) -> some View {
-        content.contentShape(.rect).onTapGesture { root?.window?.endEditing(true) }
+        // The shape stands behind the content and is not the content's own: that would end at the view's edge, and take
+        // the presses from a control that is drawn past it, such as a bar that runs out of the safe area.
+        content
+            .background { Color.clear.contentShape(.rect).accessibilityHidden(true) }
+            .onTapGesture { root?.window?.endEditing(true) }
     }
 }
 

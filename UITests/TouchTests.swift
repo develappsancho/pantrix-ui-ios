@@ -69,10 +69,32 @@ final class TouchTests: StageCase {
         XCTAssertTrue(words.waitForNonExistence(timeout: 5))
     }
 
+    func testATapBesideTheFieldsPutsTheKeyboardAwayAndTakesNoPressFromAButton() {
+        open("beside")
+        self["Button", "past"].tap()
+        expect("pressed 1")
+        let field = app.textFields.firstMatch
+        for place in [
+            self["Text", "words"].at(0.5, 0.5), self["Text", "words"].at(0.5, 0.5).withOffset(.init(dx: 0, dy: 60))
+        ] {
+            field.tap()
+            expect(field, hasFocus: true)
+            place.tap()
+            expect(field, hasFocus: false)
+        }
+    }
+
     func testASwitchIsDragged() {
         open("keys")
         let control = self["SwitchButton", "wifi"]
         control.at(0.1, 0.5).press(forDuration: 0.05, thenDragTo: control.at(0.9, 0.5))
         expect("1 day 0 on")
+    }
+
+    /// Waits until a field takes what is typed, or no longer does.
+    private func expect(_ field: XCUIElement, hasFocus: Bool, line: UInt = #line) {
+        let isSo = NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: hasFocus))
+        let waiting = XCTNSPredicateExpectation(predicate: isSo, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [waiting], timeout: 5), .completed, tree, line: line)
     }
 }

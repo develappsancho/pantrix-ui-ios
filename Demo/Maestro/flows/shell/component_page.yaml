@@ -1,0 +1,26 @@
+# A page: its examples and its API are two tabs, the API lists the declarations, and its back button leads to the
+# catalogue.
+appId: com.pantrixui.ios.demo
+tags:
+  - shell
+---
+- runFlow: ../../subflows/launch_fresh.yaml
+- tapOn:
+    id: "Button_start"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Tabs_page.Tab_api"
+- tapOn:
+    id: "Tabs_page.Tab_api"
+- assertVisible:
+    id: "Tabs_page.Tab_api"
+    selected: true
+- extendedWaitUntil:
+    visible:
+      id: "Accordion_api.Header_api_0"
+    timeout: 10000
+# The swipe from the edge that goes back is tried by hand: Maestro's does not start at the edge of the screen.
+- tapOn: "Back|Geri"
+- assertVisible:
+    id: "TextField_search"

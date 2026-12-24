@@ -19,6 +19,8 @@
 		D5B8C1F26E3A4F7BAC4D0032 /* PantrixCharts in Frameworks */ = {isa = PBXBuildFile; productRef = D5B8C1F26E3A4F7BAC4D0012 /* PantrixCharts */; };
 		D5B8C1F26E3A4F7BAC4D0038 /* PantrixFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = D5B8C1F26E3A4F7BAC4D0018 /* PantrixFoundation */; };
 		D5B8C1F26E3A4F7BAC4D0039 /* PantrixTesting in Frameworks */ = {isa = PBXBuildFile; productRef = D5B8C1F26E3A4F7BAC4D0019 /* PantrixTesting */; };
+		E6C2D7037F4B5A8CBD5E0003 /* Samples in Resources */ = {isa = PBXBuildFile; fileRef = E6C2D7037F4B5A8CBD5E0001 /* Samples */; };
+		E6C2D7037F4B5A8CBD5E0004 /* Sources in Resources */ = {isa = PBXBuildFile; fileRef = E6C2D7037F4B5A8CBD5E0002 /* Sources */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +48,8 @@
 		F0F172BCAE326B752EFB0521 /* PantrixTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PantrixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D5B8C1F26E3A4F7BAC4D0004 /* PantrixStage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PantrixStage.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D5B8C1F26E3A4F7BAC4D0005 /* PantrixUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PantrixUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6C2D7037F4B5A8CBD5E0001 /* Samples */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Samples; path = PantrixDemo/Samples; sourceTree = "<group>"; };
+		E6C2D7037F4B5A8CBD5E0002 /* Sources */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sources; path = ../Sources; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -74,6 +78,12 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			name = UITests;
 			path = ../UITests;
+			sourceTree = "<group>";
+		};
+		E6C2D7037F4B5A8CBD5E0006 /* Reading */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = Reading;
+			path = PantrixDemo/Reading;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -129,6 +139,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E6C2D7037F4B5A8CBD5E0005 /* Read by the demo */ = {
+			isa = PBXGroup;
+			children = (
+				E6C2D7037F4B5A8CBD5E0001 /* Samples */,
+				E6C2D7037F4B5A8CBD5E0002 /* Sources */,
+				E6C2D7037F4B5A8CBD5E0006 /* Reading */,
+			);
+			name = "Read by the demo";
+			sourceTree = "<group>";
+		};
 		011134986548F3458AA3E7E2 /* Config */ = {
 			isa = PBXGroup;
 			children = (
@@ -158,6 +178,7 @@
 				1DA9A9C238310B24D04DFEDD /* Tests */,
 				D5B8C1F26E3A4F7BAC4D0006 /* PantrixStage */,
 				D5B8C1F26E3A4F7BAC4D0007 /* UITests */,
+				E6C2D7037F4B5A8CBD5E0005 /* Read by the demo */,
 				011134986548F3458AA3E7E2 /* Config */,
 				F82C06BF29B68F0EB5A72E1D /* Products */,
 			);
@@ -181,6 +202,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				1DA9A9C238310B24D04DFEDD /* Tests */,
+				E6C2D7037F4B5A8CBD5E0006 /* Reading */,
 			);
 			name = PantrixTests;
 			packageProductDependencies = (
@@ -347,6 +369,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E6C2D7037F4B5A8CBD5E0003 /* Samples in Resources */,
+				E6C2D7037F4B5A8CBD5E0004 /* Sources in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

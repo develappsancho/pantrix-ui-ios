@@ -1,0 +1,7 @@
+/* The label of the button that leaves the language the app speaks. */
+"Switch to Turkish" = "İngilizceye geç";
+"Switch to the light theme" = "Açık temaya geç";
+"Switch to the dark theme" = "Koyu temaya geç";
+"Typeface and direction" = "Yazı tipi ve yön";
+"Write left to right" = "Soldan sağa yaz";
+"Write right to left" = "Sağdan sola yaz";

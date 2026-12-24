@@ -1,0 +1,6 @@
+"Preview" = "Önizleme";
+"Code" = "Kod";
+"none yet" = "henüz yok";
+"Last event: %@" = "Son olay: %@";
+"This code calls a name that is the demo's, not the library's; in your own app, your own code takes its place:" = "Bu kodda demo'nun olan, kütüphanenin olmayan bir ad var; kendi uygulamanda yerine kendi kodun gelir:";
+"This code calls names that are the demo's, not the library's; in your own app, your own code takes their place:" = "Bu kodda demo'nun olan, kütüphanenin olmayan adlar var; kendi uygulamanda yerlerine kendi kodun gelir:";

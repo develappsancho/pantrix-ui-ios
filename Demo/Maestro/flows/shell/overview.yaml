@@ -1,0 +1,13 @@
+# The overview: the app opens on it, and "Start with Colours" opens that page.
+appId: com.pantrixui.ios.demo
+tags:
+  - shell
+  - smoke
+---
+- runFlow: ../../subflows/launch_fresh.yaml
+- assertVisible:
+    id: "Button_browse"
+- tapOn:
+    id: "Button_start"
+- assertVisible:
+    id: "Breadcrumb_page.Item_colors"

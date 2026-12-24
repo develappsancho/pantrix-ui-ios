@@ -67,3 +67,8 @@ yazılır.
         yazılırsa kural susuyor. `PantrixListItem` için aynı durum listede var.
     *   Öneri: ikisi de "yalnızca `onClick` ile basılanlar" arasına girsin.
     *   Durum: açık, karar sahibinin. Buradaki kural ikisini de sayıyor.
+*   [ ] **Demo'da `Spacious` yoğunluğunun iki Türkçe adı var (2026-12-24, 1.0.0'da).**
+    *   Nerede: demo'nun "Ayarlar"ı ve "Yoğunluk" sayfası.
+    *   Ne: ayarlarda "Ferah", sayfanın seçicisinde "Geniş" yazıyor; "Geniş" aynı demo'da pencere genişliğinin de adı.
+    *   Öneri: ikisi de "Ferah" olsun.
+    *   Durum: açık, karar sahibinin. Buradaki demo'da ikisi de "Ferah".

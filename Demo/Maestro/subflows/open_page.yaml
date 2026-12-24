@@ -1,0 +1,14 @@
+# Opens the page whose key is PAGE, as its link names it (`badge`, `icon-button`), on a demo started afresh. Ends when the
+# page's head is there, its section's chip. flows/shell/link.yaml opens one by its link.
+appId: com.pantrixui.ios.demo
+---
+- launchApp:
+    stopApp: true
+    arguments:
+      demo_settings: "none"
+      page: "${PAGE}"
+# The long wait is for a loaded computer.
+- extendedWaitUntil:
+    visible:
+      id: "Chip_category"
+    timeout: 30000

@@ -127,6 +127,7 @@ struct PageFrame<Body: View>: View {
         .checkName("PageScaffold", name: parts.title)
         .pantrixTestTag(tag)
         .screenShown("PageScaffold", tag: tag, tagKey: parts.tagKey)
+        .askingForStackRoom()
     }
 }
 

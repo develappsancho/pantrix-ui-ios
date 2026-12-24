@@ -109,6 +109,28 @@ yarım kalan ya da doğrulanamayan bir şey.
         odağı geri verdiği için bu orada da oluyor. Compose Multiplatform kütüphanesinde silinmiyor.
     *   Öneri: olduğu gibi kalır; iOS'ta kişi her şifre alanında bunu görür.
 
+*   [x] **`PantrixScaffold`'un içindeki bir `NavigationStack` çubukların yerini bilmiyor (2026-12-24).** Kapandı
+    (2026-12-24, 13.6): SwiftUI bir `safeAreaInset`'in açtığı yeri yığının içindekilere söylemiyor, sayfanın sonu alt çubuğun
+    altında kalıyordu. İskelet o yeri yığına UIKit'in kendi yoluyla verir (`StackRoom`); `ScaffoldStackTests` tutar.
+*   [x] **Bir kartın içinde, satıra ucu ucuna sığmayan yazı kesiliyor (2026-12-24).** Kapandı (2026-12-24, 13.6): kart, dialog ve
+    sheet içindekilere istedikleri yüksekliği yeniden bildiriyor, SwiftUI'ın yığınları da onu eşit bölüşüyordu. İstediğini
+    alan görünüme yükseklik söylenmez (`HuggingColumn`, `HuggingFrame`); `HuggingColumnTests` tutar.
+*   [x] **Katlanan iPhone'un kapağında, yığına açılan sayfanın geri düğmesi görünmüyor (2026-12-24).** Kapandı (2026-12-24, 13.6):
+    sistemin sütununda alttaki sayfanın düğmeleri kalıyordu, üsttekininkiler duruyor (`HandedButtons`); `ScaffoldStackTests` tutar.
+*   [x] **`clearFocusOnTap()` verilen bir ekranda, kenarın ötesine çizilen bir düğmeye basılamıyor (2026-12-24).** Kapandı
+    (2026-12-24, 13.6): katlanan iPhone'un kapağındaki sütunun hiçbir düğmesi çalışmıyordu. Dokunulan alan içeriğin arkasında
+    durur, içeriği kırpmaz; `TouchTests` dışarıdan basarak tutar.
+*   [ ] **Sistemin çubuğu gizlenen bir `NavigationStack`'te kenardan kaydırıp geri dönülmüyor (2026-12-24).**
+    *   Nerede: `PantrixPageScaffold`'u bir yığının içinde kullanan her uygulama.
+    *   Ne: sayfanın çubuğu Pantrix'in olduğu için sistemin çubuğu gizlenir, iOS da onunla birlikte geri kaydırmayı kapatır.
+        Demo bunu on satırlık bir UIKit koduyla açıyor (`DemoShell`, `SwipeBack`); her uygulama aynısını yazmak zorunda.
+    *   Öneri: `onBack` verilen bir `PantrixPageScaffold` bunu kendisi yapsın. 1.0.0'dan önce sahibinin kararıyla.
+*   [ ] **Bir `PantrixTextStyle`'ın yazı tipi bir `AttributedString`'e verilemiyor (2026-12-24).**
+    *   Nerede: `PantrixTextStyle`.
+    *   Ne: bir cümlenin yalnız bir parçasını temanın `code` ailesiyle yazmak isteyen uygulama, sistemin eş aralıklısını
+        kendisi seçiyor (`TypographyCodeSample`): stilin `Font`'u dışarıya kapalı.
+    *   Öneri: `PantrixTextStyle.font(for: DynamicTypeSize)` gibi bir okuma. 1.0.0'dan önce sahibinin kararıyla.
+
 ## 2. Eşitlik
 
 *   [x] **Ekran görüntüleri kaydedilmiyor ve karşılaştırılmıyor (2026-12-22).** Kapandı (2026-12-23, 13.4 1. aşama):

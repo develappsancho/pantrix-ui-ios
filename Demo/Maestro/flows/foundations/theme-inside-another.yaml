@@ -1,0 +1,70 @@
+# Nested theme: every example's card and its code, and an event of an inner theme reaches the outer one's counter.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "theme-inside-another"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemeoppositecolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemeevents"
+# Events that go to the outer theme.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_save_in_dark_part"
+- assertVisible:
+    id: "Text_reported"
+    text: ".*0.*"
+- tapOn:
+    id: "Button_save_in_dark_part"
+- assertVisible:
+    id: "Text_reported"
+    text: ".*1.*"
+- assertVisible:
+    id: "Text_last_event"
+    text: ".*Button · click.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemedensepart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemeotherlanguage"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemerighttoleft"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemeowncolors"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemenolayoutofitsown"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemepreset"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemechosendark"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemelocals"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "nestedthemepreview"

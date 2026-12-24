@@ -10,7 +10,11 @@ class StageCase: XCTestCase {
     /// The stage, once a test has opened it.
     private(set) var app: XCUIApplication!
 
-    override func setUp() async throws { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        // However the device was left: a pointer's places are those of a screen that stands upright.
+        XCUIDevice.shared.orientation = .portrait
+    }
 
     /// Starts the stage with one of its scenes.
     ///

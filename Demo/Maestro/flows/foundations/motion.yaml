@@ -1,0 +1,33 @@
+# Motion: every example's card and its code, and motion is reduced in a part of the screen.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "motion"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "motiondurationsandeasings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "motionreduced"
+# Less motion.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_reduce_motion"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "SwitchButton_reduce_motion"
+- tapOn:
+    id: "SwitchButton_reduce_motion"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_reduce_motion"

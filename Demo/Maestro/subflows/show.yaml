@@ -1,0 +1,26 @@
+# Brings what is tagged ID into the middle of the screen, scrolling down to it, and lets the page come to rest: a press
+# while it still slides only stops it. In the middle it is clear of the app's bars, under which Maestro takes it for seen
+# and a press would land on the bar.
+appId: com.pantrixui.ios.demo
+---
+- scrollUntilVisible:
+    element:
+      id: "${ID}"
+    direction: DOWN
+    centerElement: true
+    timeout: 12000
+    optional: true
+# A scroll that went past it, and left it under the bar at the top, is brought back to the middle.
+- scrollUntilVisible:
+    element:
+      id: "${ID}"
+    direction: UP
+    centerElement: true
+    timeout: 6000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "${ID}"
+    direction: DOWN
+- waitForAnimationToEnd:
+    timeout: 1500

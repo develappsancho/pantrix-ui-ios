@@ -1,0 +1,6 @@
+"Bring back" = "Geri getir";
+"Play" = "Oynat";
+"Does the system reduce motion: yes" = "Sistem hareketi azaltıyor mu: evet";
+"Does the system reduce motion: no" = "Sistem hareketi azaltıyor mu: hayır";
+"Reduce motion in this section" = "Bu bölümde hareketi azalt";
+"normal: %@ s, played: %@ s" = "normal: %1$@ sn, oynatılan: %2$@ sn";

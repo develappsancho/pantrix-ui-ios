@@ -1,0 +1,38 @@
+# Component styles: every example's card and its code, and a control of the app's own is pressed.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "component-styles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "componentstylesfortheapp"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "componentstylesforapart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "componentstylesbrandpaths"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "componentstylesowncomponent"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "componentstylesownstates"
+# A control of the app's own answers a press.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "own_control"
+- tapOn:
+    id: "own_control"
+- assertVisible: "(Basıldı|Pressed): 1"

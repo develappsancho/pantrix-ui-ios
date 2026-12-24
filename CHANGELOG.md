@@ -26,7 +26,8 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   screen its now.
 - `PantrixWindow` says how wide, how tall and how folded a window is; `PantrixWindowReader`, `PantrixFoldsReader`,
   `PantrixVerticalBarReader` and `keepClearOfFolds()` lay a screen out by it, the folding iPhone included.
-- `PantrixVector` is an icon as a shape, and has 59 of them: `PantrixIcon(.check)`.
+- `PantrixVector` is an icon as a shape, and has 59 of them: `PantrixIcon(.check)`. An app adds its own in the words an
+  SVG draws them with: `PantrixVector("compass", lines: ["M3.5 12a8.5 8.5 0 1 1 17 0"])`.
 - The first components: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
   `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
   `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,

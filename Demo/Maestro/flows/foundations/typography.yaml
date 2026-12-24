@@ -1,0 +1,67 @@
+# Typography: every example's card and its code, and a text without a style and one in a role's style are there.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "typography"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographyheadings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographytextstyles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographycode"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographynostyle"
+# Text given no style, and the same text in the style it takes.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_no_style"
+- assertVisible:
+    id: "Text_no_style"
+- assertVisible:
+    id: "Text_label_style"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographybaseofapart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographyweights"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographyownfont"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographyheadingfamily"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographyoftheapp"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographybyrole"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographyfromfiles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "typographycodetypeface"

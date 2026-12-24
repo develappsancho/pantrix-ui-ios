@@ -1,0 +1,22 @@
+# Shapes: every example's card and its code.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "shapes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "shapesscale"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "shapespresets"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "shapesroleandfixed"

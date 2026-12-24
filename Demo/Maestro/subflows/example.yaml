@@ -1,0 +1,35 @@
+# An example's card on the open page: brought into view, switched to its code, which shows, and back to the example. KEY is
+# the example's, as its tags have it. The cards are visited in the page's order, so each is further down than the last.
+appId: com.pantrixui.ios.demo
+---
+# A press while the page still slides from its scroll only stops it: the switch is pressed again until it has turned.
+- retry:
+    maxRetries: 2
+    commands:
+      - runFlow:
+          file: show.yaml
+          env:
+            ID: "SegmentButton_view_${KEY}.Segment_code"
+      - tapOn:
+          id: "SegmentButton_view_${KEY}.Segment_code"
+      - assertVisible:
+          id: "SegmentButton_view_${KEY}.Segment_code"
+          selected: true
+# The code stands under the card's description, which can be long enough to push it below the screen; a long code is never
+# seen whole.
+- scrollUntilVisible:
+    element:
+      id: "CodeBlock_copy_${KEY}"
+    direction: DOWN
+    visibilityPercentage: 10
+- retry:
+    maxRetries: 2
+    commands:
+      - runFlow:
+          file: show_up.yaml
+          env:
+            ID: "SegmentButton_view_${KEY}.Segment_preview"
+      - tapOn:
+          id: "SegmentButton_view_${KEY}.Segment_preview"
+      - assertNotVisible:
+          id: "CodeBlock_copy_${KEY}"

@@ -110,6 +110,36 @@ public struct Xcode: Sendable {
         return (outcome, log.split(separator: "\n").filter { $0.hasPrefix("SPEED ") }.map { String($0.dropFirst(6)) })
     }
 
+    /// Builds the demo, puts it on a simulator and presses it by the flows of `Demo/Maestro`. It needs Maestro.
+    ///
+    /// - Parameters:
+    ///   - device: The simulator's name or its identifier.
+    ///   - flows: The one flow or folder of them to run, from `Demo/Maestro/flows`, or nil for all of them.
+    public func maestro(on device: String, only flows: String? = nil) throws -> Outcome {
+        let device = try identifier(of: device)
+        // Built for the one simulator: what `buildDemo()` makes is for every one of them, and takes twice as long.
+        let built = try run(
+            "maestro",
+            [
+                "build", "-project", project, "-scheme", "PantrixDemo", "-destination", "id=\(device)",
+                "ONLY_ACTIVE_ARCH=YES"
+            ]
+        )
+        guard built.succeeded else { return built }
+        let app = products(of: "maestro").appending(path: "Build/Products/Debug-iphonesimulator/PantrixDemo.app")
+        _ = try Shell.result(["xcrun", "simctl", "boot", device])
+        try Shell.run(["xcrun", "simctl", "bootstatus", device])
+        try Shell.run(["xcrun", "simctl", "install", device, app.path])
+        let folder = "Demo/Maestro" + (flows.map { "/flows/\($0)" } ?? "")
+        let log = repository.build.appending(path: "maestro-flows.log")
+        let result = try Shell.result(["maestro", "--device", device, "test", folder], in: repository.root, log: log)
+        let failed = result.text.split(separator: "\n").filter { $0.contains("[Failed]") }.map { line in
+            Finding(file: folder, rule: "Maestro", message: line.trimmingCharacters(in: .whitespaces))
+        }
+        let summary = "\(result.text.split(separator: "\n").count { $0.contains("[Passed]") }) flows passed"
+        return Outcome(succeeded: result.status == 0, findings: failed, log: log, summary: summary)
+    }
+
     private var skipsSpeed: String { "-skip-testing:PantrixUITests/SpeedTests" }
 
     private func uiCommand(on device: String, _ choice: String) throws -> [String] {

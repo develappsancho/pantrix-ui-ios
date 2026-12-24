@@ -1,0 +1,14 @@
+"Real" = "Gerçek";
+"Narrow" = "Dar";
+"Medium" = "Orta";
+"Short" = "Kısa";
+"Wide" = "Geniş";
+"Book" = "Kitap";
+"Table" = "Masa";
+"Cover" = "Kapak";
+"Window" = "Pencere";
+"Now: %@ width · %@ height" = "Şu an: %1$@ genişlik · %2$@ yükseklik";
+" · book posture" = " · kitap duruşu";
+" · tabletop posture" = " · masa duruşu";
+/* The room before the last word does not break. */
+" · %@ scale" = " · %@ ölçek";

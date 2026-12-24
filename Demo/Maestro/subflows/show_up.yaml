@@ -1,0 +1,25 @@
+# Brings what is tagged ID into the middle of the screen, scrolling up to it, as show.yaml does down: the switch of an
+# example's card, above its code.
+appId: com.pantrixui.ios.demo
+---
+- scrollUntilVisible:
+    element:
+      id: "${ID}"
+    direction: UP
+    centerElement: true
+    timeout: 12000
+    optional: true
+# A scroll that went past it, and left it under the bar at the foot, is brought back to the middle.
+- scrollUntilVisible:
+    element:
+      id: "${ID}"
+    direction: DOWN
+    centerElement: true
+    timeout: 6000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "${ID}"
+    direction: UP
+- waitForAnimationToEnd:
+    timeout: 1500

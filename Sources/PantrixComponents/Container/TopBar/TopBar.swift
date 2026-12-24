@@ -371,5 +371,5 @@ extension EnvironmentValues {
 struct HandedButtons: PreferenceKey {
     static var defaultValue: AnyView? { nil }
 
-    static func reduce(value: inout AnyView?, nextValue: () -> AnyView?) { value = value ?? nextValue() }
+    static func reduce(value: inout AnyView?, nextValue: () -> AnyView?) { value = nextValue() ?? value }
 }

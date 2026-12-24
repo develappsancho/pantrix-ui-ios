@@ -4,7 +4,8 @@ import SwiftUI
 /// SwiftUI's own stack has one alignment for all.
 ///
 /// Where they are taller than the room, the one of the lowest layout priority gives way: the part that scrolls. Where
-/// the room is taller, what can grow does.
+/// the room is taller, what can grow does. One that has the height it asked for is not told a height: SwiftUI's own
+/// stacks share out one they are told, and a text in them that is offered less than its lines is cut.
 struct HuggingColumn: Layout {
     /// The least the column is wide.
     var minWidth: CGFloat = 0
@@ -12,7 +13,7 @@ struct HuggingColumn: Layout {
     var spacing: CGFloat = 0
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let sizes = sizes(of: subviews, in: proposal)
+        let sizes = parts(of: subviews, in: proposal).map(\.size)
         return CGSize(
             width: min(max(sizes.map(\.width).max() ?? 0, minWidth), proposal.width ?? .infinity),
             height: sizes.map(\.height).reduce(gaps(sizes.count), +)
@@ -21,10 +22,9 @@ struct HuggingColumn: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var top = bounds.minY
-        let room = ProposedViewSize(bounds.size)
-        let sizes = sizes(of: subviews, in: room)
+        let parts = parts(of: subviews, in: ProposedViewSize(bounds.size))
         for index in subviews.indices.sorted(by: { subviews[$0][ColumnOrder.self] < subviews[$1][ColumnOrder.self] }) {
-            let (view, size) = (subviews[index], sizes[index])
+            let (view, size) = (subviews[index], parts[index].size)
             let rest = bounds.width - size.width
             let across: CGFloat =
                 switch view[ColumnAlignment.self] {
@@ -32,37 +32,51 @@ struct HuggingColumn: Layout {
                 case .trailing: rest
                 default: 0
                 }
-            view.place(at: CGPoint(x: bounds.minX + across, y: top), proposal: ProposedViewSize(size))
+            view.place(
+                at: CGPoint(x: bounds.minX + across, y: top),
+                proposal: ProposedViewSize(width: size.width, height: parts[index].isTold ? size.height : nil)
+            )
             top += size.height + spacing
         }
     }
 
     private func gaps(_ count: Int) -> CGFloat { spacing * CGFloat(max(0, count - 1)) }
 
-    private func sizes(of subviews: Subviews, in proposal: ProposedViewSize) -> [CGSize] {
-        var sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil)) }
-        guard let height = proposal.height else { return sizes }
-        let short = sizes.map(\.height).reduce(gaps(sizes.count), +) - height
+    /// How large one of the views is, and whether it has been told how tall to be.
+    private struct Part {
+        var size: CGSize
+        var isTold = false
+    }
+
+    private func parts(of subviews: Subviews, in proposal: ProposedViewSize) -> [Part] {
+        var parts = subviews.map {
+            Part(size: $0.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil)))
+        }
+        guard let height = proposal.height else { return parts }
+        let short = parts.map(\.size.height).reduce(gaps(parts.count), +) - height
         if short < 0, height < .infinity {
             var rest = -short
             for index in subviews.indices where rest > 0 {
-                let room = ProposedViewSize(width: proposal.width, height: sizes[index].height + rest)
+                let room = ProposedViewSize(width: proposal.width, height: parts[index].size.height + rest)
                 let grown = subviews[index].sizeThatFits(room).height
-                guard grown > sizes[index].height else { continue }
-                rest -= grown - sizes[index].height
-                sizes[index].height = grown
+                guard grown > parts[index].size.height else { continue }
+                rest -= grown - parts[index].size.height
+                parts[index].size.height = grown
+                parts[index].isTold = true
             }
-            return sizes
+            return parts
         }
-        guard short > 0, let least = subviews.map(\.priority).min(),
+        // What is short by less than a point's rounding is not short.
+        guard short > 0.01, let least = subviews.map(\.priority).min(),
             let soft = subviews.firstIndex(where: { $0.priority == least })
-        else { return sizes }
-        let left = max(0, sizes[soft].height - short)
-        sizes[soft].height = min(
+        else { return parts }
+        let left = max(0, parts[soft].size.height - short)
+        parts[soft].size.height = min(
             left,
             subviews[soft].sizeThatFits(ProposedViewSize(width: proposal.width, height: left)).height
         )
-        return sizes
+        parts[soft].isTold = true
+        return parts
     }
 }
 

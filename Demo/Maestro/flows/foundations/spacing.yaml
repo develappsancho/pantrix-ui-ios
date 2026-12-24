@@ -1,0 +1,18 @@
+# Spacing: every example's card and its code.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "spacing"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spacingsteps"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "spacingownscale"

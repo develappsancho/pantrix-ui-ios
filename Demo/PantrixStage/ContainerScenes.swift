@@ -61,3 +61,26 @@ struct PanesScene: View {
         var body: some View { PantrixTextField(text: $text, label: "Note", tagKey: "note").padding(16) }
     }
 }
+
+/// A screen that puts the keyboard away when it is tapped beside its controls, with a button that is drawn past its
+/// edge, as the bars are that stand beside a folding iPhone's outer screen.
+struct BesideScene: View {
+    @State private var name = ""
+    @State private var count = 0
+
+    var body: some View {
+        SceneFrame("pressed \(count)") {
+            // Far enough apart: iOS gives a field the touches that land right beside it.
+            VStack(alignment: .leading, spacing: 48) {
+                PantrixTextField(text: $name, label: "Name", tagKey: "name")
+                PantrixText("Words beside the field", tagKey: "words")
+                Color.clear.frame(height: 120)
+            }
+            .overlay(alignment: .bottom) {
+                PantrixButton("Past the edge", tagKey: "past") { count += 1 }.offset(y: 80)
+            }
+            .clearFocusOnTap()
+            .padding(.bottom, 120)
+        }
+    }
+}

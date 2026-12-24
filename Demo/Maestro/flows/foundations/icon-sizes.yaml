@@ -1,0 +1,22 @@
+# Icon sizes: every example's card and its code.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - foundations
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "icon-sizes"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconsizesteps"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconsizesownscale"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "iconsizessteporfixed"

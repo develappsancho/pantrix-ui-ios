@@ -1,0 +1,84 @@
+import SwiftUI
+
+/// The examples of one page, in the file that has their code.
+///
+/// The page is read from that file: what is said over the `enum` is its summary, with a line of its list for each
+/// feature, and what is said over an example's `struct` is the example's description. The code a card shows is that
+/// `struct` as it stands here, compiled into the app that shows it. The Turkish of the same texts stands in
+/// `tr.lproj/<name of the file>.md`, and that of what the examples say in `tr.lproj/<name of the file>.strings`.
+protocol DemoSamples {
+    /// The declarations the page's API lists, as they are named in code: `PantrixButton`, `View.pantrixMenu`.
+    static var api: [String] { get }
+    static var examples: [DemoExample] { get }
+}
+
+extension DemoSamples {
+    /// The file's name.
+    static var file: String { String(describing: Self.self) }
+}
+
+/// One example of a page.
+struct DemoExample: Identifiable {
+    /// The example's key in every language: the name of its `struct`, without the `Sample` at its end.
+    let key: String
+    /// The name of its `struct`.
+    let name: String
+    /// The title in English.
+    let title: String
+    /// Whether the example lays itself out by the window, and is tried in windows of several sizes.
+    let isWindowed: Bool
+    /// Whether windows that fold are among them.
+    let folds: Bool
+    private let make: () -> AnyView
+
+    var id: String { key }
+    var view: some View { make() }
+
+    init<Content: View>(
+        _ title: String,
+        windowed: Bool = false,
+        folds: Bool = false,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        name = String(describing: Content.self)
+        key = name.hasSuffix("Sample") ? String(name.dropLast("Sample".count)) : name
+        self.title = title
+        isWindowed = windowed || folds
+        self.folds = folds
+        make = { AnyView(content()) }
+    }
+}
+
+extension EnvironmentValues {
+    /// Tells the example's card what happened, which it shows as the last event.
+    @Entry var exampleLog = ExampleLog()
+}
+
+/// Where an example says what happened in it: the card's "Last event".
+struct ExampleLog {
+    private(set) var last: Binding<String?> = .constant(nil)
+
+    func callAsFunction(_ event: String) { last.wrappedValue = event }
+}
+
+extension DemoPage {
+    /// The page's examples, or nil while they are not written.
+    var samples: (any DemoSamples.Type)? {
+        switch self {
+        case .colors: ColorsSamples.self
+        case .typography: TypographySamples.self
+        case .spacing: SpacingSamples.self
+        case .iconSizes: IconSizesSamples.self
+        case .shapes: ShapesSamples.self
+        case .elevation: ElevationSamples.self
+        case .motion: MotionSamples.self
+        case .density: DensitySamples.self
+        case .componentStyles: ComponentStylesSamples.self
+        case .themeInsideAnother: NestedThemeSamples.self
+        default: nil
+        }
+    }
+
+    var examples: [DemoExample] { samples?.examples ?? [] }
+    var api: [String] { samples?.api ?? [] }
+}

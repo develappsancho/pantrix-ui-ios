@@ -1,0 +1,41 @@
+# The settings: a tag stays what it is in another language, and the theme's diagnostics, which the demo has on, can be
+# turned off and on again.
+appId: com.pantrixui.ios.demo
+tags:
+  - shell
+---
+- runFlow: ../../subflows/launch_fresh.yaml
+- runFlow:
+    file: ../../subflows/open_section.yaml
+    env:
+      SECTION: settings
+- tapOn:
+    id: "SegmentButton_language.Segment_turkish"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_language.Segment_turkish"
+- assertVisible: "Dil"
+- tapOn:
+    id: "SegmentButton_language.Segment_english"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_language.Segment_english"
+- assertVisible: "Language"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_diagnostics"
+- tapOn:
+    id: "SwitchButton_diagnostics"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "SwitchButton_diagnostics"
+- tapOn:
+    id: "SwitchButton_diagnostics"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_diagnostics"

@@ -13,6 +13,9 @@ let help = """
       ./pantrix uitest [<class>] [--device <name or identifier>]
           The library pressed from outside, on a stage of its own: fingers, a pointer, keys, and VoiceOver as it is
           heard. The pointer needs an iPad: --device "iPad mini (A20 Pro)".
+      ./pantrix maestro [<flow or folder>] [--device <name or identifier>]
+          The demo pressed by its flows for Maestro, as a person goes through it: `foundations`, or
+          `shell/settings.yaml`. Needs Maestro.
       ./pantrix speed [--device <name or identifier>]
           What the largest screens cost the main thread as they open and move, built as an app ships.
       ./pantrix screenshots [--record] [--device <name or identifier>]
@@ -80,6 +83,8 @@ do {
         passed = check.report("Tests", try xcode.test(on: device, only: arguments.first))
     case "uitest":
         passed = check.report("UI tests", try xcode.uiTest(on: device, only: arguments.first))
+    case "maestro":
+        passed = check.report("Maestro", try xcode.maestro(on: device, only: arguments.first))
     case "speed":
         let (outcome, lines) = try xcode.speed(on: device)
         passed = check.report("Speed", outcome)
@@ -91,7 +96,7 @@ do {
         try check.reformat()
         passed = check.report("Format", try check.format())
     case "lint":
-        passed = check.report("Lint", try Lint.findings(in: repository) + AppLint.findingsInDemo(of: repository))
+        passed = check.report("Lint", try Lint.findings(in: repository) + check.demoFindings())
     case "api":
         let symbols = try builtSymbols()
         if has("--update", in: &arguments) {

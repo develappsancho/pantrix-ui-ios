@@ -1,0 +1,6 @@
+# Asserts that the control tagged ID is turned on: a switch, a checkbox. iOS tells it by the control's value.
+appId: com.pantrixui.ios.demo
+---
+- assertVisible:
+    id: "${ID}"
+    text: "1|On|Açık"

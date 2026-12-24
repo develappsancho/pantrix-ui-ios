@@ -1,0 +1,18 @@
+# Opens a section of the demo, SECTION: overview, components or settings. A phone has the sections in a bar at the bottom
+# and a wide window in a side menu; whichever the window shows is pressed.
+appId: com.pantrixui.ios.demo
+---
+- runFlow:
+    when:
+      visible:
+        id: "Sidebar_demo"
+    commands:
+      - tapOn:
+          id: "Sidebar_demo.Item_${SECTION}"
+- runFlow:
+    when:
+      notVisible:
+        id: "Sidebar_demo"
+    commands:
+      - tapOn:
+          id: "NavigationBar_demo.Item_${SECTION}"

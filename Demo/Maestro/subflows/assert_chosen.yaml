@@ -1,0 +1,6 @@
+# Asserts that the control tagged ID is chosen among others: a segment, a chip, a tab.
+appId: com.pantrixui.ios.demo
+---
+- assertVisible:
+    id: "${ID}"
+    selected: true

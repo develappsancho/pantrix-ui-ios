@@ -70,7 +70,7 @@ public struct PantrixScaffold<
                 .ignoresSafeArea(.keyboard)
                 .accessibilitySortPriority(5)
                 .zIndex(1)
-                middle(placement)
+                middle(placement, outside: safe)
                     .safeAreaPadding(besideTheColumn(size, safe))
                     .environment(\.handsBarButtonsOver, isHeldAround || upright != nil)
             }
@@ -100,9 +100,10 @@ public struct PantrixScaffold<
         .accessibilityElement(children: .contain)
     }
 
-    private func middle(_ placement: PantrixScaffoldNavigationPlacement?) -> some View {
+    private func middle(_ placement: PantrixScaffoldNavigationPlacement?, outside: EdgeInsets) -> some View {
         ZStack(alignment: .topLeading) { content }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .givingStacksRoom(outside: outside)
             .accessibilitySortPriority(3)
             .overlay {
                 Group {

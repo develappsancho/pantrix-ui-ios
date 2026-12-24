@@ -18,6 +18,9 @@ public struct PantrixVector: Shape, Hashable {
         /// A shape that is filled, with the line of the others round it, so that it is as large as its outlined icon.
         /// What a second outline inside it encloses is left open.
         case solid(String, hole: Hole? = nil)
+        /// A line and a filled shape of an app's own icon, as any SVG writes them.
+        case ownLine(String)
+        case ownFill(String)
 
         /// A round hole in a shape that is filled, by its centre and its radius.
         struct Hole: Hashable, Sendable {
@@ -35,6 +38,25 @@ public struct PantrixVector: Shape, Hashable {
     /// A band that nothing is drawn in, which keeps the lines clear of one that crosses them.
     private let gap: String?
     private let partsOverTheGap: [Part]
+
+    /// An icon of the app's own, in the words an SVG draws it with: what stands in the `d` of its paths, on a grid of
+    /// 24 units. The icons of a set that is drawn with lines two units thick look at home beside the library's.
+    ///
+    ///     extension PantrixVector {
+    ///         static let compass = PantrixVector(
+    ///             "compass",
+    ///             lines: ["M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17", "m15.5 8.5-2 5-5 2 2-5z"]
+    ///         )
+    ///     }
+    ///
+    /// - Parameters:
+    ///   - name: What the icon is, as an inspector names it.
+    ///   - isMirrored: Whether it points back or forward, and turns round in a language written from the right.
+    ///   - lines: The paths that are drawn as lines, two units thick and round at their ends.
+    ///   - fills: The paths that are filled.
+    public init(_ name: String, isMirrored: Bool = false, lines: [String], fills: [String] = []) {
+        self.init(name, isMirrored: isMirrored, parts: lines.map { .ownLine($0) } + fills.map { .ownFill($0) })
+    }
 
     init(_ name: String, isMirrored: Bool = false, _ parts: Part...) {
         self.init(name, isMirrored: isMirrored, parts: parts)
@@ -78,6 +100,8 @@ public struct PantrixVector: Shape, Hashable {
         for part in parts {
             switch part {
             case .line(let text): outline.addPath(drawn(line(text)))
+            case .ownLine(let text): outline.addPath(drawn(SVGPathReader.path(text)))
+            case .ownFill(let text): outline.addPath(SVGPathReader.path(text))
             case .ring(let x, let y, let radius): outline.addPath(drawn(circle(x, y, radius)))
             case .dot(let x, let y, let radius): outline.addPath(circle(x, y, radius))
             case .solid(let text, let hole):

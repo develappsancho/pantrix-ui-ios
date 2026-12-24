@@ -24,7 +24,7 @@ public struct Check {
     ///   - builds: Whether to build and test too, or only to read the files.
     public func run(on device: String, builds: Bool = true) async throws -> Bool {
         var passed = try report("Format", format())
-        passed = try report("Lint", Lint.findings(in: repository) + AppLint.findingsInDemo(of: repository)) && passed
+        passed = try report("Lint", Lint.findings(in: repository) + demoFindings()) && passed
         passed = try report("Public content", PublicContent.findings(in: repository)) && passed
         guard builds else { return passed }
 
@@ -35,7 +35,12 @@ public struct Check {
         let built = try await library
         let tested = try await tests
         passed = report("Library", built) && passed
-        passed = report("Demo", try await demo) && passed
+        let shown = try await demo
+        passed = report("Demo", shown) && passed
+        if shown.succeeded {
+            let keys = try DemoCheck.unmatchedKeys(in: repository, builtIn: repository.build.appending(path: "demo"))
+            passed = report("Demo's texts", keys) && passed
+        }
         passed = report("Tests", tested) && passed
         guard built.succeeded else { return false }
         if tested.succeeded { passed = try reportMeasures(of: xcode) && passed }
@@ -46,6 +51,11 @@ public struct Check {
         passed = report("Parity", outcome.findings) && passed
         say("  " + (outcome.report.split(separator: "\n").first.map(String.init) ?? ""))
         return passed
+    }
+
+    /// What breaks a rule in the demo, as an app that is held to them, and what is missing of its pages.
+    public func demoFindings() throws -> [Finding] {
+        try AppLint.findingsInDemo(of: repository) + DemoCheck.findings(in: repository)
     }
 
     /// Measures each module and says it: the lines the tests run through, and what the module adds to an app.

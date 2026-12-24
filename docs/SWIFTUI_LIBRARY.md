@@ -381,6 +381,10 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   Kabuk iOS'undur: iPhone'da liste ve sayfa, iPad'de kenar menüsü.
 *   Her örnek gerçek, derlenen bir Swift dosyasıdır; sayfadaki kod ondan okunur. `@PantrixComponent` gibi işaretlerin yerine örneğin dosyası ve belge yorumu geçer: bir Swift makrosu `swift-syntax`'ı kütüphaneyi alan her uygulamaya taşırdı.
 *   Analitik örneği gelir; Material 3 örneği gelmez.
+*   **Sayfanın kaynağı kendisidir (13.6):** örneklerin dosyaları ve kütüphanenin `Sources`'u uygulamanın içinde olduğu gibi durur. Sayfanın özeti, özellikleri, örneğin açıklaması ve kodu örneğin dosyasından, API'si kütüphanenin kaynağından çalışırken okunur. Üretilen dosya yoktur; kod ile sayfa ayrılamaz.
+*   **İki dil:** kod İngilizce yazılır, bir uygulamadaki gibi: `String(localized: "Save")`. Türkçesi `tr.lproj`'da, dosyanın adıyla: açıklamalar `.md`, örneklerin sözleri `.strings`. Demo'nun dili uygulamanın içinde değişir.
+*   **Denetim:** `./pantrix lint`, Türkçesi olmayan metni, artık söylenmeyen çeviriyi, açıklaması ya da akışı olmayan örneği ve kütüphanede olmayan API adını bildirir. `check`, derlenen demo'nun metinlerini derleyicinin yazdığı anahtarlarla bir kez daha karşılaştırır.
+*   **Maestro:** `Demo/Maestro`, `./pantrix maestro` ile.
 
 ## 11. Araçlar ve Belgeler
 
@@ -566,6 +570,27 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone Duo kapalı, açık ve masada duran hâlde; iPad mini tam ekran ve küçültülen pencerede; demo'nun bütün sayfaları, Türkçe.
 *   **Denenmedi:** gerçek bir cihaz; iOS'un Tam Klavye Erişimi; sağdan sola bir dilde iPhone Duo'nun sütunu ve iPad'in pencere düğmeleri; iki uygulama arasında dosya sürüklemek. `OPEN_ITEMS.md`'de.
 *   **Boyut ve kapsama:** bileşenler 6.769 KB kod, %91,3; grafikler 1.966 KB, %90,2; temel 1.046 KB, %90,0. 523 test, ayrıca dışarıdan basan 26 test ve araçların 70 testi.
+
+13.6, asıl demo, altı parçada gelir; her parça çalışan bir demo ve bir commit'tir:
+
+| Parça | İçerik | Sayfa |
+| :--- | :--- | ---: |
+| 1 (tamamlandı, 2026-12-24) | Kabuk ve Temeller | 10 |
+| 2 | Öğeler | 16 |
+| 3 | Form, Tarih ve Saat | 23 |
+| 4 | Kapsayıcılar, Gezinme, Katmanlar | 25 |
+| 5 | Veri, Grafikler | 32 |
+| 6 | Platform ve servisler, Uyarlanabilir; analitik örneği | 21 |
+
+1\. parçanın sonucu:
+
+*   **Kabuk:** genel bakış, katalog ve arama, ayarlar, komut paleti (`⌘K`), sayfa düzeni, örnek kartı, API sekmesi, bağlantılar. Telefonda sayfa sayfa açılır ve kenardan kaydırılarak dönülür; geniş pencerede yan menü durur. Bütünü kütüphanenin kendi bileşenleriyle kuruldu.
+*   **Temeller:** 10 sayfa, 53 örnek, iki dilde. Web'e özgü olanlar çıkarıldı; Swift'te karşılığı başka olanlar yeniden yazıldı: temanın "yerelleri" yerine ortamdaki tema, yazı tipinin yüklenmesini beklemek yerine dosyalarından kurulması, platforma göre stil yerine bölümün stili.
+*   **Uygulamanın kendi ikonu:** `PantrixVector(_:lines:fills:)`, bir SVG'nin yol diliyle.
+*   **Demo'nun kütüphanede bulup düzelttirdiği dört hata:** iskeletin içindeki `NavigationStack` çubukların yerini bilmiyordu; bir kartın içinde satıra ucu ucuna sığmayan yazı kesiliyordu; katlanan iPhone'un kapağında yığına açılan sayfanın geri düğmesi görünmüyor, `clearFocusOnTap()` verilmişse sütunun hiçbir düğmesi çalışmıyordu. Her birinin testi var.
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e, iPad mini (dik, yatay, küçük pencere), iPhone Duo (kapalı ve açık); Türkçe, İngilizce, koyu tema, sağdan sola. Bütün Maestro akışları iPhone 17e'de.
+*   **Boyut ve kapsama:** bileşenler 6.789 KB kod, %91,3; grafikler 1.966 KB, %90,2; temel 1.050 KB, %90,4. 539 test, dışarıdan basan 27 test, 15 Maestro akışı ve araçların 74 testi.
+*   **Eski sayfalar** "Yazılmakta olanlar" adıyla duruyor; her biri kendi bileşenleri yazıldıkça gider.
 
 13.4'ün aşamaları:
 

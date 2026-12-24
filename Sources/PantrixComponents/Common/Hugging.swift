@@ -43,7 +43,11 @@ struct HuggingFrame: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        guard let content = subviews.first else { return }
+        // Content that has the height it asked for is not told one, which its stacks would share out among them.
+        let asked = ProposedViewSize(width: bounds.width, height: nil)
+        let isAsAsked = abs(content.sizeThatFits(asked).height - bounds.height) < 0.01
+        content.place(at: bounds.origin, proposal: isAsAsked ? asked : ProposedViewSize(bounds.size))
     }
 }
 

@@ -1,0 +1,31 @@
+# The catalogue: a section's card opens it with that section's pages alone, its chip and "All" change what is shown, and a
+# search finds a page by the name of what is in its API.
+appId: com.pantrixui.ios.demo
+tags:
+  - shell
+  - smoke
+---
+- runFlow: ../../subflows/launch_fresh.yaml
+- tapOn:
+    id: "Button_browse"
+- tapOn:
+    id: "Chip_foundations"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "Chip_foundations"
+- assertVisible:
+    id: "Card_colors"
+- tapOn:
+    id: "Chip_all"
+- tapOn:
+    id: "TextField_search"
+- inputText: "PantrixElevation"
+- assertVisible:
+    id: "Card_elevation"
+- assertNotVisible:
+    id: "Card_colors"
+- eraseText
+- inputText: "xyzzy"
+- assertVisible:
+    id: "Alert_no_results"

@@ -1,0 +1,15 @@
+# The demo's flows for Maestro. Each finds what it presses and what it checks by the automation tag Pantrix gives a
+# component, `Component_key`, which is the same in every language and is the view's accessibility identifier.
+#
+#   maestro test Demo/Maestro
+#
+# or ./pantrix maestro, which builds and installs the demo first. The demo keeps its settings from one start to the next,
+# so every flow starts it with the settings it opens with on a device that has never had it.
+#
+# - flows/shell: the app's shell, its sections, catalogue, links and settings.
+# - flows/<section>: a flow for each page of the catalogue, in the folder of its section. It opens the page, brings each
+#   example's card into view, switches it to its code and back, and tries what the page's component does. Tagged `page` and
+#   with its section's name. ./pantrix lint says which example no flow presses.
+# - subflows: the steps the flows share.
+flows:
+  - "flows/**"

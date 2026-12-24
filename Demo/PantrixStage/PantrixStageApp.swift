@@ -29,13 +29,15 @@ struct PantrixStageApp: App {
 
 /// The scenes, by the name a launch asks for.
 enum Stage: String, CaseIterable {
-    case calendar, chart, clock, closer, editor, fields, graph, keys, list, overlays, panes, pointer, rows, select,
+    case beside, calendar, chart, clock, closer, editor, fields, graph, keys, list, overlays, panes, pointer, rows,
+        select,
         table
     case speedChart, speedCode, speedList, speedTable, speedTree
 
     @ViewBuilder @MainActor
     var view: some View {
         switch self {
+        case .beside: BesideScene()
         case .calendar: CalendarScene()
         case .chart: ChartScene()
         case .clock: ClockScene()

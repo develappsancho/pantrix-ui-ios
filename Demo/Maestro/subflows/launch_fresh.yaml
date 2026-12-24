@@ -1,0 +1,7 @@
+# Starts the demo as it is on a device that has never opened it: at its overview, with the settings it opens with.
+appId: com.pantrixui.ios.demo
+---
+- launchApp:
+    stopApp: true
+    arguments:
+      demo_settings: "none"
