@@ -33,7 +33,7 @@ private struct DemoPages: View {
         if window.widthClass == .compact {
             NavigationStack(path: $navigator.path) {
                 RoutePage(route: .overview)
-                    .navigationDestination(for: DemoRoute.self) { RoutePage(route: $0).background(SwipeBack()) }
+                    .navigationDestination(for: DemoRoute.self) { RoutePage(route: $0) }
             }
         } else {
             RoutePage(route: navigator.route).id(navigator.route)
@@ -59,28 +59,5 @@ private struct RoutePage: View {
 
     private func section(@ViewBuilder content: () -> some View) -> some View {
         PantrixPageScaffold(route.title, content: content, trailing: { DemoBarButtons(page: route.key) })
-    }
-}
-
-/// Keeps the swipe that goes back: a navigation stack whose own bar is hidden leaves it out.
-private struct SwipeBack: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UIViewController { Controller() }
-    func updateUIViewController(_ controller: UIViewController, context: Context) {}
-
-    private final class Controller: UIViewController, UIGestureRecognizerDelegate {
-        override func viewDidAppear(_ animated: Bool) {
-            super.viewDidAppear(animated)
-            navigationController?.interactivePopGestureRecognizer?.delegate = self
-        }
-
-        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
-            (navigationController?.viewControllers.count ?? 0) > 1
-        }
-
-        /// A row that is moved sideways under the finger waits: from the edge the page goes back.
-        func gestureRecognizer(
-            _ recognizer: UIGestureRecognizer,
-            shouldBeRequiredToFailBy other: UIGestureRecognizer
-        ) -> Bool { true }
     }
 }

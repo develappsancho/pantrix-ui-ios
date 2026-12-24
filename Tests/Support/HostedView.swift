@@ -59,6 +59,14 @@ final class HostedView {
     /// What an overlay shows is in it too: the library puts it on the window, over the view.
     var elements: [Element] { window.subviews.flatMap { Element.all(under: $0) } }
 
+    /// The navigation stacks on the screen, as UIKit has them.
+    var stacks: [UINavigationController] {
+        func stacks(under controller: UIViewController) -> [UINavigationController] {
+            ((controller as? UINavigationController).map { [$0] } ?? []) + controller.children.flatMap(stacks)
+        }
+        return window.rootViewController.map(stacks) ?? []
+    }
+
     /// The text fields under SwiftUI's own, in the order they stand.
     var fields: [UITextField] {
         func fields(under view: UIView) -> [UITextField] {

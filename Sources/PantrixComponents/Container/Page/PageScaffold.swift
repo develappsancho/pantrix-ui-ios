@@ -27,7 +27,8 @@ public struct PantrixPageScaffold<Content: View>: View {
     /// - Parameters:
     ///   - title: The page's name, which a screen reader says as the page comes.
     ///   - subtitle: A line under it, or nil for none.
-    ///   - onBack: Goes back, or nil for a page with no way back.
+    ///   - onBack: Goes back, or nil for a page with no way back. In a `NavigationStack` whose own bar is hidden a
+    ///     swipe from the edge goes back from a page that has it, without asking it: see `swipeBackDisabled(_:)`.
     ///   - actions: What can be done on the page, the most important first.
     ///   - onAction: Runs the action whose key it is given.
     ///   - titlePlacement: Where the title stands.
@@ -119,7 +120,8 @@ public struct PantrixLazyPageScaffold<Content: View>: View {
     /// - Parameters:
     ///   - title: The page's name, which a screen reader says as the page comes.
     ///   - subtitle: A line under it, or nil for none.
-    ///   - onBack: Goes back, or nil for a page with no way back.
+    ///   - onBack: Goes back, or nil for a page with no way back. In a `NavigationStack` whose own bar is hidden a
+    ///     swipe from the edge goes back from a page that has it, without asking it: see `swipeBackDisabled(_:)`.
     ///   - actions: What can be done on the page, the most important first.
     ///   - onAction: Runs the action whose key it is given.
     ///   - titlePlacement: Where the title stands.

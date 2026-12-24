@@ -82,6 +82,59 @@ struct ScaffoldStackTests {
         #expect(try await has("IconButton_back", after: [1]))
     }
 
+    /// The swipe from the edge is the stack's own: what is asked here is whether it may begin.
+    @Test func `a page with a way back is swiped back, and no other`() async throws {
+        func swipes(_ path: [Page], isKept: Bool = false, item: String? = nil) async throws -> Bool {
+            let view = try await HostedView {
+                PantrixTheme { Swiped(path: path, isKept: isKept, detail: .init(initialSelectedKey: item)) }
+            }
+            try await view.settle { view.stacks.first?.viewControllers.count == path.count + 1 }
+            await view.settle()
+            try await view.settle { view.stacks.first?.transitionCoordinator == nil }
+            let gesture = try #require(view.stacks.first?.interactivePopGestureRecognizer)
+            return try #require(gesture.delegate).gestureRecognizerShouldBegin?(gesture) ?? true
+        }
+        #expect(try await !swipes([]))
+        #expect(try await swipes([.withBack]))
+        #expect(try await !swipes([.withBack], isKept: true))
+        #expect(try await !swipes([.withBack, .withoutBack]))
+        #expect(try await swipes([.withoutBack, .withBack]))
+        // Of two panes in one place, the one on top is swiped back to the other, and not the page both are on.
+        #expect(try await swipes([.list]))
+        #expect(try await !swipes([.list], item: "a"))
+    }
+
+    private enum Page { case withBack, withoutBack, list }
+
+    private struct Swiped: View {
+        @State var path: [Page]
+        let isKept: Bool
+        let detail: PantrixListDetailState
+
+        var body: some View {
+            NavigationStack(path: $path) {
+                page("First", hasBack: false).navigationDestination(for: Page.self) { kind in
+                    switch kind {
+                    case .withBack: page("Second", hasBack: true).swipeBackDisabled(isKept)
+                    case .withoutBack: page("Third", hasBack: false)
+                    case .list:
+                        PantrixListDetailScaffold(state: detail) { _ in
+                            page("List", hasBack: true)
+                        } detail: { _, _ in
+                            page("Item", hasBack: true)
+                        }
+                        .toolbar(.hidden, for: .navigationBar)
+                    }
+                }
+            }
+        }
+
+        private func page(_ title: String, hasBack: Bool) -> some View {
+            PantrixPageScaffold(title, onBack: hasBack ? {} : nil) { PantrixText("Words") }
+                .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+
     /// A list, and a page that is pushed over it and has a way back.
     private struct Pages: View {
         @State var path: [Int]

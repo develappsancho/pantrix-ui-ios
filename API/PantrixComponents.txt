@@ -2495,4 +2495,5 @@ View.pantrixSheet(visible:title:edge:dismissible:halfOpen:fullScreen:coverStatus
 View.pantrixSkeletonColors(_:) | @MainActor func pantrixSkeletonColors(_ colors: PantrixSkeletonColors) -> some View
 View.pantrixTextFieldColors(_:) | @MainActor func pantrixTextFieldColors(_ colors: PantrixTextFieldColors) -> some View
 View.registerSubmit(for:perform:) | @MainActor func registerSubmit(for form: PantrixFormState?, perform: @escaping () -> Void) -> some View
+View.swipeBackDisabled(_:) | @MainActor func swipeBackDisabled(_ isDisabled: Bool = true) -> some View
 View.topBarScroll(_:) | @MainActor func topBarScroll(_ state: PantrixTopBarState) -> some View

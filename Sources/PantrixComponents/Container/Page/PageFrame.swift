@@ -128,6 +128,7 @@ struct PageFrame<Body: View>: View {
         .pantrixTestTag(tag)
         .screenShown("PageScaffold", tag: tag, tagKey: parts.tagKey)
         .askingForStackRoom()
+        .swipesBack(parts.onBack != nil)
     }
 }
 

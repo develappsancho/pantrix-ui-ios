@@ -120,11 +120,10 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **`clearFocusOnTap()` verilen bir ekranda, kenarın ötesine çizilen bir düğmeye basılamıyor (2026-12-24).** Kapandı
     (2026-12-24, 13.6): katlanan iPhone'un kapağındaki sütunun hiçbir düğmesi çalışmıyordu. Dokunulan alan içeriğin arkasında
     durur, içeriği kırpmaz; `TouchTests` dışarıdan basarak tutar.
-*   [ ] **Sistemin çubuğu gizlenen bir `NavigationStack`'te kenardan kaydırıp geri dönülmüyor (2026-12-24).**
-    *   Nerede: `PantrixPageScaffold`'u bir yığının içinde kullanan her uygulama.
-    *   Ne: sayfanın çubuğu Pantrix'in olduğu için sistemin çubuğu gizlenir, iOS da onunla birlikte geri kaydırmayı kapatır.
-        Demo bunu on satırlık bir UIKit koduyla açıyor (`DemoShell`, `SwipeBack`); her uygulama aynısını yazmak zorunda.
-    *   Öneri: `onBack` verilen bir `PantrixPageScaffold` bunu kendisi yapsın. 1.0.0'dan önce sahibinin kararıyla.
+*   [x] **Sistemin çubuğu gizlenen bir `NavigationStack`'te kenardan kaydırıp geri dönülmüyor (2026-12-24).** Kapandı
+    (2026-12-24, 13.6), sahibinin kararıyla: `onBack` verilen bir `PantrixPageScaffold` bunu kendisi yapar, demo'nun kendi
+    kodu gitti. Kaydırma yığının kendisinindir ve `onBack`'e sormaz; önce bir şey soran sayfa `swipeBackDisabled(_:)` ile
+    kapatır. Listesinin üstüne gelen bir ayrıntı önce listeye döner. `ScaffoldStackTests` ve `TouchTests` tutar.
 *   [ ] **Bir `PantrixTextStyle`'ın yazı tipi bir `AttributedString`'e verilemiyor (2026-12-24).**
     *   Nerede: `PantrixTextStyle`.
     *   Ne: bir cümlenin yalnız bir parçasını temanın `code` ailesiyle yazmak isteyen uygulama, sistemin eş aralıklısını
@@ -189,8 +188,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 
 ## 3. Demo
 
-*   [ ] **Demo'nun simgesi yok (2026-12-22).** Simge kümesi boş; uygulama ana ekranda boş bir simgeyle duruyor. Öteki iki
-    demo'dan ayrılan bir simge 13.6'da, sahibinin seçimiyle.
+*   [x] **Demo'nun simgesi yok (2026-12-22).** Kapandı (2026-12-24, 13.6): sahibi dört öneriden "A"yı seçti, iOS simgesinin
+    çerçevesi içinde Pantrix'in P'si. Açık, koyu ve renklendirilmiş ana ekran için üç hâli var.
 
 ## 4. Depo
 

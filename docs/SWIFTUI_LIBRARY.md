@@ -602,6 +602,12 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 16 sayfanın hepsi, sekizi Türkçe, sekizi İngilizce; iPhone Duo'nun kapağında dördü, koyu temada. Akışların 16'sı iPhone 17e ile iPad mini arasında bölünerek koşturuldu.
 *   **Boyut ve kapsama:** bileşenler 6.795 KB kod, %91,3; grafikler 1.966 KB, %90,2; temel 1.050 KB, %90,4. 544 test, araçların 74 testi.
 
+2\. ve 3. parçanın arasında, sahibinin kararıyla (2026-12-24):
+
+*   **Kenardan kaydırıp geri dönmek:** `NavigationStack`'in içinde `onBack` verilen bir `PantrixPageScaffold` kendiliğinden yapar. Kaydırma yığınındır, `onBack`'e sormaz; kaydedilmemiş bir form gibi önce soran sayfa `swipeBackDisabled(_:)` ile kapatır (SwiftUI'ın sheet'ler için olan `interactiveDismissDisabled(_:)`'ının karşılığı). Geri düğmesi olmayan sayfa kaydırılmaz.
+*   **Demo'nun simgesi:** iOS simgesinin çerçevesi içinde Pantrix'in P'si; açık, koyu ve renklendirilmiş hâlleriyle.
+*   **API sekmesinin Türkçesi** altı parça bittikten sonra, ayrı bir iş.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |

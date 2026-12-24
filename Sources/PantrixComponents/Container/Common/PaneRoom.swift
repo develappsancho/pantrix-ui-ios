@@ -212,6 +212,8 @@ private struct PaneSlide: ViewModifier {
     func body(content: Content) -> some View {
         let motion = theme.motion
         content
+            // From the edge the pane goes back, and not the page both are on.
+            .swipeBackDisabled(isOver)
             .accessibilityAction(.escape) { if isOver { onBack() } }
             .animation(
                 isOver ? motion.animation(motion.slow, motion.emphasizedEasing) : motion.animation(motion.slow),

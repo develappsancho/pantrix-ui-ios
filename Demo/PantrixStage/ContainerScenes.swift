@@ -84,3 +84,49 @@ struct BesideScene: View {
         }
     }
 }
+
+/// Pages over each other in a stack, each with a way back, and a list whose items are swiped back to it.
+struct BackScene: View {
+    @State private var path: [Int] = []
+    @State private var isKept = false
+    @State private var detail = PantrixListDetailState()
+
+    var body: some View {
+        // Not in the scenes' frame: a stack is swiped back from the edge of the screen.
+        VStack(spacing: 0) {
+            PantrixText("\(path) \(detail.selectedKey ?? "no item")").accessibilityIdentifier("said")
+            NavigationStack(path: $path) {
+                page("First") { PantrixButton("Open", tagKey: "open") { path = [1] } }
+                    .navigationDestination(for: Int.self) { number in
+                        if number == 1 {
+                            page("Second", onBack: { path.removeLast() }) {
+                                PantrixSwitchButton(checked: $isKept, label: "Keep the page", tagKey: "keep")
+                                PantrixButton("List", tagKey: "list") { path = [1, 2] }
+                            }
+                            .swipeBackDisabled(isKept)
+                        } else {
+                            list.toolbar(.hidden, for: .navigationBar)
+                        }
+                    }
+            }
+        }
+    }
+
+    private var list: some View {
+        PantrixListDetailScaffold(state: detail, tagKey: "items") { _ in
+            page("List", onBack: { path.removeLast() }) {
+                PantrixButton("Item", tagKey: "item") { detail.select("item") }
+            }
+        } detail: { _, scope in
+            page("Item", onBack: scope.isSinglePane ? { detail.back() } : nil) { PantrixText("Its words") }
+        }
+    }
+
+    private func page(
+        _ title: String,
+        onBack: (() -> Void)? = nil,
+        @ViewBuilder content: () -> some View
+    ) -> some View {
+        PantrixPageScaffold(title, onBack: onBack, content: content).toolbar(.hidden, for: .navigationBar)
+    }
+}

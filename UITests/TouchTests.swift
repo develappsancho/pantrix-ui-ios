@@ -69,6 +69,37 @@ final class TouchTests: StageCase {
         XCTAssertTrue(words.waitForNonExistence(timeout: 5))
     }
 
+    func testAPageIsSwipedBackFromTheEdge() {
+        open("back")
+        func swipe() {
+            let edge = app.windows.firstMatch.at(0, 0.6)
+            edge.press(forDuration: 0.05, thenDragTo: app.windows.firstMatch.at(0.9, 0.6))
+        }
+        // The first page has nowhere to go, and what comes after a swipe on it still does.
+        swipe()
+        self["Button", "open"].tap()
+        expect("[1] no item")
+        swipe()
+        expect("[] no item")
+        swipe()
+        self["Button", "open"].tap()
+        expect("[1] no item")
+        // A page that would lose something is not left.
+        self["SwitchButton", "keep"].tap()
+        swipe()
+        expect("[1] no item")
+        self["SwitchButton", "keep"].tap()
+        self["Button", "list"].tap()
+        expect("[1, 2] no item")
+        // An item over its list goes back to the list first.
+        self["Button", "item"].tap()
+        expect("[1, 2] item")
+        swipe()
+        expect("[1, 2] no item")
+        swipe()
+        expect("[1] no item")
+    }
+
     func testATapBesideTheFieldsPutsTheKeyboardAwayAndTakesNoPressFromAButton() {
         open("beside")
         self["Button", "past"].tap()
