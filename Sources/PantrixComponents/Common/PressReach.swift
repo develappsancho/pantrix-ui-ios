@@ -8,7 +8,7 @@ extension View {
     /// - Parameters:
     ///   - min: The least a control is pressed in, each way.
     ///   - beyond: How far beyond its own edges it may be pressed, on each side.
-    func pressReach(min: CGFloat, beyond: CGSize) -> some View {
+    package func pressReach(min: CGFloat, beyond: CGSize) -> some View {
         contentShape(Reach(min: min, beyond: beyond)).checkTouchTarget(min: min, beyond: beyond)
     }
 }

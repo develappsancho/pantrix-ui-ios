@@ -12,6 +12,7 @@ let package = Package(
     products: [
         .library(name: "PantrixFoundation", targets: ["PantrixFoundation"]),
         .library(name: "PantrixComponents", targets: ["PantrixComponents"]),
+        .library(name: "PantrixCharts", targets: ["PantrixCharts"]),
         .library(name: "PantrixTesting", targets: ["PantrixTesting"])
     ],
     targets: [
@@ -27,6 +28,11 @@ let package = Package(
         .target(
             name: "PantrixComponents",
             dependencies: ["PantrixFoundation"],
+            swiftSettings: settings
+        ),
+        .target(
+            name: "PantrixCharts",
+            dependencies: ["PantrixFoundation", "PantrixComponents"],
             swiftSettings: settings
         ),
         .target(

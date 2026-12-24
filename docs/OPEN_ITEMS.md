@@ -23,7 +23,9 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Boyutun bütçesi yok (2026-12-22).** Kapandı (2026-12-23): sahibi `PantrixFoundation` için 1.200, `PantrixComponents`
     için 1.600 KB kod koydu; `check` tutar (`Measure.budgets`). Bileşenlerinki 13.4'ün her aşamasının sonunda yeniden konur.
 *   [x] **Bileşenler, sahibinin koyduğu boyut bütçesini aşıyor (2026-12-23).** Kapandı (2026-12-23): 74 bileşenin 4.524 KB'ı
-    için sahibi bütçeyi 4.200'den 4.600 KB'a çıkardı. 5. aşamanın sonunda yeniden sorulur.
+    için sahibi bütçeyi 4.200'den 4.600, 5. aşamanın sonunda 7.000 KB'a çıkardı (2026-12-24).
+*   [ ] **`PantrixCharts`'ın boyut bütçesi yok (2026-12-24).** Ölçülen: 20 grafikle 1.964 KB kod. Öneri: 2.200 KB.
+    Sahibi bir sayı koyunca `check` onu da tutar (`Measure.budgets`).
 *   [x] **Kütüphaneyi alan bir uygulama bileşenlerin hepsini taşıyor (2026-12-23).** Karar (sahibi, 2026-12-23): grafikler ayrı
     bir ürün olur, `PantrixCharts`; 6. aşamada yazılır ve grafik çizmeyen bir uygulama onları taşımaz. Kalan bileşenler tek
     modülde kalır. Ölçülen (74 bileşenle, sürüm derlemesi): boş uygulama 1,1 MB, dört bileşenle 5,2 MB.
@@ -89,6 +91,18 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: VoiceOver'ın kendisiyle dinlemek; iPad'de farenin grafı ve sütun kenarını sürüklemesi, imlecin üstüne gelişi;
         bağlı klavyenin düzenleyicideki kısayolları; iPhone Duo'da veri sayfası; bir cihazda ve sürüm derlemesiyle hız.
     *   Öneri: 13.5'in turunda.
+*   [ ] **Grafiklerde denenmeyenler (2026-12-24).**
+    *   Nerede: `Sources/PantrixCharts`.
+    *   Ne: VoiceOver'ın kendisiyle dinlemek; bağlı klavyenin okları, artısı ve eksisi; farenin ve dokunma yüzeyinin üstüne
+        gelişi, tekerleği ve sürüklemesi; iPhone Duo'da grafik sayfası; bir cihazda hız.
+    *   Öneri: 13.5'in turunda.
+*   [ ] **Bir grafik, çevresindeki ekran her çizildiğinde satırlarını yeniden okuyor (2026-12-24).**
+    *   Nerede: `Sources/PantrixCharts/Cartesian/Chart.swift`, `body`.
+    *   Ne: seriler işlevlerle okunur ve Swift'te iki işlev karşılaştırılamaz; grafik satırlarının değişmediğini bilemez.
+        Compose Multiplatform kütüphanesi okuduğunu saklıyor. Bir yere bakmak, yaklaşmak ve kaymak yeniden okutmaz; yalnızca
+        grafiği tutan görünümün yeniden çizilmesi okutur. Simülatörde, hata ayıklama derlemesinde 100.000 nokta 0,28
+        saniyede okundu, 0,13 saniyede çizildi.
+    *   Öneri: 13.5'te bir cihazda ölçülür. Gerekirse çok noktalı bir grafiğe verinin değiştiğini söyleyen bir değer verilir.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları

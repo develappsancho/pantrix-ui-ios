@@ -30,10 +30,15 @@ final class CalendarWalk {
 /// Whether a part that is walked by keys holds them, and shows where they are.
 ///
 /// A press gives a part the keys as well, and shows no ring: it is drawn from the first key on.
-struct KeysHeld: Equatable {
-    var isShown = false
+package struct KeysHeld: Equatable {
+    package var isShown = false
     /// Whether a press is giving the part the keys.
-    var isByPress = false
+    package var isByPress = false
+
+    package init(isShown: Bool = false, isByPress: Bool = false) {
+        self.isShown = isShown
+        self.isByPress = isByPress
+    }
 }
 
 extension View {
@@ -44,7 +49,7 @@ extension View {
     ///   - holds: Whether it has them.
     ///   - keys: Whether their ring is shown.
     ///   - walk: Takes a key, and tells whether it is one of the part's.
-    func takesKeys(
+    package func takesKeys(
         _ isEnabled: Bool,
         holds: FocusState<Bool>.Binding,
         keys: Binding<KeysHeld>,

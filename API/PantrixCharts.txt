@@ -1,0 +1,571 @@
+PantrixAreaChart | @MainActor struct PantrixAreaChart
+PantrixAreaChart.body | @MainActor var body: some View { get }
+PantrixAreaChart.init(data:x:values:curve:fill:missing:stacking:labels:xAxis:yAxis:secondYAxis:marks:legend:tooltip:zoom:decimation:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Row, Empty>(data: [Row], x: @escaping (Row) -> AnyHashable, values: [PantrixChartValue<Row>], curve: PantrixChartCurve = .linear, fill: PantrixChartFill = .gradient, missing: PantrixChartMissing = .gap, stacking: PantrixChartStacking? = nil, labels: PantrixChartDataLabels? = nil, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), secondYAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, decimation: PantrixChartDecimation? = PantrixChartDecimation(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixBarChart | @MainActor struct PantrixBarChart
+PantrixBarChart.body | @MainActor var body: some View { get }
+PantrixBarChart.init(data:x:values:stacking:orientation:labels:xAxis:yAxis:secondYAxis:marks:legend:tooltip:zoom:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Row, Empty>(data: [Row], x: @escaping (Row) -> AnyHashable, values: [PantrixChartValue<Row>], stacking: PantrixChartStacking? = nil, orientation: PantrixChartOrientation = .vertical, labels: PantrixChartDataLabels? = nil, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), secondYAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixBarSeries | struct PantrixBarSeries<Row>
+PantrixBarSeries.axis | let axis: PantrixChartYAxis
+PantrixBarSeries.behind | let behind: Bool
+PantrixBarSeries.color | let color: Color?
+PantrixBarSeries.data | let data: [Row]
+PantrixBarSeries.init(key:name:data:x:y:color:stack:behind:axis:labels:pattern:) | init(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, y: @escaping (Row) -> Double?, color: Color? = nil, stack: String? = nil, behind: Bool = false, axis: PantrixChartYAxis = .first, labels: PantrixChartDataLabels? = nil, pattern: PantrixChartPattern? = nil)
+PantrixBarSeries.key | let key: String
+PantrixBarSeries.labels | let labels: PantrixChartDataLabels?
+PantrixBarSeries.name | let name: String
+PantrixBarSeries.pattern | let pattern: PantrixChartPattern?
+PantrixBarSeries.stack | let stack: String?
+PantrixBarSeries.x | let x: (Row) -> AnyHashable
+PantrixBarSeries.y | let y: (Row) -> Double?
+PantrixBubbleSizes | struct PantrixBubbleSizes
+PantrixBubbleSizes.format | let format: ((Double) -> String)?
+PantrixBubbleSizes.init(title:format:max:) | init(title: String? = nil, format: ((Double) -> String)? = nil, max: Double? = nil)
+PantrixBubbleSizes.max | let max: Double?
+PantrixBubbleSizes.title | let title: String?
+PantrixCandleKind | enum PantrixCandleKind
+PantrixCandleKind.candle | case candle
+PantrixCandleKind.ohlc | case ohlc
+PantrixCandlestickChart | @MainActor struct PantrixCandlestickChart
+PantrixCandlestickChart.body | @MainActor var body: some View { get }
+PantrixCandlestickChart.init(data:x:open:high:low:close:name:kind:hollow:color:colorOf:xAxis:yAxis:marks:tooltip:zoom:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Row, Empty>(data: [Row], x: @escaping (Row) -> AnyHashable, open: @escaping (Row) -> Double?, high: @escaping (Row) -> Double?, low: @escaping (Row) -> Double?, close: @escaping (Row) -> Double?, name: String, kind: PantrixCandleKind = .candle, hollow: Bool = false, color: Color? = nil, colorOf: ((Row) -> Color?)? = nil, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixCandlestickSeries | struct PantrixCandlestickSeries<Row>
+PantrixCandlestickSeries.axis | let axis: PantrixChartYAxis
+PantrixCandlestickSeries.close | let close: (Row) -> Double?
+PantrixCandlestickSeries.color | let color: Color?
+PantrixCandlestickSeries.colorOf | let colorOf: ((Row) -> Color?)?
+PantrixCandlestickSeries.data | let data: [Row]
+PantrixCandlestickSeries.high | let high: (Row) -> Double?
+PantrixCandlestickSeries.hollow | let hollow: Bool
+PantrixCandlestickSeries.init(key:name:data:x:open:high:low:close:color:kind:hollow:colorOf:axis:) | init(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, open: @escaping (Row) -> Double?, high: @escaping (Row) -> Double?, low: @escaping (Row) -> Double?, close: @escaping (Row) -> Double?, color: Color? = nil, kind: PantrixCandleKind = .candle, hollow: Bool = false, colorOf: ((Row) -> Color?)? = nil, axis: PantrixChartYAxis = .first)
+PantrixCandlestickSeries.key | let key: String
+PantrixCandlestickSeries.kind | let kind: PantrixCandleKind
+PantrixCandlestickSeries.labels | var labels: PantrixChartDataLabels? { get }
+PantrixCandlestickSeries.low | let low: (Row) -> Double?
+PantrixCandlestickSeries.name | let name: String
+PantrixCandlestickSeries.open | let open: (Row) -> Double?
+PantrixCandlestickSeries.stack | var stack: String? { get }
+PantrixCandlestickSeries.x | let x: (Row) -> AnyHashable
+PantrixChart | @MainActor struct PantrixChart
+PantrixChart.body | @MainActor var body: some View { get }
+PantrixChart.init(series:xAxis:yAxis:secondYAxis:marks:stacking:orientation:legend:tooltip:zoom:decimation:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(series: [any PantrixChartSeries], xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), secondYAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], stacking: PantrixChartStacking = .normal, orientation: PantrixChartOrientation = .vertical, legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, decimation: PantrixChartDecimation? = PantrixChartDecimation(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixChartAxis | struct PantrixChartAxis
+PantrixChartAxis.format | var format: ((Double) -> String)?
+PantrixChartAxis.grid | var grid: Bool?
+PantrixChartAxis.init(title:labels:line:grid:ticks:values:min:max:startFromZero:format:label:time:numeric:placeLabel:) | init(title: String? = nil, labels: Bool = true, line: Bool? = nil, grid: Bool? = nil, ticks: Int = 0, values: [Double]? = nil, min: Double? = nil, max: Double? = nil, startFromZero: Bool? = nil, format: ((Double) -> String)? = nil, label: ((AnyHashable) -> String)? = nil, time: PantrixChartTime? = nil, numeric: Bool = false, placeLabel: ((AnyHashable) -> PantrixChartPlaceLabel)? = nil)
+PantrixChartAxis.label | var label: ((AnyHashable) -> String)?
+PantrixChartAxis.labels | var labels: Bool
+PantrixChartAxis.line | var line: Bool?
+PantrixChartAxis.max | var max: Double?
+PantrixChartAxis.min | var min: Double?
+PantrixChartAxis.numeric | var numeric: Bool
+PantrixChartAxis.placeLabel | var placeLabel: ((AnyHashable) -> PantrixChartPlaceLabel)?
+PantrixChartAxis.startFromZero | var startFromZero: Bool?
+PantrixChartAxis.ticks | var ticks: Int
+PantrixChartAxis.time | var time: PantrixChartTime?
+PantrixChartAxis.title | var title: String?
+PantrixChartAxis.values | var values: [Double]?
+PantrixChartColorBand | struct PantrixChartColorBand
+PantrixChartColorBand.color | let color: Color
+PantrixChartColorBand.from | let from: Double
+PantrixChartColorBand.init(from:color:name:) | init(from: Double, color: Color, name: String)
+PantrixChartColorBand.name | let name: String
+PantrixChartColorScale | struct PantrixChartColorScale
+PantrixChartColorScale.bands | let bands: [PantrixChartColorBand]
+PantrixChartColorScale.color | let color: Color?
+PantrixChartColorScale.init(min:max:steps:color:low:bands:) | init(min: Double? = nil, max: Double? = nil, steps: Int = 0, color: Color? = nil, low: Color? = nil, bands: [PantrixChartColorBand] = [])
+PantrixChartColorScale.low | let low: Color?
+PantrixChartColorScale.max | let max: Double?
+PantrixChartColorScale.min | let min: Double?
+PantrixChartColorScale.steps | let steps: Int
+PantrixChartColors | struct PantrixChartColors
+PantrixChartColors.axis | var axis: Color?
+PantrixChartColors.crosshair | var crosshair: Color?
+PantrixChartColors.falling | var falling: Color?
+PantrixChartColors.grid | var grid: Color?
+PantrixChartColors.init(series:grid:axis:label:crosshair:tooltipContainer:tooltipBorder:tooltipText:tooltipLabel:rising:falling:) | init(series: [Color] = [], grid: Color? = nil, axis: Color? = nil, label: Color? = nil, crosshair: Color? = nil, tooltipContainer: Color? = nil, tooltipBorder: Color? = nil, tooltipText: Color? = nil, tooltipLabel: Color? = nil, rising: Color? = nil, falling: Color? = nil)
+PantrixChartColors.label | var label: Color?
+PantrixChartColors.rising | var rising: Color?
+PantrixChartColors.series | var series: [Color]
+PantrixChartColors.tooltipBorder | var tooltipBorder: Color?
+PantrixChartColors.tooltipContainer | var tooltipContainer: Color?
+PantrixChartColors.tooltipLabel | var tooltipLabel: Color?
+PantrixChartColors.tooltipText | var tooltipText: Color?
+PantrixChartCurve | enum PantrixChartCurve
+PantrixChartCurve.linear | case linear
+PantrixChartCurve.smooth | case smooth
+PantrixChartCurve.step | case step
+PantrixChartCurve.stepAfter | case stepAfter
+PantrixChartCurve.stepBefore | case stepBefore
+PantrixChartDash | enum PantrixChartDash
+PantrixChartDash.dashed | case dashed
+PantrixChartDash.dotted | case dotted
+PantrixChartDash.solid | case solid
+PantrixChartDataLabelPosition | enum PantrixChartDataLabelPosition
+PantrixChartDataLabelPosition.auto | case auto
+PantrixChartDataLabelPosition.center | case center
+PantrixChartDataLabelPosition.insideEnd | case insideEnd
+PantrixChartDataLabelPosition.insideStart | case insideStart
+PantrixChartDataLabelPosition.outside | case outside
+PantrixChartDataLabelPriority | enum PantrixChartDataLabelPriority
+PantrixChartDataLabelPriority.inOrder | case inOrder
+PantrixChartDataLabelPriority.largest | case largest
+PantrixChartDataLabelPriority.latest | case latest
+PantrixChartDataLabels | struct PantrixChartDataLabels
+PantrixChartDataLabels.format | let format: ((Double) -> String)?
+PantrixChartDataLabels.init(format:position:total:priority:) | init(format: ((Double) -> String)? = nil, position: PantrixChartDataLabelPosition = .auto, total: Bool = false, priority: PantrixChartDataLabelPriority = .inOrder)
+PantrixChartDataLabels.position | let position: PantrixChartDataLabelPosition
+PantrixChartDataLabels.priority | let priority: PantrixChartDataLabelPriority
+PantrixChartDataLabels.total | let total: Bool
+PantrixChartDecimation | struct PantrixChartDecimation
+PantrixChartDecimation.algorithm | let algorithm: PantrixChartDecimationAlgorithm
+PantrixChartDecimation.init(threshold:algorithm:) | init(threshold: Int? = nil, algorithm: PantrixChartDecimationAlgorithm = .minMax)
+PantrixChartDecimation.threshold | let threshold: Int?
+PantrixChartDecimationAlgorithm | enum PantrixChartDecimationAlgorithm
+PantrixChartDecimationAlgorithm.lttb | case lttb
+PantrixChartDecimationAlgorithm.minMax | case minMax
+PantrixChartExport | struct PantrixChartExport
+PantrixChartExport.background | let background: Color?
+PantrixChartExport.fileName | let fileName: String
+PantrixChartExport.formats | let formats: [PantrixChartExportFormat]
+PantrixChartExport.init(formats:fileName:scale:background:padding:onExport:) | init(formats: [PantrixChartExportFormat] = PantrixChartExportFormat.allCases, fileName: String = "chart", scale: CGFloat = 2, background: Color? = nil, padding: CGFloat = 12, onExport: @escaping (PantrixChartExportFile) -> Void)
+PantrixChartExport.onExport | let onExport: (PantrixChartExportFile) -> Void
+PantrixChartExport.padding | let padding: CGFloat
+PantrixChartExport.scale | let scale: CGFloat
+PantrixChartExportFile | struct PantrixChartExportFile
+PantrixChartExportFile.data | let data: Data
+PantrixChartExportFile.format | let format: PantrixChartExportFormat
+PantrixChartExportFile.init(name:mimeType:format:data:) | init(name: String, mimeType: String, format: PantrixChartExportFormat, data: Data)
+PantrixChartExportFile.mimeType | let mimeType: String
+PantrixChartExportFile.name | let name: String
+PantrixChartExportFormat | enum PantrixChartExportFormat
+PantrixChartExportFormat.init(rawValue:) | init?(rawValue: String)
+PantrixChartExportFormat.pdf | case pdf
+PantrixChartExportFormat.png | case png
+PantrixChartExportFormat.svg | case svg
+PantrixChartFill | enum PantrixChartFill
+PantrixChartFill.gradient | case gradient
+PantrixChartFill.none | case none
+PantrixChartFill.solid | case solid
+PantrixChartLegend | struct PantrixChartLegend
+PantrixChartLegend.alignment | var alignment: PantrixChartLegendAlignment
+PantrixChartLegend.always | var always: Bool
+PantrixChartLegend.init(position:alignment:toggles:always:) | init(position: PantrixChartLegendPosition = .bottom, alignment: PantrixChartLegendAlignment = .center, toggles: Bool = true, always: Bool = false)
+PantrixChartLegend.position | var position: PantrixChartLegendPosition
+PantrixChartLegend.toggles | var toggles: Bool
+PantrixChartLegendAlignment | enum PantrixChartLegendAlignment
+PantrixChartLegendAlignment.center | case center
+PantrixChartLegendAlignment.end | case end
+PantrixChartLegendAlignment.start | case start
+PantrixChartLegendPosition | enum PantrixChartLegendPosition
+PantrixChartLegendPosition.bottom | case bottom
+PantrixChartLegendPosition.end | case end
+PantrixChartLegendPosition.start | case start
+PantrixChartLegendPosition.top | case top
+PantrixChartMark | protocol PantrixChartMark
+PantrixChartMark.axis | var axis: PantrixChartYAxis { get }
+PantrixChartMark.band(y1:y2:x1:x2:label:color:) | static func band(y1: Double? = nil, y2: Double? = nil, x1: AnyHashable? = nil, x2: AnyHashable? = nil, label: String? = nil, color: Color? = nil) -> PantrixChartReferenceBand
+PantrixChartMark.color | var color: Color? { get }
+PantrixChartMark.inFront | var inFront: Bool { get }
+PantrixChartMark.label | var label: String? { get }
+PantrixChartMark.labelPosition | var labelPosition: PantrixChartMarkLabelPosition { get }
+PantrixChartMark.line(y:x:label:color:dash:) | static func line(y: Double? = nil, x: AnyHashable? = nil, label: String? = nil, color: Color? = nil, dash: PantrixChartDash = .dashed) -> PantrixChartReferenceLine
+PantrixChartMarkLabelPosition | enum PantrixChartMarkLabelPosition
+PantrixChartMarkLabelPosition.center | case center
+PantrixChartMarkLabelPosition.end | case end
+PantrixChartMarkLabelPosition.start | case start
+PantrixChartMarker | enum PantrixChartMarker
+PantrixChartMarker.circle | case circle
+PantrixChartMarker.diamond | case diamond
+PantrixChartMarker.none | case none
+PantrixChartMarker.square | case square
+PantrixChartMarker.triangle | case triangle
+PantrixChartMissing | enum PantrixChartMissing
+PantrixChartMissing.connect | case connect
+PantrixChartMissing.gap | case gap
+PantrixChartMissing.zero | case zero
+PantrixChartOrientation | enum PantrixChartOrientation
+PantrixChartOrientation.horizontal | case horizontal
+PantrixChartOrientation.vertical | case vertical
+PantrixChartPattern | enum PantrixChartPattern
+PantrixChartPattern.crosshatch | case crosshatch
+PantrixChartPattern.diagonal | case diagonal
+PantrixChartPattern.diagonalReverse | case diagonalReverse
+PantrixChartPattern.dots | case dots
+PantrixChartPattern.grid | case grid
+PantrixChartPattern.horizontalLines | case horizontalLines
+PantrixChartPattern.none | case none
+PantrixChartPattern.verticalLines | case verticalLines
+PantrixChartPattern.zigzag | case zigzag
+PantrixChartPlaceLabel | struct PantrixChartPlaceLabel
+PantrixChartPlaceLabel.color | var color: Color?
+PantrixChartPlaceLabel.init(_:secondLine:color:weight:) | init(_ text: String, secondLine: String? = nil, color: Color? = nil, weight: Font.Weight? = nil)
+PantrixChartPlaceLabel.secondLine | var secondLine: String?
+PantrixChartPlaceLabel.text | var text: String
+PantrixChartPlaceLabel.weight | var weight: Font.Weight?
+PantrixChartPoint | struct PantrixChartPoint
+PantrixChartPoint.color | var color: Color?
+PantrixChartPoint.from | var from: Double?
+PantrixChartPoint.high | var high: Double?
+PantrixChartPoint.init(series:name:x:label:value:text:color:from:high:low:) | init(series: String, name: String, x: AnyHashable, label: String, value: Double, text: String, color: Color?, from: Double? = nil, high: Double? = nil, low: Double? = nil)
+PantrixChartPoint.label | var label: String
+PantrixChartPoint.low | var low: Double?
+PantrixChartPoint.name | var name: String
+PantrixChartPoint.series | var series: String
+PantrixChartPoint.text | var text: String
+PantrixChartPoint.value | var value: Double
+PantrixChartPoint.x | var x: AnyHashable
+PantrixChartReferenceBand | struct PantrixChartReferenceBand
+PantrixChartReferenceBand.axis | let axis: PantrixChartYAxis
+PantrixChartReferenceBand.color | let color: Color?
+PantrixChartReferenceBand.inFront | let inFront: Bool
+PantrixChartReferenceBand.init(y1:y2:x1:x2:label:color:axis:labelPosition:inFront:) | init(y1: Double? = nil, y2: Double? = nil, x1: AnyHashable? = nil, x2: AnyHashable? = nil, label: String? = nil, color: Color? = nil, axis: PantrixChartYAxis = .first, labelPosition: PantrixChartMarkLabelPosition = .start, inFront: Bool = false)
+PantrixChartReferenceBand.label | let label: String?
+PantrixChartReferenceBand.labelPosition | let labelPosition: PantrixChartMarkLabelPosition
+PantrixChartReferenceBand.x1 | let x1: AnyHashable?
+PantrixChartReferenceBand.x2 | let x2: AnyHashable?
+PantrixChartReferenceBand.y1 | let y1: Double?
+PantrixChartReferenceBand.y2 | let y2: Double?
+PantrixChartReferenceLine | struct PantrixChartReferenceLine
+PantrixChartReferenceLine.axis | let axis: PantrixChartYAxis
+PantrixChartReferenceLine.color | let color: Color?
+PantrixChartReferenceLine.dash | let dash: PantrixChartDash
+PantrixChartReferenceLine.inFront | let inFront: Bool
+PantrixChartReferenceLine.init(y:x:label:color:dash:axis:labelPosition:inFront:) | init(y: Double? = nil, x: AnyHashable? = nil, label: String? = nil, color: Color? = nil, dash: PantrixChartDash = .dashed, axis: PantrixChartYAxis = .first, labelPosition: PantrixChartMarkLabelPosition = .end, inFront: Bool = true)
+PantrixChartReferenceLine.label | let label: String?
+PantrixChartReferenceLine.labelPosition | let labelPosition: PantrixChartMarkLabelPosition
+PantrixChartReferenceLine.x | let x: AnyHashable?
+PantrixChartReferenceLine.y | let y: Double?
+PantrixChartSelection | struct PantrixChartSelection
+PantrixChartSelection.init(x:series:) | init(x: AnyHashable, series: String? = nil)
+PantrixChartSelection.series | var series: String?
+PantrixChartSelection.x | var x: AnyHashable
+PantrixChartSeries | protocol PantrixChartSeries
+PantrixChartSeries.axis | var axis: PantrixChartYAxis { get }
+PantrixChartSeries.color | var color: Color? { get }
+PantrixChartSeries.key | var key: String { get }
+PantrixChartSeries.labels | var labels: PantrixChartDataLabels? { get }
+PantrixChartSeries.name | var name: String { get }
+PantrixChartSeries.stack | var stack: String? { get }
+PantrixChartStacking | enum PantrixChartStacking
+PantrixChartStacking.normal | case normal
+PantrixChartStacking.percent | case percent
+PantrixChartState | @MainActor final class PantrixChartState
+PantrixChartState.hidden | @MainActor var hidden: Set<String> { get set }
+PantrixChartState.init(hidden:) | @MainActor init(hidden: Set<String> = [])
+PantrixChartState.isZoomed | @MainActor var isZoomed: Bool { get }
+PantrixChartState.resetZoom() | @MainActor func resetZoom()
+PantrixChartState.selection | @MainActor var selection: PantrixChartSelection? { get set }
+PantrixChartState.toggle(_:) | @MainActor func toggle(_ series: String)
+PantrixChartState.valueWindow | @MainActor var valueWindow: ClosedRange<Double> { get set }
+PantrixChartState.window | @MainActor var window: ClosedRange<Double> { get set }
+PantrixChartState.zoom(to:) | @MainActor func zoom(to part: ClosedRange<Double>)
+PantrixChartState.zoomValues(to:) | @MainActor func zoomValues(to part: ClosedRange<Double>)
+PantrixChartStyle | struct PantrixChartStyle
+PantrixChartStyle.areaOpacity | var areaOpacity: CGFloat?
+PantrixChartStyle.barBandShare | var barBandShare: CGFloat?
+PantrixChartStyle.barGap | var barGap: CGFloat?
+PantrixChartStyle.barMaxWidth | var barMaxWidth: CGFloat?
+PantrixChartStyle.barRadius | var barRadius: CGFloat?
+PantrixChartStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixChartStyle?
+PantrixChartStyle.bubbleMaxSize | var bubbleMaxSize: CGFloat?
+PantrixChartStyle.bubbleMinSize | var bubbleMinSize: CGFloat?
+PantrixChartStyle.gaugeWidth | var gaugeWidth: CGFloat?
+PantrixChartStyle.gridDash | var gridDash: PantrixDividerDash?
+PantrixChartStyle.gridWidth | var gridWidth: CGFloat?
+PantrixChartStyle.height | var height: CGFloat?
+PantrixChartStyle.init(height:lineWidth:markerSize:selectedMarkerSize:gridWidth:labelGap:tickSpacing:legendGap:legendItemGap:swatchSize:swatchGap:tooltipShape:tooltipHorizontalPadding:tooltipVerticalPadding:tooltipGap:tooltipElevation:barGap:barMaxWidth:barRadius:sliceGap:selectedSliceOffset:gaugeWidth:meterHeight:trackerHeight:bubbleMinSize:bubbleMaxSize:navigatorHeight:barBandShare:markLineWidth:markBandOpacity:patterns:nodeWidth:nodeGap:gridDash:areaOpacity:) | init(height: CGFloat? = nil, lineWidth: CGFloat? = nil, markerSize: CGFloat? = nil, selectedMarkerSize: CGFloat? = nil, gridWidth: CGFloat? = nil, labelGap: CGFloat? = nil, tickSpacing: CGFloat? = nil, legendGap: CGFloat? = nil, legendItemGap: CGFloat? = nil, swatchSize: CGFloat? = nil, swatchGap: CGFloat? = nil, tooltipShape: PantrixShapeSpec? = nil, tooltipHorizontalPadding: CGFloat? = nil, tooltipVerticalPadding: CGFloat? = nil, tooltipGap: CGFloat? = nil, tooltipElevation: CGFloat? = nil, barGap: CGFloat? = nil, barMaxWidth: CGFloat? = nil, barRadius: CGFloat? = nil, sliceGap: CGFloat? = nil, selectedSliceOffset: CGFloat? = nil, gaugeWidth: CGFloat? = nil, meterHeight: CGFloat? = nil, trackerHeight: CGFloat? = nil, bubbleMinSize: CGFloat? = nil, bubbleMaxSize: CGFloat? = nil, navigatorHeight: CGFloat? = nil, barBandShare: CGFloat? = nil, markLineWidth: CGFloat? = nil, markBandOpacity: CGFloat? = nil, patterns: Bool? = nil, nodeWidth: CGFloat? = nil, nodeGap: CGFloat? = nil, gridDash: PantrixDividerDash? = nil, areaOpacity: CGFloat? = nil)
+PantrixChartStyle.labelGap | var labelGap: CGFloat?
+PantrixChartStyle.legendGap | var legendGap: CGFloat?
+PantrixChartStyle.legendItemGap | var legendItemGap: CGFloat?
+PantrixChartStyle.lineWidth | var lineWidth: CGFloat?
+PantrixChartStyle.markBandOpacity | var markBandOpacity: CGFloat?
+PantrixChartStyle.markLineWidth | var markLineWidth: CGFloat?
+PantrixChartStyle.markerSize | var markerSize: CGFloat?
+PantrixChartStyle.merged(with:) | func merged(with other: PantrixChartStyle?) -> PantrixChartStyle
+PantrixChartStyle.meterHeight | var meterHeight: CGFloat?
+PantrixChartStyle.name | static let name: String
+PantrixChartStyle.navigatorHeight | var navigatorHeight: CGFloat?
+PantrixChartStyle.nodeGap | var nodeGap: CGFloat?
+PantrixChartStyle.nodeWidth | var nodeWidth: CGFloat?
+PantrixChartStyle.patterns | var patterns: Bool?
+PantrixChartStyle.preset | static let preset: PantrixChartStyle
+PantrixChartStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixChartStyle
+PantrixChartStyle.selectedMarkerSize | var selectedMarkerSize: CGFloat?
+PantrixChartStyle.selectedSliceOffset | var selectedSliceOffset: CGFloat?
+PantrixChartStyle.sliceGap | var sliceGap: CGFloat?
+PantrixChartStyle.swatchGap | var swatchGap: CGFloat?
+PantrixChartStyle.swatchSize | var swatchSize: CGFloat?
+PantrixChartStyle.tickSpacing | var tickSpacing: CGFloat?
+PantrixChartStyle.tooltipElevation | var tooltipElevation: CGFloat?
+PantrixChartStyle.tooltipGap | var tooltipGap: CGFloat?
+PantrixChartStyle.tooltipHorizontalPadding | var tooltipHorizontalPadding: CGFloat?
+PantrixChartStyle.tooltipShape | var tooltipShape: PantrixShapeSpec?
+PantrixChartStyle.tooltipVerticalPadding | var tooltipVerticalPadding: CGFloat?
+PantrixChartStyle.trackerHeight | var trackerHeight: CGFloat?
+PantrixChartTime | struct PantrixChartTime
+PantrixChartTime.format | var format: ((Date, PantrixChartTimeUnit) -> String)?
+PantrixChartTime.gapless | var gapless: Bool
+PantrixChartTime.init(format:offset:gapless:) | init(format: ((Date, PantrixChartTimeUnit) -> String)? = nil, offset: ((Date) -> TimeInterval)? = nil, gapless: Bool = false)
+PantrixChartTime.offset | var offset: ((Date) -> TimeInterval)?
+PantrixChartTimeUnit | enum PantrixChartTimeUnit
+PantrixChartTimeUnit.day | case day
+PantrixChartTimeUnit.hour | case hour
+PantrixChartTimeUnit.minute | case minute
+PantrixChartTimeUnit.month | case month
+PantrixChartTimeUnit.second | case second
+PantrixChartTimeUnit.year | case year
+PantrixChartTooltip | struct PantrixChartTooltip
+PantrixChartTooltip.crosshair | let crosshair: Bool
+PantrixChartTooltip.format | let format: ((Double) -> String)?
+PantrixChartTooltip.init(shared:crosshair:format:pin:content:) | init<Content>(shared: Bool = true, crosshair: Bool = true, format: ((Double) -> String)? = nil, pin: Bool = false, @ViewBuilder content: @escaping (_ points: [PantrixChartPoint]) -> Content = emptySlot) where Content : View
+PantrixChartTooltip.pin | let pin: Bool
+PantrixChartTooltip.shared | let shared: Bool
+PantrixChartValue | struct PantrixChartValue<Row>
+PantrixChartValue.axis | let axis: PantrixChartYAxis
+PantrixChartValue.color | let color: Color?
+PantrixChartValue.dash | let dash: PantrixChartDash?
+PantrixChartValue.init(_:_:color:dash:marker:axis:pattern:y:) | init(_ key: String, _ name: String, color: Color? = nil, dash: PantrixChartDash? = nil, marker: PantrixChartMarker = .none, axis: PantrixChartYAxis = .first, pattern: PantrixChartPattern? = nil, y: @escaping (Row) -> Double?)
+PantrixChartValue.key | let key: String
+PantrixChartValue.marker | let marker: PantrixChartMarker
+PantrixChartValue.name | let name: String
+PantrixChartValue.pattern | let pattern: PantrixChartPattern?
+PantrixChartValue.y | let y: (Row) -> Double?
+PantrixChartYAxis | enum PantrixChartYAxis
+PantrixChartYAxis.first | case first
+PantrixChartYAxis.second | case second
+PantrixChartZoom | struct PantrixChartZoom
+PantrixChartZoom.buttons | let buttons: Bool
+PantrixChartZoom.closest | let closest: Double
+PantrixChartZoom.fitValues | let fitValues: Bool
+PantrixChartZoom.init(closest:buttons:navigator:fitValues:) | init(closest: Double = 20, buttons: Bool = true, navigator: Bool = false, fitValues: Bool = false)
+PantrixChartZoom.navigator | let navigator: Bool
+PantrixFunnelChart | @MainActor struct PantrixFunnelChart
+PantrixFunnelChart.body | @MainActor var body: some View { get }
+PantrixFunnelChart.init(stages:shape:orientation:rate:loss:labels:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:stageHead:stageFoot:empty:) | @MainActor init<Head, Foot, Empty>(stages: [PantrixFunnelStage], shape: PantrixFunnelShape = .funnel, orientation: Axis = .vertical, rate: PantrixFunnelRate = .first, loss: PantrixFunnelLoss? = nil, labels: PantrixChartDataLabels? = PantrixChartDataLabels(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder stageHead: @escaping (_ stage: PantrixFunnelStage) -> Head = emptySlot, @ViewBuilder stageFoot: @escaping (_ stage: PantrixFunnelStage) -> Foot = emptySlot, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Head : View, Foot : View, Empty : View
+PantrixFunnelLoss | struct PantrixFunnelLoss
+PantrixFunnelLoss.border | let border: Color?
+PantrixFunnelLoss.color | let color: Color?
+PantrixFunnelLoss.countColor | let countColor: Color?
+PantrixFunnelLoss.countWeight | let countWeight: Font.Weight?
+PantrixFunnelLoss.dash | let dash: PantrixDividerDash?
+PantrixFunnelLoss.format | let format: ((Double) -> String)?
+PantrixFunnelLoss.init(color:border:dash:writesCount:format:countColor:countWeight:) | init(color: Color? = nil, border: Color? = nil, dash: PantrixDividerDash? = nil, writesCount: Bool = true, format: ((Double) -> String)? = nil, countColor: Color? = nil, countWeight: Font.Weight? = nil)
+PantrixFunnelLoss.writesCount | let writesCount: Bool
+PantrixFunnelRate | enum PantrixFunnelRate
+PantrixFunnelRate.both | case both
+PantrixFunnelRate.first | case first
+PantrixFunnelRate.previous | case previous
+PantrixFunnelShape | enum PantrixFunnelShape
+PantrixFunnelShape.bars | case bars
+PantrixFunnelShape.funnel | case funnel
+PantrixFunnelShape.steps | case steps
+PantrixFunnelStage | struct PantrixFunnelStage
+PantrixFunnelStage.color | var color: Color?
+PantrixFunnelStage.init(_:_:_:color:pattern:) | init(_ key: String, _ name: String, _ value: Double, color: Color? = nil, pattern: PantrixChartPattern? = nil)
+PantrixFunnelStage.key | var key: String
+PantrixFunnelStage.name | var name: String
+PantrixFunnelStage.pattern | var pattern: PantrixChartPattern?
+PantrixFunnelStage.value | var value: Double
+PantrixGanttChart | @MainActor struct PantrixGanttChart
+PantrixGanttChart.body | @MainActor var body: some View { get }
+PantrixGanttChart.init(tasks:time:today:weekends:names:tooltip:zoom:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(tasks: [PantrixGanttTask], time: PantrixChartTime? = nil, today: Date? = nil, weekends: Bool = false, names: Bool = true, tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixGanttTask | struct PantrixGanttTask
+PantrixGanttTask.after | var after: [String]
+PantrixGanttTask.color | var color: Color?
+PantrixGanttTask.end | var end: Date
+PantrixGanttTask.group | var group: String?
+PantrixGanttTask.init(_:_:start:end:progress:color:pattern:after:group:row:) | init(_ key: String, _ name: String, start: Date, end: Date, progress: Double? = nil, color: Color? = nil, pattern: PantrixChartPattern? = nil, after: [String] = [], group: String? = nil, row: String? = nil)
+PantrixGanttTask.key | var key: String
+PantrixGanttTask.name | var name: String
+PantrixGanttTask.pattern | var pattern: PantrixChartPattern?
+PantrixGanttTask.progress | var progress: Double?
+PantrixGanttTask.row | var row: String?
+PantrixGanttTask.start | var start: Date
+PantrixGauge | @MainActor struct PantrixGauge
+PantrixGauge.body | @MainActor var body: some View { get }
+PantrixGauge.init(value:min:max:segments:needle:format:export:accessibilityLabel:style:colors:tagKey:center:) | @MainActor init<Center>(value: Double?, min: Double = 0, max: Double = 100, segments: [PantrixGaugeSegment] = [], needle: Bool = false, format: ((Double) -> String)? = nil, export: PantrixChartExport? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, @ViewBuilder center: @escaping () -> Center = { EmptyView() }) where Center : View
+PantrixGaugeSegment | struct PantrixGaugeSegment
+PantrixGaugeSegment.color | var color: Color?
+PantrixGaugeSegment.init(upTo:color:name:pattern:) | init(upTo: Double, color: Color? = nil, name: String? = nil, pattern: PantrixChartPattern? = nil)
+PantrixGaugeSegment.name | var name: String?
+PantrixGaugeSegment.pattern | var pattern: PantrixChartPattern?
+PantrixGaugeSegment.upTo | var upTo: Double
+PantrixHeatmap | @MainActor struct PantrixHeatmap
+PantrixHeatmap.body | @MainActor var body: some View { get }
+PantrixHeatmap.init(data:x:y:value:xAxis:yAxis:scale:plainColumns:labels:legend:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Datum, Empty>(data: [Datum], x: (Datum) -> AnyHashable, y: (Datum) -> AnyHashable, value: (Datum) -> Double?, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), scale: PantrixChartColorScale = PantrixChartColorScale(), plainColumns: Set<AnyHashable> = [], labels: PantrixChartDataLabels? = nil, legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixLineChart | @MainActor struct PantrixLineChart
+PantrixLineChart.body | @MainActor var body: some View { get }
+PantrixLineChart.init(data:x:values:curve:missing:labels:xAxis:yAxis:secondYAxis:marks:legend:tooltip:zoom:decimation:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Row, Empty>(data: [Row], x: @escaping (Row) -> AnyHashable, values: [PantrixChartValue<Row>], curve: PantrixChartCurve = .linear, missing: PantrixChartMissing = .gap, labels: PantrixChartDataLabels? = nil, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), secondYAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, decimation: PantrixChartDecimation? = PantrixChartDecimation(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixLineSeries | struct PantrixLineSeries<Row>
+PantrixLineSeries.axis | let axis: PantrixChartYAxis
+PantrixLineSeries.color | let color: Color?
+PantrixLineSeries.curve | let curve: PantrixChartCurve
+PantrixLineSeries.dash | let dash: PantrixChartDash?
+PantrixLineSeries.data | let data: [Row]
+PantrixLineSeries.fill | let fill: PantrixChartFill
+PantrixLineSeries.init(key:name:data:x:y:color:curve:fill:marker:dash:missing:stack:axis:labels:pattern:) | init(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, y: @escaping (Row) -> Double?, color: Color? = nil, curve: PantrixChartCurve = .linear, fill: PantrixChartFill = .none, marker: PantrixChartMarker = .none, dash: PantrixChartDash? = nil, missing: PantrixChartMissing = .gap, stack: String? = nil, axis: PantrixChartYAxis = .first, labels: PantrixChartDataLabels? = nil, pattern: PantrixChartPattern? = nil)
+PantrixLineSeries.key | let key: String
+PantrixLineSeries.labels | let labels: PantrixChartDataLabels?
+PantrixLineSeries.marker | let marker: PantrixChartMarker
+PantrixLineSeries.missing | let missing: PantrixChartMissing
+PantrixLineSeries.name | let name: String
+PantrixLineSeries.pattern | let pattern: PantrixChartPattern?
+PantrixLineSeries.stack | let stack: String?
+PantrixLineSeries.x | let x: (Row) -> AnyHashable
+PantrixLineSeries.y | let y: (Row) -> Double?
+PantrixMeterGroup | @MainActor struct PantrixMeterGroup
+PantrixMeterGroup.body | @MainActor var body: some View { get }
+PantrixMeterGroup.init(items:max:format:legend:export:accessibilityLabel:style:colors:tagKey:) | @MainActor init(items: [PantrixMeterItem], max: Double = 100, format: ((Double) -> String)? = nil, legend: PantrixChartLegend? = PantrixChartLegend(), export: PantrixChartExport? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil)
+PantrixMeterItem | struct PantrixMeterItem
+PantrixMeterItem.color | var color: Color?
+PantrixMeterItem.init(_:_:_:color:pattern:) | init(_ key: String, _ name: String, _ value: Double?, color: Color? = nil, pattern: PantrixChartPattern? = nil)
+PantrixMeterItem.key | var key: String
+PantrixMeterItem.name | var name: String
+PantrixMeterItem.pattern | var pattern: PantrixChartPattern?
+PantrixMeterItem.value | var value: Double?
+PantrixPieChart | @MainActor struct PantrixPieChart
+PantrixPieChart.body | @MainActor var body: some View { get }
+PantrixPieChart.init(slices:hole:startAngle:sweepAngle:sort:others:labels:legend:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:center:empty:) | @MainActor init<Center, Empty>(slices: [PantrixPieSlice], hole: Double = 0, startAngle: Double = 0, sweepAngle: Double = 360, sort: PantrixPieSort = .given, others: PantrixPieOthers? = nil, labels: PantrixChartDataLabels? = nil, legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder center: @escaping () -> Center = { EmptyView() }, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Center : View, Empty : View
+PantrixPieOthers | struct PantrixPieOthers
+PantrixPieOthers.color | let color: Color?
+PantrixPieOthers.init(share:name:color:) | init(share: Double = 0.03, name: String? = nil, color: Color? = nil)
+PantrixPieOthers.name | let name: String?
+PantrixPieOthers.share | let share: Double
+PantrixPieSlice | struct PantrixPieSlice
+PantrixPieSlice.color | var color: Color?
+PantrixPieSlice.init(_:_:_:color:pattern:) | init(_ key: String, _ name: String, _ value: Double?, color: Color? = nil, pattern: PantrixChartPattern? = nil)
+PantrixPieSlice.key | var key: String
+PantrixPieSlice.name | var name: String
+PantrixPieSlice.pattern | var pattern: PantrixChartPattern?
+PantrixPieSlice.value | var value: Double?
+PantrixPieSort | enum PantrixPieSort
+PantrixPieSort.ascending | case ascending
+PantrixPieSort.descending | case descending
+PantrixPieSort.given | case given
+PantrixPolarChart | @MainActor struct PantrixPolarChart
+PantrixPolarChart.body | @MainActor var body: some View { get }
+PantrixPolarChart.init(series:hole:xAxis:yAxis:grid:legend:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(series: [PantrixPolarSeries], hole: Double = 0, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), grid: PantrixRadialGrid = .circle, legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixPolarSeries | struct PantrixPolarSeries
+PantrixPolarSeries.color | let color: Color?
+PantrixPolarSeries.fillOpacity | let fillOpacity: Double
+PantrixPolarSeries.init(key:name:data:x:y:color:stack:pattern:fillOpacity:) | init<Row>(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, y: @escaping (Row) -> Double?, color: Color? = nil, stack: String? = nil, pattern: PantrixChartPattern? = nil, fillOpacity: Double = 1)
+PantrixPolarSeries.key | let key: String
+PantrixPolarSeries.name | let name: String
+PantrixPolarSeries.pattern | let pattern: PantrixChartPattern?
+PantrixPolarSeries.stack | let stack: String?
+PantrixProgressCircle.exporting(_:) | @MainActor func exporting(_ export: PantrixChartExport?) -> some View
+PantrixRadarChart | @MainActor struct PantrixRadarChart
+PantrixRadarChart.body | @MainActor var body: some View { get }
+PantrixRadarChart.init(series:xAxis:yAxis:grid:legend:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(series: [PantrixRadarSeries], xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), grid: PantrixRadialGrid = .polygon, legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixRadarSeries | struct PantrixRadarSeries
+PantrixRadarSeries.color | let color: Color?
+PantrixRadarSeries.dash | let dash: PantrixChartDash?
+PantrixRadarSeries.fillOpacity | let fillOpacity: Double
+PantrixRadarSeries.filled | let filled: Bool
+PantrixRadarSeries.init(key:name:data:x:y:color:filled:marker:dash:pattern:fillOpacity:) | init<Row>(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, y: @escaping (Row) -> Double?, color: Color? = nil, filled: Bool = true, marker: PantrixChartMarker = .circle, dash: PantrixChartDash? = nil, pattern: PantrixChartPattern? = nil, fillOpacity: Double = 0.2)
+PantrixRadarSeries.key | let key: String
+PantrixRadarSeries.marker | let marker: PantrixChartMarker
+PantrixRadarSeries.name | let name: String
+PantrixRadarSeries.pattern | let pattern: PantrixChartPattern?
+PantrixRadialGrid | enum PantrixRadialGrid
+PantrixRadialGrid.circle | case circle
+PantrixRadialGrid.polygon | case polygon
+PantrixRangeChart | @MainActor struct PantrixRangeChart
+PantrixRangeChart.body | @MainActor var body: some View { get }
+PantrixRangeChart.init(data:x:low:high:name:kind:curve:lines:dash:marker:fillOpacity:pattern:color:orientation:labels:xAxis:yAxis:marks:tooltip:zoom:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Row, Empty>(data: [Row], x: @escaping (Row) -> AnyHashable, low: @escaping (Row) -> Double?, high: @escaping (Row) -> Double?, name: String, kind: PantrixRangeKind = .area, curve: PantrixChartCurve = .linear, lines: Bool = true, dash: PantrixChartDash? = nil, marker: PantrixChartMarker = .none, fillOpacity: Double = 0.16, pattern: PantrixChartPattern? = nil, color: Color? = nil, orientation: PantrixChartOrientation = .vertical, labels: PantrixChartDataLabels? = nil, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixRangeKind | enum PantrixRangeKind
+PantrixRangeKind.area | case area
+PantrixRangeKind.bar | case bar
+PantrixRangeSeries | struct PantrixRangeSeries<Row>
+PantrixRangeSeries.axis | let axis: PantrixChartYAxis
+PantrixRangeSeries.color | let color: Color?
+PantrixRangeSeries.curve | let curve: PantrixChartCurve
+PantrixRangeSeries.dash | let dash: PantrixChartDash?
+PantrixRangeSeries.data | let data: [Row]
+PantrixRangeSeries.fillOpacity | let fillOpacity: Double
+PantrixRangeSeries.high | let high: (Row) -> Double?
+PantrixRangeSeries.init(key:name:data:x:low:high:color:kind:curve:lines:dash:marker:fillOpacity:axis:labels:pattern:) | init(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, low: @escaping (Row) -> Double?, high: @escaping (Row) -> Double?, color: Color? = nil, kind: PantrixRangeKind = .area, curve: PantrixChartCurve = .linear, lines: Bool = true, dash: PantrixChartDash? = nil, marker: PantrixChartMarker = .none, fillOpacity: Double = 0.16, axis: PantrixChartYAxis = .first, labels: PantrixChartDataLabels? = nil, pattern: PantrixChartPattern? = nil)
+PantrixRangeSeries.key | let key: String
+PantrixRangeSeries.kind | let kind: PantrixRangeKind
+PantrixRangeSeries.labels | let labels: PantrixChartDataLabels?
+PantrixRangeSeries.lines | let lines: Bool
+PantrixRangeSeries.low | let low: (Row) -> Double?
+PantrixRangeSeries.marker | let marker: PantrixChartMarker
+PantrixRangeSeries.name | let name: String
+PantrixRangeSeries.pattern | let pattern: PantrixChartPattern?
+PantrixRangeSeries.stack | var stack: String? { get }
+PantrixRangeSeries.x | let x: (Row) -> AnyHashable
+PantrixSankeyAlign | enum PantrixSankeyAlign
+PantrixSankeyAlign.center | case center
+PantrixSankeyAlign.end | case end
+PantrixSankeyAlign.justify | case justify
+PantrixSankeyAlign.start | case start
+PantrixSankeyChart | @MainActor struct PantrixSankeyChart
+PantrixSankeyChart.body | @MainActor var body: some View { get }
+PantrixSankeyChart.init(nodes:links:align:order:names:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(nodes: [PantrixSankeyNode], links: [PantrixSankeyLink], align: PantrixSankeyAlign = .justify, order: PantrixSankeyOrder = .untangled, names: Bool = true, tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixSankeyLink | struct PantrixSankeyLink
+PantrixSankeyLink.from | var from: String
+PantrixSankeyLink.init(from:to:value:) | init(from: String, to: String, value: Double)
+PantrixSankeyLink.to | var to: String
+PantrixSankeyLink.value | var value: Double
+PantrixSankeyNode | struct PantrixSankeyNode
+PantrixSankeyNode.color | var color: Color?
+PantrixSankeyNode.init(_:_:color:pattern:) | init(_ key: String, _ name: String, color: Color? = nil, pattern: PantrixChartPattern? = nil)
+PantrixSankeyNode.key | var key: String
+PantrixSankeyNode.name | var name: String
+PantrixSankeyNode.pattern | var pattern: PantrixChartPattern?
+PantrixSankeyOrder | enum PantrixSankeyOrder
+PantrixSankeyOrder.given | case given
+PantrixSankeyOrder.untangled | case untangled
+PantrixScatterChart | @MainActor struct PantrixScatterChart
+PantrixScatterChart.body | @MainActor var body: some View { get }
+PantrixScatterChart.init(series:xAxis:yAxis:sizes:marks:legend:tooltip:zoom:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(series: [PantrixScatterSeries], xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), sizes: PantrixBubbleSizes? = nil, marks: [any PantrixChartMark] = [], legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixScatterSeries | struct PantrixScatterSeries
+PantrixScatterSeries.color | let color: Color?
+PantrixScatterSeries.init(key:name:data:x:y:size:label:color:marker:pattern:) | init<Row>(key: String, name: String, data: [Row], x: (Row) -> Double?, y: (Row) -> Double?, size: ((Row) -> Double?)? = nil, label: ((Row) -> String?)? = nil, color: Color? = nil, marker: PantrixChartMarker? = nil, pattern: PantrixChartPattern? = nil)
+PantrixScatterSeries.key | let key: String
+PantrixScatterSeries.marker | let marker: PantrixChartMarker?
+PantrixScatterSeries.name | let name: String
+PantrixScatterSeries.pattern | let pattern: PantrixChartPattern?
+PantrixSparkline | @MainActor struct PantrixSparkline
+PantrixSparkline.body | @MainActor var body: some View { get }
+PantrixSparkline.init(values:kind:curve:min:max:reference:markLast:color:size:export:accessibilityLabel:style:tagKey:) | @MainActor init(values: [Double?], kind: PantrixSparklineKind = .line, curve: PantrixChartCurve = .linear, min: Double? = nil, max: Double? = nil, reference: Double? = nil, markLast: Bool = false, color: Color? = nil, size: CGSize? = CGSize(width: 96, height: 32), export: PantrixChartExport? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, tagKey: String? = nil)
+PantrixSparklineKind | enum PantrixSparklineKind
+PantrixSparklineKind.area | case area
+PantrixSparklineKind.bar | case bar
+PantrixSparklineKind.line | case line
+PantrixStatusBlock | struct PantrixStatusBlock
+PantrixStatusBlock.color | var color: Color?
+PantrixStatusBlock.init(_:color:pattern:) | init(_ name: String, color: Color? = nil, pattern: PantrixChartPattern? = nil)
+PantrixStatusBlock.name | var name: String
+PantrixStatusBlock.pattern | var pattern: PantrixChartPattern?
+PantrixStatusTracker | @MainActor struct PantrixStatusTracker
+PantrixStatusTracker.body | @MainActor var body: some View { get }
+PantrixStatusTracker.init(blocks:caption:export:state:accessibilityLabel:style:colors:tagKey:onSelect:) | @MainActor init(blocks: [PantrixStatusBlock], caption: Bool = true, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((_ index: Int) -> Void)? = nil)
+PantrixTreemap | @MainActor struct PantrixTreemap
+PantrixTreemap.body | @MainActor var body: some View { get }
+PantrixTreemap.init(items:scale:labels:legend:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(items: [PantrixTreemapItem], scale: PantrixChartColorScale? = nil, labels: PantrixChartDataLabels? = PantrixChartDataLabels(), legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixTreemapItem | struct PantrixTreemapItem
+PantrixTreemapItem.children | var children: [PantrixTreemapItem]
+PantrixTreemapItem.color | var color: Color?
+PantrixTreemapItem.init(_:_:_:color:children:pattern:) | init(_ key: String, _ name: String, _ value: Double? = nil, color: Color? = nil, children: [PantrixTreemapItem] = [], pattern: PantrixChartPattern? = nil)
+PantrixTreemapItem.key | var key: String
+PantrixTreemapItem.name | var name: String
+PantrixTreemapItem.pattern | var pattern: PantrixChartPattern?
+PantrixTreemapItem.value | var value: Double?
+PantrixWaterfallChart | @MainActor struct PantrixWaterfallChart
+PantrixWaterfallChart.body | @MainActor var body: some View { get }
+PantrixWaterfallChart.init(data:x:y:name:total:connectors:color:orientation:labels:xAxis:yAxis:marks:tooltip:zoom:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Row, Empty>(data: [Row], x: @escaping (Row) -> AnyHashable, y: @escaping (Row) -> Double?, name: String, total: ((Row) -> Bool)? = nil, connectors: Bool = true, color: Color? = nil, orientation: PantrixChartOrientation = .vertical, labels: PantrixChartDataLabels? = nil, xAxis: PantrixChartAxis? = PantrixChartAxis(), yAxis: PantrixChartAxis? = PantrixChartAxis(), marks: [any PantrixChartMark] = [], tooltip: PantrixChartTooltip? = PantrixChartTooltip(), zoom: PantrixChartZoom? = nil, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixWaterfallSeries | struct PantrixWaterfallSeries<Row>
+PantrixWaterfallSeries.axis | let axis: PantrixChartYAxis
+PantrixWaterfallSeries.color | let color: Color?
+PantrixWaterfallSeries.connectors | let connectors: Bool
+PantrixWaterfallSeries.data | let data: [Row]
+PantrixWaterfallSeries.init(key:name:data:x:y:total:color:connectors:axis:labels:) | init(key: String, name: String, data: [Row], x: @escaping (Row) -> AnyHashable, y: @escaping (Row) -> Double?, total: ((Row) -> Bool)? = nil, color: Color? = nil, connectors: Bool = true, axis: PantrixChartYAxis = .first, labels: PantrixChartDataLabels? = nil)
+PantrixWaterfallSeries.key | let key: String
+PantrixWaterfallSeries.labels | let labels: PantrixChartDataLabels?
+PantrixWaterfallSeries.name | let name: String
+PantrixWaterfallSeries.stack | var stack: String? { get }
+PantrixWaterfallSeries.total | let total: ((Row) -> Bool)?
+PantrixWaterfallSeries.x | let x: (Row) -> AnyHashable
+PantrixWaterfallSeries.y | let y: (Row) -> Double?

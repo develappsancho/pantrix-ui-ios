@@ -12,11 +12,11 @@ public struct PantrixProgressCircle<Content: View>: View {
     private var around = Surroundings()
     private let value: Double
     private let max: Double
-    private let color: Color?
-    private let trackColor: Color?
+    package let color: Color?
+    package let trackColor: Color?
     private let accessibilityLabel: String?
-    private let style: PantrixProgressCircleStyle?
-    private let tagKey: String?
+    package let style: PantrixProgressCircleStyle?
+    package let tagKey: String?
     private let content: Content
 
     /// - Parameters:
@@ -54,7 +54,7 @@ public struct PantrixProgressCircle<Content: View>: View {
         let resolved = theme.style(PantrixProgressCircleStyle.self, override: style)
         let ring = color ?? around.contentColor ?? theme.colors.primary.color
         let stroke = resolved.strokeWidth ?? 0
-        let share = Self.share(of: value, in: max)
+        let share = share
         ZStack { content }
             .padding(stroke)
             .frame(width: resolved.size, height: resolved.size)
@@ -73,7 +73,10 @@ public struct PantrixProgressCircle<Content: View>: View {
     }
 
     /// How much of the ring's colour what is left is drawn in.
-    private static var track: Double { 0.2 }
+    package static var track: Double { 0.2 }
+
+    /// How much of the whole the circle shows.
+    package var share: Double { Self.share(of: value, in: max) }
 
     /// How much of the whole there is, from 0 to 1.
     static func share(of value: Double, in whole: Double) -> Double {

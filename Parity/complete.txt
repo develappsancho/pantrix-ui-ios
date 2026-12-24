@@ -1,4 +1,26 @@
 # The Kotlin packages that are written in full, one a line: anything missing in them stops the parity check.
+com.pantrixui.components.chart.area
+com.pantrixui.components.chart.bar
+com.pantrixui.components.chart.candlestick
+com.pantrixui.components.chart.cartesian
+com.pantrixui.components.chart.common
+com.pantrixui.components.chart.export
+com.pantrixui.components.chart.funnel
+com.pantrixui.components.chart.gantt
+com.pantrixui.components.chart.gauge
+com.pantrixui.components.chart.heatmap
+com.pantrixui.components.chart.line
+com.pantrixui.components.chart.metergroup
+com.pantrixui.components.chart.pie
+com.pantrixui.components.chart.polar
+com.pantrixui.components.chart.radar
+com.pantrixui.components.chart.range
+com.pantrixui.components.chart.sankey
+com.pantrixui.components.chart.scatter
+com.pantrixui.components.chart.sparkline
+com.pantrixui.components.chart.statustracker
+com.pantrixui.components.chart.treemap
+com.pantrixui.components.chart.waterfall
 com.pantrixui.components.container.accordion
 com.pantrixui.components.container.alert
 com.pantrixui.components.container.card

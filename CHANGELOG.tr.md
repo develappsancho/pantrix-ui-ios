@@ -66,6 +66,19 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   sırası vardır.
 - `PantrixGraph` düğümleri ve aralarındaki bağları bir ağaç gibi ya da katmanlar hâlinde yerleştirir; zemini sürüklenir ve
   yakınlaştırılır. `PantrixGraphZoom`, düğmelerini ekranın kendi araç çubuğuna verir.
+- `PantrixCharts`, grafik çizen bir uygulama için ayrı bir üründür. `PantrixChart` çizgileri, alanları, sütunları,
+  aralıkları, şelaleleri ve mumları üst üste çizer; `PantrixLineChart`, `PantrixAreaChart`, `PantrixBarChart`,
+  `PantrixRangeChart`, `PantrixWaterfallChart` ve `PantrixCandlestickChart` onlardan birini tek çağrıda çizer. Yerler ad,
+  sayı ya da ekranın saatine göre işaretlenen andır; ikinci bir eksen, okumaya yarayan çizgiler ve bantlar, yığınlar ve
+  etiketler vardır.
+- Öteki grafikler: `PantrixScatterChart`, `PantrixPieChart`, `PantrixRadarChart`, `PantrixPolarChart`, `PantrixHeatmap`,
+  `PantrixTreemap`, `PantrixFunnelChart`, `PantrixSankeyChart`, `PantrixGanttChart`, `PantrixGauge`, `PantrixMeterGroup`,
+  `PantrixSparkline` ve `PantrixStatusTracker`.
+- Bir grafiğe parmakla, imleçle ve tuşlarla bakılır, bir ekran okuyucu yerlerini tek tek gezer. Neye bakıldığını ve
+  açıklamanın neyi çıkardığını bir `PantrixChartState` tutar; iki grafik onu paylaşabilir.
+- `PantrixChartZoom` bir grafiğe iki parmakla, dokunma yüzeyiyle, tuşlarla, düğmelerle ya da altındaki gezginle yakından
+  baktırır; `PantrixChartExport` onu PNG, SVG ya da PDF olarak verir. Yüz bin noktalı bir çizgi, sığdığı kadar noktadan
+  çizilir.
 - Bir ekranın üstünde açılanlar: her görünümde `pantrixDialog`, `pantrixModal`, `pantrixSheet` ve `pantrixCommandPalette`,
   bir denetimin yanında `PantrixPopover`, `PantrixMenu` ve `PantrixTooltip`. Sistemin bir sayfasının üstünde de dururlar.
   `PantrixOverlayWindow`, bir uygulamanın kendi açılan penceresine nerede gösterildiğini ve katlanma çizgilerini söyler.

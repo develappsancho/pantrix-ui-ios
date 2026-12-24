@@ -64,6 +64,18 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   brackets, indents, finds and replaces, marks what a check found, and has a row of keys on a phone's keyboard.
 - `PantrixGraph` lays out nodes and the links between them, as a tree or in layers, on a ground that is dragged and looked at
   closer. `PantrixGraphZoom` has its buttons for a screen's own toolbar.
+- `PantrixCharts` is a product of its own, for an app that draws charts. `PantrixChart` draws lines, areas, bars, ranges,
+  waterfalls and candles over one another, and `PantrixLineChart`, `PantrixAreaChart`, `PantrixBarChart`,
+  `PantrixRangeChart`, `PantrixWaterfallChart` and `PantrixCandlestickChart` one of them in a call. Places are names, numbers
+  or moments, which are marked by the screen's clock; there is a second axis, lines and bands to read by, stacks and labels.
+- The other charts: `PantrixScatterChart`, `PantrixPieChart`, `PantrixRadarChart`, `PantrixPolarChart`, `PantrixHeatmap`,
+  `PantrixTreemap`, `PantrixFunnelChart`, `PantrixSankeyChart`, `PantrixGanttChart`, `PantrixGauge`, `PantrixMeterGroup`,
+  `PantrixSparkline` and `PantrixStatusTracker`.
+- A chart is pointed at with a finger, a pointer and the keys, and a screen reader goes through its places. A
+  `PantrixChartState` holds what is pointed at and what the legend has taken out, and may be shared by two charts.
+- `PantrixChartZoom` looks closer at a chart with two fingers, a trackpad, the keys, buttons or a navigator under it, and
+  `PantrixChartExport` hands it over as a PNG, an SVG or a PDF. A line of a hundred thousand points is drawn through as many
+  as it has room for.
 - What opens over a screen: `pantrixDialog`, `pantrixModal`, `pantrixSheet` and `pantrixCommandPalette` on any view, and
   `PantrixPopover`, `PantrixMenu` and `PantrixTooltip` beside a control. They stand over a sheet of the system's as well.
   `PantrixOverlayWindow` tells an overlay of an app's own where it is shown and where its folds are.

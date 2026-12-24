@@ -3,11 +3,16 @@
     import SwiftUI
 
     /// Where a component's previews are drawn: the theme's page, light or dark, with the looks one under the other.
-    struct PreviewFrame<Content: View>: View {
-        var dark = false
-        @ViewBuilder let content: Content
+    package struct PreviewFrame<Content: View>: View {
+        private let dark: Bool
+        private let content: Content
 
-        var body: some View {
+        package init(dark: Bool = false, @ViewBuilder content: () -> Content) {
+            self.dark = dark
+            self.content = content()
+        }
+
+        package var body: some View {
             PantrixPreviewTheme(dark: dark) { PreviewPage { content } }
         }
     }

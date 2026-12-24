@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-24):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. aşaması, `data`, 2026-12-24'te tamamlandı. Sırada 6. aşama var: `chart`, ayrı bir ürün olarak (`PantrixCharts`). Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-24):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. Sırada 13.5 var, bütünün turu. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -531,9 +531,23 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Yakalananlar:** durum çubuğu ve araç çubuğu, iki grubun arasında iki aralık istediği için bir şeyi bir aralık erken menüye kaldırıyordu (3. aşamadan; etiketli sahne artık karşılaştırılınca görüldü). Eğik bir yazı UIKit'in çizdiği yerlerde (alanlar, düzenleyici) dik duruyordu, çünkü yazı tipinin eğik dosyası yok; SwiftUI onu kendisi eğer, artık UIKit'te de eğiliyor. Ray simgesinin uzun sayısı rayın dışına taşıyordu. İki parmak isteyen bir graf farenin sürüklemesini de almıyordu. Arapça'da ağacın ve grafın açık oku yukarıya bakıyor, tablonun sıralama oku ters duruyor, dönen halka ters yöne dönüyordu: SwiftUI, sağdan okunan ekranda döndürme açısını kendisi çevirir; işaretler artık `turned(by:)` ile her dilde aynı yöne döner.
 *   **Denendi (iOS 27.3 simülatörleri):** iPhone 17e'de bütün bölümler, açık temada Türkçe, koyu temada İngilizce ve Arapça: tabloyu yana kaydırmak, sıralamak ve seçmek; belgede arama ve bir değere gitmek; düzenleyicide yazmak, tuş sırası, geri alma, bulma ve değiştirme çubuğu; grafı iki parmakla kaydırmak, büyütmek ve sığdırmak. iPad mini'de aynı sayfa Türkçe: tablo ve sayfa numaraları bütün, karşılaştırma yan yana.
 *   **Denenmedi:** VoiceOver'ın kendisiyle dinlemek; farenin sürüklemesi ve imlecin üstüne gelişi; bağlı klavyenin düzenleyicideki kısayolları; iPhone Duo'da veri sayfası; bir cihazda hız. `OPEN_ITEMS.md`'de.
-*   **Boyut:** bileşenler 6.752 KB kod, bütçe 4.600 KB; aşama 2.228 KB getirdi. En büyükleri tablo 425, düzenleyici 378, graf 284 KB. Ağırlık dağınık: tek bir parça 10 KB'ı bulmuyor. Beş bileşenin görünüş değerlerini birer nesnede tutmak 124 KB kazandırdı. Yeni bütçe sahibine soruldu.
+*   **Boyut:** bileşenler 6.752 KB kod, bütçe 4.600 KB; aşama 2.228 KB getirdi. En büyükleri tablo 425, düzenleyici 378, graf 284 KB. Ağırlık dağınık: tek bir parça 10 KB'ı bulmuyor. Beş bileşenin görünüş değerlerini birer nesnede tutmak 124 KB kazandırdı. Sahibi bütçeyi 7.000 KB'a çıkardı (2026-12-24); grafikler ayrı bir ürün olduğu için içinde değil.
 *   **Bir uygulamaya gelen:** bütün bileşenleri kullanan demo'nun sürüm derlemesi, hata ayıklama adları çıkarılınca 9,7 MB, sıkıştırılınca 4,0 MB.
 *   **Kapsama:** temel %90,0, bileşenler %91,3. 453 test.
+
+**13.4, 6. aşamada yazılanlar (2026-12-24):**
+
+*   **20 bileşen, yeni ürün `PantrixCharts`:** `PantrixChart`, `PantrixLineChart`, `PantrixAreaChart`, `PantrixBarChart`, `PantrixRangeChart`, `PantrixWaterfallChart`, `PantrixCandlestickChart`, `PantrixScatterChart`, `PantrixPieChart`, `PantrixRadarChart`, `PantrixPolarChart`, `PantrixTreemap`, `PantrixHeatmap`, `PantrixFunnelChart`, `PantrixSankeyChart`, `PantrixGanttChart`, `PantrixGauge`, `PantrixMeterGroup`, `PantrixSparkline`, `PantrixStatusTracker`. İlerleme halkasının dışa aktarımı da onun: `PantrixProgressCircle(…).exporting(_:)`.
+*   **Bir grafik, çizdiklerinin listesidir** (`Sheet`): dolgu, çizgi, yazı, kesik ve çerçeve. Ekran (`Canvas`), PNG ve PDF onu aynı çiziciyle, SVG kendi yazıcısıyla çizer; dört çıktı bu yüzden tek resimdir. Yazılar CoreText ile bir kez dizilir ve saklanır.
+*   **İki iskelet:** eksenli grafiklerin motoru (`ChartParts`, `PlotGeometry`, `PlotView`) ve parça parça işaretlenenlerinki (`Marks`, `MarksChart`). Dilimler, kollar, karolar, noktalar ve bloklar ikinciden geçer: parmak, imleç, tuşlar, ekran okuyucunun durakları, ipucu, yakınlaştırma ve dışa aktarma bir kez yazıldı.
+*   **Yatay grafik dikeyin çevrilmişidir** (`PlotTurn`): aynı yerleşim bir çerçevede yapılır, ekrana döndürülerek konur.
+*   **Swift'in kendi yolu:** `description` → `accessibilityLabel`, saydamlıklar `…Opacity`, anlar `Date`, saat farkı saniye, `zoom(to: 0.2...0.6)`, işaretler `.line(y: 250)` ve `.band(y1:y2:)`. Radar, kutup ve dağılım serileri satırlarını kurulurken okur: her satır tipi aynı listeye girer. `PantrixSparkline`'ın ölçüsü `size`'dır, çünkü bir SwiftUI görünümü kendisine çerçeve verilip verilmediğini bilmez.
+*   **Eşitlik:** `chart`'ın 22 paketi `Parity/complete.txt`'de; yazılacak bildirim kalmadı (3.867 yazılı, 519 bilinen fark).
+*   **Görüntüler:** 32 yeni sahne, 64 görüntü. 30'u oradakilerle karşılaştırılır ve paysız geçer. Huninin duran sütunlarının sahnesi yalnızca burada; ölçüm çubuğununki kendi kaydıyla karşılaştırılır, çünkü açıklaması orada `alignment`'ına uymuyor (`PANTRIX_FINDINGS.md`).
+*   **Yakalanan:** Arapçada grafiğin içine çizilen bir işaret ya da parantez sayının yanlış yanında duruyordu; çizilen yazı artık dilin yönünü taşır, SVG'de de.
+*   **Denendi (iOS 27.3 simülatörleri):** iPhone 17e'de demo'nun bütün Grafikler sayfası, açık temada Türkçe, koyu temada İngilizce ve sağdan sola Arapça: bir aya basmak, 40.000 noktalı bir çizgiye iki parmakla yaklaşmak, gezgini sürüklemek, PDF'ini almak. iPad mini'de aynı sayfa Türkçe ve açık temada, baştan akışlara kadar.
+*   **Denenmedi:** VoiceOver'ın kendisiyle dinlemek; bağlı klavye, fare ve dokunma yüzeyi; iPhone Duo; bir cihazda hız. `OPEN_ITEMS.md`'de.
+*   **Boyut ve kapsama:** `PantrixCharts` 1.964 KB kod, %90,1 kapsama; bileşenler 6.761 KB, %91,3; temel 1.046 KB, %90,0. 516 test.
 
 13.4'ün aşamaları:
 
@@ -544,7 +558,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 3 (tamamlandı, 2026-12-23) | `container`, `navigation`, `overlay` | 32 | Açılan pencerelerin katmanı |
 | 4 (tamamlandı, 2026-12-23) | `date` | 7 | Maskeli tarih ve saat, takvimin klavyesi |
 | 5 (tamamlandı, 2026-12-24) | `data` | 14 | Tablo, kod editörü, uzun ağaç |
-| 6 | `chart`, ayrı ürün: `PantrixCharts` | 20 | Yakınlaştırma, dışa aktarma |
+| 6 (tamamlandı, 2026-12-24) | `chart`, ayrı ürün: `PantrixCharts` | 20 | Yakınlaştırma, dışa aktarma |
 
 *   Her aşama bir teslimdir, tek bir commit mesajıyla.
 

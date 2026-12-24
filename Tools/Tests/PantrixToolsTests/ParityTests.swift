@@ -287,6 +287,18 @@ struct PublicAPITests {
         let less = symbol("Button.init(_:)", "init(_ text: String)")
         #expect(broken(less, press) == ["Button.init(_:size:)", "Button.size"])
     }
+
+    @Test func `a module that is new has no dump yet, and gets one`() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appending(path: "dumps-\(UUID().uuidString)")
+        defer { try? files.removeItem(at: root) }
+        try files.createDirectory(at: root.appending(path: "API"), withIntermediateDirectories: true)
+        let api = PublicAPI(repository: Repository(root: root))
+        let symbols = ["PantrixCharts": [symbol("Chart.draw()", "func draw()")]]
+        #expect(try api.findings(for: symbols).map(\.message) == ["not in the dump: Chart.draw() | func draw()"])
+        #expect(try api.update(with: symbols).isEmpty)
+        #expect(try api.findings(for: symbols).isEmpty)
+    }
 }
 
 struct MeasureTests {

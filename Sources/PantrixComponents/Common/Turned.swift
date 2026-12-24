@@ -7,12 +7,12 @@ extension View {
     /// would point up there.
     ///
     /// - Parameter degrees: How far.
-    func turned(by degrees: Double) -> some View { modifier(Turned(degrees: degrees)) }
+    package func turned(by degrees: Double) -> some View { modifier(Turned(degrees: degrees)) }
 
     /// Turns a mark that points along the row towards the bottom, whichever way the row is read.
     ///
     /// - Parameter isDown: Whether it points down. If not, it points along the row.
-    func turnedDown(_ isDown: Bool) -> some View { modifier(TurnedDown(isDown: isDown)) }
+    package func turnedDown(_ isDown: Bool) -> some View { modifier(TurnedDown(isDown: isDown)) }
 }
 
 private struct Turned: ViewModifier {

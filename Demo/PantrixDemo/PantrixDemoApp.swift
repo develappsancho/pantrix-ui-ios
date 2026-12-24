@@ -37,6 +37,9 @@ struct PantrixDemoApp: App {
                     Tab("Data", systemImage: "tablecells", value: "data") {
                         PantrixTestScope("Data") { DataPage() }
                     }
+                    Tab("Charts", systemImage: "chart.xyaxis.line", value: "charts") {
+                        PantrixTestScope("Charts") { ChartsPage() }
+                    }
                     Tab("Foundation", systemImage: "square.3.layers.3d", value: "foundation") {
                         PantrixTestScope("Foundation") { FoundationPage() }
                     }

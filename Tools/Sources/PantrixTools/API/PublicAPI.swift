@@ -17,13 +17,19 @@ public struct PublicAPI {
         symbols.map { "\($0.path.joined(separator: ".")) | \($0.declaration)\n" }.joined()
     }
 
+    /// The dump that is kept of a module: nothing for one that is new.
+    private func kept(of module: String) throws -> String {
+        let file = file(of: module)
+        return FileManager.default.fileExists(atPath: file.path) ? try String(contentsOf: file, encoding: .utf8) : ""
+    }
+
     /// What differs between the kept dumps and the library as it was built.
     ///
     /// - Parameter symbols: Each module's public symbols.
     public func findings(for symbols: [String: [SwiftSymbol]]) throws -> [Finding] {
         try Repository.modules.flatMap { module in
             let file = file(of: module)
-            let kept = try Self.lines(String(contentsOf: file, encoding: .utf8))
+            let kept = Self.lines(try kept(of: module))
             let built = Self.lines(Self.dump(symbols[module] ?? []))
             let path = repository.relative(file)
             return built.subtracting(kept).sorted().map {
@@ -42,7 +48,7 @@ public struct PublicAPI {
     @discardableResult
     public func update(with symbols: [String: [SwiftSymbol]]) throws -> [String] {
         try Repository.modules.flatMap { module in
-            let kept = try String(contentsOf: file(of: module), encoding: .utf8)
+            let kept = try kept(of: module)
             try Self.dump(symbols[module] ?? []).write(to: file(of: module), atomically: true, encoding: .utf8)
             return Self.broken(from: kept, to: symbols[module] ?? [])
         }

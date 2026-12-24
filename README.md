@@ -15,10 +15,9 @@ Which library to take depends on the project:
 | iOS alone, with SwiftUI | Pantrix UI iOS, this package |
 
 **Status:** being written, and not released yet. `PantrixFoundation` and `PantrixTesting` are written: the theme, the
-tokens, the words, the adaptive window and the services. 88 of the 108 components are too: buttons, choices, forms, chips,
-badges, avatars, texts, progress, files, the text fields, the containers and scaffolds, the navigation, what opens over a
-screen, the dates and times, and the data: lists, trees, tables, code and graphs. The charts come last, as a product of their
-own.
+tokens, the words, the adaptive window and the services. So are all 108 components: 88 in `PantrixComponents`, buttons, forms,
+text fields, containers and scaffolds, navigation, what opens over a screen, dates and data, and 20 charts in `PantrixCharts`,
+a product of its own.
 [The design](./docs/SWIFTUI_LIBRARY.md), in Turkish, has the whole plan.
 
 ## Getting started
@@ -39,6 +38,7 @@ In Xcode: **File → Add Package Dependencies…**, with the same address.
 | :--- | :--- |
 | `PantrixFoundation` | The theme, the presets and the tokens, accessibility, the adaptive window, languages, the platform's services |
 | `PantrixComponents` | The components |
+| `PantrixCharts` | The charts, for an app that draws any |
 | `PantrixTesting` | Helpers for an app's tests |
 
 The library runs on iOS 18 and newer, on the iPhone, the iPad and the folding iPhone.

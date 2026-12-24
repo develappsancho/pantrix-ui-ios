@@ -134,3 +134,37 @@ com.pantrixui.components.data.diffview/DiffLine.copy # A line is a value whose p
 PantrixComponents/PantrixSlotBuilder* # Builds a table's slots that are told a row
 PantrixComponents/PantrixDataTableState.scrollToRow # Kotlin's `listState` does it
 PantrixComponents/EnvironmentValues.pantrixGraphCard # Kotlin's `node` is written in the card's scope
+
+# The charts.
+com.pantrixui.components.chart.common/ChartTooltip.content # What stands in a slot is a view, which is asked for and not read
+com.pantrixui.components.chart.polar/PolarSeries.data # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.polar/PolarSeries.x # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.polar/PolarSeries.y # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.radar/RadarSeries.data # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.radar/RadarSeries.x # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.radar/RadarSeries.y # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.scatter/ScatterSeries.data # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.scatter/ScatterSeries.x # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.scatter/ScatterSeries.y # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.scatter/ScatterSeries.size # The rows are read as the series is made, whatever a row is
+com.pantrixui.components.chart.scatter/ScatterSeries.label # The rows are read as the series is made, whatever a row is
+PantrixCharts/*Style.name # What every style has
+PantrixCharts/*Style.preset # What every style has
+PantrixCharts/*Style.brandOverride # What every style has
+PantrixCharts/*Style.merged # What every style has
+PantrixCharts/*Style.scaled # What every style has
+PantrixCharts/*Series.key # `PantrixChartSeries` asks for it
+PantrixCharts/*Series.name # `PantrixChartSeries` asks for it
+PantrixCharts/*Series.color # `PantrixChartSeries` asks for it
+PantrixCharts/*Series.stack # `PantrixChartSeries` asks for it
+PantrixCharts/*Series.axis # `PantrixChartSeries` asks for it
+PantrixCharts/*Series.labels # `PantrixChartSeries` asks for it
+PantrixCharts/PantrixChartReference*.label # `PantrixChartMark` asks for it
+PantrixCharts/PantrixChartReference*.color # `PantrixChartMark` asks for it
+PantrixCharts/PantrixChartReference*.axis # `PantrixChartMark` asks for it
+PantrixCharts/PantrixChartReference*.labelPosition # `PantrixChartMark` asks for it
+PantrixCharts/PantrixChartReference*.inFront # `PantrixChartMark` asks for it
+PantrixCharts/PantrixChartMark.line # Swift's short way to a `PantrixChartReferenceLine`: `.line(y: 250)`
+PantrixCharts/PantrixChartMark.band # Swift's short way to a `PantrixChartReferenceBand`: `.band(y1: 100, y2: 200)`
+PantrixCharts/PantrixProgressCircle.exporting # The circle is not of the charts' module: its `export` there
+PantrixCharts/PantrixSparkline(size) # Its size there is its modifier's, and a SwiftUI view does not know that it has a frame

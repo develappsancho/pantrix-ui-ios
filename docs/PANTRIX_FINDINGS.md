@@ -54,3 +54,10 @@ yazılır.
         parçaları kendi renklerinde duruyor: sarı zeminde turuncu sayı, yeşil metin. `PantrixCodeBlock` tek renkle yazıyor.
     *   Öneri: işaretin rengi satırın parçalarının üstüne gelsin.
     *   Durum: açık, karar sahibinin. Burada satır tek renkle yazılır.
+*   [ ] **Ölçüm çubuğunun açıklaması `alignment`'ına uymuyor (2026-12-24, 1.0.0'da).**
+    *   Nerede: `PantrixMeterGroup`, `legend`.
+    *   Ne: açıklama satırların genişliği kadar yer alıyor ve hep başa yaslanıyor; varsayılanı ortalamak olan
+        `ChartLegendAlignment` yalnızca satırları birbirine göre hizalıyor. Öteki grafiklerde açıklama grafiğin genişliğinde
+        ortalanıyor.
+    *   Öneri: açıklama çubuğun genişliğini alsın.
+    *   Durum: açık, karar sahibinin. Burada açıklama çubuğun genişliğinde hizalanır.

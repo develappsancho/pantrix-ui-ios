@@ -143,7 +143,7 @@ label com.pantrixui.components.elements.image/PantrixImage colorFilter tint
 label com.pantrixui.components.elements.image/PantrixImage contentScale contentMode
 label com.pantrixui.components.elements.image/PantrixImage filterQuality interpolation
 label com.pantrixui.components.elements.link/PantrixLink underline - # iOS is used by touch, where a link is underlined always
-label com.pantrixui.components.elements.progresscircle/PantrixProgressCircle export - # comes with the charts
+label com.pantrixui.components.elements.progresscircle/PantrixProgressCircle export - # `exporting(_:)`, of PantrixCharts
 label com.pantrixui.components.elements.radiobutton/RadioOption enabled enabled # a choice is no view: `.disabled()` is not its own
 label com.pantrixui.components.elements.segmentbutton/SegmentOption enabled enabled
 label com.pantrixui.components.elements.buttongroup/GroupButton enabled enabled
@@ -354,3 +354,39 @@ name com.pantrixui.components.data.graph/GraphNodeScope PantrixGraphCard # read 
 name com.pantrixui.components.data.graph/GraphNodeScope.* PantrixGraphCard.*
 name com.pantrixui.components.data.graph/GraphNodeScope.GraphFoldButton PantrixGraphFoldButton
 name com.pantrixui.components.data.graph/GraphFoldButton PantrixGraphFoldButton
+
+# The charts, a product of their own (`PantrixCharts`).
+label com.pantrixui.components.chart.* description accessibilityLabel
+label com.pantrixui.components.chart.* fillAlpha fillOpacity
+label com.pantrixui.components.chart.cartesian/ChartValue key _
+label com.pantrixui.components.chart.cartesian/ChartValue name _
+label com.pantrixui.components.chart.common/ChartStyle areaAlpha areaOpacity
+label com.pantrixui.components.chart.common/ChartStyle markBandAlpha markBandOpacity
+label com.pantrixui.components.chart.common/ChartState.zoom* start to # the two ends are one range
+label com.pantrixui.components.chart.common/ChartState.zoom* end -
+label com.pantrixui.components.chart.export/ChartExportFile bytes data
+label com.pantrixui.components.chart.funnel/FunnelStage key _
+label com.pantrixui.components.chart.funnel/FunnelStage name _
+label com.pantrixui.components.chart.funnel/FunnelStage value _
+label com.pantrixui.components.chart.gantt/GanttTask key _
+label com.pantrixui.components.chart.gantt/GanttTask name _
+label com.pantrixui.components.chart.metergroup/MeterItem key _
+label com.pantrixui.components.chart.metergroup/MeterItem name _
+label com.pantrixui.components.chart.metergroup/MeterItem value _
+label com.pantrixui.components.chart.pie/PieSlice key _
+label com.pantrixui.components.chart.pie/PieSlice name _
+label com.pantrixui.components.chart.pie/PieSlice value _
+label com.pantrixui.components.chart.sankey/SankeyNode key _
+label com.pantrixui.components.chart.sankey/SankeyNode name _
+label com.pantrixui.components.chart.treemap/TreemapItem key _
+label com.pantrixui.components.chart.treemap/TreemapItem name _
+label com.pantrixui.components.chart.treemap/TreemapItem value _
+name com.pantrixui.components.chart.cartesian/RangeSeries.fillAlpha PantrixRangeSeries.fillOpacity
+name com.pantrixui.components.chart.common/ChartState.zoomTo PantrixChartState.zoom
+name com.pantrixui.components.chart.common/ChartState.zoomValuesTo PantrixChartState.zoomValues
+name com.pantrixui.components.chart.common/ChartState.zoomed PantrixChartState.isZoomed
+name com.pantrixui.components.chart.common/ChartStyle.areaAlpha PantrixChartStyle.areaOpacity
+name com.pantrixui.components.chart.common/ChartStyle.markBandAlpha PantrixChartStyle.markBandOpacity
+name com.pantrixui.components.chart.export/ChartExportFile.bytes PantrixChartExportFile.data # Foundation's `Data`
+name com.pantrixui.components.chart.polar/PolarSeries.fillAlpha PantrixPolarSeries.fillOpacity
+name com.pantrixui.components.chart.radar/RadarSeries.fillAlpha PantrixRadarSeries.fillOpacity

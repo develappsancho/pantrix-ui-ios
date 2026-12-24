@@ -7,7 +7,7 @@ enum ForeignImport: LintRule {
         "Accessibility", "CoreGraphics", "CoreText", "Foundation", "Observation", "LinkPresentation", "OSLog",
         "PhotosUI", "SwiftUI",
         "Synchronization",
-        "UIKit", "UniformTypeIdentifiers", "PantrixFoundation", "PantrixComponents"
+        "UIKit", "UniformTypeIdentifiers", "PantrixFoundation", "PantrixComponents", "PantrixCharts"
     ]
     /// Apple's test frameworks, for the module that helps an app's tests.
     private static let testing: Set = ["Testing", "XCTest"]
@@ -60,7 +60,7 @@ enum BareText: LintRule {
     private static let homes: Set = ["Text.swift", "FieldText.swift"]
 
     static func applies(to file: LintFile) -> Bool {
-        file.module == "PantrixComponents" && !homes.contains(file.name) && !file.isPreviews
+        file.isComponents && !homes.contains(file.name) && !file.isPreviews
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
@@ -101,7 +101,7 @@ enum FixedSide: LintRule {
     private static let sides: Set = ["left", "right", "leftAnchor", "rightAnchor", "topLeft", "topRight"]
 
     static func applies(to file: LintFile) -> Bool {
-        file.module == "PantrixFoundation" || file.module == "PantrixComponents"
+        file.module == "PantrixFoundation" || file.isComponents
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
@@ -121,7 +121,7 @@ enum SizeOutsideStyle: LintRule {
     ]
 
     static func applies(to file: LintFile) -> Bool {
-        file.module == "PantrixComponents" && !file.isStyle && !file.isPreviews
+        file.isComponents && !file.isStyle && !file.isPreviews
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {
@@ -153,7 +153,7 @@ enum ColorOutsideTokens: LintRule {
     ]
 
     static func applies(to file: LintFile) -> Bool {
-        file.module == "PantrixComponents" && !file.isStyle && !file.isPreviews
+        file.isComponents && !file.isStyle && !file.isPreviews
     }
 
     static func check(_ file: LintFile) -> [(node: Syntax, message: String)] {

@@ -27,6 +27,9 @@ struct LintFile {
         return parts.count > 2 && parts[0] == "Sources" ? String(parts[1]) : nil
     }
 
+    /// Whether the file draws the library's components, its charts among them.
+    var isComponents: Bool { module == "PantrixComponents" || module == "PantrixCharts" }
+
     var name: String { path.split(separator: "/").last.map(String.init) ?? path }
 
     /// Whether the file holds previews alone, which are code of the library's makers and not of its users.

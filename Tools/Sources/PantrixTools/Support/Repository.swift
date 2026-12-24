@@ -22,7 +22,7 @@ public struct Repository: Sendable {
     }
 
     /// The library's modules, in the order they depend on one another.
-    public static let modules = ["PantrixFoundation", "PantrixComponents", "PantrixTesting"]
+    public static let modules = ["PantrixFoundation", "PantrixComponents", "PantrixCharts", "PantrixTesting"]
 
     /// Where the tools write their reports and Xcode its products: never part of the repository.
     public var build: URL { root.appending(path: "build") }

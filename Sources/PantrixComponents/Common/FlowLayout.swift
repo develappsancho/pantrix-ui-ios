@@ -1,13 +1,19 @@
 import SwiftUI
 
 /// Puts views side by side, as many on a line as its width takes and the rest on the next, each on its line's baseline.
-struct FlowLayout: Layout {
+package struct FlowLayout: Layout {
     /// The room between two views on a line.
-    var spacing: CGFloat
+    private let spacing: CGFloat
     /// The room between two lines.
-    var lineSpacing: CGFloat
+    private let lineSpacing: CGFloat
     /// Where a line stands that is narrower than the room.
-    var alignment = HorizontalAlignment.leading
+    private let alignment: HorizontalAlignment
+
+    package init(spacing: CGFloat, lineSpacing: CGFloat, alignment: HorizontalAlignment = .leading) {
+        self.spacing = spacing
+        self.lineSpacing = lineSpacing
+        self.alignment = alignment
+    }
 
     private struct Line {
         var indices: Range<Int>
@@ -18,13 +24,13 @@ struct FlowLayout: Layout {
         var height: CGFloat = 0
     }
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    package func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let lines = lines(of: subviews, in: proposal.width ?? .infinity)
         let gaps = lineSpacing * CGFloat(max(0, lines.count - 1))
         return CGSize(width: lines.map(\.width).max() ?? 0, height: lines.map(\.height).reduce(gaps, +))
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    package func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var top = bounds.minY
         for line in lines(of: subviews, in: bounds.width) {
             let rest = bounds.width - line.width
