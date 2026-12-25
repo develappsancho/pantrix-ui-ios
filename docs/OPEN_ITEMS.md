@@ -130,7 +130,7 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).** Kapandı (2026-12-25): notu olan
     bir kutunun adından sonra notu da okunur; seçim, her kutudaki gibi değeridir. `OverlayTests` tutar.
 *   [x] **Dar bir telefonda Elastic seçicinin aralığı kesiliyor (2026-12-24).** Kapandı (2026-12-25, sahibinin kararıyla):
-    `timeWindowButtons`, alana ve yanındaki düğmeye 400 puntodan az yer bırakacaksa alanın altına iner. `DatePickerTests` tutar.
+    `timeWindowButtons`, alana ve yanındaki düğmeye 320 puntodan az yer bırakacaksa alanın altına iner. `DatePickerTests` tutar.
     Compose Multiplatform kütüphanesinde aynı değişiklik ayrıca yapılır; `v1.0.0`'da düğmeler alanın yanındadır.
 *   [x] **Yüksekliği verilen bir `PantrixAutoResizeTextField` yazısını ona sığdırmıyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. SwiftUI verilen yüksekliği yazının boyu seçildikten sonra söyler. Sabit
     yükseklik `minLines` ve `maxLines`'la verilir; demo'da da öyle.

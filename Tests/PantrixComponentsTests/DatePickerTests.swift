@@ -718,12 +718,16 @@ struct ElasticDatePickerTests {
     }
 
     @Test func `the time window buttons go under a field they would leave no room`() async throws {
-        func parts(_ width: CGFloat, _ layout: PantrixElasticDatePickerLayout = .full) async throws -> [CGRect] {
+        func parts(
+            _ width: CGFloat,
+            _ layout: PantrixElasticDatePickerLayout = .full,
+            zoomsIn: Bool = false
+        ) async throws -> [CGRect] {
             let stage = try await Stage {
                 PantrixElasticDatePicker(
                     range: .constant(PantrixTimeRange(start: .relative(-1, .hours), end: .now)),
                     layout: layout,
-                    timeWindowButtons: PantrixElasticTimeWindowButtons(),
+                    timeWindowButtons: PantrixElasticTimeWindowButtons(zoomIn: zoomsIn),
                     tagKey: "logs"
                 )
                 .environment(\.pantrixClock, clock)
@@ -739,6 +743,9 @@ struct ElasticDatePickerTests {
         #expect(narrow[1].minX - narrow[0].maxX > 150, "the range has the room they had")
         let wide = try await parts(700)
         #expect(abs(wide[2].midY - wide[0].midY) <= 1 && wide[2].minX > wide[1].maxX, "beside it")
+        // A picker is no wider than its style says, 560 points.
+        let widest = try await parts(700, zoomsIn: true)
+        #expect(abs(widest[2].midY - widest[0].midY) <= 1, "all four beside it")
         let small = try await parts(320, .quickSelectOnly)
         #expect(abs(small[2].midY - small[0].midY) <= 1, "a field without its range leaves room enough")
     }

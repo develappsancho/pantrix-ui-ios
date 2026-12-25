@@ -9,6 +9,8 @@ struct ElasticField: View {
 
     /// Narrower than this, the field's words and a button in words do not both fit: the button is its icon alone.
     private static let narrow: CGFloat = 400
+    /// With less than this for the field and the button beside it, the time window buttons go under them.
+    private static let least: CGFloat = 320
 
     var body: some View {
         let layout = model.options.layout
@@ -19,7 +21,7 @@ struct ElasticField: View {
             narrow: Self.narrow,
             widest: model.style.maxWidth ?? .infinity,
             fills: fills,
-            canWrap: layout == .full && window != nil
+            least: layout == .full && window != nil ? Self.least : nil
         ) {
             switch layout {
             case .full: FieldBox(model: model, showsRange: true)
@@ -43,15 +45,16 @@ struct ElasticField: View {
 
 /// The field, and after it what stands beside it. The first of those is told whether the row is narrow by the width it
 /// is offered: none of its own, or all it asks for. The time window buttons go under the field where they would leave
-/// it and the button after it a narrow row.
+/// it and the button after it too little.
 private struct ElasticRow: Layout {
     let gap: CGFloat
     let narrow: CGFloat
     let widest: CGFloat
     /// Whether the field takes the width the others leave it.
     let fills: Bool
-    /// Whether the last of them, the time window buttons, may go under the field.
-    let canWrap: Bool
+    /// What the last of them, the time window buttons, have to leave the others to stand beside them; nil where the
+    /// last is none of those.
+    let least: CGFloat?
 
     private struct Rows {
         var beside: [CGSize]
@@ -89,7 +92,7 @@ private struct ElasticRow: Layout {
 
     private func rows(in proposal: ProposedViewSize, _ subviews: Subviews) -> Rows {
         let room = min(proposal.width ?? .infinity, widest)
-        guard canWrap, let last = subviews.last?.sizeThatFits(.unspecified), room - gap - last.width < narrow else {
+        guard let least, let last = subviews.last?.sizeThatFits(.unspecified), room - gap - last.width < least else {
             return Rows(beside: beside(in: room, subviews[...]))
         }
         return Rows(beside: beside(in: room, subviews.dropLast()), under: last)
