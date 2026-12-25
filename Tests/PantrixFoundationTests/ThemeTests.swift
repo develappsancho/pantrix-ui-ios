@@ -154,6 +154,28 @@ struct ThemeTests {
         #expect(inside.pantrixTheme.style(ThemeProbeStyle.self) == ThemeProbeStyle(height: 70, padding: 2))
     }
 
+    @Test func `a theme inside a section keeps the section's styles`() async throws {
+        let inside = try await environment { probe in
+            PantrixTheme {
+                PantrixTheme(density: .compact) { probe }.pantrixStyles(ThemeProbeStyle(height: 70))
+            }
+        }
+        #expect(inside.pantrixTheme.density == .compact)
+        #expect(inside.pantrixTheme.style(ThemeProbeStyle.self) == ThemeProbeStyle(height: 70, padding: 10))
+    }
+
+    @Test func `the system's bars are as dark as a theme that was told, and as the device otherwise`() async throws {
+        let device = UIScreen.main.traitCollection.userInterfaceStyle
+        let other: UIUserInterfaceStyle = device == .dark ? .light : .dark
+        let colors: PantrixColors = device == .dark ? .light : .dark
+        let isDark = other == .dark
+        #expect(try await HostedView { PantrixTheme { Color.clear } }.appearance == device)
+        #expect(try await HostedView { PantrixTheme(darkTheme: isDark) { Color.clear } }.appearance == other)
+        #expect(try await HostedView { PantrixTheme(colors: colors) { Color.clear } }.appearance == other)
+        let own = try await HostedView { PantrixTheme(darkTheme: isDark, followSystemBars: false) { Color.clear } }
+        #expect(own.appearance == device)
+    }
+
     @Test func `a text style provided goes over the one around it`() async throws {
         let inside = try await environment { probe in
             PantrixTheme {

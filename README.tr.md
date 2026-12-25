@@ -42,6 +42,28 @@ Xcode'da: **File → Add Package Dependencies…**, aynı adresle.
 
 Kütüphane iOS 18 ve üstünde, iPhone'da, iPad'de ve katlanan iPhone'da çalışır.
 
+## Rehberler
+
+Bir uygulamanın bir bölümünün kütüphaneyle nasıl yapıldığı, sorundan teste kadar:
+
+| Konu | Rehberler |
+| :--- | :--- |
+| Testler ve araçlar | [Bir ekranı test etmek](./docs/guides/testing.tr.md), [Erişilebilirlik ağacı](./docs/guides/accessibility-tree.tr.md), [Önizlemeler](./docs/guides/previews.tr.md), [Tanılama](./docs/guides/diagnostics.tr.md), [Lint](./docs/guides/lint.tr.md), [Kodlama asistanları](./docs/guides/ai.tr.md) |
+| Pencere | [Uyarlanabilir düzenler](./docs/guides/adaptive.tr.md), [Uyarlanabilir kurallar](./docs/guides/adaptive-rules.tr.md), [Bütün ekranlar için tarifler](./docs/guides/adaptive-usage.tr.md), [Listenin bittiği yer](./docs/guides/scroll-padding.tr.md), [Sistemin çubukları](./docs/guides/system-bars.tr.md) |
+| Yazı ve dil | [Tipografi](./docs/guides/typography.tr.md), [Diller ve sözcükler](./docs/guides/language.tr.md), [Metnin sırası](./docs/guides/text-order.tr.md), [Tarih ve saat](./docs/guides/date-time.tr.md), [Sayılar ve tutarlar](./docs/guides/number-format.tr.md) |
+| Giriş ve açılanlar | [Sayı alanları](./docs/guides/number-keyboard.tr.md), [Klavyeyi kapatmak](./docs/guides/keyboard-dismissal.tr.md), [Klavye kısayolları](./docs/guides/keyboard-shortcuts.tr.md), [Bir ekranın üstünde açılanlar](./docs/guides/modal.tr.md) |
+| Sistemin hizmetleri | [Pano](./docs/guides/clipboard.tr.md), [Dosyalar](./docs/guides/files.tr.md), [Paylaşmak](./docs/guides/sharing.tr.md), [Bir grafiği dışa aktarmak](./docs/guides/chart-export.tr.md), [Analitik](./docs/guides/analytics.tr.md) |
+
+## Kodlama asistanları
+
+Paket kendini kodlama asistanları için, aldığınız sürümün kaynağından yazar: bir dizin, her bileşen için derlenen
+örnekleriyle bir sayfa, API, rehberler ve kütüphanenin kurallarını tutan bir beceri. Bir asistana nasıl verildiklerini
+[rehberi](./docs/guides/ai.tr.md) anlatır.
+
+```bash
+swift run --package-path .build/checkouts/pantrix-ui-ios/ai pantrix-documents skill .claude/skills
+```
+
 ## Derlemek ve denetlemek
 
 Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir komut koşturur:
@@ -52,8 +74,8 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 
 | Ne | Komut |
 | :--- | :--- |
-| Her şey: biçim, lint, açık içerik, derlemeler, testler, genel API, eşitlik | `./pantrix check` |
-| Derleme istemeyenler: biçim, lint, açık içerik | `./pantrix check --read-only` |
+| Her şey: biçim, lint, açık içerik, belgeler, derlemeler, testler, genel API, eşitlik | `./pantrix check` |
+| Derleme istemeyenler: biçim, lint, açık içerik, belgeler | `./pantrix check --read-only` |
 | Testler, ya da onların bir takımı | `./pantrix test`, `./pantrix test HostedViewTests` |
 | Her bileşenin görüntüsü, saklananla karşılaştırılarak, ve değişenleri saklamak | `./pantrix screenshots`, `./pantrix screenshots --record` |
 | Kütüphaneye dışarıdan basmak: parmak, imleç, tuşlar ve VoiceOver'ın söyledikleri | `./pantrix uitest --device "iPad mini (A20 Pro)"` |
@@ -62,7 +84,9 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Genel API, ve istenen bir değişiklik için dökümlerini yeniden yazmak | `./pantrix api`, `./pantrix api --update` |
 | Testlerin geçtiği satırlar ve her modülün boyutu | `./pantrix measure` |
 | Compose Multiplatform kütüphanesiyle eşitlik | `./pantrix parity` |
-| Araçların kendi testleri | `swift test --package-path Tools` |
+| Rehberler ve kökteki dosyalar: iki dilleri, bağlantıları, içlerindeki kütüphane adları | `./pantrix docs` |
+| Kodlama asistanları için kütüphane, `ai/generated`'a | `./pantrix ai` |
+| Araçların ve asistan belgelerinin kendi testleri | `swift test --package-path Tools`, `swift test --package-path ai` |
 
 Testler bir iPhone 18 Pro Max simülatöründe koşar; `--device "iPhone 17"` bir başkasını alır.
 

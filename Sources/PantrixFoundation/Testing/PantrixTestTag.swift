@@ -40,8 +40,9 @@ public func derivedTagKey(_ tagKey: String, part: String) -> String {
 }
 
 private func slug(_ key: String) -> String {
-    let isKept: (Character) -> Bool = { ("a"..."z").contains($0) || ("0"..."9").contains($0) }
-    let words = key.lowercased().split { !isKept($0) }.joined(separator: "_")
+    // Code points and not letters: `İ` in small letters is an `i` and a dot of its own, which no tag has.
+    let isKept: (Unicode.Scalar) -> Bool = { ("a"..."z").contains($0) || ("0"..."9").contains($0) }
+    let words = key.lowercased().unicodeScalars.split { !isKept($0) }.map(String.init).joined(separator: "_")
     return words.prefix(maxTagKeyLength).trimming("_")
 }
 

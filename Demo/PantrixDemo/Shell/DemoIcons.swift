@@ -96,3 +96,22 @@ extension PantrixVector {
         lines: ["M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z", "M8 11V8a4 4 0 0 1 8 0v3"]
     )
 }
+
+extension DemoCategory {
+    /// The icon in the side menu, which stands alone where the menu is a narrow strip.
+    var icon: PantrixVector {
+        switch self {
+        case .foundations: .layers
+        case .elements: .element
+        case .form: .form
+        case .date: .calendar
+        case .containers: .container
+        case .navigation: .compass
+        case .overlays: .overlay
+        case .data: .columns
+        case .charts: .trend
+        case .platform: .code
+        case .adaptive: .devices
+        }
+    }
+}

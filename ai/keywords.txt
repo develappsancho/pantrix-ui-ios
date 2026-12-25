@@ -1,0 +1,126 @@
+# The words each component is also known by: what somebody looks for who does not know its name, SwiftUI's and UIKit's
+# names of it among them. A line for each component: its name | the words in English | the words in Turkish.
+
+PantrixText | label, paragraph, heading, caption, body text, typography, Text, UILabel | metin, yazı, başlık, paragraf, etiket
+PantrixAutoText | auto size, shrink to fit, fit text, minimumScaleFactor, amount | sığan metin, küçülen yazı, tutar
+PantrixButton | action, submit, call to action, cta, loading button, destructive, Button, UIButton | eylem, gönder, kaydet, tuş, yükleniyor
+PantrixIconButton | icon action, toolbar button, close button, image button | ikon düğmesi, kapat düğmesi, simge
+PantrixButtonGroup | button bar, split button, stepper, attached buttons, action group, ControlGroup | düğme grubu, bitişik düğmeler, eylem grubu
+PantrixLink | hyperlink, url, web link, open browser, Link | bağlantı, web adresi, köprü
+PantrixIcon | glyph, symbol, vector, pictogram, SF Symbol, Image | simge, ikon, sembol
+PantrixImage | picture, photo, illustration, logo, bitmap, Image, UIImageView | resim, fotoğraf, görsel, logo
+PantrixAvatar | profile picture, user photo, initials, account | profil resmi, kullanıcı, baş harfler
+PantrixBadge | count, notification dot, status dot, unread, counter, badge | rozet, sayaç, okunmamış, bildirim noktası
+PantrixBadgedBox | badge on icon, corner badge, overlay badge | rozetli ikon, köşe rozeti
+PantrixKeycaps | keyboard shortcut, keycap, hotkey, key combination, kbd | klavye kısayolu, tuş, kısayol
+PantrixChip | pill, filter chip, input chip, token, removable tag, tag | çip, filtre, hap, kaldırılabilir etiket
+PantrixChoiceChip | single choice chip, filter, option chip | seçim çipi, tek seçim
+PantrixDivider | separator, line, rule, hr, Divider | ayırıcı, çizgi
+PantrixHorizontalDivider | separator, horizontal rule, line, Divider | yatay ayırıcı, çizgi
+PantrixVerticalDivider | separator, vertical line | dikey ayırıcı, çizgi
+PantrixSpinner | loading, activity indicator, busy, indeterminate progress, ProgressView, UIActivityIndicatorView | yükleniyor, bekleme, dönen halka
+PantrixProgressCircle | circular progress, progress ring, percent, completion, determinate progress, Gauge | ilerleme halkası, yüzde, tamamlanma
+PantrixSkeleton | placeholder, shimmer, loading placeholder, redacted | iskelet, yer tutucu, yükleniyor
+PantrixSkeletonText | placeholder text, loading lines, shimmer text | iskelet metin, yüklenen satırlar
+
+PantrixTextField | input, text box, form field, entry, outlined input, TextField, UITextField | giriş, metin alanı, form alanı, yazı kutusu
+PantrixFilledTextField | filled input, floating label, text box, form field, TextField | dolgulu alan, yüzen etiket, metin alanı
+PantrixSecureTextField | password, pin, secret, hidden input, show password, SecureField | parola, şifre, pin, gizli alan
+PantrixFilledSecureTextField | password, pin, filled password field, SecureField | parola, şifre, dolgulu parola alanı
+PantrixAutoResizeTextField | autosize input, shrink to fit, amount input, large number | küçülen alan, tutar girişi, büyük sayı
+PantrixFilledAutoResizeTextField | autosize input, filled amount field, shrink to fit | dolgulu küçülen alan, tutar girişi
+PantrixTextArea | multiline input, comment box, message box, notes, TextEditor, UITextView | çok satırlı alan, yorum, not, mesaj kutusu
+PantrixFilledTextArea | filled multiline input, comment box, notes, TextEditor | dolgulu çok satırlı alan, yorum, not
+PantrixCheckbox | tick, agree, opt in, consent, terms, Toggle | onay kutusu, kabul, işaret
+PantrixTriStateCheckbox | indeterminate, select all, partial selection, mixed state | üç durumlu onay kutusu, tümünü seç, kısmi seçim
+PantrixRadioButton | option, single choice, exclusive option, Picker | radyo düğmesi, tek seçim, seçenek
+PantrixRadioGroup | options, single choice list, Picker | radyo grubu, seçenekler, tek seçim
+PantrixSwitchButton | toggle, on off, setting, Toggle, UISwitch | anahtar, aç kapa, ayar
+PantrixSegmentButton | segmented control, tabs in a form, view switcher, Picker segmented, UISegmentedControl | bölmeli seçim, segment, görünüm seçici
+PantrixSelect | dropdown, picker, combo box, choose one, Picker, Menu | açılır liste, seçim kutusu, seç
+PantrixMultiSelect | multiple choice, multi picker, tags input, choose several | çoklu seçim, birden çok seç
+PantrixFileDrop | file upload, drag and drop, attach, fileImporter, dropDestination | dosya yükleme, sürükle bırak, ekle
+PantrixFileItem | uploaded file, attachment row, upload progress | yüklenen dosya, ek satırı
+
+PantrixDatePicker | calendar, date range, day, month view, DatePicker, UIDatePicker, UICalendarView | takvim, tarih aralığı, gün seç
+PantrixDateTextField | date input, birthday, typed date | tarih alanı, doğum günü, tarih yaz
+PantrixDateFilledTextField | filled date input, birthday | dolgulu tarih alanı, doğum günü
+PantrixTimePicker | clock, hour, minute, wheel, DatePicker hourAndMinute | saat seçici, dakika, saat
+PantrixTimeTextField | time input, typed time, hour | saat alanı, saat yaz
+PantrixTimeFilledTextField | filled time input, hour | dolgulu saat alanı
+PantrixElasticDatePicker | relative time, last 15 minutes, date range filter, dashboard period, log range | göreli zaman, son 15 dakika, dönem filtresi
+
+PantrixCard | tile, panel, box, GroupBox | kart, kutu, panel
+PantrixCardSkeleton | loading card, placeholder card | yüklenen kart, iskelet kart
+PantrixSurface | container, background, panel, elevation | yüzey, zemin, kap
+PantrixScaffold | app frame, layout, bottom bar, TabView, NavigationSplitView | uygulama iskeleti, düzen, alt bar
+PantrixPageScaffold | page, screen, header and footer, scrolling page, List | sayfa iskeleti, ekran, alt eylemler
+PantrixLazyPageScaffold | long page, lazy list, feed, List, LazyVStack | uzun sayfa, tembel liste, akış
+PantrixShowcaseScaffold | sign in, login, onboarding, form beside a picture, split screen | giriş ekranı, oturum aç, tanıtım
+PantrixAccordion | collapsible, expandable, faq, disclosure, DisclosureGroup | akordeon, açılır bölüm, sık sorulan sorular
+PantrixTabs | tab bar, sections, switcher, pager, TabView | sekmeler, bölümler
+PantrixTopBar | navigation bar, app bar, title bar, large title, header, toolbar | üst bar, başlık çubuğu, büyük başlık
+PantrixBackButton | back, navigate up, chevron | geri düğmesi, geri
+PantrixToolbar | action bar, editor tools, overflow menu, ToolbarItemGroup | araç çubuğu, eylemler, taşan menü
+PantrixStatusBar | footer info, editor status, connection state, bottom info | durum çubuğu, bağlantı durumu, alt bilgi
+PantrixAlert | banner, message, warning, error box, callout, notice, inline message | uyarı, bilgi kutusu, hata iletisi
+PantrixEmptyState | no results, nothing here, zero state, ContentUnavailableView | boş durum, sonuç yok, kayıt yok
+
+PantrixBreadcrumb | path, trail, hierarchy, where am I | içerik yolu, konum, hiyerarşi
+PantrixNavigationBar | tab bar, bottom navigation, TabView, UITabBar | alt gezinme, alt bar, sekme çubuğu
+PantrixNavigationRail | side navigation, narrow sidebar, iPad navigation | yan ray, yan gezinme
+PantrixSidebar | drawer, side menu, NavigationSplitView, source list | yan menü, kenar çubuğu, çekmece
+
+View.pantrixDialog | alert, confirmation, are you sure, delete confirmation, modal, alert, confirmationDialog, UIAlertController | iletişim kutusu, onay, emin misiniz, silme onayı
+View.pantrixModal | overlay, custom dialog, lightbox, search overlay, fullScreenCover | katman, özel pencere, arama katmanı
+View.pantrixSheet | bottom sheet, side sheet, drawer, detents, sheet, UISheetPresentationController | alt sayfa, yan sayfa, çekmece
+PantrixMenu | context menu, dropdown, more, overflow, Menu, UIMenu | menü, açılır menü, diğer eylemler
+PantrixMenuItem | menu row, action row | menü satırı, eylem
+PantrixPopover | bubble, floating panel, popover, UIPopoverPresentationController | balon, açılır panel
+PantrixTooltip | hint, help tag, hover text, help | ipucu, açıklama balonu
+PantrixSnackbarHost | toast, message, undo, notification, short message | kısa ileti, geri al, bildirim
+View.pantrixCommandPalette | quick search, launcher, spotlight, command k, search everything | komut paleti, hızlı arama, her yerde ara
+PantrixDiagnosticsInspector | debug panel, accessibility checks, contrast check, layout inspector | tanılama, hata ayıklama paneli, erişilebilirlik denetimi
+
+PantrixCarousel | pager, slider, gallery, onboarding pages, TabView page style, UIPageViewController | kaydırmalı galeri, sayfalı kartlar
+PantrixCodeBlock | code snippet, syntax highlighting, terminal output, monospaced | kod parçası, renkli kod, uçbirim çıktısı
+PantrixCodeEditor | editor, source editor, syntax highlighting, script, TextEditor, UITextView | kod düzenleyici, kaynak düzenleyici
+PantrixDataTable | grid, table, sortable columns, rows, spreadsheet, Table | tablo, ızgara, sıralanan sütunlar
+PantrixDiffView | compare, changes, patch, before and after, side by side | karşılaştırma, değişiklikler, fark
+PantrixGraph | network, nodes and edges, flow, dag, dependency graph, topology | graf, ağ, düğümler, bağımlılıklar
+PantrixGraphFoldButton | collapse node, expand node | düğümü katla, düğümü aç
+PantrixGraphZoom | zoom controls, zoom in, zoom out, fit | yakınlaştırma düğmeleri, sığdır
+PantrixJsonView | json, payload, api response, tree of values | json, yanıt, veri ağacı
+PantrixListItem | row, cell, list row, settings row, List, UITableViewCell | liste satırı, hücre, ayar satırı
+PantrixPagination | pages, next page, pager, page numbers | sayfalama, sonraki sayfa, sayfa numaraları
+PantrixPageSize | rows per page, items per page | sayfa başına satır
+PantrixPageJump | go to page, page number field | sayfaya git
+PantrixTreeView | outline, hierarchy, file tree, folders, OutlineGroup | ağaç, hiyerarşi, klasörler
+PantrixLazyTreeView | large tree, lazy outline, file browser, OutlineGroup | büyük ağaç, dosya gezgini
+PantrixTag | label, status, category, pill, badge | etiket, durum, kategori
+
+PantrixChart | combined chart, axes, series, lines and bars, Swift Charts, Chart | karma grafik, eksenler, seriler
+PantrixLineChart | trend, time series, LineMark | çizgi grafik, eğilim, zaman serisi
+PantrixAreaChart | filled line, stacked area, AreaMark | alan grafiği, dolgulu çizgi, yığılmış alan
+PantrixRangeChart | min max, band, high low, error band | aralık grafiği, en az en çok, bant
+PantrixBarChart | column chart, histogram, stacked bars, grouped bars, BarMark | çubuk grafik, sütun grafik, histogram
+PantrixWaterfallChart | bridge chart, profit and loss, running total | şelale grafiği, kâr zarar, ara toplam
+PantrixCandlestickChart | stock, ohlc, price, trading | mum grafiği, borsa, fiyat
+PantrixPieChart | donut, share, proportion, SectorMark | pasta grafik, halka grafik, pay
+PantrixGauge | speedometer, dial, meter, Gauge | gösterge, kadran, ibre
+PantrixMeterGroup | segmented bar, storage usage, share bar, stacked meter | bölmeli çubuk, depolama kullanımı, paylar
+PantrixStatusTracker | uptime, incident history, status page, heat strip | çalışma süresi, kesinti geçmişi, durum sayfası
+PantrixSparkline | small chart, inline chart, trend in a row, kpi | küçük grafik, satır içi grafik, eğilim
+PantrixScatterChart | bubble chart, correlation, points, PointMark | dağılım grafiği, kabarcık grafiği, ilişki
+PantrixRadarChart | spider chart, web, skills, compare profiles | radar grafik, ağ grafiği, yetkinlikler
+PantrixPolarChart | wind rose, coxcomb, radial bars, angles | kutupsal grafik, rüzgâr gülü, ışınsal çubuk
+PantrixHeatmap | matrix, calendar heatmap, density, grid of colours | ısı haritası, matris, takvim ısısı
+PantrixTreemap | nested rectangles, disk usage, shares in groups | ağaç haritası, disk kullanımı, iç içe paylar
+PantrixFunnelChart | conversion, steps, drop off, sales funnel | huni grafiği, dönüşüm, aşamalar
+PantrixSankeyChart | flow, energy flow, from to, streams | akış grafiği, sankey, nereden nereye
+PantrixGanttChart | timeline, schedule, project plan, tasks | gantt, iş takvimi, proje planı
+
+PantrixListDetailScaffold | master detail, two columns, split view, NavigationSplitView | liste ve ayrıntı, iki sütun, bölünmüş görünüm
+PantrixSupportingPaneScaffold | inspector, side panel, extra pane, inspector | yardımcı panel, yan panel, denetçi
+PantrixTwoPane | two columns, side by side, split | iki panel, yan yana
+PantrixTabletopLayout | half folded, laptop posture, foldable, hinge | masaüstü duruşu, yarı katlı, menteşe

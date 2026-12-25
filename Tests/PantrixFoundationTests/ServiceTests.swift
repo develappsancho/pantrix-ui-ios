@@ -112,12 +112,53 @@ struct TemporaryFileTests {
     }
 }
 
+struct ShareSheetTests {
+    /// Opens the share sheet over a hosted theme, answers it as iOS does, and gives what the library made of it.
+    private func shared(_ answer: @MainActor (UIActivityViewController) -> Void) async throws -> PantrixShareResult {
+        var sheet: (any PantrixShareSheet)?
+        let hosted = try await HostedView { PantrixTheme { ShareSheetReader { sheet = $0 } } }
+        let share = try #require(sheet)
+        let result = Task { await share.share("Order 1042", title: nil) }
+        var opened: UIActivityViewController?
+        try await hosted.settle {
+            opened = hosted.presented as? UIActivityViewController
+            return opened != nil
+        }
+        answer(try #require(opened))
+        opened?.dismiss(animated: false)
+        return await result.value
+    }
+
+    @Test func `what a share came to is told, once however often iOS says it`() async throws {
+        let left = try await shared { sheet in
+            let handler = sheet.completionWithItemsHandler
+            handler?(.mail, false, nil, nil)
+            handler?(nil, false, nil, nil)
+        }
+        #expect(left == .cancelled)
+        #expect(try await shared { $0.completionWithItemsHandler?(.mail, true, nil, nil) } == .shared)
+    }
+}
+
+/// Hands over the share sheet of the theme it stands in.
+private struct ShareSheetReader: View {
+    @Environment(\.pantrixShareSheet) private var sheet
+    let told: ((any PantrixShareSheet)?) -> Void
+
+    var body: some View { Color.clear.onAppear { told(sheet) } }
+}
+
 struct TagTests {
     @Test func `a key is written in small letters and digits, one separator between its words`() {
         #expect(pantrixTestTagOf("Button", tagKey: "save") == "Button_save")
         #expect(pantrixTestTagOf("Button", tagKey: "Save Draft") == "Button_save_draft")
         #expect(pantrixTestTagOf("Button", tagKey: "--orders//2026--") == "Button_orders_2026")
         #expect(pantrixTestTagOf("Button", tagKey: "save", scope: "Checkout.Payment") == "Checkout.Payment.Button_save")
+        #expect(
+            pantrixTestTagOf("Button", tagKey: "İptal") == "Button_i_ptal",
+            "in small letters it has a dot of its own"
+        )
+        #expect(pantrixTestTagOf("Button", tagKey: "Café 2") == "Button_caf_2")
         let long = String(repeating: "a", count: maxTagKeyLength - 1)
         #expect(pantrixTestTagOf("Button", tagKey: long + "aaaa") == "Button_\(long)a")
         #expect(pantrixTestTagOf("Button", tagKey: long + "_more") == "Button_\(long)", "it ends in no separator")

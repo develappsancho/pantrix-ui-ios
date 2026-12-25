@@ -26,6 +26,12 @@ let help = """
       ./pantrix lint
           The library's own rules, and over the demo the ones an app keeps. An app runs those over its own sources
           with `pantrix-lint`, a command of the package in Tools/.
+      ./pantrix docs
+          Reads the guides, the files at the root and the skill for coding assistants: their two languages against one
+          another, their links, and the library's names and calls in them.
+      ./pantrix ai
+          Writes the library for coding assistants into ai/generated: an index, a page for each component, the API, the
+          guides, the library as data and the skill.
       ./pantrix api [--update]
           Compares the public API with the dumps in API/; --update writes them anew, for a change that is meant, and
           names the calls that would no longer compile.
@@ -97,6 +103,11 @@ do {
         passed = check.report("Format", try check.format())
     case "lint":
         passed = check.report("Lint", try Lint.findings(in: repository) + check.demoFindings())
+    case "docs":
+        passed = check.report("Documents", try DocumentCheck.findings(in: repository))
+    case "ai":
+        let command = ["swift", "run", "pantrix-documents", "write", "ai/generated"]
+        passed = check.report("Documents for assistants, in ai/generated", try check.assistantDocuments(command))
     case "api":
         let symbols = try builtSymbols()
         if has("--update", in: &arguments) {

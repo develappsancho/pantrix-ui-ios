@@ -4,7 +4,7 @@ import SwiftUI
 public enum PantrixWindowWidthClass: CaseIterable, Comparable, Hashable, Sendable {
     /// Under 600 points: a phone held upright, an iPad's narrow split.
     case compact
-    /// From 600 points: a large phone on its side, an iPad's half.
+    /// From 600 points: a small phone on its side, an iPad's half.
     case medium
     /// From 840 points: an iPad, the inner screen of a folding iPhone.
     case expanded

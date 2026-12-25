@@ -49,7 +49,7 @@ extension PantrixStrings {
         /// What a list of choices says in place of its rows while it has none: a select with no options.
         public var noOptions: String = "No options"
 
-        /// What a list that is being searched says while nothing in it matches what was typed.
+        /// What a list or a code editor that is being searched says while nothing in it matches what was typed.
         public var noMatches: String = "No matches"
 
         /// What a field that searches a list is called, and what it shows while it is empty, where its caller gives it
@@ -183,8 +183,8 @@ extension PantrixStrings {
         /// goes. `selectedCount` fills it in.
         public var selectedCountTemplate: String = "{count} selected"
 
-        /// What the end of a table's header is called, which a keyboard and a screen reader make its column wider and
-        /// narrower by, with `{label}` where the column's name goes. `columnWidth` fills it in.
+        /// What the end of a column's header in a table is called, by which a keyboard and a screen reader make the
+        /// column wider and narrower, with `{label}` where the column's name goes. `columnWidth` fills it in.
         public var columnWidthTemplate: String = "Width of {label}"
 
         /// What a chart is called where it is given no description of its own: a screen reader says it before the names
@@ -435,7 +435,7 @@ extension PantrixStrings {
         /// The choice of a range that starts now: Next 15 minutes.
         public var nextTime: String = "Next"
 
-        /// What the button that takes a choice is called.
+        /// What the button that takes the range chosen in an elastic date picker is called.
         public var apply: String = "Apply"
 
         /// What the button that takes an edit of a range that waits is called.
@@ -481,7 +481,8 @@ extension PantrixStrings {
         /// What it is told of an end that falls before the start.
         public var invalidDate: String = "Invalid date"
 
-        /// What a press on that button does, as a screen reader tells it.
+        /// What a press on the button that shows a range by its name does, as a screen reader tells it: the dates take
+        /// the name's place.
         public var showDates: String = "Show dates"
 
         /// A range by its name: the week of now.
@@ -612,10 +613,11 @@ extension PantrixStrings {
         /// where the number goes. `findingCount` fills it in.
         public var findingCountTemplate: String = "Findings: {count}"
 
-        /// What a finding whose node is gone, or that has none, says in place of being shown on the screen.
+        /// What a finding whose view is gone, or that has none, says in place of being shown on the screen.
         public var notOnScreen: String = "Not on screen"
 
-        /// What the button that opens the actions a page's bar has no room for is called.
+        /// What the button that opens the actions a bar has no room for is called: a page's, a toolbar's or a status
+        /// bar's.
         public var moreActions: String = "More actions"
 
         /// What a text area's counter says once its text is past its limit, with `{count}` where the number of
@@ -748,7 +750,7 @@ extension PantrixStrings {
         public var listOrEndTemplate: String = "{rest}, or {last}"
 
         /// The names a list does not say, counted, as the last of the list, with `{count}`: `3 more` in `a, b, and 3
-        /// more`. `list(_:more:conjunction:)` fills it in.
+        /// more`. `listWithMore(_:more:conjunction:)` fills it in.
         public var othersTemplate: String = "{count} more"
 
         /// What a screen reader hears of a tab whose document has changes that are not saved, after its label.

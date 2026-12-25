@@ -98,3 +98,6 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   the clock, the files, the haptics and the analytics.
 - `pantrix-lint`, a command in `Tools/`, reads an app's sources for controls without a `tagKey`, pictures that do not say
   what they show and sides that do not turn with the language.
+- `pantrix-documents`, a command in `ai/`, writes the library for coding assistants out of its own sources: `llms.txt`, a page
+  for each component with its examples and its API, the guides, the library as data, and a skill with its rules.
+- The guides in `docs/guides` say how one part of an app is done with the library, in English and in Turkish.

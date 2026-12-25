@@ -101,3 +101,6 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   koyduklarını taşır.
 - `Tools/`'taki `pantrix-lint` komutu bir uygulamanın kaynaklarında `tagKey`'i olmayan denetimleri, ne gösterdiğini söylemeyen
   resimleri ve dille birlikte dönmeyen yanları bulur.
+- `ai/`'daki `pantrix-documents` komutu kütüphaneyi kodlama asistanları için kendi kaynağından yazar: `llms.txt`, her bileşen
+  için örnekleri ve API'siyle bir sayfa, rehberler, veri olarak kütüphane ve kurallarını tutan bir beceri.
+- `docs/guides`'taki rehberler, bir uygulamanın bir bölümünün kütüphaneyle nasıl yapıldığını İngilizce ve Türkçe anlatır.

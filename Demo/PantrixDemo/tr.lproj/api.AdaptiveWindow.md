@@ -148,8 +148,8 @@ Bir pencerenin ne kadar geniş olduğu, bir düzenin değiştiği basamaklarla.
 
 ### medium
 
-> From 600 points: a large phone on its side, an iPad's half.
-600 puntodan itibaren: yatay tutulan büyük bir telefon, bir iPad'in yarısı.
+> From 600 points: a small phone on its side, an iPad's half.
+600 puntodan itibaren: yatay tutulan küçük bir telefon, bir iPad'in yarısı.
 
 ### expanded
 

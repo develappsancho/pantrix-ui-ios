@@ -26,6 +26,7 @@ public struct Check {
         var passed = try report("Format", format())
         passed = try report("Lint", Lint.findings(in: repository) + demoFindings()) && passed
         passed = try report("Public content", PublicContent.findings(in: repository)) && passed
+        passed = try report("Documents", DocumentCheck.findings(in: repository)) && passed
         guard builds else { return passed }
 
         let xcode = Xcode(repository: repository)
@@ -42,6 +43,7 @@ public struct Check {
             passed = report("Demo's texts", keys) && passed
         }
         passed = report("Tests", tested) && passed
+        passed = try report("Documents for assistants", assistantDocuments(["swift", "test"])) && passed
         guard built.succeeded else { return false }
         if tested.succeeded { passed = try reportMeasures(of: xcode) && passed }
 
@@ -51,6 +53,20 @@ public struct Check {
         passed = report("Parity", outcome.findings) && passed
         say("  " + (outcome.report.split(separator: "\n").first.map(String.init) ?? ""))
         return passed
+    }
+
+    /// Runs a command of the package in `ai/`, which writes the library for coding assistants, and says what went
+    /// wrong.
+    ///
+    /// - Parameter command: The command, without the package it is for.
+    public func assistantDocuments(_ command: [String]) throws -> [Finding] {
+        let run = command.prefix(2) + ["--package-path", "ai"] + command.dropFirst(2)
+        let result = try Shell.result(Array(run), in: repository.root)
+        guard result.status != 0 else { return [] }
+        let said = result.text.split(separator: "\n").filter { $0.contains("✘") || $0.contains("error:") }
+        return (said.isEmpty ? result.text.split(separator: "\n").suffix(3) : said).map {
+            Finding(file: "ai", rule: "Documents", message: String($0))
+        }
     }
 
     /// What breaks a rule in the demo, as an app that is held to them, and what is missing of its pages.

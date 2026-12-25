@@ -73,11 +73,17 @@ extension View {
 private struct AddedStyles: ViewModifier {
     let added: PantrixStyles
     @Environment(\.pantrixTheme) private var theme
+    @Environment(\.pantrixThemeAround) private var around
     @State private var kept = KeptTheme()
 
     func body(content: Content) -> some View {
         var values = theme.values
         values.styles = values.styles + added
-        return content.environment(\.pantrixTheme, kept.taking(values))
+        let changed = kept.taking(values)
+        return
+            content
+            .environment(\.pantrixTheme, changed)
+            // A theme further in takes from this one, the changes with it. Outside a theme there is none to take from.
+            .environment(\.pantrixThemeAround, around == nil ? nil : changed)
     }
 }

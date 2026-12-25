@@ -43,6 +43,28 @@ In Xcode: **File → Add Package Dependencies…**, with the same address.
 
 The library runs on iOS 18 and newer, on the iPhone, the iPad and the folding iPhone.
 
+## Guides
+
+How one part of an app is done with the library, from the problem to the test:
+
+| About | Guides |
+| :--- | :--- |
+| Tests and tools | [Testing a screen](./docs/guides/testing.md), [The accessibility tree](./docs/guides/accessibility-tree.md), [Previews](./docs/guides/previews.md), [Diagnostics](./docs/guides/diagnostics.md), [Lint](./docs/guides/lint.md), [Coding assistants](./docs/guides/ai.md) |
+| The window | [Adaptive layouts](./docs/guides/adaptive.md), [Adaptive rules](./docs/guides/adaptive-rules.md), [Recipes for whole screens](./docs/guides/adaptive-usage.md), [Where a list ends](./docs/guides/scroll-padding.md), [The system's bars](./docs/guides/system-bars.md) |
+| Text and language | [Typography](./docs/guides/typography.md), [Languages and words](./docs/guides/language.md), [The order of text](./docs/guides/text-order.md), [Dates and times](./docs/guides/date-time.md), [Numbers and amounts](./docs/guides/number-format.md) |
+| Input and what opens | [Fields for numbers](./docs/guides/number-keyboard.md), [Putting the keyboard away](./docs/guides/keyboard-dismissal.md), [Keyboard shortcuts](./docs/guides/keyboard-shortcuts.md), [What opens over a screen](./docs/guides/modal.md) |
+| The system's services | [The clipboard](./docs/guides/clipboard.md), [Files](./docs/guides/files.md), [Sharing](./docs/guides/sharing.md), [Exporting a chart](./docs/guides/chart-export.md), [Analytics](./docs/guides/analytics.md) |
+
+## Coding assistants
+
+The package writes itself for coding assistants, out of the sources of the version you take: an index, a page for each
+component with examples that compile, the API, the guides, and a skill with the library's rules.
+[The guide](./docs/guides/ai.md) says how an assistant is given them.
+
+```bash
+swift run --package-path .build/checkouts/pantrix-ui-ios/ai pantrix-documents skill .claude/skills
+```
+
 ## Building and checking
 
 Xcode 27.3 or newer. One command runs everything a change has to pass:
@@ -53,8 +75,8 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 
 | What | Command |
 | :--- | :--- |
-| Everything: format, lint, public content, the builds, the tests, the public API, parity | `./pantrix check` |
-| What needs no build: format, lint, public content | `./pantrix check --read-only` |
+| Everything: format, lint, public content, the documents, the builds, the tests, the public API, parity | `./pantrix check` |
+| What needs no build: format, lint, public content, the documents | `./pantrix check --read-only` |
 | The tests, or one suite of them | `./pantrix test`, `./pantrix test HostedViewTests` |
 | Every component's picture against the one that is kept, and keeping the ones that changed | `./pantrix screenshots`, `./pantrix screenshots --record` |
 | The library pressed from outside: fingers, a pointer, keys, and VoiceOver as it is heard | `./pantrix uitest --device "iPad mini (A20 Pro)"` |
@@ -63,7 +85,9 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 | The public API, and its dumps anew for a change that is meant | `./pantrix api`, `./pantrix api --update` |
 | The lines the tests run through and the size of each module | `./pantrix measure` |
 | Parity with the Compose Multiplatform library | `./pantrix parity` |
-| The tools' own tests | `swift test --package-path Tools` |
+| The guides and the files at the root: their two languages, their links, the library's names in them | `./pantrix docs` |
+| The library for coding assistants, into `ai/generated` | `./pantrix ai` |
+| The tools' own tests, and those of the documents for assistants | `swift test --package-path Tools`, `swift test --package-path ai` |
 
 The tests run on an iPhone 18 Pro Max simulator; `--device "iPhone 17"` takes another.
 

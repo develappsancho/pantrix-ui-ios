@@ -54,8 +54,8 @@ Yükselti ölçeği.
 
 ### followSystemBars
 
-> Whether the status bar, the keyboard and the system's own sheets follow `darkTheme` where it is given.
-Durum çubuğunun, klavyenin ve sistemin kendi sheet'lerinin, verildiğinde `darkTheme`'e uyup uymadığı.
+> Whether the status bar, the keyboard and the system's own sheets are as dark as the outermost theme, where that is given `darkTheme` or `colors`. It asks SwiftUI for it with `preferredColorScheme`, whose outermost call is the one that counts: a screen's own is not heard under the theme.
+En dıştaki temaya `darkTheme` ya da `colors` verildiğinde durum çubuğunun, klavyenin ve sistemin kendi sheet'lerinin o tema kadar koyu olup olmadığı. Bunu SwiftUI'dan `preferredColorScheme` ile ister; onun da en dıştaki çağrısı geçerlidir: temanın altındaki bir ekranın kendi çağrısı duyulmaz.
 
 ### haptics
 

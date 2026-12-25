@@ -93,10 +93,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: iPadOS'un pencere düğmeleri çubuğun başından 66 nokta alıyor; eylemler pencerenin genişliğine göre toplandığı için
         başlığa birkaç harflik yer kalıyor.
     *   Öneri: eylemlerin kaçının sığdığı, düğmelerin aldığı yer çıkarılarak hesaplanır.
-*   [ ] **`pantrix-lint` Xcode'un bir derleme adımında denenmedi (2026-12-24).**
-    *   Ne: bir Swift paketinin indirdiği kopyadan, komut satırında denendi. Xcode'da betiklerin korumalı alanı kapalı olmalı ve
-        yol başka; satırları Xcode'un beklediği biçimde.
-    *   Öneri: 13.7'nin rehberinde, denenerek.
+*   [x] **`pantrix-lint` Xcode'un bir derleme adımında denenmedi (2026-12-24).** Kapandı (2026-12-25, 13.7): örnek uygulamanın bir
+    kopyasında denendi, uyarı Xcode'da kendi satırında çıkıyor. Betiklerin korumalı alanı kapalı olmalı, komut da `env -i` ile
+    çalışmalı; ikisi de `docs/guides/lint.md`'de.
 *   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
     *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
     *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
@@ -290,6 +289,44 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: Compose Multiplatform kütüphanesinde bir düğmeye klavyeyle gelmek ipucunu açar. iOS'ta düğmeler klavye odağını yalnız Tam
         Klavye Erişimi açıkken alır, o da adını kendisi gösterebilir.
     *   Öneri: olduğu gibi kalır.
+*   [ ] **Kapanan bir katman VoiceOver'a söylenmiyor olabilir (2026-12-25).** Kodu okunarak bulundu.
+    *   Nerede: `Sources/PantrixFoundation/Overlay/WindowLayer.swift`, `close()`; `Sources/PantrixComponents/Overlay/Common/OverlayLayer.swift`.
+    *   Ne: `.screenChanged` yalnız katman ekranı kendine ayırırken gönderiliyor; katman giderken bu ayırma önceden kalkıyor.
+    *   Öneri: denenir, doğruysa kapanışta söylenir.
+*   [ ] **Kendi alanı odağı bırakan bir katman tuşlarını duymuyor olabilir (2026-12-25).** Kodu okunarak bulundu.
+    *   Nerede: `WindowLayer.swift`, katmanın sahnesi ve `leaveKeyboard()`.
+    *   Ne: bir dialog'daki alana yazıp Return'e basınca Escape ve `⌘.` duyulmayabilir, kapanınca da sayfadaki alan klavyeyi geri
+        almayabilir. Katmanın içeriğine bağlanan bir kısayol da içeride bir şey odağı alana kadar duyulmayabilir.
+    *   Öneri: denenir; katman, içinde odak kalmayınca tuşları kendisi alır.
+*   [ ] **Sayfanın bir kısayolu, üstündeki katmanda aynı tuşları kapatıyor (2026-12-25).** Kodu okunarak bulundu.
+    *   Nerede: `WindowLayer.swift`, `Sources/PantrixFoundation/Keyboard/PantrixShortcut.swift`.
+    *   Ne: katman, açıldığı yerin bağlı kısayollarını da alıyor; içindeki aynı kısayol bağlanmıyor ve `shadowedShortcut` diye
+        bildiriliyor.
+*   [ ] **Dosyalarda ve paylaşmada eksikler (2026-12-25).** Hepsi kodu okunarak bulundu.
+    *   Nerede: `Sources/PantrixFoundation/Files/PantrixFileServices.swift`, `Keyboard/KeyboardModifiers.swift`.
+    *   Ne: seçilen ve bırakılan dosyaların geçici kopyaları silinmiyor ve belgesi bunu söylemiyor. Fotoğraf seçici yalnız resim
+        istendiğinde tür ayırmıyor: PNG isteyene HEIC gelebiliyor. Yüklenemeyen bir dosya sessizce düşüyor. `onPaste`, iOS'un
+        yapıştırma sorusunu açabilir; bir metin alanı ve SwiftUI'ın `PasteButton`'ı açmaz. `onPaste`'in, sistemin seçici, kaydetme
+        ve paylaşma pencerelerinin testi yok.
+*   [ ] **Bazı bileşenler adsız kalınca bildirilmiyor (2026-12-25).** Kodu okunarak bulundu.
+    *   Ne: `accessibilityLabel: nil` verilen bir ikon düğmesi ağaçtan etiketiyle birlikte çıkıyor, `missingName` susuyor. Adı
+        verilmeyen bir dialog, sheet, popover ve modal da bildirilmiyor; boş metin verilen bildiriliyor.
+    *   Öneri: basılabilen ya da ekranı kendine ayıran bir şey adsız kalınca bildirilir.
+*   [ ] **İskeletler yatay bir telefonda iki ayrı genişlik okuyor (2026-12-25).** Kodu okunarak bulundu.
+    *   Nerede: `ListDetailScaffold.swift`, `SupportingPaneScaffold.swift`; öteki iskeletler `PageFrame.swift`, `ShowcaseScaffold.swift`.
+    *   Ne: liste ve ayrıntı ile yardımcı panel güvenli alanın içini ölçüyor, ötekiler payı ekliyor. Yatay tutulan büyük bir
+        telefonda pencere `expanded`, `paneCount()` 2 iken iskelet tek panel gösteriyor. Rehberler bugünkünü anlatıyor.
+    *   Öneri: sahibinin kararı: panellere yer kalmadığı için böyle bırakılabilir.
+*   [ ] **`PantrixTwoPane` panellerine kendi yerlerini söylemiyor (2026-12-25).**
+    *   Ne: liste ve ayrıntı, yardımcı panel ve masa düzeni içindekilere kendi yerlerini `pantrixWindow` olarak veriyor,
+        `PantrixTwoPane` vermiyor. Bir kitabın yarısındaki panelde `paneCount()` 2 diyor, çünkü panel pencerenin duruşunu koruyor.
+*   [ ] **Önizleme temasına dil ve yazı boyutu verilemiyor (2026-12-25).** `PantrixTestTheme`'de ikisi de var,
+    `PantrixPreviewTheme`'de yok; yolu temanın dışına konan `.environment(\.locale, …)`.
+*   [ ] **`PantrixTextArea(…) { gönder() }` derlenmiyor (2026-12-25).** Sondaki closure `leadingIcon`'a gidiyor; `onSubmit:` adıyla
+    yazılmalı. Öneri: belgesi söylesin.
+*   [ ] **Testi olmayanlar (2026-12-25).** İskeletin alt çubuğunun üstünde klavye ve orada duran odak; `PantrixTwoPane`'in yönü
+    değişince panellerin durumunu koruması; bir uygulamanın verdiği `accessibilityIdentifier`'ın bileşeninkinin yerine
+    geçmesi; bir katmanın SwiftUI'ın kendi `.sheet`'inin üstünde açılması.
 
 ## 2. Eşitlik
 

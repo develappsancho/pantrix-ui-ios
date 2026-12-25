@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. Sırada 13.7 var, belgeler. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. 13.7'nin rehberleri ve asistan belgeleri aynı gün bitti; MCP sunucusunun biçimi sahibinin cevabını bekliyor. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -436,7 +436,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 13.4 | Bileşenler | Altı aşama, aşağıda | Her aşamada: API eşit, testler, açık ve koyu görüntüler, önizlemeler, simülatörde deneme | Çok büyük |
 | 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Tamamlandı (2026-12-24): simülatörde ölçülen hızlar, iPad mini'de ve iPhone Duo'da bir tur; telefondaki tur sahibiyle | Orta |
 | 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Tamamlandı (2026-12-25): 127 sayfa ve API'leri iki dilde çizilir, 127 sayfanın akışı geçti | Büyük |
-| 13.7 | Belgeler | Rehberler, `ai/`, MCP | İki dilin denetimi, belge testleri | Orta |
+| 13.7 | Belgeler | Rehberler, `ai/`, MCP | Rehberler ve asistan belgeleri tamamlandı (2026-12-25): 25 rehber iki dilde, belgeler kaynaktan; MCP kaldı | Orta |
 | 13.8 | Yayın | İzlenen commit 1.0.0'a, sürümün etiketi, yayın betiği; sonra site | Boş bir uygulama paketi adresinden alır ve çalışır | Orta |
 
 **13.2'de yazılanlar (2026-12-22):**
@@ -671,10 +671,32 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 API sekmesinin Türkçesinin sonucu:
 
 *   **5.092 metin:** sayfaların listelediği 612 bildirimin söylediği her şey, kütüphanenin kaynağından okunan İngilizcesiyle birlikte. Türkçesi `tr.lproj/api.<Sayfa>.md`'de durur: `> ` ile başlayan satırda İngilizcesi, altında Türkçesi. Bir metin birden çok yerde söyleniyorsa bir kez yazılır.
-*   **Denetim:** `ApiTurkishTests`, Türkçesi olmayan ya da artık söylenmeyen bir metin kalınca düşer; kütüphanenin bir belge yorumunu değiştiren, Türkçesini de değiştirir.
+*   **Denetim:** `ApiTurkishTests` (13.7'de `ai/` paketine geçti), Türkçesi olmayan ya da artık söylenmeyen bir metin kalınca düşer; kütüphanenin bir belge yorumunu değiştiren, Türkçesini de değiştirir.
 *   **Demo'da:** API sekmesi `name` ve `body` adlı üyeleri hiç göstermiyordu; bir dilimin adı ve yazı ölçeğinin gövde metni artık görünüyor.
 *   **Kütüphanenin belgesinde:** çevirirken yanlış ya da belirsiz çıkan 40 kadar cümle düzeldi: iki panelli iskeletin kaç panel gösterdiği, grafın geri oku, bir düğmenin bildirdiği eylemin adı (`click`), reddedilen değerler.
 *   **Bakılan:** iPhone 17e'de "Button" sayfasının API'si, iki dilde. Öteki sayfaların metinleri ekranda tek tek okunmadı.
+
+13.7'nin sonucu:
+
+*   **25 rehber**, `docs/guides`, İngilizce ve Türkçe: testler, erişilebilirlik ağacı, önizlemeler, tanılama, lint, kodlama
+    asistanları, uyarlanabilir düzenler (üç rehber), listenin bittiği yer, sistemin çubukları, tipografi, dil, metnin sırası,
+    tarih, sayılar, sayı alanları, klavyeyi kapatmak, kısayollar, üstte açılanlar, pano, dosyalar, paylaşmak, grafiği dışa
+    aktarmak, analitik. Ölçünün Material 3, web ve imleç rehberleri burada yok: konuları iOS'ta yok ya da başka rehberde.
+*   **Asistan belgeleri**, `ai/`: bağımlılığı olmayan bir Swift paketi kütüphaneyi yanında durduğu kaynaktan yazar. Bir uygulama
+    onu elindeki kopyadan çalıştırır, belgeler de hep kullandığı sürümü anlatır. `llms.txt`, 127 sayfa, dört modülün API'si,
+    rehberler, veri olarak kütüphane (`pantrix-ui-ios.json`, şemasıyla) ve beceri (`SKILL.md`, on başvuru); çoğu Türkçe de.
+    Demo'nun okuyucusuyla aynı kodu kullanır (`Demo/PantrixDemo/Reading`): demo'da görünenle belgede yazan ayrılamaz.
+*   **Denetim:** `./pantrix docs` rehberlerin iki dilini birbirine karşı, içlerindeki her `Pantrix…` adını, üyeyi ve çağrının
+    argümanlarını kütüphaneye karşı okur; demo'nun derlenen 986 örneğinde hiçbir şey bulmadığı bir testle sabit. Rehberlerin
+    kodu yazılırken bir kez de gerçekten derlendi. `ai/Tests` her açık adın belgesiyle ve Türkçesiyle orada olduğunu tutar;
+    böylece Türkçesi olmayan 486 metin daha bulundu ve yazıldı.
+*   **Yazarken bulunan ve düzeltilenler:** `İ` harfli bir anahtarın etiketine birleşen bir nokta giriyordu; `.pantrixStyles`'ın
+    içindeki bir tema o bölümün stillerini kaybediyordu; `colors: .dark` verilen temanın durum çubuğu cihazınki gibi
+    kalıyordu; paylaşım penceresi iki kez cevap verince uygulama kapanabiliyordu; snackbar'ın süresi olaylarda küçük harfle
+    yazılıyordu.
+*   **Bulunan ve bekleyenler** `docs/OPEN_ITEMS.md`'de, 2026-12-25 tarihiyle.
+*   **Denenmeyen:** rehberlerin iOS'un kendi davranışını anlattığı yerler Apple'ın belgelerine dayanıyor; hangileri olduğunu her
+    rehber kendi sonunda söylüyor. Beceri bir asistanla denenmedi.
 
 13.4'ün aşamaları:
 
@@ -697,7 +719,8 @@ API sekmesinin Türkçesinin sonucu:
 *   **5. aşama (`data`), 1.0.0'ın getirdikleriyle:** grafın iki parmakla kaydırılması ve kartlarının yakınlaştırma düğmelerinin üstünde kalmaması; iki ağaçta `trailing` ve `rowAction`'ın `style`'dan önceki yeri; kopyalama düğmelerinin ipucu ve ikinci kopyanın söylenmesi; listeye dönen tablonun sıralama adlarının altındaki kaydırma çubuğu ve kaydın bütün değerlerinin okunması; kod renklerinde `annotation`; editörde imlecin satırının bütünüyle görünmesi; hızlı basılan ok tuşları.
 *   **6. aşama (`chart`), 1.0.0'ın adlarıyla:** `stacking`, `orientation`, `sizes` (`BubbleSizes`), `SankeyAlign.Start` ve `End`, `RadialGrid`, `ChartColorScale`, `ChartColorBand`, `ChartDecimationAlgorithm`; her grafikte tek parametre sırası; `ChartDataLabels`'ın `priority`'si; ok tuşlarının gittiği yerin söylenmesi; on binlerce noktanın hızı; değer etiketlerinin, ipucunun ve adların çakışma kuralları.
 *   **13.5:** yukarıdaki ölçüyle bütün bileşenler bir kez daha gezilir; uygulamalar için lint, `onSelect` verilip `tagKey` verilmeyen grafiği de bildirir.
-*   **13.7:** rehberler ve MCP 1.0.0'ın belgelerini ölçü alır.
+*   **13.7:** rehberler ve MCP 1.0.0'ın belgelerini ölçü alır. Rehberler ve asistan belgeleri tamamlandı (2026-12-25), sonucu
+    aşağıda; MCP sunucusu sahibinin cevabını bekliyor.
 *   **13.8:** bu kütüphanenin 1.0.0'ı öteki 1.0.0'ı izler. 1.1.0'ın getirdikleri sonraki sürümle gelir. Yayın sahibinin açık sözüyle yapılır.
 *   Android'de bileşenler Kotlin'den Kotlin'e yazılmıştı; burada dil, yerleşim ve test araçları da değişiyor. Bu yüzden her adım Android'deki karşılığından büyüktür.
 *   3. aşama en geniş ve en belirsiz olandı: açılan pencerelerin çözümüyle başladı.

@@ -27,6 +27,8 @@ nonisolated struct ApiEntry: Identifiable, Sendable {
     let text: DocText
     let calls: [Call]
     let members: [Member]
+    /// The file it is written in, from the folder of the source: `PantrixComponents/Elements/Button/Button.swift`.
+    var file = ""
 
     var id: String { name }
 
@@ -41,7 +43,8 @@ nonisolated struct ApiEntry: Identifiable, Sendable {
             calls: calls.map {
                 Call(id: $0.id, signature: $0.signature, text: $0.text.saying(words), parameters: $0.parameters)
             },
-            members: members.map { Member(id: $0.id, name: $0.name, type: $0.type, text: $0.text.saying(words)) }
+            members: members.map { Member(id: $0.id, name: $0.name, type: $0.type, text: $0.text.saying(words)) },
+            file: file
         )
     }
 }
@@ -58,23 +61,30 @@ actor LibrarySource {
 
     private let folder: URL?
     private let translations: [URL]
+    private let isWhole: Bool
     private var entries: [String: ApiEntry] = [:]
+    private var parsed: [String: [SwiftDeclaration]] = [:]
 
     /// - Parameters:
     ///   - folder: The folder the source is in.
     ///   - turkish: The files that say in Turkish what the documentation in it says: see `turkish`.
-    init(_ folder: URL?, turkish: [URL] = []) {
+    ///   - isWhole: Whether all of it is asked for, and each file is kept once it is read, and not a page's part.
+    init(_ folder: URL?, turkish: [URL] = [], isWhole: Bool = false) {
         self.folder = folder
+        self.isWhole = isWhole
         translations = turkish
     }
 
-    private lazy var files: [Data] = {
+    private lazy var files: [(path: String, text: Data)] = {
         guard let folder, let found = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil) else {
             return []
         }
         return found.compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }
             .sorted { $0.path < $1.path }
-            .compactMap { try? Data(contentsOf: $0, options: .mappedIfSafe) }
+            .compactMap { file in
+                let path = file.standardizedFileURL.path.dropFirst(folder.standardizedFileURL.path.count + 1)
+                return (try? Data(contentsOf: file, options: .mappedIfSafe)).map { (String(path), $0) }
+            }
     }()
 
     /// The Turkish of each text of the documentation, by the English: a paragraph, an item of a list, or what is said
@@ -103,8 +113,12 @@ actor LibrarySource {
         let owner = parts.count > 1 ? parts.dropLast().joined(separator: ".") : nil
         let wanted = Data(last.utf8)
         var found: [SwiftDeclaration] = []
-        for file in files where file.range(of: wanted) != nil {
-            let declared = SwiftFile(String(decoding: file, as: UTF8.self)).declarations
+        var path = ""
+        for file in files where file.text.range(of: wanted) != nil {
+            let before = found.count { $0.kind != .extended }
+            defer { if path.isEmpty, found.count(where: { $0.kind != .extended }) > before { path = file.path } }
+            let declared = parsed[file.path] ?? SwiftFile(String(decoding: file.text, as: UTF8.self)).declarations
+            if isWhole { parsed[file.path] = declared }
             if let owner {
                 for type in declared where type.name == owner && (type.isPublic || type.kind == .extended) {
                     found += type.members.filter { $0.name == last && ($0.isPublic || type.isPublic) }
@@ -113,7 +127,8 @@ actor LibrarySource {
                 found += declared.filter { $0.name == last && ($0.isPublic || $0.kind == .extended) }
             }
         }
-        let entry = Self.entry(name, found)
+        var entry = Self.entry(name, found)
+        entry?.file = path
         entries[name] = entry
         return entry
     }

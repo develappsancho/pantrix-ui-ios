@@ -9,3 +9,6 @@ xcuserdata/
 
 # Each developer's own signing (Demo/Config/Demo.xcconfig).
 Local.xcconfig
+
+# What pantrix-documents writes for coding assistants (ai/).
+/ai/generated/

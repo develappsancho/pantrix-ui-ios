@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pantrix UI iOS",
+  "description": "Pantrix UI iOS as data, for coding assistants and tools: the library's modules, the demo's pages with their examples, the components, and every public declaration with its parameters. It is written from the library's sources and the demo's, in English as pantrix-ui-ios.json and in Turkish as tr/pantrix-ui-ios.json. What would say nothing is left out; the description of a field says what it is then.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "library",
+    "categories",
+    "pages",
+    "components",
+    "declarations",
+    "icons"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Where this schema is: its file name beside the document.",
+      "type": "string"
+    },
+    "library": {
+      "$ref": "#/$defs/library"
+    },
+    "categories": {
+      "description": "The groups the demo shows its pages in, in its order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "pages": {
+      "description": "The demo's pages, in its order: a component's, or a page of the theme, the window or a service.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "components": {
+      "description": "Every component, in the order of its page.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "declarations": {
+      "description": "Every public declaration that stands in no other type, what is added to Apple's types, and the types inside others, a module at a time.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/declaration"
+      }
+    },
+    "icons": {
+      "description": "The icons PantrixVector has by name, which the components draw with and an app may use too.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/note"
+      }
+    }
+  },
+  "$defs": {
+    "library": {
+      "description": "The library itself.",
+      "type": "object",
+      "required": [
+        "name",
+        "package",
+        "version",
+        "platform",
+        "description",
+        "modules"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "Pantrix UI iOS"
+        },
+        "package": {
+          "description": "The address an app takes the package from.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "version": {
+          "description": "The version of the sources the document was written from, or `unreleased`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "description": "The oldest system it runs on.",
+          "type": "string"
+        },
+        "description": {
+          "description": "What the library is, in Markdown.",
+          "type": "string",
+          "minLength": 1
+        },
+        "modules": {
+          "description": "The modules, in the order they depend on one another.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "What an app imports.",
+          "type": "string",
+          "pattern": "^Pantrix[A-Z][a-z]+$"
+        },
+        "description": {
+          "description": "What the module is for.",
+          "type": "string"
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "required": [
+        "key",
+        "title",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "How a page names the group.",
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "title": {
+          "description": "The group's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "description": "What the group holds, in a sentence.",
+          "type": "string"
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "key",
+        "title",
+        "category",
+        "path",
+        "summary",
+        "api",
+        "examples"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "The page's key, and the name of its Markdown file: `date-picker`.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "title": {
+          "description": "The page's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "description": "The key of the page's group.",
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "path": {
+          "description": "The page's Markdown, from the folder of the documents.",
+          "type": "string",
+          "pattern": "^(tr/)?pages/[a-z0-9-]+\\.md$"
+        },
+        "summary": {
+          "description": "What the page is for, in Markdown: a paragraph or more.",
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "description": "What the page's subject can do, one item each, in Markdown. None where it is left out.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "components": {
+          "description": "The components this is the page of. None where it is left out: a page of the theme, the window or a service.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "api": {
+          "description": "The names of the declarations the page documents, in its order.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "description": "The page's examples, in its order: code the demo compiles and draws.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/example"
+          }
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "required": [
+        "name",
+        "title",
+        "imports",
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "The name of its view.",
+          "type": "string",
+          "pattern": "^\\w+$"
+        },
+        "title": {
+          "description": "Its title.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "What it shows, in Markdown. Nothing where it is left out.",
+          "type": "string"
+        },
+        "imports": {
+          "description": "The modules its file imports.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "code": {
+          "description": "The view, and what else of its file it is built with.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ownNames": {
+          "description": "The names in the code that are the demo's own, and what each is. None where it is left out.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          }
+        }
+      }
+    },
+    "note": {
+      "description": "A name and what it is.",
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "name",
+        "module",
+        "category",
+        "page",
+        "description",
+        "keywords"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Its view, or the modifier that opens it: `PantrixButton`, `View.pantrixDialog`.",
+          "type": "string",
+          "pattern": "^(View\\.p|P)antrix\\w+$"
+        },
+        "module": {
+          "description": "The module it is imported from.",
+          "type": "string"
+        },
+        "category": {
+          "description": "The key of its page's group.",
+          "type": "string"
+        },
+        "page": {
+          "description": "The key of its page.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "description": {
+          "description": "What it is, in Markdown.",
+          "type": "string",
+          "minLength": 1
+        },
+        "keywords": {
+          "description": "The words it is also known by, SwiftUI's and UIKit's names of it among them.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "tags": {
+          "description": "What its automation tags start with: `Button` for `Button_save`. None where it is left out: it takes no `tagKey`.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]\\w*$"
+          }
+        }
+      }
+    },
+    "declaration": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "module",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "`PantrixButton`, `PantrixGraph.exporting` for what is inside a type, or `View.pantrixMenu` for what is added to one of Apple's.",
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "description": "What it is, by its keyword.",
+          "type": "string",
+          "enum": [
+            "struct",
+            "class",
+            "actor",
+            "enum",
+            "protocol",
+            "func",
+            "var",
+            "let",
+            "typealias"
+          ]
+        },
+        "module": {
+          "description": "Its module.",
+          "type": "string"
+        },
+        "source": {
+          "description": "The file it is written in, from the root of the repository.",
+          "type": "string",
+          "pattern": "^Sources/Pantrix\\w+/.+\\.swift$"
+        },
+        "isView": {
+          "description": "Whether it is a view. It is none where this is left out.",
+          "type": "boolean"
+        },
+        "signature": {
+          "description": "How it is written. Left out where the calls say all of it.",
+          "type": "string"
+        },
+        "description": {
+          "description": "What the documentation says of it, in Markdown.",
+          "type": "string"
+        },
+        "calls": {
+          "description": "The ways to make it or to call it. None where it is left out.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        },
+        "members": {
+          "description": "The values of an `enum`, and what a type has for its callers. None where it is left out.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member"
+          }
+        },
+        "pages": {
+          "description": "The keys of the pages that document it. None where it is left out.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
+    "call": {
+      "type": "object",
+      "required": [
+        "signature"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "signature": {
+          "description": "How it is written.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "What the documentation says of it, in Markdown.",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "What it takes, in its order. Nothing where it is left out.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "returns": {
+          "description": "What it gives back, where the documentation says it.",
+          "type": "string"
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "Its type, as it is written.",
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "description": "What it is where a call leaves it out, as it is written. Without one it has to be given.",
+          "type": "string"
+        },
+        "description": {
+          "description": "What the documentation says of it. Empty where it says nothing.",
+          "type": "string"
+        }
+      }
+    },
+    "member": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "Its type, where it is written.",
+          "type": "string"
+        },
+        "description": {
+          "description": "What the documentation says of it, in Markdown.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

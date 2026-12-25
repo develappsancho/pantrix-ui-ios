@@ -77,8 +77,10 @@ public struct PantrixTheme<Content: View>: View {
     ///   - haptics: What plays the components' haptics: the device's own unless given.
     ///   - diagnostics: What takes the findings of the checks of the running screen: nothing is looked for unless
     ///     given.
-    ///   - followSystemBars: Whether the status bar, the keyboard and the system's own sheets follow `darkTheme` where
-    ///     it is given.
+    ///   - followSystemBars: Whether the status bar, the keyboard and the system's own sheets are as dark as the
+    ///     outermost theme, where that is given `darkTheme` or `colors`. It asks SwiftUI for it with
+    ///     `preferredColorScheme`, whose outermost call is the one that counts: a screen's own is not heard under the
+    ///     theme.
     ///   - iconSizes: The icon size scale.
     ///   - shadows: The shadow scale.
     ///   - content: What is drawn in the theme.
@@ -150,14 +152,19 @@ public struct PantrixTheme<Content: View>: View {
         if around == nil || root == nil {
             // The outermost theme stands for the window its content is drawn in.
             WindowTheme(window: window) { themed.modifier(ThemeChecks(theme: theme)) }
-                .preferredColorScheme(
-                    followSystemBars ? darkTheme.map { $0 ? ColorScheme.dark : .light } : nil
-                )
+                .preferredColorScheme(barScheme(of: theme))
         } else {
             themed
                 .modifier(GivenWindow(window: window))
                 .modifier(ThemeChecks(theme: theme))
         }
+    }
+
+    /// How dark the system's own bars are asked to be: as the theme, where the app chose how dark that is. Where it did
+    /// not, the theme follows the device, and so do the bars.
+    private func barScheme(of theme: PantrixThemeValues) -> ColorScheme? {
+        guard followSystemBars, darkTheme != nil || given.colors != nil else { return nil }
+        return theme.isDark ? .dark : .light
     }
 
     /// The theme this one comes to: what it is given over what the theme around has, over the preset's and Pantrix's

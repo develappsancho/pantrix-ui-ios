@@ -30,6 +30,14 @@ final class HostedView {
         window.rootViewController = nil
     }
 
+    /// How dark the system draws what is its own over the view: the status bar, the keyboard, its sheets.
+    var appearance: UIUserInterfaceStyle {
+        window.rootViewController?.traitCollection.userInterfaceStyle ?? .unspecified
+    }
+
+    /// What UIKit shows over the view: the share sheet, a window of files.
+    var presented: UIViewController? { window.rootViewController?.presentedViewController }
+
     /// What stops a test before it can look at anything.
     enum Missing: Error {
         case scene

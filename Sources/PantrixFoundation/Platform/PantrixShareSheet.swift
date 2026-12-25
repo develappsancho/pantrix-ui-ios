@@ -39,7 +39,12 @@ struct SystemShareSheet: PantrixShareSheet {
                 activityItems: [SharedText(text: text, title: title)],
                 applicationActivities: nil
             )
+            // iOS calls it again where an app was chosen, left, and the sheet is still there: only the first is an
+            // answer.
+            var isAnswered = false
             sheet.completionWithItemsHandler = { _, isCompleted, _, error in
+                guard !isAnswered else { return }
+                isAnswered = true
                 continuation.resume(returning: error != nil ? .failed : isCompleted ? .shared : .cancelled)
             }
             // An iPad shows it as a popover, which has to point somewhere: at the middle of the window, without an

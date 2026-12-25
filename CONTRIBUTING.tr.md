@@ -83,7 +83,12 @@ Aynı değişiklikte şunlarla gelir:
 - `Tests/Screenshots`'ta sahnesi, Compose Multiplatform kütüphanesindekinin adıyla ve sözcükleriyle, ve `Screenshots/`'ta açık
   ve koyu iki görüntüsü: `./pantrix screenshots --record`. Onlara bakılır: kayıt, ne gösterirse göstersin başarılı olur. O
   kütüphanenin bir kopyası bunun yanında duruyorsa görüntüler onun iOS görüntülerinin de üstüne konur;
-- demo'da bir sayfa, Maestro akışıyla.
+- demo'da bir sayfa, Maestro akışıyla;
+- `ai/keywords.txt`'teki satırı: bilindiği öteki adlar, İngilizce ve Türkçe.
+
+Açık bir bildirimin belgesinin söylediği Türkçe de okunur, demonun API sekmesinde ve kodlama asistanları için yazılan
+belgelerde: değişen bir yorumun Türkçesi de onunla değişir, `Demo/PantrixDemo/tr.lproj/api.<Page>.md`'de.
+`swift test --package-path ai` eksik olanı söyler.
 
 ## Pull request açmadan önce
 
@@ -148,6 +153,10 @@ Bir commit mesajı tek satırdır, `[TYPE][Summary]`, başka hiçbir şey değil
 - **Kod, belgeleri ve commit mesajları** İngilizcedir.
 - **Kökteki dosyalar** (bu dosya, README, değişiklik günlüğü, güvenlik politikası ve davranış kuralları) İngilizcedir,
   her birinin yanında bir Türkçe kopyası vardır (`*.tr.md`); ikisi birlikte değiştirilir.
+- **`docs/guides`'taki rehberler** İngilizce ve Türkçedir, `x.md` ve `x.tr.md`; ikisinin biçimi aynıdır: aynı başlıklar,
+  tablolar, listeler ve kod. `./pantrix docs` ikisini birbirine karşı, ikisindeki kütüphane adlarını da kütüphaneye karşı
+  okur.
+- **Kodlama asistanlarının okuduğu,** `ai/`'daki, İngilizcedir. Kaynaktan yazılanlar Türkçe de yazılır.
 - **`docs/`'taki kurgu ve açık maddeler** Türkçedir.
 
 ## Lisans

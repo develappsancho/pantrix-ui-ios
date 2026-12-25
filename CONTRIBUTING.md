@@ -80,10 +80,12 @@ It comes in the same change with:
 - its scene in `Tests/Screenshots`, by the name and with the words of the Compose Multiplatform library's, and its two
   pictures in `Screenshots/`, light and dark: `./pantrix screenshots --record`. Look at them: a recording succeeds whatever
   it shows. Where a checkout of that library stands beside this one they are laid over its pictures of iOS too;
-- a page in the demo, with its Maestro flow.
+- a page in the demo, with its Maestro flow;
+- its line in `ai/keywords.txt`: the words it is also known by, in English and in Turkish.
 
-What the documentation of a public declaration says is read in Turkish in the demo's API tab: a comment that changes has its
-Turkish changed with it, in `Demo/PantrixDemo/tr.lproj/api.<Page>.md`. `ApiTurkishTests` names what is missing.
+What the documentation of a public declaration says is read in Turkish too, in the demo's API tab and in the documents for
+coding assistants: a comment that changes has its Turkish changed with it, in `Demo/PantrixDemo/tr.lproj/api.<Page>.md`.
+`swift test --package-path ai` names what is missing.
 
 ## Before you open a pull request
 
@@ -151,6 +153,10 @@ A commit message is one line, `[TYPE][Summary]`, and nothing else: no body and n
 - **Code, its documentation and commit messages** are in English.
 - **The files at the root** (this one, the README, the changelog, the security policy and the code of conduct) are in
   English, each with a Turkish copy beside it (`*.tr.md`), and the two are changed together.
+- **The guides** in `docs/guides` are in English and in Turkish, `x.md` and `x.tr.md`, of the same shape: the same headings,
+  tables, lists and code. `./pantrix docs` reads the two against one another, and the library's names in both against the
+  library.
+- **What coding assistants read,** in `ai/`, is in English. What is written from the sources is written in Turkish too.
 - **The design and the open items** in `docs/` are in Turkish.
 
 ## Licence

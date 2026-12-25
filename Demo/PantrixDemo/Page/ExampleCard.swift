@@ -108,11 +108,12 @@ private struct ExampleCode: View {
     let key: String
 
     var body: some View {
+        let ownNames = PageTexts.shared.ownNames(in: text.code)
         DemoCode(code: text.code, isFramed: false, tagKey: "copy_\(key)")
-        if !text.ownNames.isEmpty {
+        if !ownNames.isEmpty {
             VStack(alignment: .leading, spacing: theme.spacing.xs) {
                 MarkedText(
-                    text.ownNames.count == 1
+                    ownNames.count == 1
                         ? String(
                             localized: """
                                 This code calls a name that is the demo's, not the library's; in your own app, your \
@@ -129,7 +130,7 @@ private struct ExampleCode: View {
                     color: theme.colors.textSecondary,
                     tagKey: "own_\(key)"
                 )
-                ForEach(text.ownNames) { own in
+                ForEach(ownNames) { own in
                     DocBullet(
                         text: "`\(own.name)`: \(own.description)",
                         style: theme.typography.footnote,

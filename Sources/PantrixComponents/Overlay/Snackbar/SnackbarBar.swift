@@ -93,7 +93,7 @@ struct SnackbarBar: View {
             tag: tag,
             props: [
                 "action": "\(snackbar.actionLabel != nil)",
-                "duration": "\(snackbar.duration)",
+                "duration": eventWord(snackbar.duration),
                 "tone": eventWord(snackbar.tone)
             ]
         )

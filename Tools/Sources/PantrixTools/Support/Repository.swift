@@ -53,7 +53,7 @@ public struct Repository: Sendable {
             )
             return names.split(separator: "\0")
                 .map { root.appending(path: String($0)) }
-                .filter { FileManager.default.fileExists(atPath: $0.path) }
+                .filter { FileManager.default.fileExists(atPath: $0.path) && !Self.isLink($0) }
         }
         let ignored: Set = [".build", ".swiftpm", "build", "DerivedData", "xcuserdata", ".DS_Store", "Local.xcconfig"]
         var found: [URL] = []
@@ -66,6 +66,11 @@ public struct Repository: Sendable {
             }
         }
         return found.sorted { $0.path < $1.path }
+    }
+
+    /// Whether a file is only a link to another of the repository, which is read where it stands.
+    private static func isLink(_ file: URL) -> Bool {
+        (try? FileManager.default.destinationOfSymbolicLink(atPath: file.path)) != nil
     }
 
     /// The Swift files under one of the repository's folders.

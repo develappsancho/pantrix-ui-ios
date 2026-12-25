@@ -1,5 +1,4 @@
 import Foundation
-import PantrixFoundation
 
 /// The sections of the pages: each is a heading that opens in the side menu, and a group in the catalogue.
 ///
@@ -66,23 +65,6 @@ enum DemoCategory: String, CaseIterable, Identifiable {
             )
         case .adaptive:
             String(localized: "Screens that change with the window's size, and the helpers that build them.")
-        }
-    }
-
-    /// The icon in the side menu, which stands alone where the menu is a narrow strip.
-    var icon: PantrixVector {
-        switch self {
-        case .foundations: .layers
-        case .elements: .element
-        case .form: .form
-        case .date: .calendar
-        case .containers: .container
-        case .navigation: .compass
-        case .overlays: .overlay
-        case .data: .columns
-        case .charts: .trend
-        case .platform: .code
-        case .adaptive: .devices
         }
     }
 }
