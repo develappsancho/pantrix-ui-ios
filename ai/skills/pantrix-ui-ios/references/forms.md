@@ -203,9 +203,9 @@ struct CommentBox: View {
   columns alone; `PantrixElasticDatePicker` a range that moves with the clock, "the last 15 minutes".
 - **Bounds.** `minDate`, `maxDate`, `isDateEnabled`; `minTime`, `maxTime`, `minuteStep`. The field itself says what is
   wrong with a day it does not take.
-- **The value is nil until it is whole.** Half typed, or a day out of its bounds, leaves nil: in a form `.required`
-  catches both. A field with no such rule shows what is wrong, but the form passes and is sent with nil. Where a date
-  may stay empty, take `PantrixDateTextField(state:)` and send only if `state.text.isEmpty || state.date != nil`.
+- **The value is nil until it is whole.** Half typed, or a day out of its bounds, leaves nil. A form's field is wrong
+  then, also where it may stay empty and has no rule. Outside a form, with `PantrixDateTextField(state:)`, ask
+  `state.text.isEmpty || state.date != nil`.
 - **`is24Hour`** is true in every language unless told: the field does not read the device's setting.
 - **Today** for a bound comes from `PantrixToday { today in … }`, not from `PantrixDate.today()`: a test gives the
   clock.

@@ -441,6 +441,30 @@ struct DateFieldTests {
         #expect(abs(hour.minY - minute.minY) < 1, "both in the top row: \(hour) \(minute)")
     }
 
+    @Test func `half a date keeps its form from being sent, though the field may stay empty`() async throws {
+        let form = PantrixFormState()
+        let stage = try await Stage {
+            PantrixDateTextField(field: form.field("due", PantrixDate?.none), form: form, label: "Due")
+        }
+        var sent = 0
+        await form.submit { sent += 1 }
+        #expect(sent == 1, "an empty field with no rule passes")
+        let input = try #require(stage.view.inputs.first)
+        _ = input.becomeFirstResponder()
+        await stage.view.settle()
+        input.insertText("1012")
+        await stage.view.settle()
+        await form.submit { sent += 1 }
+        #expect(sent == 1)
+        let due = form.field("due", PantrixDate?.none)
+        #expect(due.value == nil && due.error != nil)
+        input.insertText("2026")
+        await stage.view.settle()
+        #expect(due.value == PantrixDate(year: 2026, month: 10, day: 12) && due.error == nil)
+        await form.submit { sent += 1 }
+        #expect(sent == 2)
+    }
+
     @Test func `a form's date field is checked as it is left, and its calendar is no leaving it`() async throws {
         let form = PantrixFormState()
         let sent = Box(0)

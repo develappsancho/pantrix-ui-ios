@@ -26,8 +26,14 @@ public final class PantrixFormField<Value> {
 
     @ObservationIgnored private let initial: Value
     @ObservationIgnored private var rules: [PantrixRule<Value>]
-    /// What the component itself holds a value to, such as a date that is a day of the calendar.
+    /// What the component itself holds a value to: the limit of a text area that may be passed.
     @ObservationIgnored var componentRule: PantrixRule<Value>?
+    /// What is wrong with what is typed where it makes no value: half a date, or a day out of its bounds. The value is
+    /// nil then as if nothing had been typed, and only the component knows better.
+    @ObservationIgnored var typedProblem: String? {
+        // It is shown once the field is left. What was put right is not wrong any more, however.
+        didSet { if touched, oldValue != nil, typedProblem == nil { validate() } }
+    }
     @ObservationIgnored private var isSettling = false
     /// Where the field stands on the screen, while it stands there.
     @ObservationIgnored weak var place: FormFieldPlace?
@@ -78,7 +84,7 @@ public final class PantrixFormField<Value> {
 
     private var problem: String? {
         for rule in rules { if let problem = rule.check(value) { return problem } }
-        return componentRule?.check(value)
+        return componentRule?.check(value) ?? typedProblem
     }
 }
 
@@ -89,6 +95,7 @@ protocol AnyFormField: AnyObject {
     var error: String? { get }
     var touched: Bool { get set }
     var place: FormFieldPlace? { get set }
+    var typedProblem: String? { get set }
     func validate() -> Bool
     func isValid() -> Bool
     func onFocusLost()

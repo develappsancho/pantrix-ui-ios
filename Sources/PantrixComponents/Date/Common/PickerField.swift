@@ -137,7 +137,9 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
             }
         )
         .onChange(of: around.isEnabled) { isOpen = false }
+        .onChange(of: problemOnceLeft, initial: true) { field?.typedProblem = problemOnceLeft }
         .onChange(of: isEngaged) { if !isEngaged { field?.onFocusLost() } }
+        .onDisappear { field?.typedProblem = nil }
         .onChange(of: digits, initial: true) { writeIn() }
         .onChange(of: value) { writeIn() }
         .onChange(of: typing.namedHalf) { _, half in if let half { turn(toAfterNoon: half) } }
@@ -146,7 +148,12 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
     // MARK: What it says
 
     /// What the field itself finds wrong with what is typed.
-    private var problem: String? {
+    private var problem: String? { problem(isEngaged: isEngaged) }
+
+    /// What is wrong with it for whoever is not typing any more, which a form asks for: half a date is no date.
+    private var problemOnceLeft: String? { problem(isEngaged: false) }
+
+    private func problem(isEngaged: Bool) -> String? {
         let typed = kind.read(digits, isAfterNoon: isAfterNoon, beside: value)
         return kind.problem(typed, isEngaged: isEngaged, in: around.theme.strings)
     }
