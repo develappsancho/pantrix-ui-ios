@@ -130,3 +130,21 @@ struct BackScene: View {
         PantrixPageScaffold(title, onBack: onBack, content: content).toolbar(.hidden, for: .navigationBar)
     }
 }
+
+/// A field at the end of a page, over the bar of the app's frame.
+struct FootScene: View {
+    @State private var note = ""
+
+    var body: some View {
+        PantrixScaffold {
+            ScrollView {
+                PantrixText(note.isEmpty ? "–" : note).accessibilityIdentifier("said")
+                Color.clear.frame(height: 900)
+                PantrixTextField(text: $note, label: "Note", tagKey: "note").padding(16)
+            }
+            .defaultScrollAnchor(.bottom)
+        } bottomBar: {
+            PantrixButton("Home", fullWidth: true, tagKey: "home") {}.padding(8)
+        }
+    }
+}

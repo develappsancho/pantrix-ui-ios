@@ -176,8 +176,13 @@ struct SelectControl: View {
             }
         )
         .onHover { isHovered = $0 }
-        .accessibilityLabel(spoken)
-        .accessibilityValue(valueText ?? words.placeholder ?? "")
+        .modifier(
+            SpokenBox(
+                name: spoken,
+                value: valueText ?? words.placeholder ?? "",
+                hasNote: trailing != nil && valueText != nil
+            )
+        )
         .accessibilityHint(isInError ? "" : supportingText ?? "")
         .checkName(component, name: words.accessibilityLabel ?? words.label ?? "")
         .pantrixTestTag(tag)
@@ -352,5 +357,25 @@ private final class SelectWidth {
             words.label.map { wide($0, row) } ?? 0
         )
         return width
+    }
+}
+
+/// What a screen reader hears of a select's box: its name, and what is chosen as its value.
+private struct SpokenBox: ViewModifier {
+    let name: String
+    let value: String
+    /// Whether a note of the app's stands after the choice. It is a view, whose words only SwiftUI knows: the box is
+    /// then called by its name and by what is written in it, the choice and the note.
+    let hasNote: Bool
+
+    func body(content: Content) -> some View {
+        if hasNote {
+            content.accessibilityLabel { written in
+                Text(name)  // lint:allow BareText: It is heard and not drawn.
+                written
+            }
+        } else {
+            content.accessibilityLabel(name).accessibilityValue(value)
+        }
     }
 }

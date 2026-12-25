@@ -346,7 +346,7 @@ Bir ekranın bildirdikleri `PantrixRecordingAnalytics`'ten okunur. Ekranı göst
 
 - `ButtonTests`, `SelectionTests`, `TextFieldTests`, `DatePickerTests`, `ContainerTests`, `NavigationTests`,
   `OverlayTests` ve `DataTests` bileşenlere basar ve bildirdiklerini karşılaştırır. `DatePickerTests`, seçilen bir günün
-  hiçbir olayda olmadığına da bakar.
+  hiçbir olayda olmadığına da bakar, `TextFieldTests` de yazılan hiçbir şeyin olmadığına.
 - `ThemeTests`: içteki bir tema dıştakinin dinleyicisine bildirir. `TestingTests`: `PantrixRecordingAnalytics`.
 - Örnek uygulamanın `ProductAnalyticsTests`'i ve `TrackingPlanTests`'i kararları tek tek tutar; `SampleScreenTests`'i
   bir promosyon kodu yazar ve gönderilen hiçbir şeyde olmadığına bakar.

@@ -780,8 +780,8 @@ Bir aralığın, takvimde bir an olan ucunun sekmesi.
 > The tab of an end that is now.
 Şimdi olan bir ucun sekmesi.
 
-> The ten digits numbers are written in, from nought to nine: what `number` writes a number with, and so every number these words hold. The Arabic pack has the digits Arabic is written with; give it the English pack's `digits` to write them as English does.
-Sayıların yazıldığı on rakam, sıfırdan dokuza: `number` bir sayıyı, dolayısıyla bu sözlerin taşıdığı her sayıyı bunlarla yazar. Arapça pakette Arapçanın yazıldığı rakamlar vardır; sayıları İngilizcenin yazdığı gibi yazmak için ona İngilizce paketin `digits`'ini ver.
+> The ten digits numbers are written in, from nought to nine: what `number` writes a number with, and so every number these words hold but those in the phrases of time, `timeWords`, which are written in their own. The Arabic pack has the digits Arabic is written with; give it the English pack's `digits` to write them as English does.
+Sayıların yazıldığı on rakam, sıfırdan dokuza: `number` bir sayıyı, dolayısıyla bu sözlerin taşıdığı her sayıyı bunlarla yazar; yalnızca zaman sözlerindekiler, `timeWords`, kendi rakamlarıyla yazılır. Arapça pakette Arapçanın yazıldığı rakamlar vardır; sayıları İngilizcenin yazdığı gibi yazmak için ona İngilizce paketin `digits`'ini ver.
 
 > The text itself.
 Metnin kendisi.

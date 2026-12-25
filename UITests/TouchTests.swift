@@ -115,6 +115,30 @@ final class TouchTests: StageCase {
         expect("[1] no item")
     }
 
+    func testTheKeyboardComesOverTheBarAtTheFootAndUnderTheField() throws {
+        open("foot")
+        let (field, bar) = (self["TextField", "note"], self["Button", "home"])
+        let foot = bar.frame.maxY
+        field.tap()
+        let keyboard = app.keyboards.firstMatch
+        try XCTSkipUnless(keyboard.waitForExistence(timeout: 5), "the simulator has a keyboard attached")
+        let isOver = NSPredicate { _, _ in field.frame.maxY <= keyboard.frame.minY + 1 }
+        expectation(for: isOver, evaluatedWith: nil)
+        waitForExpectations(timeout: 5)
+        XCTAssertTrue(!bar.exists || bar.frame.maxY >= foot - 1, "the bar stays at the foot, under the keyboard")
+    }
+
+    func testADialogOpensOverASheetOfSwiftUIs() {
+        open("systemSheet")
+        self["Button", "sheet"].tap()
+        XCTAssertTrue(self["Button", "dialog"].waitForExistence(timeout: 5), tree)
+        self["Button", "dialog"].tap()
+        XCTAssertTrue(part("Dialog_delete").waitForExistence(timeout: 5), tree)
+        self["Button", "delete"].tap()
+        XCTAssertTrue(part("Dialog_delete").waitForNonExistence(timeout: 5), tree)
+        expect("deleted 1")
+    }
+
     func testATapBesideTheFieldsPutsTheKeyboardAwayAndTakesNoPressFromAButton() {
         open("beside")
         self["Button", "past"].tap()

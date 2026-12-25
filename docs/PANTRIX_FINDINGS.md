@@ -147,3 +147,11 @@ yazılır.
         `DiffView`'ün bildirdiği sayı genel olaydan düşüyor.
     *   Öneri: buradaki `Samples/PantrixAnalytics` beşini de ele alıyor, testleriyle.
     *   Durum: açık, karar sahibinin.
+*   [ ] **Yarım yazılmış isteğe bağlı bir tarih, formu geçiyor (2026-12-25, 1.0.0'da).** Kodu okunarak bulundu.
+    *   Nerede: `inputs/form/FormField.kt`, `componentRule`; tarih ve saat alanları.
+    *   Ne: bileşenin kendi kuralını forma yalnız metin alanının esnek sınırı veriyor. Yarım kalan ya da aralığın dışındaki bir
+        tarih hatasını gösteriyor, değeri ise boş; zorunlu olmayan alanda form geçerli sayılıyor ve tarihsiz gönderiliyor.
+        Ekrandan kalkan bir alan da `reset()`'e kadar denetleniyor, `focusFirstError()` onu atlıyor: düğme hiçbir şey yapmamış
+        görünüyor.
+    *   Öneri: tarih ve saat alanları, yazılan bir gün olmayınca kuralı versin; kalkan alan denetlenmesin.
+    *   Durum: açık, karar sahibinin. Burada da aynı; `ai/skills` ve form rehberi tuzağı anlatıyor.

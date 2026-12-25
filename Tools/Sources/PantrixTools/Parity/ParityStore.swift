@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 /// The files of `Parity/`: the commit that is followed, and what was read out of the Compose Multiplatform library
@@ -10,6 +11,9 @@ public struct ParityStore {
     public struct Pin: Codable {
         public var commit: String
         public var version: String
+        /// The digest of the file that has the phrases of time, `PantrixTimeWords`. They are functions and no words
+        /// that can be read, and `TimeWordsTests` holds the same phrases by hand: another digest says to look at it.
+        public var timeWords: String?
     }
 
     private struct API: Codable {
@@ -85,12 +89,16 @@ public struct ParityStore {
             }
             api.append(API(module: module, declarations: declarations))
         }
-        let strings = "ui/foundation/src/commonMain/kotlin/com/pantrixui/foundation/l10n/PantrixStrings.kt"
-        let words = try KotlinWords(String(contentsOf: copy.appending(path: strings), encoding: .utf8))
+        let languages = copy.appending(path: "ui/foundation/src/commonMain/kotlin/com/pantrixui/foundation/l10n")
+        let words = try KotlinWords(
+            String(contentsOf: languages.appending(path: "PantrixStrings.kt"), encoding: .utf8)
+        )
+        let phrases = try Self.digest(of: Data(contentsOf: languages.appending(path: "PantrixTimeWords.kt")))
+        let kept = try pin().timeWords
         let version = try String(contentsOf: copy.appending(path: "version.properties"), encoding: .utf8)
             .split(separator: "\n").first { $0.hasPrefix("version=") }?.dropFirst("version=".count)
 
-        try write(Pin(commit: full, version: String(version ?? "")), to: "pin.json")
+        try write(Pin(commit: full, version: String(version ?? ""), timeWords: phrases), to: "pin.json")
         try writeAPI(api)
         try write(words.packs, to: "words.json")
         try Data(contentsOf: copy.appending(path: tokens)).write(to: folder.appending(path: "tokens.json"))
@@ -102,6 +110,13 @@ public struct ParityStore {
             "words.json: \(packs) words; not words: \(words.unread.sorted().joined(separator: ", "))",
             "tokens.json"
         ]
+            + (kept == nil || kept == phrases
+                ? [] : ["The phrases of time changed: compare PantrixTimeWords.kt with TimeWordsTests by hand"])
+    }
+
+    /// The SHA-256 of a file, in hexadecimal digits.
+    static func digest(of data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Puts the followed library's own pictures of iOS where the tests lay the components over them, `build/compose`:

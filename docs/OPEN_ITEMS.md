@@ -123,11 +123,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Seçim listesinde ve sayaçta dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): geçersiz bir form listeyi hatasının
     üstüne açmıyor, kutuyu görünür yere getiriyor; dar bir kutuda önce seçim kısalıyor, ardındaki not değil; sheet'te açılan
     etiketsiz bir listenin adı var; uzun bir metinle açılan alan sayacını kimse yazmadan söylemiyor.
-*   [ ] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).**
-    *   Nerede: `PantrixSelect`, `trailing`.
-    *   Ne: not çağıranın kendi görünümüdür; kutu adını ve seçimini kendisi söylediği için not duyulmuyor. Compose Multiplatform
-        kütüphanesinde duyuluyor.
-    *   Öneri: notun sözü `accessibilityLabel`'a yazılır; istenirse kutu notu da söyler.
+*   [x] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).** Kapandı (2026-12-25): notu olan bir kutunun adında artık seçimi ve notu da okunur; notsuz kutuda seçim, önceki gibi
+    değeridir. `OverlayTests` tutar.
 *   [ ] **Dar bir telefonda Elastic seçicinin aralığı kesiliyor (2026-12-24).**
     *   Nerede: `PantrixElasticDatePicker`, `timeWindowButtons` verilince.
     *   Ne: 326 punto genişlikte düğmeler aralığın sözlerine 23–68 punto bırakıyor, "Son 1 saat" kesiliyor. Compose
@@ -250,9 +247,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     ve `.dynamicTypeSize(…)`'ı çalışıyor; `docs/guides/previews.md` anlatıyor.
 *   [x] **`PantrixTextArea(…) { gönder() }` derlenmiyor (2026-12-25).** Kapandı (2026-12-25): `onSubmit`'in belgesi adıyla yazıldığını ve sondaki closure'ın `leadingIcon` olduğunu
     söylüyor.
-*   [ ] **Testi olmayanlar (2026-12-25).** İskeletin alt çubuğunun üstünde klavye ve orada duran odak; `PantrixTwoPane`'in yönü
-    değişince panellerin durumunu koruması; bir uygulamanın verdiği `accessibilityIdentifier`'ın bileşeninkinin yerine
-    geçmesi; bir katmanın SwiftUI'ın kendi `.sheet`'inin üstünde açılması.
+*   [x] **Testi olmayanlar (2026-12-25).** Kapandı (2026-12-25): iskeletin alt çubuğunun üstüne gelen klavyeyi ve SwiftUI'ın `.sheet`'inin üstünde açılan
+    dialog'u `TouchTests`, uygulamanın verdiği `accessibilityIdentifier`'ı ve yazılan metnin hiçbir olayda
+    geçmediğini `TextFieldTests` tutar.
 
 ## 2. Eşitlik
 
@@ -262,13 +259,8 @@ yarım kalan ya da doğrulanamayan bir şey.
     tipiyle yazılır; görüntüler yeniden kaydedildi.
 *   [x] **Token'ları ve sözcükleri karşılaştıran testler yok (2026-12-22).** Kapandı (2026-12-22, 13.3): `TokenTests` ve
     `LanguageTests`, `Parity/`'deki iki dosyayla değer değer karşılaştırır.
-*   [ ] **`PantrixTimeWords`'ün sözcükleri `words.json`'da yok (2026-12-22).**
-    *   Nerede: `Tools/Sources/PantrixTools/Parity/KotlinWords.swift`.
-    *   Ne: okuyucu `PantrixStrings.kt`'yi okuyor; `timeWords` alanının değeri başka bir sınıfın paketi, `parity follow` onu
-        "not words" diye söylüyor.
-    *   Bugün: `TimeWordsTests` aynı cümleleri elle sabitliyor (2026-12-22, 13.3); öteki kütüphanede bir cümle değişirse
-        denetim bunu söylemez.
-    *   Öneri: `parity follow`, `PantrixTimeWords.kt`'nin özetini de yazar; özet değişince elle bakılır.
+*   [x] **`PantrixTimeWords`'ün sözcükleri `words.json`'da yok (2026-12-22).** Kapandı (2026-12-25): `Parity/pin.json`, o dosyanın özetini de tutar; `parity follow` özet değişince
+    `TimeWordsTests` ile elle karşılaştırılmasını söyler.
 *   [x] **Test yardımcılarının üç alıcısının Swift'teki karşılığı belli değil (2026-12-22).** Kapandı (2026-12-22, 13.3):
     SwiftUI'da ekrandaki bir şeyi bulan XCUITest'tir. `hasPantrixTag` ona bir koşul verir, `pantrixTags` bir ekranın
     etiketlerini süzer, `PantrixFindings.settled()` bulguları okur; gerisi `Parity/known-differences.txt`'de.

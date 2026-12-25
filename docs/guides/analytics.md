@@ -345,7 +345,7 @@ is described in [the testing guide](./testing.md):
 
 - `ButtonTests`, `SelectionTests`, `TextFieldTests`, `DatePickerTests`, `ContainerTests`, `NavigationTests`,
   `OverlayTests` and `DataTests` press the components and compare what they told. `DatePickerTests` also looks that no
-  chosen day is in an event.
+  chosen day is in an event, and `TextFieldTests` that nothing that was typed is.
 - `ThemeTests`: a theme inside another tells the outer one's listener. `TestingTests`: `PantrixRecordingAnalytics`.
 - The sample's `ProductAnalyticsTests` and `TrackingPlanTests` hold the decisions one by one, and its
   `SampleScreenTests` types a promo code and looks that it is in nothing that is sent.

@@ -265,8 +265,9 @@ extension PantrixStrings {
         public var dateTemplate: String = "{month} {day}, {year}"
 
         /// The ten digits numbers are written in, from nought to nine: what `number` writes a number with, and so every
-        /// number these words hold. The Arabic pack has the digits Arabic is written with; give it the English pack's
-        /// `digits` to write them as English does.
+        /// number these words hold but those in the phrases of time, `timeWords`, which are written in their own. The
+        /// Arabic pack has the digits Arabic is written with; give it the English pack's `digits` to write them as
+        /// English does.
         public var digits: String = "0123456789"
 
         /// What stands between the whole of a quantity and its fraction: English's point, Turkish's comma. `decimal`,

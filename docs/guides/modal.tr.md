@@ -345,9 +345,10 @@ final class DeleteOrderTests: XCTestCase {
 | Bir modalın altında duran bunu bilir, bir ipucu ötekini kaldırır | `InteractionTests` |
 | `⌘.` bir dialog'u, bir sheet'i ve bir menüyü kapatır | `KeyTests` (`UITests`) |
 | Bir sheet aşağı çekilir, yarım açık olan içeriğinden açılır | `TouchTests` (`UITests`) |
-| VoiceOver bir dialog'u tek başına, sonunda çıkış yoluyla okur | `VoiceOverTests` (`UITests`) |
+| Bir dialog, SwiftUI'ın kendi `sheet`'inin üstünde açılır | `TouchTests` (`UITests`) |
+| VoiceOver bir dialog'u tek başına, sonunda çıkış yoluyla okur, sonra durduğu yere döner | `VoiceOverTests` (`UITests`) |
 | Her birinin açık ve koyu temadaki görünüşü | `ScreenshotTests` |
 
-Hiçbir test bir katmanı SwiftUI'ın bir `sheet`'iyle birlikte açmaz. Demo'nun "Katmanlar" bölümünde her bileşenin bir
+Demo'nun "Katmanlar" bölümünde her bileşenin bir
 sayfası vardır. "Yapı taşları" sayfasındaki "Kendi katmanın", içeriği bir `PantrixModalLayer`'da duran bir
 `fullScreenCover`'dır; Menu sayfasındaki "Dialog içinde" ise bir dialog'un üstündeki bir menüdür.

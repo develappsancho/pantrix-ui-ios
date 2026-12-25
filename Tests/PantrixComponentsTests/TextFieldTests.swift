@@ -249,6 +249,41 @@ struct TextFieldTests {
         )
     }
 
+    @Test func `what is typed is told to nobody`() async throws {
+        let typed = Box("")
+        let limit = Box(PantrixDate?.none)
+        let stage = try await Stage {
+            PantrixTextField(text: Bindable(typed).value, label: "A", showClearButton: true, tagKey: "a")
+            PantrixFilledTextField(text: Bindable(typed).value, label: "B", tagKey: "b")
+            PantrixSecureTextField(text: Bindable(typed).value, label: "C", tagKey: "c")
+            PantrixFilledSecureTextField(text: Bindable(typed).value, label: "D", tagKey: "d")
+            PantrixAutoResizeTextField(text: Bindable(typed).value, label: "E", tagKey: "e")
+            PantrixTextArea(text: Bindable(typed).value, label: "F", minLines: 1, tagKey: "f")
+            PantrixDateTextField(value: Bindable(limit).value, label: "G", tagKey: "g")
+        }
+        let inputs = stage.view.inputs
+        #expect(inputs.count == 7)
+        for input in inputs {
+            _ = input.becomeFirstResponder()
+            await stage.view.settle()
+            input.insertText("7041")
+            await stage.view.settle()
+        }
+        try await stage.activate("TextFieldClear_a")
+        let events = stage.analytics.events
+        #expect(Set(events.map(\.component)).count >= 7, "each has told that it was entered")
+        let told = events.flatMap { [$0.action, $0.testTag ?? "", $0.screen ?? ""] + $0.props.flatMap { [$0, $1] } }
+        #expect(told.filter { $0.contains("7041") || $0.contains("70") } == [])
+    }
+
+    @Test func `an identifier of the app's own stands in the place of a component's`() async throws {
+        let stage = try await Stage {
+            PantrixButton("Save", tagKey: "save") {}.accessibilityIdentifier("checkout.save")
+        }
+        #expect(stage.has("checkout.save"))
+        #expect(!stage.has("Button_save"))
+    }
+
     @Test func `a password has its limit, and none of its letters is said`() async throws {
         let pin = Box("")
         let stage = try await Stage {

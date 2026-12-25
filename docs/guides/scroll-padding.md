@@ -290,7 +290,8 @@ and on one without, and on its side.
   room that is left.
 - `ContainerLogicTests`: the title of a collapsing bar goes from its band into the row as the content scrolls.
 - `ScreenshotTests`: a scaffold and a page with a safe area at both ends.
+- `TouchTests`, in `UITests`: the keyboard comes over the bar at a scaffold's foot, and the field that is typed into stands
+  over it.
 
-No test of the library opens the keyboard over a scaffold, or moves the focus down a list with keys. Both are tried by
-hand: the demo's page "Scaffold" has "Focus in a list that scrolls beneath the bars" and "The window's safe area", and
+No test of the library moves the focus down a list with keys. That is tried by hand: the demo's page "Scaffold" has "Focus in a list that scrolls beneath the bars" and "The window's safe area", and
 its page "Page Scaffold" has a list with `scroll: .none`.

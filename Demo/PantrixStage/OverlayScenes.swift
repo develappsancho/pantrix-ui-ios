@@ -83,6 +83,29 @@ struct LayerKeysScene: View {
     }
 }
 
+/// A dialog opened out of a sheet of SwiftUI's own.
+struct SystemSheetScene: View {
+    @State private var hasSheet = false
+    @State private var hasDialog = false
+    @State private var count = 0
+
+    var body: some View {
+        SceneFrame("deleted \(count)") {
+            PantrixButton("Sheet", tagKey: "sheet") { hasSheet = true }
+                .sheet(isPresented: $hasSheet) {
+                    PantrixButton("Dialog", tagKey: "dialog") { hasDialog = true }
+                        .pantrixDialog(visible: $hasDialog, title: "Delete the order?", tagKey: "delete") {
+                            PantrixButton("Delete", tagKey: "delete") {
+                                count += 1
+                                hasDialog = false
+                                hasSheet = false
+                            }
+                        }
+                }
+        }
+    }
+}
+
 /// Selects that are gone through by the keys, with a search and without.
 struct SelectScene: View {
     @State private var country: String?

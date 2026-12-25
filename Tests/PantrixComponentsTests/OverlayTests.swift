@@ -192,6 +192,21 @@ struct OverlayTests {
         #expect(!stage.has("Tooltip_refresh"))
     }
 
+    @Test func `a select says the note after its choice`() async throws {
+        let stage = try await Stage {
+            PantrixSelect(
+                options: [.init(value: 1, label: "Standard", tagKey: "one")],
+                selected: .constant(1),
+                label: "Delivery",
+                tagKey: "delivery"
+            ) {
+                PantrixText("Free")
+            }
+        }
+        let said = try stage.element("Select_delivery").label
+        #expect(["Delivery", "Standard", "Free"].allSatisfy(said.contains), "\(said)")
+    }
+
     @Test func `a select shows what is chosen, and its list chooses`() async throws {
         let plan = Box<String?>(nil)
         let stage = try await Stage {

@@ -344,9 +344,10 @@ final class DeleteOrderTests: XCTestCase {
 | What is under a modal knows it, and one hint takes away the other | `InteractionTests` |
 | `⌘.` closes a dialog, a sheet and a menu | `KeyTests` (`UITests`) |
 | A sheet is pulled down, and a half open one is opened by its content | `TouchTests` (`UITests`) |
-| VoiceOver reads a dialog alone, with its way out at the end | `VoiceOverTests` (`UITests`) |
+| A dialog opens over a `sheet` of SwiftUI's own | `TouchTests` (`UITests`) |
+| VoiceOver reads a dialog alone, with its way out at the end, and goes back to where it stood | `VoiceOverTests` (`UITests`) |
 | How each looks, in the light and the dark theme | `ScreenshotTests` |
 
-No test opens a layer together with a `sheet` of SwiftUI's. The demo has a page for each component in its Overlays
+The demo has a page for each component in its Overlays
 section. "Your own layer" on the Building blocks page is a `fullScreenCover` whose content stands in a
 `PantrixModalLayer`, and "In a dialog" on the Menu page a menu over a dialog.

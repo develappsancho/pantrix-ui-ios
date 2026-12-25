@@ -292,7 +292,7 @@ iPhone'da ve telefon yan çevrilmişken bak.
 - `ContainerTests`: bir scaffold'un bar'ları ve içindekiler; `scroll: .none` ile içeriğine kalan yeri veren bir sayfa.
 - `ContainerLogicTests`: içerik kaydıkça çöken bar'ın başlığı bandından satıra geçer.
 - `ScreenshotTests`: iki ucunda güvenli alan olan bir scaffold ve bir sayfa.
+- `UITests`'teki `TouchTests`: klavye bir scaffold'un altındaki bar'ın üstüne gelir, yazılan alan onun üstünde durur.
 
-Kütüphanenin hiçbir testi bir scaffold'un üstünde klavyeyi açmaz, odağı bir listede tuşlarla aşağı taşımaz. İkisi de
-elle denenir: demo'nun "Scaffold" sayfasında "Bar'ın altından kayan listede odak" ve "Pencerenin güvenli alanı"
+Kütüphanenin hiçbir testi odağı bir listede tuşlarla aşağı taşımaz. O, elle denenir: demo'nun "Scaffold" sayfasında "Bar'ın altından kayan listede odak" ve "Pencerenin güvenli alanı"
 örnekleri, "Page Scaffold" sayfasında `scroll: .none` olan bir liste vardır.
