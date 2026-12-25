@@ -264,11 +264,11 @@ struct DueNotice: View {
   İngilizcenin sırasında kalır.
 - **Bir bağlantı**, kendi öznitelikleri yoksa temanın `primary`'siyle ve altı çizili yazılır. Bir basış SwiftUI'ın
   `openURL`'üne gider; ekran ona `.environment(\.openURL, …)` ile kendisi cevap verebilir.
-- **Bir parçanın kendi fontu**, o parçada stilinkinin yerine geçer, boyutuyla birlikte. Büyüyen bir font al:
-  `.system(.callout, design: .monospaced)`, ya da boyutu `@ScaledMetric`'ten gelen bir font. Sabit bir boyut, büyüyen
-  bir metnin içinde küçük kalır.
-- **Bir parçaya ölçeğin bir rolü verilemez.** Bir `PantrixTextStyle`, `Font`'unu dışarı vermez. Bir cümlenin içindeki
-  sipariş numarası sistemin eş aralıklı fontunu alır.
+- **Bir parçanın kendi fontu**, o parçada stilinkinin yerine geçer, boyutuyla birlikte. Bir stil bunun için fontunu
+  verir: `number.font = theme.typography.code.font(for: typeSize)`; `typeSize`, `@Environment(\.dynamicTypeSize)`'tan
+  gelir ve parça çevresindeki metinle birlikte büyür. Satırların yüksekliği ve harflerin arası metninki olarak kalır.
+- **Sabit bir boyut**, büyüyen bir metnin içinde küçük kalır. Ölçeğin olmayan bir font `.system(.callout, design:
+  .monospaced)`'dır ya da boyutu `@ScaledMetric`'ten gelir.
 - **`PantrixAutoText`** de bir `AttributedString` alır. Kendi fontu olan bir parça geri kalanla birlikte küçülür.
 
 ## 11. Tuzaklar
@@ -276,10 +276,6 @@ struct DueNotice: View {
 - **Bulunamayan bir dosyadan haber gelmez.** İçinde yazım yanlışı olan bir ad için `Bundle.main.url(…)` `nil` verir ve o
   ağırlık komşusuyla çizilir. Hiçbiri bulunamazsa uygulama durur: bir yazı tipi en az bir fonttan kurulur. `fonts`'un
   sayısını sına.
-- **Kalın bir parça dosyasını bekler.** SwiftUI kalın yüzü, o ana kadar kaydedilmiş fontların arasında arar. Henüz hiç
-  kalın metin çizilmediyse bir markanın yazı tipindeki `**28 Ekim**` medium kalır. İlk ekranında böyle bir parça olan
-  uygulama dosyalarını `Info.plist`'teki `UIAppFonts`'ta da sayar. Plus Jakarta Sans gibi değişken bir font tek dosyadır
-  ve bütün ağırlıkları birden taşır.
 - **Bir `PantrixText`'teki `.font(_:)` bir şey yapmaz.** İçerideki stil metne daha yakındır. `style` ver.
 - **Bir fontun lisansı onunla birlikte gider.** Çoğu, metninin uygulamada bulunmasını ister. Plus Jakarta Sans, SIL Open
   Font License altındadır; metni kütüphanenin kaynaklarındadır.

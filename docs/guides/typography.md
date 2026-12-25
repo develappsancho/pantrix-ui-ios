@@ -261,11 +261,11 @@ struct DueNotice: View {
   English order.
 - **A link** is in the theme's `primary` and underlined, unless it has attributes of its own. A press goes to SwiftUI's
   `openURL`, which a screen answers itself with `.environment(\.openURL, …)`.
-- **A font of a part's own** replaces the style's for that part, size and all. Take one that grows:
-  `.system(.callout, design: .monospaced)`, or a size out of `@ScaledMetric`. A fixed size stays small in a text that
-  got large.
-- **A role of the scale cannot be given to a part.** A `PantrixTextStyle` does not hand out its `Font`. An order number
-  inside a sentence takes the system's monospaced font.
+- **A font of a part's own** replaces the style's for that part, size and all. A style gives its font for that:
+  `number.font = theme.typography.code.font(for: typeSize)`, with `typeSize` out of `@Environment(\.dynamicTypeSize)`, so
+  that the part grows with the text around it. The height of the lines and the space between the letters stay the text's.
+- **A fixed size stays small** in a text that got large. A font that is not the scale's is `.system(.callout, design:
+  .monospaced)`, or has its size out of `@ScaledMetric`.
 - **`PantrixAutoText`** takes an `AttributedString` too. A part with a font of its own shrinks with the rest.
 
 ## 11. Pitfalls
@@ -273,10 +273,6 @@ struct DueNotice: View {
 - **A file that is not found is not heard of.** `Bundle.main.url(…)` gives `nil` for a name with a mistake in it, and
   the weight is drawn in its neighbour. If none is found the app stops: a typeface is made of at least one font. Test
   the count of `fonts`.
-- **A bold part waits for its file.** SwiftUI looks for the bold face among the fonts that are registered by then. If no
-  bold text has been drawn yet, `**28 October**` in a brand's typeface stays medium. An app whose first screen has such
-  a part names its files under `UIAppFonts` in `Info.plist` as well. A variable font, such as Plus Jakarta Sans, is one
-  file and has all its weights at once.
 - **`.font(_:)` on a `PantrixText` does nothing.** The style inside is nearer to the text. Give `style`.
 - **A font's licence goes with it.** Many ask for their text in the app. Plus Jakarta Sans is under the SIL Open Font
   License, and its text is in the library's resources.

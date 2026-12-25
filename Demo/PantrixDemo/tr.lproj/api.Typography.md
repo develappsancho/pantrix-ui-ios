@@ -103,6 +103,17 @@ Bir metnin nasıl yazıldığının tamamı: ailesi, ağırlığı, boyutu, sat�
 > SwiftUI's `Font` has no line height and no spacing, and cannot be asked what it is. What a style leaves out, it takes from the one around it: `PantrixTextStyle(weight: .semibold)` makes the text heavier and keeps its size.
 SwiftUI'ın `Font`'unun ne satır yüksekliği ne harf aralığı vardır ve ona ne olduğu sorulamaz. Bir stil vermediğini çevresindekinden alır: `PantrixTextStyle(weight: .semibold)` metni kalınlaştırır ve boyutunu korur.
 
+### font(for:)
+
+> The style's font at the size a reader has chosen, for a part of an `AttributedString`, which takes a font and no style: an order number set in the family of `code` in the middle of a sentence.
+Stilin, okuyanın seçtiği boyuttaki fontu; stil değil font alan bir `AttributedString`'in bir parçası için: bir cümlenin ortasında `code`'un ailesiyle yazılan bir sipariş numarası.
+
+> The height of the lines and the space between the letters stay those of the text around.
+Satırların yüksekliği ve harflerin arası çevredeki metninki olarak kalır.
+
+> How large the reader has set the text of the device, as SwiftUI's `dynamicTypeSize` tells it.
+Okuyanın cihazın yazısını ne kadar büyüttüğü, SwiftUI'ın `dynamicTypeSize`'ının söylediği gibi.
+
 ### color
 
 > The colour of the letters.
@@ -259,8 +270,8 @@ Kütüphanenin ya da bir uygulamanın kendi yazı tipi.
 > A typeface, as the font files it is made of.
 Bir yazı tipi, onu oluşturan font dosyalarıyla.
 
-> `PantrixTypography(typeface: brand)` is Pantrix's type scale in it. The files are read where a text is first drawn in them, so neither the app's `Info.plist` nor its launch has to name them. A character none of its fonts has is drawn in the system's.
-`PantrixTypography(typeface: brand)` Pantrix'in yazı ölçeğini onunla verir. Dosyalar bir metin onlarla ilk çizildiğinde okunur; bu yüzden onları ne uygulamanın `Info.plist`'inin ne de açılışının anması gerekir. Fontlarının hiçbirinde olmayan bir karakter sistemin fontuyla çizilir.
+> `PantrixTypography(typeface: brand)` is Pantrix's type scale in it. The files are read where a text is first drawn in one of them, so neither the app's `Info.plist` nor its launch has to name them. A character none of its fonts has is drawn in the system's.
+`PantrixTypography(typeface: brand)` Pantrix'in yazı ölçeğini onunla verir. Dosyalar bir metin onlardan biriyle ilk çizildiğinde okunur; bu yüzden onları ne uygulamanın `Info.plist`'inin ne de açılışının anması gerekir. Fontlarının hiçbirinde olmayan bir karakter sistemin fontuyla çizilir.
 
 ### fonts
 

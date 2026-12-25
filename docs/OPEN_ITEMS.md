@@ -9,14 +9,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 
 ## 1. Yapı ve Araçlar
 
-*   [ ] **En düşük sürüm, iOS 18, yalnızca derleniyor, denenmiyor (2026-12-22).**
-    *   Nerede: `Package.swift`, `Demo/Config/Demo.xcconfig`.
-    *   Ne: geliştirme makinesinde yalnızca iOS 27.3 simülatörü var. Derleyici iOS 18'de olmayan bir API'yi yakalar, ama iOS
-        18'in farklı davranışını yakalamaz.
-    *   Denendi (2026-12-22, 13.3): sahibi iOS 18 simülatörünü istedi, ama Xcode 27.3 onu indirmiyor. 18.0'dan 18.6'ya sekiz
-        sürümün hepsi için "not available for download" dedi.
-    *   Karar (sahibi, 2026-12-23): daha eski bir simülatör indirilmez; en düşük sürüm derlenerek tutulur. iOS 18 yüklü bir
-        telefon ele geçerse bir tur atılır.
+*   [x] **En düşük sürüm, iOS 18, yalnızca derleniyor, denenmiyor (2026-12-22).** Kapandı: karar sahibinin (2026-12-23). Daha eski bir simülatör indirilmez (Xcode 27.3 iOS 18'inkini vermiyor); en
+    düşük sürüm derlenerek tutulur. iOS 18 yüklü bir telefon ele geçerse bir tur atılır.
 *   [x] **Kapsama ve paket boyutu ölçülmüyor (2026-12-22).** Kapandı (2026-12-22, 13.3): `./pantrix measure` ikisini de her
     modül için söyler. İlk sayılar: `PantrixFoundation` %89,9 kapsama, 1,08 MB kod ve 182 KB dosya; `PantrixTesting` %96,8.
 *   [x] **Kapsamanın alt sınırı yok (2026-12-22).** Kapandı (2026-12-23): sahibi %88'i seçti; her modül için `check` tutar.
@@ -31,11 +25,8 @@ yarım kalan ya da doğrulanamayan bir şey.
     modülde kalır. Ölçülen (74 bileşenle, sürüm derlemesi): boş uygulama 1,1 MB, dört bileşenle 5,2 MB.
 *   [x] **`api --update`, sırayla verilen çağrıları kıran bir değişikliği durdurmuyor (2026-12-22).** Kapandı (2026-12-22,
     13.3): eskisi gibi çağrılamayan her bildirimi adıyla söyler. Durdurmaz: 1.0.0'dan önce kırıcı değişiklik serbest.
-*   [ ] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).**
-    *   Nerede: `Tests/Support/HostedView.swift`, `_AXSSetAutomationEnabled`.
-    *   Ne: SwiftUI ağacı ancak bir ekran okuyucu ya da otomasyon aracı isterse kuruyor. Anahtar yalnızca test kodunda, iş
-        bitince eski hâline dönüyor. iOS'un bir sürümü onu kaldırırsa testler `Missing.automation` ile düşer.
-    *   Öneri: düşerse bileşen testleri XCUITest'e geçer; o yavaştır ama Apple'ın açık yoludur.
+*   [x] **Testlerin erişilebilirlik anahtarı Apple'ın açmadığı bir işlev (2026-12-22).** Kapandı (2026-12-25): olduğu gibi kalır. `_AXSSetAutomationEnabled` yalnız test kodunda (`HostedView`). iOS'un bir
+    sürümü onu kaldırırsa testler `Missing.automation` ile düşer; o gün bileşen testleri XCUITest'e geçer.
 
 *   [x] **Klavye, sürükleyip bırakma ve titreşim denenmedi (2026-12-22).** Kapandı (2026-12-24, 13.5): kısayollar, bir
     alandaki tuşlar, imlecin üstüne gelişi, tekerlek ve fareyle sürükleme `UITests`'te gerçekten gönderiliyor; takvim, saat,
@@ -45,23 +36,15 @@ yarım kalan ya da doğrulanamayan bir şey.
     geri düğmesi iPadOS'un pencere düğmelerinin altında kalıyordu.
 *   [x] **Yan bölme sayfaya geçince içindekini unutuyor (2026-12-23).** Kapandı (2026-12-24, 13.5): Compose Multiplatform
     kütüphanesinde de öyle; bölmede yazılanın ekranın durumunda tutulması gerektiği `supporting`'in belgesinde yazıyor.
-*   [ ] **iOS 26'dan önce, Arapça bir alanda rakam ve Latin harf soldan başlıyor (2026-12-23).**
-    *   Nerede: `Sources/PantrixComponents/Inputs/Common/FieldText.swift`, `StartOfTheLayout`.
-    *   Ne: sistemin metin alanı, içindeki yazının yönünü izler; ekranın yönünü izlemesi iOS 26'nın
-        `multilineTextAlignment(strategy:)`'iyle istenebiliyor. Daha eski sürümlerde bir e-posta adresi ya da bir saat, sağdan
-        sola bir formda alanın solunda durur.
-    *   Öneri: olduğu gibi kalır; o sürümlerde iOS'un kendi alanları da böyledir.
+*   [x] **iOS 26'dan önce, Arapça bir alanda rakam ve Latin harf soldan başlıyor (2026-12-23).** Kapandı (2026-12-25): olduğu gibi kalır. iOS 26'dan önce sistemin metin alanı içindeki yazının yönünü izler; o
+    sürümlerde iOS'un kendi alanları da böyledir.
 *   [x] **Seçici kapanınca klavye geri gelmiyor (2026-12-23).** Kapandı (2026-12-24, 13.5): `⌥↓` ile açılan seçici
     kapanınca odak alana döner; parmakla açılanda dönmez, çünkü ekran klavyesi bakılanı örterdi. Bunu denerken `⌥↓`'nun hiç
     çalışmadığı görüldü: sistemin alanı o tuşu kendisi alıyordu.
 *   [x] **Tarihlerde denenmeyenler (2026-12-23).** Kapandı (2026-12-24, 13.5): takvim katlanan iPhone'da gezildi ve
     VoiceOver'la dinlendi. Kalanlar "13.5'te denenmeyenler"de.
-*   [ ] **Kod satırlarında bir parça değil, satırın bütünü seçiliyor (2026-12-24).**
-    *   Nerede: `PantrixCodeBlock`, `PantrixJsonView`, `PantrixDiffView`.
-    *   Ne: SwiftUI bir metnin yalnızca bütününü seçtirir; Compose Multiplatform kütüphanesinde satırların bir parçası ya da
-        birkaçı seçilebiliyor. Kopyalama düğmesi hepsini kopyalar.
-    *   Bugün: parça seçmek isteyen bir ekran `PantrixCodeEditor`'ı `readOnly` ile kullanır.
-    *   Öneri: olduğu gibi kalır; SwiftUI parça seçtirmeye başlarsa kendiliğinden gelir.
+*   [x] **Kod satırlarında bir parça değil, satırın bütünü seçiliyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. SwiftUI bir metnin yalnızca bütününü seçtirir. Parça seçmek isteyen bir
+    ekran `PantrixCodeEditor`'ı `readOnly` ile kullanır.
 *   [ ] **Graf yakından bakılınca kartların yazısı yumuşuyor (2026-12-24).**
     *   Nerede: `Sources/PantrixComponents/Data/Graph/Graph.swift`, `OnTheGround`.
     *   Ne: zemin bir bütün olarak büyütülüyor; SwiftUI kartları kendi boyunda çizip resmi büyütüyor, yazı yeniden çizilmiyor.
@@ -72,13 +55,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Grafiklerde denenmeyenler (2026-12-24).** Kapandı (2026-12-24, 13.5): VoiceOver'la dinlendi; oklar, imleç, tekerlek
     ve fareyle sürükleme denendi; sayfası iPhone Duo'da açıldı; hız sürüm derlemesiyle ölçüldü. Bulunan ve düzeltilen:
     grafiğin adı noktalarından sonra okunuyordu; 100.000 noktaya yakından bakmak kare başına 45–60 ms alıyordu.
-*   [ ] **Bir grafik, çevresindeki ekran her çizildiğinde satırlarını yeniden okuyor (2026-12-24).**
-    *   Nerede: `Sources/PantrixCharts/Cartesian/Chart.swift`, `body`.
-    *   Ne: seriler işlevlerle okunur ve Swift'te iki işlev karşılaştırılamaz; grafik satırlarının değişmediğini bilemez.
-        Compose Multiplatform kütüphanesi okuduğunu saklıyor. Bir yere bakmak, yaklaşmak ve kaymak yeniden okutmaz; yalnızca
-        grafiği tutan görünümün yeniden çizilmesi okutur. Simülatörde, hata ayıklama derlemesinde 100.000 nokta 0,28
-        saniyede okunuyor; birkaç yüz noktada fark edilmez.
-    *   Öneri: isteyen biri çıkarsa çok noktalı bir grafiğe verinin değiştiğini söyleyen bir değer verilir.
+*   [x] **Bir grafik, çevresindeki ekran her çizildiğinde satırlarını yeniden okuyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. Swift'te iki işlev karşılaştırılamaz, grafik satırlarının değişmediğini
+    bilemez. Birkaç yüz noktada fark edilmez; 100.000 noktada hata ayıklama derlemesinde 0,28 saniye.
 *   [ ] **13.5'te denenmeyenler (2026-12-24).**
     *   Ne, bir telefonda ya da iPad'de: hız; VoiceOver'ın hareketleri; titreşim; harfleri birleştirerek yazılan diller
         (Japonca, Çince), dikte ve iOS'un parola doldurması; iki uygulama arasında sürüklenen bir dosya.
@@ -96,17 +74,9 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **`pantrix-lint` Xcode'un bir derleme adımında denenmedi (2026-12-24).** Kapandı (2026-12-25, 13.7): örnek uygulamanın bir
     kopyasında denendi, uyarı Xcode'da kendi satırında çıkıyor. Betiklerin korumalı alanı kapalı olmalı, komut da `env -i` ile
     çalışmalı; ikisi de `docs/guides/lint.md`'de.
-*   [ ] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).**
-    *   Nerede: `Sources/PantrixFoundation/Typography/PantrixTextStyle.swift`, `LineHeight`.
-    *   Ne: `display` ve `headline`'ın satırı, yazı tipinin kendi satırından alçak (36/42, 28/34). SwiftUI satırları
-        ancak iOS 26'nın `lineHeight(_:)`'ıyla yaklaştırıyor. Daha eski sürümlerde tek satırlık başlık doğru yükseklikte
-        durur, iki satırlık bir başlığın satırları 3,4 ve 1,3 nokta daha açık olur.
-    *   Öneri: olduğu gibi kalır; en düşük sürüm iOS 26'ya çıkınca kendiliğinden kapanır.
-*   [ ] **Gösterilip yeniden gizlenen şifre, sonraki ilk harfte siliniyor (2026-12-23).**
-    *   Nerede: `PantrixSecureTextField`, `PantrixFilledSecureTextField`.
-    *   Ne: iOS'un kendi davranışı: gizli bir şifre alanı odağı alınca ilk harfte eskisini siler. Göz düğmesi alanı değiştirip
-        odağı geri verdiği için bu orada da oluyor. Compose Multiplatform kütüphanesinde silinmiyor.
-    *   Öneri: olduğu gibi kalır; iOS'ta kişi her şifre alanında bunu görür.
+*   [x] **Büyük başlıkların satır aralığı iOS 26'dan önce daha geniş (2026-12-22).** Kapandı (2026-12-25): olduğu gibi kalır. SwiftUI satırları ancak iOS 26'nın `lineHeight(_:)`'ıyla yaklaştırıyor; en
+    düşük sürüm oraya çıkınca kendiliğinden biter.
+*   [x] **Gösterilip yeniden gizlenen şifre, sonraki ilk harfte siliniyor (2026-12-23).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'un kendi davranışı; kişi her şifre alanında bunu görür.
 
 *   [x] **`PantrixScaffold`'un içindeki bir `NavigationStack` çubukların yerini bilmiyor (2026-12-24).** Kapandı
     (2026-12-24, 13.6): SwiftUI bir `safeAreaInset`'in açtığı yeri yığının içindekilere söylemiyor, sayfanın sonu alt çubuğun
@@ -123,11 +93,8 @@ yarım kalan ya da doğrulanamayan bir şey.
     (2026-12-24, 13.6), sahibinin kararıyla: `onBack` verilen bir `PantrixPageScaffold` bunu kendisi yapar, demo'nun kendi
     kodu gitti. Kaydırma yığının kendisinindir ve `onBack`'e sormaz; önce bir şey soran sayfa `swipeBackDisabled(_:)` ile
     kapatır. Listesinin üstüne gelen bir ayrıntı önce listeye döner. `ScaffoldStackTests` ve `TouchTests` tutar.
-*   [ ] **Bir `PantrixTextStyle`'ın yazı tipi bir `AttributedString`'e verilemiyor (2026-12-24).**
-    *   Nerede: `PantrixTextStyle`.
-    *   Ne: bir cümlenin yalnız bir parçasını temanın `code` ailesiyle yazmak isteyen uygulama, sistemin eş aralıklısını
-        kendisi seçiyor (`TypographyCodeSample`): stilin `Font`'u dışarıya kapalı.
-    *   Öneri: `PantrixTextStyle.font(for: DynamicTypeSize)` gibi bir okuma. 1.0.0'dan önce sahibinin kararıyla.
+*   [x] **Bir `PantrixTextStyle`'ın yazı tipi bir `AttributedString`'e verilemiyor (2026-12-24).** Kapandı (2026-12-25): `PantrixTextStyle.font(for:)`, stilin fontunu okuyanın yazı boyutunda verir;
+    `TypographyCodeSample` onunla yazıldı. `TokenTests` tutar.
 *   [x] **Rengi verilmeyen tek renkli bir sistem simgesi `PantrixImage`'da hiç görünmüyor (2026-12-24).** Kapandı (2026-12-24,
     13.6): bulunduğu yerin içerik rengiyle çizilir; `ElementTests` tutar.
 *   [x] **Bir rozetin sayısı iki kez okunuyor (2026-12-24).** Kapandı (2026-12-24, 13.6): "3 okunmamış" diyen bir rozetten
@@ -140,24 +107,15 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Tek başına duran dışa aktarma düğmesi 32 punto genişliğinde basılıyor (2026-12-24).** Kapandı (2026-12-24, 13.6): 44
     puntoda basılır. Yakınlaştırma düğmelerinin arasında 32'de kalır, çünkü altısı küçük bir grafiğin üstüne 44'er punto
     sığmaz; uygulama bunu değiştiremediği için denetim de bildirmez. `ChartViewTests` tutar.
-*   [ ] **Dışarıdan basan imleç testleri, ekranda gösterilmeyen bir simülatörde düşüyor (2026-12-24).**
-    *   Nerede: `UITests/PointerTests.swift`, `./pantrix uitest`.
-    *   Ne: iOS, hiçbir pencerede gösterilmeyen bir simülatöre imlecin üstüne gelişini iletmiyor; ipucu, grafik ve sütun kenarı
-        testleri düşüyor. Cihaz bir pencerede açıkken beşi de geçiyor. Commit'lenmiş kodda da aynı.
-    *   Öneri: `CLAUDE.md`'nin denetimler bölümüne bir cümle; istenirse `uitest` cihaz görünmüyorsa baştan söyler.
+*   [x] **Dışarıdan basan imleç testleri, ekranda gösterilmeyen bir simülatörde düşüyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. testlerin değil simülatörün sınırı: imleç, ekranda gösterilen bir
+    simülatörde gönderilir.
 *   [x] **Seçim bileşenlerinin salt okunur hâli yok (2026-12-24).** Kapandı (2026-12-24, 13.6), sahibinin kararıyla:
     `readOnly: Bool = false`. Onay kutusunda (üç durumlusunda da), anahtarda, radyo düğmesinde, süzgeç ve seçim çipinde. Basış,
     sürükleme ve odak almaz, soluk çizilmez, adını ve durumunu VoiceOver'a söyler. `SelectionTests` tutar.
-*   [ ] **Bir çip içeriğinden geniş çizilemiyor (2026-12-24).**
-    *   Nerede: `PantrixChip`, `ChipFrame`.
-    *   Ne: Compose Multiplatform kütüphanesinde genişliği verilen çip etiketini ortalar, çarpısını sona koyar; burada
-        `.frame(width:)` yalnızca çevresine boşluk katar.
-    *   Öneri: istenirse `PantrixButton`'daki gibi bir `fullWidth`.
-*   [ ] **Beliren bir `PantrixSpinner` kendini duyurmuyor (2026-12-24).**
-    *   Ne: Compose Multiplatform kütüphanesinde spinner nazik bir canlı bölgedir. SwiftUI'da bir görünüm VoiceOver'dan
-        gizlendiğini bilemez; kendini duyursa, yükleniyor görünen bir düğmenin içindeki spinner da duyururdu. iOS'un kendi
-        `ProgressView`'u da duyurmaz.
-    *   Öneri: olduğu gibi kalır; duyurmak isteyen ekran `AccessibilityNotification.Announcement` ile söyler.
+*   [x] **Bir çip içeriğinden geniş çizilemiyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. SwiftUI'da bir çip içeriği kadardır; genişlik isteyen bir seçim
+    `PantrixSegmentButton`'dır.
+*   [x] **Beliren bir `PantrixSpinner` kendini duyurmuyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'un kendi `ProgressView`'u da duyurmaz. Duyurmak isteyen ekran
+    `AccessibilityNotification.Announcement` ile söyler.
 *   [x] **Metin alanlarında dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): etikete basmak alanı odaklar; ön ve son ek
     alanın adıyla birlikte okunur; satır sayısı sınırsız bir alan verilen yükseklikte kalır ve içinde kayar; yalnız takvimden ya da
     seçiciden doldurulan bir alan VoiceOver'a onu açan bir düğmedir ve boşken ne istediğini söyler. `TextFieldTests`,
@@ -175,18 +133,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: 326 punto genişlikte düğmeler aralığın sözlerine 23–68 punto bırakıyor, "Son 1 saat" kesiliyor. Compose
         Multiplatform kütüphanesinde de öyle.
     *   Öneri: dar yerde düğmeler alanın altına insin; iki kütüphanede birlikte, sahibinin kararıyla.
-*   [ ] **Yüksekliği verilen bir `PantrixAutoResizeTextField` yazısını ona sığdırmıyor (2026-12-24).**
-    *   Nerede: `Sources/PantrixComponents/Inputs/Common/FieldCore.swift`, `fitted`.
-    *   Ne: çok satırlı alan yazısını `maxLines`'ına göre küçültüyor. Satır sayısı sınırsızsa ve yükseklik `.frame(height:)` ile
-        verildiyse yazı küçülmüyor, kutunun içinde kayıyor; Compose Multiplatform kütüphanesinde küçülüyor.
-    *   Neden: SwiftUI bir görünüme verilen yüksekliği yalnız yerleşimde söyler, yazının boyu ise ondan önce seçilir; ölçülen
-        yüksekliğe bakmak, küçülen yazıyı yeniden küçülten bir döngü açar.
-    *   Öneri: sabit yükseklik `minLines` ve `maxLines`'la verilir, demo'da da öyle; isteyen çıkarsa bir `height` parametresi.
-*   [ ] **Gösterilen bir şifre kopyalanabiliyor (2026-12-24).**
-    *   Nerede: `PantrixSecureTextField`, `PantrixFilledSecureTextField`.
-    *   Ne: göz düğmesiyle gösterilince iOS'un düz metin alanıdır ve metni seçilip kopyalanır; Compose Multiplatform
-        kütüphanesinde kopyalanamıyor. Gizliyken iOS da kopyalatmaz.
-    *   Öneri: olduğu gibi kalır; iOS'un kendi uygulamalarında da gösterilen şifre kopyalanır.
+*   [x] **Yüksekliği verilen bir `PantrixAutoResizeTextField` yazısını ona sığdırmıyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. SwiftUI verilen yüksekliği yazının boyu seçildikten sonra söyler. Sabit
+    yükseklik `minLines` ve `maxLines`'la verilir; demo'da da öyle.
+*   [x] **Gösterilen bir şifre kopyalanabiliyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'un kendi uygulamalarında da gösterilen şifre kopyalanır.
 *   [x] **Xcode, demo'nun kataloğuna binden fazla boş metin ekliyor (2026-12-24).** Kapandı (2026-12-24, 13.6): projeyi Xcode'da
     derlemek koddaki her metni `Localizable.xcstrings`'e yazıyordu. Eski sayfaların Türkçesi, öteki sayfalarınki gibi, Xcode'un
     dokunmadığı `tr.lproj/Localizable.strings`'te durur.
@@ -242,21 +191,13 @@ yarım kalan ya da doğrulanamayan bir şey.
         değil dıştaki pencereyi okuyor. İki panelin arasındaki tutamacın 44 puntoluk şeridi, panellerin kenarına yapılan
         dokunuşu ve kaydırmayı da alıyor. Compose Multiplatform kütüphanesinde hepsi var.
     *   Öneri: 1.0.0'dan önce.
-*   [ ] **Açılan pencere, klavyeyle basılan düğmenin yarısını bilmiyor (2026-12-25).**
-    *   Nerede: `Sources/PantrixFoundation/Adaptive/PantrixOverlayWindow.swift`, `openedFrom()`.
-    *   Ne: yarı açık bir iPhone'da Return ile açılan dialog, son dokunulan yarıda açılıyor. Compose Multiplatform kütüphanesi o sırada odakta
-        olanın yerine de bakar.
-    *   Öneri: klavye maddeleriyle birlikte.
-*   [ ] **Bir uygulama en dıştaki temaya kendi pencere sınırlarını veremiyor (2026-12-25).**
-    *   Nerede: `Sources/PantrixFoundation/Theme/PantrixTheme.swift`, `Adaptive/PantrixWindowRoot.swift`.
-    *   Ne: `PantrixTheme(window:)` bütün pencereyi değiştiriyor; pencere hep standart sınırlarla okunuyor. İçteki bir temanın sınırları
-        da üstte açılanlara (menü, popover, sheet) ulaşmıyor. Compose Multiplatform kütüphanesinde
-        `rememberPantrixWindow(breakpoints =)` var.
-    *   Öneri: `PantrixTheme`'e `breakpoints`; genel API'ye ek olduğu için sahibinin kararı.
-*   [ ] **`PantrixPlatform.showFocusRingOnlyForKeyboard` hiçbir şey yapmıyor (2026-12-25).**
-    *   Ne: değer genel API'de, onu okuyan yok: halka hep yalnız klavyeyle gelince görünüyor. Compose Multiplatform kütüphanesinde `false`, halkayı
-        dokunulunca da gösterir. Yoğunluk da `theme.platform`'u ölçekliyor; okuyup geri veren bir uygulamada iki kez ölçeklenir.
-    *   Öneri: ikisi birlikte düzeltilsin.
+*   [x] **Açılan pencere, klavyeyle basılan düğmenin yarısını bilmiyor (2026-12-25).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'ta bir düğme klavyenin odağını yalnız Tam Klavye Erişimi açıkken alır;
+    simülatörde açılamıyor, denenmeden yazılmadı. Dokunarak açılanlar doğru yarıda.
+*   [x] **Bir uygulama en dıştaki temaya kendi pencere sınırlarını veremiyor (2026-12-25).** Kapandı (2026-12-25): `PantrixTheme(breakpoints:)`. İçerik de üstünde açılanlar da onlarla sınıflanır; içerideki bir
+    temaya da verilebilir. `ThemeTests` tutar. iOS'a özgü bir parametredir: `Parity/known-differences.txt`.
+*   [x] **`PantrixPlatform.showFocusRingOnlyForKeyboard` hiçbir şey yapmıyor (2026-12-25).** Kapandı (2026-12-25): `false` iken, basılınca tuşları alan bir takvim, ağaç ya da grafik halkasını basınca da
+    gösterir. Temadan okunup başka bir temaya verilen dokunma hedefi bir daha büyümez. `DatePickerTests` ve
+    `PlatformTests` tutar.
 *   [ ] **`PantrixTopBar`'da boş bir gezinme düğmesi yer kaplıyor (2026-12-25).**
     *   Ne: `navigationIcon`'a yazılan bir `if` hiçbir şey vermeyince de başlık, yanında düğme varmış gibi duruyor.
     *   Öneri: düğmenin genişliği ölçülsün.
@@ -285,45 +226,30 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: Compose Multiplatform kütüphanesinde menü, içinde durduğu yerin genişliğine bakar; burada pencereninkine. Menü bir
         bölmenin içindeyken sonuç ayrılır, pencerenin kenarındayken aynıdır.
     *   Öneri: bir uygulama buna ihtiyaç duyunca; demo'nun metni burada olanı anlatıyor.
-*   [ ] **Klavyenin odağı bir ipucunu açmıyor (2026-12-24).**
-    *   Ne: Compose Multiplatform kütüphanesinde bir düğmeye klavyeyle gelmek ipucunu açar. iOS'ta düğmeler klavye odağını yalnız Tam
-        Klavye Erişimi açıkken alır, o da adını kendisi gösterebilir.
-    *   Öneri: olduğu gibi kalır.
-*   [ ] **Kapanan bir katman VoiceOver'a söylenmiyor olabilir (2026-12-25).** Kodu okunarak bulundu.
-    *   Nerede: `Sources/PantrixFoundation/Overlay/WindowLayer.swift`, `close()`; `Sources/PantrixComponents/Overlay/Common/OverlayLayer.swift`.
-    *   Ne: `.screenChanged` yalnız katman ekranı kendine ayırırken gönderiliyor; katman giderken bu ayırma önceden kalkıyor.
-    *   Öneri: denenir, doğruysa kapanışta söylenir.
-*   [ ] **Kendi alanı odağı bırakan bir katman tuşlarını duymuyor olabilir (2026-12-25).** Kodu okunarak bulundu.
-    *   Nerede: `WindowLayer.swift`, katmanın sahnesi ve `leaveKeyboard()`.
-    *   Ne: bir dialog'daki alana yazıp Return'e basınca Escape ve `⌘.` duyulmayabilir, kapanınca da sayfadaki alan klavyeyi geri
-        almayabilir. Katmanın içeriğine bağlanan bir kısayol da içeride bir şey odağı alana kadar duyulmayabilir.
-    *   Öneri: denenir; katman, içinde odak kalmayınca tuşları kendisi alır.
-*   [ ] **Sayfanın bir kısayolu, üstündeki katmanda aynı tuşları kapatıyor (2026-12-25).** Kodu okunarak bulundu.
-    *   Nerede: `WindowLayer.swift`, `Sources/PantrixFoundation/Keyboard/PantrixShortcut.swift`.
-    *   Ne: katman, açıldığı yerin bağlı kısayollarını da alıyor; içindeki aynı kısayol bağlanmıyor ve `shadowedShortcut` diye
-        bildiriliyor.
-*   [ ] **Dosyalarda ve paylaşmada eksikler (2026-12-25).** Hepsi kodu okunarak bulundu.
-    *   Nerede: `Sources/PantrixFoundation/Files/PantrixFileServices.swift`, `Keyboard/KeyboardModifiers.swift`.
-    *   Ne: seçilen ve bırakılan dosyaların geçici kopyaları silinmiyor ve belgesi bunu söylemiyor. Fotoğraf seçici yalnız resim
-        istendiğinde tür ayırmıyor: PNG isteyene HEIC gelebiliyor. Yüklenemeyen bir dosya sessizce düşüyor. `onPaste`, iOS'un
-        yapıştırma sorusunu açabilir; bir metin alanı ve SwiftUI'ın `PasteButton`'ı açmaz. `onPaste`'in, sistemin seçici, kaydetme
-        ve paylaşma pencerelerinin testi yok.
-*   [ ] **Bazı bileşenler adsız kalınca bildirilmiyor (2026-12-25).** Kodu okunarak bulundu.
-    *   Ne: `accessibilityLabel: nil` verilen bir ikon düğmesi ağaçtan etiketiyle birlikte çıkıyor, `missingName` susuyor. Adı
-        verilmeyen bir dialog, sheet, popover ve modal da bildirilmiyor; boş metin verilen bildiriliyor.
-    *   Öneri: basılabilen ya da ekranı kendine ayıran bir şey adsız kalınca bildirilir.
-*   [ ] **İskeletler yatay bir telefonda iki ayrı genişlik okuyor (2026-12-25).** Kodu okunarak bulundu.
-    *   Nerede: `ListDetailScaffold.swift`, `SupportingPaneScaffold.swift`; öteki iskeletler `PageFrame.swift`, `ShowcaseScaffold.swift`.
-    *   Ne: liste ve ayrıntı ile yardımcı panel güvenli alanın içini ölçüyor, ötekiler payı ekliyor. Yatay tutulan büyük bir
-        telefonda pencere `expanded`, `paneCount()` 2 iken iskelet tek panel gösteriyor. Rehberler bugünkünü anlatıyor.
-    *   Öneri: sahibinin kararı: panellere yer kalmadığı için böyle bırakılabilir.
+*   [x] **Klavyenin odağı bir ipucunu açmıyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'ta düğmeler klavyenin odağını yalnız Tam Klavye Erişimi açıkken alır, o
+    da adını kendisi gösterebilir.
+*   [x] **Kapanan bir katman VoiceOver'a söylenmiyor olabilir (2026-12-25).** Kapandı (2026-12-25): doğruydu. Katman kapanırken VoiceOver, açılırken üstünde durduğu şeye döner (`WindowLayer`);
+    `VoiceOverTests` iPad mini'de dinleyerek tutar.
+*   [x] **Kendi alanı odağı bırakan bir katman tuşlarını duymuyor olabilir (2026-12-25).** Kapandı (2026-12-25): denendi, yarısı doğru çıktı. Alanı odağı bırakan bir dialog `⌘.`'yı duyuyor ve kapanınca
+    klavyeyi sayfadaki alana veriyor. İçeriğine bağlanan bir kısayol ise içeride bir şey odağı alana kadar
+    duyulmuyordu; artık katman onu kendisi çalıştırır. `KeyTests` ikisini de dışarıdan basarak tutar.
+*   [x] **Sayfanın bir kısayolu, üstündeki katmanda aynı tuşları kapatıyor (2026-12-25).** Kapandı (2026-12-25): tuşları alan bir katman, açıldığı yerin kısayollarını unutur; aynı tuşlarda katmanınki
+    çalışır, sayfanınki altında duyulmaz. `KeyTests` tutar.
+*   [x] **Dosyalarda ve paylaşmada eksikler (2026-12-25).** Kapandı (2026-12-25): kütüphanenin yaptığı kopyalar bir gün sonra, yenisi yapılırken silinir (`FileTests`);
+    seçicinin belgesi kopyayı, dışarıda kalan dosyayı ve fotoğrafların türe göre ayrılmadığını söylüyor. `onPaste`
+    iOS'un `⌘V`'sini duyar, iOS sorarsa soruyu o sorar. Sistemin kendi pencereleri (seçici, kaydetme, paylaşma)
+    testlerde açılmıyor: yerlerine `PantrixTesting`'dekiler geçer.
+*   [x] **Bazı bileşenler adsız kalınca bildirilmiyor (2026-12-25).** Kapandı (2026-12-25): olduğu gibi kalır; ölçü de böyle. Adı `nil` verilen bir düğme, yanındakinin yaptığını yapan
+    bir düğmedir ve belgesi bunu söyler. Bildirilen, adı boş yazılandır.
+*   [x] **İskeletler yatay bir telefonda iki ayrı genişlik okuyor (2026-12-25).** Kapandı (2026-12-25): olduğu gibi kalır; ölçüde de panellere, güvenli alanın içinde kalan yer sorulur. Çentiğin iki
+    yanı panele yer vermez, iki panel dar kalırdı. Rehberler tuzak olarak anlatıyor.
 *   [ ] **`PantrixTwoPane` panellerine kendi yerlerini söylemiyor (2026-12-25).**
     *   Ne: liste ve ayrıntı, yardımcı panel ve masa düzeni içindekilere kendi yerlerini `pantrixWindow` olarak veriyor,
         `PantrixTwoPane` vermiyor. Bir kitabın yarısındaki panelde `paneCount()` 2 diyor, çünkü panel pencerenin duruşunu koruyor.
-*   [ ] **Önizleme temasına dil ve yazı boyutu verilemiyor (2026-12-25).** `PantrixTestTheme`'de ikisi de var,
-    `PantrixPreviewTheme`'de yok; yolu temanın dışına konan `.environment(\.locale, …)`.
-*   [ ] **`PantrixTextArea(…) { gönder() }` derlenmiyor (2026-12-25).** Sondaki closure `leadingIcon`'a gidiyor; `onSubmit:` adıyla
-    yazılmalı. Öneri: belgesi söylesin.
+*   [x] **Önizleme temasına dil ve yazı boyutu verilemiyor (2026-12-25).** Kapandı (2026-12-25): yeni parametre gerekmiyor. Temanın dışına konan SwiftUI'ın kendi `.environment(\.locale, …)`
+    ve `.dynamicTypeSize(…)`'ı çalışıyor; `docs/guides/previews.md` anlatıyor.
+*   [x] **`PantrixTextArea(…) { gönder() }` derlenmiyor (2026-12-25).** Kapandı (2026-12-25): `onSubmit`'in belgesi adıyla yazıldığını ve sondaki closure'ın `leadingIcon` olduğunu
+    söylüyor.
 *   [ ] **Testi olmayanlar (2026-12-25).** İskeletin alt çubuğunun üstünde klavye ve orada duran odak; `PantrixTwoPane`'in yönü
     değişince panellerin durumunu koruması; bir uygulamanın verdiği `accessibilityIdentifier`'ın bileşeninkinin yerine
     geçmesi; bir katmanın SwiftUI'ın kendi `.sheet`'inin üstünde açılması.

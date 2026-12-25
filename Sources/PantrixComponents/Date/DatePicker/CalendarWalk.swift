@@ -29,7 +29,8 @@ final class CalendarWalk {
 
 /// Whether a part that is walked by keys holds them, and shows where they are.
 ///
-/// A press gives a part the keys as well, and shows no ring: it is drawn from the first key on.
+/// A press gives a part the keys as well, and shows no ring: it is drawn from the first key on, unless the theme's
+/// `platform` shows it to everybody.
 package struct KeysHeld: Equatable {
     package var isShown = false
     /// Whether a press is giving the part the keys.
@@ -66,6 +67,27 @@ extension View {
             .onChange(of: holds.wrappedValue) { _, isHeld in
                 keys.wrappedValue = KeysHeld(isShown: isHeld && !keys.wrappedValue.isByPress)
             }
+            .showsKeys(keys, while: holds.wrappedValue)
+    }
+
+    /// Shows the ring of a part that has the keys however it came to them, where the theme's `platform` asks for that.
+    ///
+    /// - Parameters:
+    ///   - keys: Whether the ring is shown.
+    ///   - isHeld: Whether the part has the keys.
+    package func showsKeys(_ keys: Binding<KeysHeld>, while isHeld: Bool) -> some View {
+        modifier(KeysForEveryone(isHeld: isHeld, keys: keys))
+    }
+}
+
+private struct KeysForEveryone: ViewModifier {
+    let isHeld: Bool
+    @Binding var keys: KeysHeld
+    @Environment(\.pantrixTheme) private var theme
+
+    func body(content: Content) -> some View {
+        let isMissing = isHeld && !keys.isShown && !theme.platform.showFocusRingOnlyForKeyboard
+        content.onChange(of: isMissing, initial: true) { if isMissing { keys.isShown = true } }
     }
 }
 

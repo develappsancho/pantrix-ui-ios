@@ -799,6 +799,7 @@ PantrixTestTagPolicy.stable | case stable
 PantrixTextStyle | struct PantrixTextStyle
 PantrixTextStyle.color | var color: Color?
 PantrixTextStyle.family | var family: PantrixFontFamily?
+PantrixTextStyle.font(for:) | func font(for typeSize: DynamicTypeSize) -> Font
 PantrixTextStyle.init(family:weight:size:lineHeight:letterSpacing:isItalic:color:) | init(family: PantrixFontFamily? = nil, weight: Font.Weight? = nil, size: CGFloat? = nil, lineHeight: CGFloat? = nil, letterSpacing: CGFloat? = nil, isItalic: Bool? = nil, color: Color? = nil)
 PantrixTextStyle.isItalic | var isItalic: Bool?
 PantrixTextStyle.letterSpacing | var letterSpacing: CGFloat?
@@ -808,7 +809,7 @@ PantrixTextStyle.size | var size: CGFloat?
 PantrixTextStyle.weight | var weight: Font.Weight?
 PantrixTheme | @MainActor struct PantrixTheme<Content> where Content : View
 PantrixTheme.body | @MainActor var body: some View { get }
-PantrixTheme.init(preset:darkTheme:colors:typography:density:shapes:motion:spacing:elevation:platform:window:layouts:componentOverrides:styles:locale:strings:testTagPolicy:analytics:haptics:diagnostics:followSystemBars:iconSizes:shadows:content:) | @MainActor init(preset: (any PantrixDesignPreset)? = nil, darkTheme: Bool? = nil, colors: PantrixColors? = nil, typography: PantrixTypography? = nil, density: PantrixDensity? = nil, shapes: PantrixShapes? = nil, motion: PantrixMotion? = nil, spacing: PantrixSpacing? = nil, elevation: PantrixElevation? = nil, platform: PantrixPlatform? = nil, window: PantrixWindow? = nil, layouts: PantrixLayouts? = nil, componentOverrides: PantrixComponentTokenOverrides? = nil, styles: PantrixStyles? = nil, locale: PantrixLocale? = nil, strings: PantrixStrings? = nil, testTagPolicy: PantrixTestTagPolicy? = nil, analytics: (any PantrixAnalytics)? = nil, haptics: (any PantrixHaptics)? = nil, diagnostics: (any PantrixDiagnostics)? = nil, followSystemBars: Bool = true, iconSizes: PantrixIconSizes? = nil, shadows: PantrixShadows? = nil, @ViewBuilder content: () -> Content)
+PantrixTheme.init(preset:darkTheme:colors:typography:density:shapes:motion:spacing:elevation:platform:window:breakpoints:layouts:componentOverrides:styles:locale:strings:testTagPolicy:analytics:haptics:diagnostics:followSystemBars:iconSizes:shadows:content:) | @MainActor init(preset: (any PantrixDesignPreset)? = nil, darkTheme: Bool? = nil, colors: PantrixColors? = nil, typography: PantrixTypography? = nil, density: PantrixDensity? = nil, shapes: PantrixShapes? = nil, motion: PantrixMotion? = nil, spacing: PantrixSpacing? = nil, elevation: PantrixElevation? = nil, platform: PantrixPlatform? = nil, window: PantrixWindow? = nil, breakpoints: PantrixBreakpoints? = nil, layouts: PantrixLayouts? = nil, componentOverrides: PantrixComponentTokenOverrides? = nil, styles: PantrixStyles? = nil, locale: PantrixLocale? = nil, strings: PantrixStrings? = nil, testTagPolicy: PantrixTestTagPolicy? = nil, analytics: (any PantrixAnalytics)? = nil, haptics: (any PantrixHaptics)? = nil, diagnostics: (any PantrixDiagnostics)? = nil, followSystemBars: Bool = true, iconSizes: PantrixIconSizes? = nil, shadows: PantrixShadows? = nil, @ViewBuilder content: () -> Content)
 PantrixThemeValues | struct PantrixThemeValues
 PantrixThemeValues.analytics | var analytics: any PantrixAnalytics { get }
 PantrixThemeValues.colors | var colors: PantrixColors { get }

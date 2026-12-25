@@ -103,6 +103,18 @@ struct TemporaryFileTests {
         #expect(try Data(contentsOf: written) == Data([1]))
     }
 
+    @Test func `the copy of a file stands for a day, and goes with the next one that is made after it`() throws {
+        let home = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let copy = home.appending(path: "one/a.txt")
+        try FileManager.default.createDirectory(at: home.appending(path: "one"), withIntermediateDirectories: true)
+        try Data("a".utf8).write(to: copy)
+        defer { try? FileManager.default.removeItem(at: home) }
+        TemporaryFiles.clear(in: home, now: .now + 23 * 60 * 60)
+        #expect(FileManager.default.fileExists(atPath: copy.path))
+        TemporaryFiles.clear(in: home, now: .now + 25 * 60 * 60)
+        #expect(!FileManager.default.fileExists(atPath: copy.path))
+    }
+
     @Test func `a lent file is known by the name it was given and the extension it has`() {
         let lent = URL(filePath: "/tmp/1234.jpeg")
         #expect(TemporaryFiles.name("Photo", for: lent) == "Photo.jpeg")
@@ -204,5 +216,8 @@ struct PlatformTests {
         #expect(PantrixPlatform.of(highContrast: true).focusRingWidth > platform.focusRingWidth)
         #expect(platform.scaled(by: .compact).minTouchTarget == 44, "never under the platform's")
         #expect(platform.scaled(by: .spacious).minTouchTarget > 44)
+        let grown = platform.scaled(by: .spacious)
+        #expect(grown.scaled(by: .spacious) == grown, "read from a theme and given to another, it does not grow again")
+        #expect(grown.scaled(by: .compact).minTouchTarget == 44)
     }
 }

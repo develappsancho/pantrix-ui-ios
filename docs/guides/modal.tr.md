@@ -239,8 +239,8 @@ bir sayfada `swipeBackDisabled(_:)`, SwiftUI'ın bir sheet'inde `interactiveDism
   yoktur: onları kapatma hareketi, iki parmakla çizilen bir Z, kapatır; ötekileri de kapatır.
 - **Sıra, yazıldığı sıradır.** "Vazgeç"i "Sil"den önce yaz.
 - **Bir tooltip okunmaz.** Aynı sözcükleri kontrolün `accessibilityLabel`'ı söylemelidir.
-- **Kapandıktan sonra.** Kütüphane VoiceOver'ı katmanı açan düğmeye geri götürmez. Bunun önemli olduğu bir ekran onu
-  SwiftUI'ın `@AccessibilityFocusState`'iyle yapar.
+- **Kapandıktan sonra.** VoiceOver, katman açılırken üstünde durduğu şeye döner; bu, katmanı açan düğmedir. Düğme o sırada
+  gitmişse ekranın başından başlar.
 
 ## 9. Biri ötekinin üstünde
 

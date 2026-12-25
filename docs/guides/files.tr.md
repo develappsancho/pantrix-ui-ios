@@ -222,7 +222,8 @@ Seçiciden, fotoğraflardan ya da bırakmadan gelen, uygulamanın geçici klasö
 değiştirmez, çevresinde açılıp kapatılacak bir erişim de yoktur. Bundan iki şey çıkar:
 
 - **Kalması gereken bir dosya taşınır.** iOS geçici klasörü istediği zaman boşaltır.
-- **İşi biten büyük bir dosya silinir.** Kütüphane kopyaları kaldırmaz.
+- **İşi biten büyük bir dosya silinir.** Kütüphane fotoğrafların ve bırakılan dosyaların kopyalarını bir gün sonra, yeni bir
+  kopya yapılırken kaldırır. O zamana kadar yer kaplarlar.
 
 ```swift
 /// Seçilen bir dosyayı uygulamanın kendi dosyalarını tuttuğu yere taşır.

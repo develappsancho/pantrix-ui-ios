@@ -23,8 +23,8 @@ Kutunun en az kaç satır boyunda olduğu.
 
 ### onSubmit
 
-> What `⌘↩` does while the field has the focus, or nil. The return key alone makes a new line.
-Alan odaktayken `⌘↩` tuşlarının ne yaptığı ya da nil. Return tuşu tek başına yeni satır açar.
+> What `⌘↩` does while the field has the focus, or nil. The return key alone makes a new line. It is written with its name: a closure after the call is the `leadingIcon`.
+Alan odaktayken `⌘↩` tuşlarının ne yaptığı ya da nil. Return tuşu tek başına yeni satır açar. Adıyla yazılır: çağrının ardına konan closure `leadingIcon`'dur.
 
 ### overLimit
 
@@ -58,5 +58,5 @@ Değişiklik bütünüyle geri çevrilir: yazma sınırda durur, sığmayan bir 
 
 ## View.clearFocusOnTap
 
-> Puts the keyboard away when the view is tapped beside its controls: for a screen's background.
-Görünüme kontrollerinin yanında dokunulunca klavyeyi kapatır: bir ekranın arka planı için.
+> Puts the keyboard away when the view is tapped beside its controls: for a screen's background. It works inside a theme, and what opens over the screen, a dialog or a sheet, needs its own.
+Görünüme kontrollerinin yanında dokunulunca klavyeyi kapatır: bir ekranın arka planı için. Bir temanın içinde çalışır; ekranın üstünde açılanın, bir dialog'un ya da bir sheet'in, kendininki gerekir.

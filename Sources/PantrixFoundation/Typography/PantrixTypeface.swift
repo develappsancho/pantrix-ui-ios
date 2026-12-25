@@ -34,8 +34,8 @@ public struct PantrixFont: Hashable, Sendable {
 /// ```
 ///
 /// `PantrixTypography(typeface: brand)` is Pantrix's type scale in it. The files are read where a text is first drawn
-/// in them, so neither the app's `Info.plist` nor its launch has to name them. A character none of its fonts has is
-/// drawn in the system's.
+/// in one of them, so neither the app's `Info.plist` nor its launch has to name them. A character none of its fonts has
+/// is drawn in the system's.
 public struct PantrixTypeface: Hashable, Sendable {
     /// The fonts, each a file with its weight and its slant. At least one.
     public var fonts: [PantrixFont]
@@ -98,7 +98,9 @@ public enum PantrixFontFamily: Hashable, Sendable {
         isItalic: Bool
     ) -> Font {
         let file = typeface.font(weight: weight, isItalic: isItalic)
-        guard let read = FontFiles.read(file.resource) else { return .system(size: size, weight: weight) }
+        guard let read = FontFiles.read(file.resource, of: typeface) else {
+            return .system(size: size, weight: weight)
+        }
         let font = Font.custom(read.name, fixedSize: size)
         return read.isVariable ? font.weight(file.weight) : font
     }
@@ -115,7 +117,8 @@ public enum PantrixFontFamily: Hashable, Sendable {
         case .monospaced: return .monospacedSystemFont(ofSize: size, weight: weight.uiWeight)
         case .typeface(let typeface):
             let file = typeface.font(weight: weight, isItalic: isItalic)
-            guard let read = FontFiles.read(file.resource), let font = UIFont(name: read.name, size: size) else {
+            guard let read = FontFiles.read(file.resource, of: typeface), let font = UIFont(name: read.name, size: size)
+            else {
                 return .systemFont(ofSize: size, weight: weight.uiWeight)
             }
             guard read.isVariable else { return font }
@@ -157,12 +160,15 @@ private enum FontFiles {
 
     private static let files = Mutex<[URL: File?]>([:])
 
-    static func read(_ url: URL) -> File? {
+    /// Reads a file of a typeface, and the others with it: SwiftUI looks for the bold face of a part of a text among
+    /// the fonts there are, and asks for none.
+    static func read(_ url: URL, of typeface: PantrixTypeface) -> File? {
         files.withLock { files in
             if let known = files[url] { return known }
-            let read = register(url)
-            files[url] = .some(read)
-            return read
+            for resource in typeface.fonts.map(\.resource) + [url] where files[resource] == nil {
+                files[resource] = .some(register(resource))
+            }
+            return files[url] ?? nil
         }
     }
 

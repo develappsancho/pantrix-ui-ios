@@ -15,7 +15,8 @@ extension View {
             .autocorrectionDisabled()
     }
 
-    /// Puts the keyboard away when the view is tapped beside its controls: for a screen's background.
+    /// Puts the keyboard away when the view is tapped beside its controls: for a screen's background. It works inside a
+    /// theme, and what opens over the screen, a dialog or a sheet, needs its own.
     public func clearFocusOnTap() -> some View { modifier(ClearFocusOnTap()) }
 
     /// Runs something with the text that is pasted by a keyboard's `⌘V` while the view or something in it has the

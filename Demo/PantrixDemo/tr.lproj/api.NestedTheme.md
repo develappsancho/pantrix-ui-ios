@@ -67,6 +67,11 @@ Bileşenlerin dokunsal geri bildirimini çalan: verilmezse cihazın kendisi.
 > The icon size scale.
 İkon boyutu ölçeği.
 
+### breakpoints
+
+> The widths and the heights the window's classes start at, for the content and for what opens over it: those of the window around, or `standard` ones, unless given.
+İçerik için ve onun üstünde açılanlar için pencerenin sınıflarının başladığı genişlikler ve yükseklikler: verilmezse çevredeki pencereninkiler, o da yoksa `standard` olanlar.
+
 ### layouts
 
 > The page's grid at each width of the window.

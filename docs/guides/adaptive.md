@@ -284,7 +284,7 @@ A product whose layouts change at other widths has several places to say so. The
 
 | What changes | Where it is said |
 | :--- | :--- |
-| Where the classes start | `PantrixBreakpoints`, in the window a theme is given |
+| Where the classes start | `PantrixTheme(breakpoints:)`, a `PantrixBreakpoints` |
 | The margins, gutters and columns of a page | `PantrixTheme(layouts:)` |
 | The width from which navigation stands at the side | `sideNavigationMinWidth` of `PantrixScaffoldStyle` |
 | The width under which a table is a list | `compactWidth` of `PantrixDataTableStyle` |
@@ -304,38 +304,29 @@ struct Brand: PantrixDesignPreset {
 }
 ```
 
-**A theme changes them through its window.** `PantrixTheme(window:)` takes a whole window. On the outermost theme that
-fixes the size as well, which only a preview or a test wants. An app therefore reads the window of its outermost theme,
-changes the breakpoints alone, and gives the result to a second theme inside:
+**The theme changes them.** Give the outermost theme the app's own:
 
 ```swift
-struct OwnBreakpoints<Content: View>: View {
-    @Environment(\.pantrixWindow) private var window
-    @ViewBuilder let content: Content
-
-    private var classed: PantrixWindow {
-        var own = window
-        own.breakpoints = PantrixBreakpoints(medium: 640, expanded: 900)
-        return own
-    }
-
+struct RootView: View {
     var body: some View {
-        PantrixTheme(window: classed) { content }
+        PantrixTheme(preset: Brand(), breakpoints: PantrixBreakpoints(medium: 640, expanded: 900)) {
+            AppFrame()
+        }
     }
 }
 ```
 
-It stands once, right inside the outermost theme: `PantrixTheme(preset: Brand()) { OwnBreakpoints { RootView() } }`. The
-size, the folds and the column stay those of the real window. The widths have to rise, and so do the heights:
-`PantrixBreakpoints` stops the app otherwise.
+The size, the folds and the column stay those of the real window. The widths have to rise, and so do the heights:
+`PantrixBreakpoints` stops the app otherwise. A theme further in that is given `breakpoints` changes them for its part of
+the screen, and for what opens over it. `PantrixTheme(window:)` is another thing: it takes a whole window and fixes its
+size as well, which only a preview or a test wants.
 
-Everything inside that asks for a class follows: the helpers, `theme.layout(for:)`, `PantrixWindowReader`, the panes and
-the pages. Two things do not:
+Everything inside that asks for a class follows: the helpers, `theme.layout(for:)`, `PantrixWindowReader`, the panes, the
+pages, and the menus, dialogs and sheets. Two things go by a width of their own:
 
-- **The navigation of the scaffold and the list of the table** go by a width of their style, 600 points each. Change
-  those as well, as `Brand` does for the scaffold.
-- **Overlays** ask the window of the outermost theme, which has the standard breakpoints. A menu becomes a popover at
-  600 points whatever the inner theme says, and what stands in a dialog or a sheet reads the standard classes too.
+- **The navigation of the scaffold** changes sides at `sideNavigationMinWidth` of its style, 600 points. Change that as
+  well, as `Brand` does.
+- **The table** becomes a list under `compactWidth` of its style, 600 points too.
 
 A width that one screen alone cares about is no breakpoint. Give it a name, as in section 4.
 

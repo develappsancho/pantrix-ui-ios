@@ -120,14 +120,16 @@ private struct TypographyTextStylesSample: View {
 /// monospace family.
 ///
 /// The family is the `codeFamily` parameter of `PantrixTypography(family:)`. For a single identifier inside a sentence,
-/// only a monospaced font is taken and not the whole style: the number in the second line stands in the sentence at the
-/// sentence's own size.
+/// only the family is taken and not the whole style: the number in the second line stands in the sentence at the
+/// sentence's own size, in the font the style gives for an `AttributedString`, `font(for:)`.
 private struct TypographyCodeSample: View {
     @Environment(\.pantrixTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var sentence: AttributedString {
         var number = AttributedString("8F2A-19C4")
-        number.font = .system(.callout, design: .monospaced)
+        let sentence = theme.typography.callout.merged(with: PantrixTextStyle(family: theme.typography.code.family))
+        number.font = sentence.font(for: typeSize)
         return AttributedString(String(localized: "Order ")) + number
             + AttributedString(String(localized: " has shipped."))
     }

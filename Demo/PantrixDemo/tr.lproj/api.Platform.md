@@ -13,6 +13,9 @@ Bir kontrolün her iki yönde en az ne kadarlık bir alanda basıldığı.
 > Whether the ring is shown only to somebody who uses a keyboard.
 Halkanın yalnızca klavye kullanana gösterilip gösterilmediği.
 
+> Whether the ring is shown only to somebody who uses a keyboard. Where it is not, a press shows it too, on what a press gives the keys to: a calendar, a tree, a chart. A button takes none from a press.
+Halkanın yalnızca klavye kullanana gösterilip gösterilmediği. Herkese gösteriliyorsa, basılınca tuşları da alan bir takvim, bir ağaç ya da bir grafik halkayı basınca da gösterir. Bir düğme basılınca tuşları almaz.
+
 ### minTouchTarget
 
 > The least a control is pressed in, each way: 44 points.

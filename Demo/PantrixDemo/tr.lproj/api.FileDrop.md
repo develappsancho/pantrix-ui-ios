@@ -417,6 +417,9 @@ Bir kişiye dosya seçtirir.
 > Shows a window to choose from, and gives what was chosen: nothing where the person closed it.
 Seçim yapılacak bir pencere gösterir ve seçilenleri verir: kişi onu kapattıysa hiçbir şey.
 
+> The system's window gives a copy of each file in the app's temporary folder, which stands there for a day at the least: an app that needs it longer keeps its own. A file that iOS cannot hand over is left out. Among a person's photos iOS shows every kind, whichever is asked for: `request.accepts(_:)` tells the ones that are.
+Sistemin penceresi her dosyanın bir kopyasını uygulamanın geçici klasöründe verir; kopya en az bir gün orada durur, daha uzun gereken uygulama kendininkini saklar. iOS'un veremediği bir dosya dışarıda kalır. Kişinin fotoğrafları arasında iOS, hangi tür istenirse istensin hepsini gösterir: istenen türden olanları `request.accepts(_:)` söyler.
+
 ### pick request
 
 > What may be chosen.

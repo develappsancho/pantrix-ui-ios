@@ -131,6 +131,16 @@ private struct ShortcutModifier: ViewModifier {
     }
 }
 
+extension View {
+    /// Forgets the shortcuts of the views around, where the keys do not go to those any more: in a layer over the page
+    /// that has taken the keyboard, the page's own are not heard.
+    ///
+    /// - Parameter isForgotten: Whether they are forgotten.
+    func withoutShortcutsAround(_ isForgotten: Bool) -> some View {
+        transformEnvironment(\.shortcutsAround) { if isForgotten { $0 = [] } }
+    }
+}
+
 extension EnvironmentValues {
     /// The shortcuts the views around have, the outermost first.
     @Entry fileprivate var shortcutsAround: [PantrixShortcut] = []

@@ -218,7 +218,8 @@ What comes from the picker, the photos or a drop is a **copy** in the app's temp
 changed by the app, and there is no access to open and close around it. Two things follow:
 
 - **A file that has to stay is moved.** iOS empties the temporary folder when it wants to.
-- **A large file that is done with is deleted.** The library does not take the copies away.
+- **A large file that is done with is deleted.** The library takes its copies of photos and dropped files away after a day,
+  as the next one is made. Until then they take room.
 
 ```swift
 /// Moves a chosen file to where the app keeps its own.

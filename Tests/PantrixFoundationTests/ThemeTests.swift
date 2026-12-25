@@ -145,6 +145,22 @@ struct ThemeTests {
         #expect(told.pantrixTheme.layout(for: told.pantrixWindow) == PantrixLayouts().large)
     }
 
+    @Test func `an app's own breakpoints class the window, and what opens over it`() async throws {
+        let window = PantrixWindow(size: CGSize(width: 700, height: 900))
+        let own = PantrixBreakpoints(medium: 720, expanded: 900)
+        let outer = try await environment { probe in PantrixTheme(window: window, breakpoints: own) { probe } }
+        #expect(outer.pantrixWindow.size == window.size)
+        #expect(outer.pantrixWindow.widthClass == .compact)
+        #expect(outer.pantrixOverlayWindow.window.widthClass == .compact)
+        let inner = try await environment { probe in
+            PantrixTheme(window: window) { PantrixTheme(breakpoints: own) { PantrixTheme { probe } } }
+        }
+        #expect(inner.pantrixWindow.breakpoints == own)
+        #expect(inner.pantrixOverlayWindow.window.breakpoints == own)
+        let without = try await environment { probe in PantrixTheme(window: window) { probe } }
+        #expect(without.pantrixWindow.widthClass == .medium)
+    }
+
     @Test func `the styles around are added to and not replaced`() async throws {
         let inside = try await environment { probe in
             PantrixTheme(styles: PantrixStyles(ThemeProbeStyle(height: 60, padding: 2))) {

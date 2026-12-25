@@ -486,7 +486,9 @@ struct DataTests {
         }
         #expect(try stage.element("DataTable_a.State_loading").label == "Loading")
         #expect(try stage.element("DataTable_b.State_loading").label == "Loading")
-        #expect(try stage.element("DataTable_e.State_loading").frame.height <= 200, "they keep to the room they have")
+        // Where they end at the window's foot they go on under the home indicator, as everything that scrolls does.
+        let (room, rows) = (try stage.element("room").frame, try stage.element("DataTable_e.State_loading").frame)
+        #expect(room.height < 250 && rows.height <= room.height, "they keep to the room they have")
         #expect(stage.said.contains("No rows") && stage.said.contains("Nobody yet"))
     }
 

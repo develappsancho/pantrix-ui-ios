@@ -290,7 +290,7 @@ Düzenleri başka genişliklerde değişen bir ürün bunu birkaç yerde söyler
 
 | Ne değişir | Nerede söylenir |
 | :--- | :--- |
-| Sınıfların başladığı yerler | `PantrixBreakpoints`, bir temaya verilen pencerede |
+| Sınıfların başladığı yerler | `PantrixTheme(breakpoints:)`, bir `PantrixBreakpoints` |
 | Sayfanın kenar boşlukları, sütun araları ve sütunları | `PantrixTheme(layouts:)` |
 | Gezinmenin yana geçtiği genişlik | `PantrixScaffoldStyle`'ın `sideNavigationMinWidth`'i |
 | Altında tablonun liste olduğu genişlik | `PantrixDataTableStyle`'ın `compactWidth`'i |
@@ -310,38 +310,29 @@ struct Brand: PantrixDesignPreset {
 }
 ```
 
-**Bir tema onları penceresiyle değiştirir.** `PantrixTheme(window:)` bütün bir pencere alır. En dıştaki temada bu,
-boyutu da sabitler; onu yalnızca bir önizleme ya da bir test ister. Bu yüzden bir uygulama en dıştaki temasının
-penceresini okur, yalnızca sınırlarını değiştirir ve sonucu içerideki ikinci bir temaya verir:
+**Onları tema değiştirir.** Uygulamanın kendi sınırlarını en dıştaki temaya ver:
 
 ```swift
-struct OwnBreakpoints<Content: View>: View {
-    @Environment(\.pantrixWindow) private var window
-    @ViewBuilder let content: Content
-
-    private var classed: PantrixWindow {
-        var own = window
-        own.breakpoints = PantrixBreakpoints(medium: 640, expanded: 900)
-        return own
-    }
-
+struct RootView: View {
     var body: some View {
-        PantrixTheme(window: classed) { content }
+        PantrixTheme(preset: Brand(), breakpoints: PantrixBreakpoints(medium: 640, expanded: 900)) {
+            AppFrame()
+        }
     }
 }
 ```
 
-Tek bir yerde, en dıştaki temanın hemen içinde durur: `PantrixTheme(preset: Brand()) { OwnBreakpoints { RootView() } }`.
 Boyut, kat yerleri ve sütun gerçek pencereninki olarak kalır. Genişlikler küçükten büyüğe sıralanmalıdır, yükseklikler
-de: yoksa `PantrixBreakpoints` uygulamayı durdurur.
+de: yoksa `PantrixBreakpoints` uygulamayı durdurur. `breakpoints` verilen daha içerideki bir tema onları ekranın kendi
+bölümü için ve onun üstünde açılanlar için değiştirir. `PantrixTheme(window:)` başka bir şeydir: bütün bir pencere alır,
+boyutunu da sabitler; onu yalnızca bir önizleme ya da bir test ister.
 
-İçeride sınıfa soran her şey buna uyar: yardımcılar, `theme.layout(for:)`, `PantrixWindowReader`, paneller ve sayfalar.
-İki şey uymaz:
+İçeride sınıfa soran her şey buna uyar: yardımcılar, `theme.layout(for:)`, `PantrixWindowReader`, paneller, sayfalar,
+menüler, dialog'lar ve sheet'ler. İki şey kendi genişliğine bakar:
 
-- **Scaffold'un gezinmesi ve tablonun listesi** kendi stillerindeki bir genişliğe bakar, ikisi de 600 puntoya. Onları da
-  değiştir, `Brand`'in scaffold için yaptığı gibi.
-- **Üstte açılan katmanlar** en dıştaki temanın penceresine bakar, onun sınırları da standarttır. İçteki tema ne derse
-  desin bir menü 600 puntoda popover olur; bir dialog'un ya da sheet'in içindekiler de standart sınıfları okur.
+- **Scaffold'un gezinmesi**, stilindeki `sideNavigationMinWidth`'te yana geçer, 600 puntoda. Onu da değiştir, `Brand`'in
+  yaptığı gibi.
+- **Tablo**, stilindeki `compactWidth`'in altında liste olur, o da 600 puntodur.
 
 Yalnızca tek bir ekranı ilgilendiren bir genişlik sınır değildir. Ona 4. bölümdeki gibi bir ad ver.
 

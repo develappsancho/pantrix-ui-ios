@@ -29,7 +29,8 @@ struct PantrixStageApp: App {
 
 /// The scenes, by the name a launch asks for.
 enum Stage: String, CaseIterable {
-    case back, beside, calendar, chart, clock, closer, editor, fields, graph, keys, list, overlays, panes, pointer,
+    case back, beside, calendar, chart, clock, closer, editor, fields, graph, keys, layerKeys, list, overlays, panes,
+        pointer,
         rows,
         select,
         table
@@ -48,6 +49,7 @@ enum Stage: String, CaseIterable {
         case .fields: FieldsScene()
         case .graph: GraphScene()
         case .keys: KeysScene()
+        case .layerKeys: LayerKeysScene()
         case .list: ListScene()
         case .overlays: OverlaysScene()
         case .panes: PanesScene()

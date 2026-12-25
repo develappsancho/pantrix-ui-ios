@@ -10,6 +10,15 @@ struct Suspicion: Hashable {
     /// How long it has to last.
     let lasting: Duration
     let finding: PantrixFinding
+    /// Whether it is of one place on the screen: what is wrong with a theme's own colours is of none.
+    var hasPlace = true
+
+    /// The same, of no place on the screen.
+    var ofNoPlace: Suspicion {
+        var suspicion = self
+        suspicion.hasPlace = false
+        return suspicion
+    }
 }
 
 /// Keeps what the checks of one window suspect, and tells each thing once for as long as it lasts.
@@ -37,11 +46,9 @@ final class DiagnosticsDesk {
             entry.watch = Task { [weak self] in
                 try? await Task.sleep(for: suspicion.lasting)
                 guard !Task.isCancelled, let self, let place = open[suspicion.key]?.holders.values.first else { return }
-                if let findings = sink as? PantrixFindings {
-                    findings.report(suspicion.finding, at: place)
-                } else {
-                    sink.report(suspicion.finding)
-                }
+                PantrixFindings.placeInHand = suspicion.hasPlace ? place : nil
+                sink.report(suspicion.finding)
+                PantrixFindings.placeInHand = nil
             }
         }
         open[suspicion.key] = entry

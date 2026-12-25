@@ -68,6 +68,7 @@ PantrixFoundation/PantrixLocale.areInOrder # What `sorted(by:)` takes
 
 # How Swift writes what Kotlin writes otherwise.
 PantrixFoundation/EnvironmentValues.pantrixTheme # The theme is one value of the environment
+PantrixFoundation/PantrixTheme(breakpoints) # An app gives its breakpoints to the theme, which reads the window itself: `rememberPantrixWindow(breakpoints =)` there
 PantrixFoundation/PantrixThemeValues # The theme is one value of the environment
 com.pantrixui.foundation.l10n/PantrixTimeWords.Companion.* # `PantrixStrings.turkish.timeWords`
 PantrixFoundation/PantrixStrings.subscript # `strings.close`, by the word's place

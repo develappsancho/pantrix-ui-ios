@@ -42,7 +42,8 @@ public struct PantrixTextArea<Leading: View, Trailing: View>: View {
     ///   - leadingIcon: What stands in the slot before the text: a `PantrixIcon`, which is drawn in the field's own
     ///     colour.
     ///   - trailingIcon: What stands in the slot after it.
-    ///   - onSubmit: What `⌘↩` does while the field has the focus, or nil. The return key alone makes a new line.
+    ///   - onSubmit: What `⌘↩` does while the field has the focus, or nil. The return key alone makes a new line. It
+    ///     is written with its name: a closure after the call is the `leadingIcon`.
     public init(
         text: Binding<String>,
         selection: Binding<TextSelection?>? = nil,
@@ -131,7 +132,8 @@ public struct PantrixTextArea<Leading: View, Trailing: View>: View {
     ///   - leadingIcon: What stands in the slot before the text: a `PantrixIcon`, which is drawn in the field's own
     ///     colour.
     ///   - trailingIcon: What stands in the slot after it.
-    ///   - onSubmit: What `⌘↩` does while the field has the focus, or nil. The return key alone makes a new line.
+    ///   - onSubmit: What `⌘↩` does while the field has the focus, or nil. The return key alone makes a new line. It
+    ///     is written with its name: a closure after the call is the `leadingIcon`.
     public init(
         field: PantrixFormField<String>,
         form: PantrixFormState? = nil,

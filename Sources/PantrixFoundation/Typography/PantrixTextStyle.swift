@@ -63,6 +63,15 @@ public struct PantrixTextStyle: Hashable, Sendable {
         )
     }
 
+    /// The style's font at the size a reader has chosen, for a part of an `AttributedString`, which takes a font and no
+    /// style: an order number set in the family of `code` in the middle of a sentence.
+    ///
+    /// The height of the lines and the space between the letters stay those of the text around.
+    ///
+    /// - Parameter typeSize: How large the reader has set the text of the device, as SwiftUI's `dynamicTypeSize` tells
+    ///   it.
+    public func font(for typeSize: DynamicTypeSize) -> Font { resolved(for: typeSize).font }
+
     /// The style's type with nothing left out, at the size a reader has chosen.
     package func resolved(for typeSize: DynamicTypeSize) -> ResolvedTextStyle {
         let scale = typeSize.scale

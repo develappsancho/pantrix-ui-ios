@@ -369,6 +369,24 @@ struct TextStyleTests {
         #expect(DynamicTypeSize.xSmall.scale < 1)
     }
 
+    @Test func `the first text in a typeface reads all its files, for a bold part that asks for none`() throws {
+        let fonts = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appending(path: "Demo/PantrixDemo/Fonts")
+        let brand = PantrixTypeface(fonts: [
+            PantrixFont(resource: fonts.appending(path: "Poppins-Regular.ttf")),
+            PantrixFont(resource: fonts.appending(path: "Poppins-Bold.ttf"), weight: .bold)
+        ])
+        #expect(UIFont(name: "Poppins-Bold", size: 12) == nil)
+        _ = PantrixFontFamily.typeface(brand).font(size: 12, weight: .regular, isItalic: false)
+        #expect(UIFont(name: "Poppins-Bold", size: 12) != nil)
+    }
+
+    @Test func `a style gives its font at a reader's type size`() {
+        let style = PantrixTypography.standard.code
+        #expect(style.font(for: .large) == style.resolved(for: .large).font)
+        #expect(style.font(for: .accessibility3) != style.font(for: .large))
+    }
+
     @Test func `a text is set in the library's typeface, in the weight it is asked for`() throws {
         let family = PantrixFontFamily.typeface(.standard)
         #expect(family.uiFont(size: 16, weight: .medium, isItalic: false).familyName == "Plus Jakarta Sans")

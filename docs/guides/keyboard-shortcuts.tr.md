@@ -39,12 +39,11 @@ SwiftUI'da bir tuşu duymanın iki yolu vardır, ikisi de bir şeyi dışarıda 
 struct NotePage: View {
     private static let saveKeys = PantrixShortcut("s", command: true)
 
-    @Environment(\.isUnderPantrixModal) private var isUnderModal
     @State private var note = ""
 
     var body: some View {
         PantrixTextArea(text: $note, label: String(localized: "Not"), tagKey: "note")
-            .onShortcut(Self.saveKeys, title: String(localized: "Notu kaydet"), enabled: !isUnderModal) {
+            .onShortcut(Self.saveKeys, title: String(localized: "Notu kaydet")) {
                 save(note)
             }
     }
@@ -57,7 +56,7 @@ struct NotePage: View {
 - **`title` sistemin listesi içindir.** iOS, Command'ı basılı tutana ekranın kısayollarını listeler. `title` verilmezse
   listede bu kısayolun adı olmaz.
 - **`enabled: false` onu kaldırır.** Tuşlar o zaman hiçbir şeye bağlı değildir, listede de görünmez.
-- **Bir modalın altında kapatılır.** `isUnderPantrixModal` burada bunun içindir; nedeni 9. bölümde.
+- **Bir katmanın altında bekler.** Bir dialog, bir sheet ya da bir menü açıkken tuşları alır: 9. bölüm.
 
 ## 4. Bir uygulamanın kısayolları
 
@@ -66,7 +65,6 @@ Birkaçtan çok kısayolu olan bir uygulama onları tek bir komut listesinde tut
 
 ```swift
 struct OrdersRoot: View {
-    @Environment(\.isUnderPantrixModal) private var isUnderModal
     @State private var isOpen = false
 
     private var commands: [PantrixCommand] {
@@ -89,7 +87,7 @@ struct OrdersRoot: View {
     var body: some View {
         OrdersPage()
             .onShortcut(PantrixShortcut("k", command: true), title: String(localized: "Komutlar")) { isOpen = true }
-            .commandShortcuts(isUnderModal ? [] : commands) { run($0.key) }
+            .commandShortcuts(commands) { run($0.key) }
             .pantrixCommandPalette(visible: $isOpen, commands: commands, tagKey: "app") { command in
                 isOpen = false
                 run(command.key)
@@ -253,16 +251,11 @@ Bir dialog, sheet, modal, popover, menü ve komut paleti açılırken tuşları 
 - Escape, kapatılabiliyorsa en üsttekini kapatır. `⌘.` de aynısını yapar; Escape tuşu olmayan bir iPad klavyesi içindir.
 - Bir dialog'da return hiçbir şeye basmaz. Kütüphane onu ana düğmeye bağlamaz.
 - Katman kapanınca tuşlar, önce kimdeyse ona döner.
+- Katmanın içinde bağlanan bir kısayol, içeride bir şey odakta olsun olmasın, katman açıldığı andan itibaren duyulur.
 
-Sayfanın kısayollarını bu sırada açık bırakma. "Sipariş silinsin mi?" diye sorulan biri, sorunun arkasında yeni bir
-sipariş açmamalıdır. Bir katmanın altında açık bırakılan sayfa kısayoluna kütüphanenin hiçbir testi de bakmaz.
-`isUnderPantrixModal` bunların herhangi birinin altında duran için true'dur; bir görünüm kısayollarını onunla kendisi
-kapatır, 3. ve 4. bölümlerdeki gibi.
-
-İkinci bir neden daha var. Bir katman, açıldığı görünümün ortamını alır ve o görünümün çevresindeki kısayollar da bu
-ortamdadır. Katmanın içinde bağlanan aynı tuşlar içteki sayılır ve hiç bağlanmaz (10. bölüm). `enabled: false` ile
-sayfanınkiler yollarından çekilir. Bir katmanın içinde bağlanan kısayola bakan bir test yoktur: kendininkini bir
-klavyeyle, bir kez de katmanda hiçbir şey odakta değilken dene.
+Sayfanın kendi kısayolları bu sırada duyulmaz, çünkü tuşlar katmana gider: "Sipariş silinsin mi?" diye sorulan biri
+sorunun arkasında yeni bir sipariş açmaz. Aynı tuşlar hem sayfada hem katmanda bağlanabilir; katmanınki çalışır. Bir
+tooltip ve bir snackbar tuşları almaz, sayfanın kısayolları onların altında çalışır.
 
 SwiftUI'ın kendi `sheet`'i ve `fullScreenCover`'ı açık olduklarını kütüphaneye söylemez. Gösterdikleri bir
 `PantrixModalLayer`'ın içine konur, sayfa da bir modalın altında olduğunu o zaman bilir: [modal](./modal.tr.md), 5.
@@ -335,6 +328,7 @@ final class ShortcutUITests: XCTestCase {
 | İkisinden içtekinin bildirildiği | `DiagnosticsTests` |
 | Hiçbir şey odakta değilken `⌘K` paleti açar, oklar ve return bir komutu çalıştırır | `KeyTests` (`UITests`) |
 | `⌘.` bir dialog'u, bir sheet'i ve bir menüyü kapatır | `KeyTests` (`UITests`) |
+| Bir dialog'daki kısayol, sayfanın aynı tuşlardaki kısayoluna rağmen duyulur | `KeyTests` (`UITests`) |
 | Düzenleyicinin kendi kısayolları ve Tab'ın alanları gezmesi | `KeyTests` (`UITests`) |
 | Bir menünün ve bir seçim listesinin satırları baştan sona dönerek gezilir | `OverlayLogicTests` |
 

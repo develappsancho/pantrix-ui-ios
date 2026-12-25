@@ -59,6 +59,30 @@ struct OverlaysScene: View {
     }
 }
 
+/// A dialog with a field over a page with a field: which of them the keys go to, and which shortcut is heard.
+struct LayerKeysScene: View {
+    @State private var hasDialog = false
+    @State private var page = ""
+    @State private var note = ""
+    @State private var ran: [String] = []
+
+    var body: some View {
+        SceneFrame("\(page)/\(note)/\(ran.joined(separator: " "))") {
+            PantrixTextField(text: $page, label: "Page", tagKey: "page")
+            PantrixButton("Open", tagKey: "open") { hasDialog = true }
+                .onShortcut(PantrixShortcut("k", command: true)) { hasDialog = true }
+                .onShortcut(PantrixShortcut("s", command: true)) { ran.append("page") }
+                .onShortcut(PantrixShortcut("e", command: true)) { ran.append("under") }
+                .pantrixDialog(visible: $hasDialog, title: "A note", tagKey: "note") {
+                    PantrixButton("Save", tagKey: "save") { hasDialog = false }
+                } content: {
+                    PantrixTextField(text: $note, label: "Note", tagKey: "note")
+                        .onShortcut(PantrixShortcut("s", command: true)) { ran.append("note") }
+                }
+        }
+    }
+}
+
 /// Selects that are gone through by the keys, with a search and without.
 struct SelectScene: View {
     @State private var country: String?

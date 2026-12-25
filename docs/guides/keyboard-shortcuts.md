@@ -39,12 +39,11 @@ SwiftUI has two ways to hear a key, and each leaves something out:
 struct NotePage: View {
     private static let saveKeys = PantrixShortcut("s", command: true)
 
-    @Environment(\.isUnderPantrixModal) private var isUnderModal
     @State private var note = ""
 
     var body: some View {
         PantrixTextArea(text: $note, label: String(localized: "Note"), tagKey: "note")
-            .onShortcut(Self.saveKeys, title: String(localized: "Save the note"), enabled: !isUnderModal) {
+            .onShortcut(Self.saveKeys, title: String(localized: "Save the note")) {
                 save(note)
             }
     }
@@ -57,7 +56,7 @@ struct NotePage: View {
 - **`title` is for the system's list.** iOS lists the shortcuts of a screen to somebody who holds Command down. Without
   a title the list has no name for this one.
 - **`enabled: false` takes it away.** The keys are bound to nothing then, and the list does not have them.
-- **Under a modal it is turned off.** That is what `isUnderPantrixModal` does here, and section 9 says why.
+- **Under a layer it waits.** A dialog, a sheet or a menu takes the keys while it is open: section 9.
 
 ## 4. The shortcuts of an app
 
@@ -66,7 +65,6 @@ it, and the two cannot come apart:
 
 ```swift
 struct OrdersRoot: View {
-    @Environment(\.isUnderPantrixModal) private var isUnderModal
     @State private var isOpen = false
 
     private var commands: [PantrixCommand] {
@@ -89,7 +87,7 @@ struct OrdersRoot: View {
     var body: some View {
         OrdersPage()
             .onShortcut(PantrixShortcut("k", command: true), title: String(localized: "Commands")) { isOpen = true }
-            .commandShortcuts(isUnderModal ? [] : commands) { run($0.key) }
+            .commandShortcuts(commands) { run($0.key) }
             .pantrixCommandPalette(visible: $isOpen, commands: commands, tagKey: "app") { command in
                 isOpen = false
                 run(command.key)
@@ -252,15 +250,11 @@ A dialog, a sheet, a modal, a popover, a menu and the command palette take the k
   Escape key.
 - Return presses nothing in a dialog. The library does not bind it to the main button.
 - The keys go back to what had them as the layer closes.
+- A shortcut bound inside the layer is heard from the moment it opens, whether anything in it has the focus or not.
 
-Do not leave the page's shortcuts on meanwhile. Whoever is asked "Delete the order?" should not make a new one behind
-the question, and no test of the library covers a page's shortcut that is left on under a layer. `isUnderPantrixModal`
-is true for what stands under any of them, so a view turns its shortcuts off by itself, as in sections 3 and 4.
-
-There is a second reason. A layer takes the environment of the view it is opened from, and the shortcuts around that
-view are in it. The same keys bound inside the layer count as the inner ones and are not bound at all (section 10). With
-`enabled: false` the page's are out of their way. No test covers a shortcut that is bound inside a layer: try yours with
-a keyboard, once before anything in the layer has the focus.
+The page's own shortcuts are not heard meanwhile, for the keys go to the layer: whoever is asked "Delete the order?" does
+not make a new one behind the question. The same keys can be bound on the page and in the layer, and the layer's run.
+A tooltip and a snackbar take no keys, and the page's shortcuts work under them.
 
 SwiftUI's own `sheet` and `fullScreenCover` do not tell the library that they are open. What they show goes in a
 `PantrixModalLayer`, and the page then knows that it is under a modal: [modal](./modal.md), section 5.
@@ -332,6 +326,7 @@ final class ShortcutUITests: XCTestCase {
 | The inner one of two is reported | `DiagnosticsTests` |
 | `⌘K` opens the palette with nothing in focus, and the arrows and return run a command | `KeyTests` (`UITests`) |
 | `⌘.` closes a dialog, a sheet and a menu | `KeyTests` (`UITests`) |
+| A shortcut in a dialog is heard over the page's own on the same keys | `KeyTests` (`UITests`) |
 | The editor's own shortcuts, and Tab through the fields | `KeyTests` (`UITests`) |
 | The rows of a menu and of a select are walked round and round | `OverlayLogicTests` |
 

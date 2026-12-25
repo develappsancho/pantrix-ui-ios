@@ -147,8 +147,8 @@ final class WithoutKnownFindings: PantrixDiagnostics {
 ```
 
 `PantrixFindings(then: WithoutKnownFindings(then: .log))` keeps the finding in the inspector and out of the log. The
-other way round, with the class given to the theme, the inspector does not know where a component stands and cannot
-outline it.
+other way round, with the class given to the theme and the findings after it, the finding is in neither. The inspector
+outlines the others all the same.
 
 ## 7. A view of the app's own
 

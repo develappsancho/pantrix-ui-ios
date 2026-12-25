@@ -160,9 +160,9 @@ struct InviteActions: View {
   on dropping.
 - **Pasting without iOS's question** is SwiftUI's `PasteButton`, or `⌘V` and the menu in a text field.
 - **Shortcuts.** `onShortcut` is heard wherever the focus is, while its view is on the screen. iOS lists it by its
-  `title` while Command is held; `written()` is `⌘S`, and `PantrixKeycaps(shortcut:)` draws it. Turn a page's off
-  under a dialog: `enabled: !isUnderModal`, from `@Environment(\.isUnderPantrixModal)`. A list of them is
-  `commandShortcuts(_:onRun:)` with `pantrixCommandPalette`.
+  `title` while Command is held; `written()` is `⌘S`, and `PantrixKeycaps(shortcut:)` draws it. Under an
+  open dialog, sheet or menu only the shortcuts bound in it are heard. A list of them is `commandShortcuts(_:onRun:)`
+  with `pantrixCommandPalette`.
 - **A pointer** over a handle that is dragged: iOS offers no shapes. Use SwiftUI's `hoverEffect(_:)`.
 
 ## Analytics

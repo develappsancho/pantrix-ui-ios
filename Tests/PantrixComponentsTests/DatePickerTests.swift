@@ -46,6 +46,19 @@ extension Stage {
 
 /// The calendar and the time picker on a screen.
 struct DatePickerTests {
+    @Test func `a press shows the ring where the platform shows it to everybody`() async throws {
+        for isForEveryone in [false, true] {
+            var keys = KeysHeld(isByPress: true)
+            let platform = PantrixPlatform(showFocusRingOnlyForKeyboard: !isForEveryone)
+            _ = try await HostedView {
+                PantrixTheme(platform: platform) {
+                    Color.clear.showsKeys(Binding(get: { keys }, set: { keys = $0 }), while: true)
+                }
+            }
+            #expect(keys.isShown == isForEveryone)
+        }
+    }
+
     @Test func `a day that is pressed is chosen, and the ones a calendar cannot take are not`() async throws {
         let chosen = Box<PantrixDate?>(nil)
         let stage = try await Stage {

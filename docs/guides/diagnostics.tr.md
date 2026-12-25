@@ -147,7 +147,7 @@ final class WithoutKnownFindings: PantrixDiagnostics {
 ```
 
 `PantrixFindings(then: WithoutKnownFindings(then: .log))` bulguyu inspector'da tutar, günlüğe yazmaz. Tersine, sınıf
-temaya verilirse inspector bir bileşenin nerede durduğunu bilmez ve onu çerçeveleyemez.
+temaya, bulgular da onun ardına verilirse o bulgu ikisinde de yoktur. Inspector ötekilerin yerini yine gösterir.
 
 ## 7. Uygulamanın kendi görünümü
 

@@ -142,7 +142,7 @@ private struct LayerOpening: UIViewRepresentable {
         let layer = context.coordinator
         layer.watcher = context.environment.pantrixWindowRoot?.presses
         layer.stage.presses = presses
-        layer.stage.accessibilityViewIsModal = isModal
+        layer.isModal = isModal
         layer.stage.onEscape = onEscape
         layer.givesKeyboardBack = givesKeyboardBack
         layer.takesKeyboard = takesKeyboard
@@ -151,6 +151,7 @@ private struct LayerOpening: UIViewRepresentable {
             .environment(\.isEnabled, true)
             .environment(\.layerSurfaces, layer.stage.surfaces)
             .environment(\.layerEscapes, layer.stage.escapes)
+            .withoutShortcutsAround(takesKeyboard)
             .environment(\.self, context.environment)
         withTransaction(context.transaction) { layer.host.rootView = AnyView(content) }
     }
@@ -185,6 +186,16 @@ private final class LayerController {
     var givesKeyboardBack = false
     /// What had the keys before the layer took them.
     private weak var before: UIView?
+    /// What a screen reader stood on before the layer took it.
+    private var readBefore: Any?
+    /// Whether a screen reader is kept in the layer.
+    var isModal = false {
+        didSet {
+            stage.accessibilityViewIsModal = isModal
+            guard isModal != oldValue, stage.window != nil else { return }
+            isModal ? takeReader() : leaveReader()
+        }
+    }
     var takesKeyboard = false {
         didSet {
             if takesKeyboard, !oldValue { takeKeyboard() }
@@ -207,11 +218,12 @@ private final class LayerController {
         stage.frame = window.bounds
         stage.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         stage.addSubview(host.view)
+        stage.content = host
         stage.onSafeArea = { [weak self] in self?.tellSafeArea() }
         window.addSubview(stage)
         tellSafeArea()
         takeKeyboard()
-        if stage.accessibilityViewIsModal { UIAccessibility.post(notification: .screenChanged, argument: stage) }
+        if isModal { takeReader() }
     }
 
     func close() {
@@ -219,7 +231,20 @@ private final class LayerController {
         guard stage.window != nil else { return }
         leaveKeyboard()
         stage.removeFromSuperview()
-        if stage.accessibilityViewIsModal { UIAccessibility.post(notification: .screenChanged, argument: nil) }
+        // One that is taken away while it is open has not let the reader go yet.
+        if isModal { leaveReader() }
+    }
+
+    private func takeReader() {
+        readBefore = UIAccessibility.focusedElement(using: .notificationVoiceOver)
+        UIAccessibility.post(notification: .screenChanged, argument: stage)
+    }
+
+    /// The reader goes back to what it stood on, which is what opened the layer: from the start of the screen a person
+    /// would have to find the way there again.
+    private func leaveReader() {
+        UIAccessibility.post(notification: .screenChanged, argument: readBefore)
+        readBefore = nil
     }
 
     /// A controller that no other one holds is told nothing of the bars its view reaches under: this one is told what
@@ -259,6 +284,8 @@ final class LayerStage: UIView {
     var presses = LayerPresses.all
     var onSafeArea: () -> Void = {}
     var onEscape: (() -> Void)?
+    /// What draws the content, and hears the shortcuts in it.
+    weak var content: UIViewController?
 
     /// Whether what is typed goes to something in the layer.
     var holdsFirstResponder: Bool { firstResponderInside != nil }
@@ -273,11 +300,35 @@ final class LayerStage: UIView {
     /// What Escape does now.
     private var escaping: (() -> Void)? { escapes.actions.last?.perform ?? onEscape }
 
+    /// The shortcuts of the content are among them: its controller has them, and while nothing in the content has the
+    /// keys these come to the stage and pass that by.
     override var keyCommands: [UIKeyCommand]? {
-        guard escaping != nil else { return nil }
+        let shortcuts = (content?.keyCommands ?? []).map { shortcut in
+            let command = UIKeyCommand(
+                title: shortcut.title,
+                action: #selector(runShortcut),
+                input: shortcut.input ?? "",
+                modifierFlags: shortcut.modifierFlags,
+                discoverabilityTitle: shortcut.discoverabilityTitle
+            )
+            command.wantsPriorityOverSystemBehavior = shortcut.wantsPriorityOverSystemBehavior
+            return command
+        }
+        guard escaping != nil else { return shortcuts }
         let command = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(escape))
         command.wantsPriorityOverSystemBehavior = true
-        return [command]
+        return [command] + shortcuts
+    }
+
+    @objc private func runShortcut(_ command: UIKeyCommand) {
+        let shortcut = content?.keyCommands?.first {
+            $0.input == command.input && $0.modifierFlags == command.modifierFlags
+        }
+        // SwiftUI runs it in one of its own responders between the content's view and its controller.
+        guard let shortcut, let action = shortcut.action,
+            let target = content?.view.target(forAction: action, withSender: shortcut)
+        else { return }
+        UIApplication.shared.sendAction(action, to: target, from: shortcut, for: nil)
     }
 
     @objc func escape() { escaping?() }

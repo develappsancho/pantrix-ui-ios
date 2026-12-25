@@ -122,11 +122,16 @@ public final class PantrixFindings: PantrixDiagnostics {
     @ObservationIgnored private var places: [PantrixFinding: @MainActor () -> CGRect?] = [:]
     @ObservationIgnored private let next: any PantrixDiagnostics
 
+    /// Where what is being told stands, while it is told. An app may stand between the theme and its findings, to let
+    /// one off: it hands on the finding, and the findings take the place from here.
+    static var placeInHand: (@MainActor () -> CGRect?)?
+
     /// - Parameter next: Takes each finding too, such as the log.
     public init(then next: any PantrixDiagnostics = .off) { self.next = next }
 
     /// Keeps a `finding`, once.
     public func report(_ finding: PantrixFinding) {
+        if let place = Self.placeInHand { places[finding] = place }
         if !all.contains(finding) { all.append(finding) }
         next.report(finding)
     }
@@ -141,11 +146,6 @@ public final class PantrixFindings: PantrixDiagnostics {
     ///
     /// - Parameter finding: The finding.
     public func boundsOf(_ finding: PantrixFinding) -> CGRect? { places[finding]?() }
-
-    func report(_ finding: PantrixFinding, at place: @escaping @MainActor () -> CGRect?) {
-        places[finding] = place
-        report(finding)
-    }
 }
 
 extension PantrixDiagnostics {

@@ -44,7 +44,7 @@ import SwiftUI
 ///   `PantrixVerticalBarReader` gives the column in its content's own coordinates; `PantrixScaffold` puts the
 ///   navigation and the top bar's buttons there.
 /// - **Breakpoints of your own.** Where the classes begin is `PantrixBreakpoints`; the widths and heights above are its
-///   `standard`. A product gives a theme the window with breakpoints of its own, `PantrixTheme(window:)`.
+///   `standard`. A product gives the theme its own, `PantrixTheme(breakpoints:)`.
 enum AdaptiveWindowSamples: DemoSamples {
     static let api = [
         "EnvironmentValues.pantrixWindow", "PantrixWindow", "PantrixWindow.isNarrow", "PantrixWindow.isShort",
@@ -629,9 +629,9 @@ private struct AdaptiveWindowLayoutChoiceSample: View {
 }
 
 /// The breakpoints of the classes are `PantrixBreakpoints`. Its `standard` begins the classes at 600, 840, 1200 and
-/// 1600 points in width and at 480 and 900 points in height. A product whose layouts change at other widths gives a
-/// theme the window with its own breakpoints, `PantrixTheme(window:)`, and every helper that is asked inside follows
-/// them.
+/// 1600 points in width and at 480 and 900 points in height. A product whose layouts change at other widths gives the
+/// theme its own, `PantrixTheme(breakpoints:)`: every helper that is asked inside follows them, and so does what opens
+/// over the screen.
 ///
 /// Here the same width is classed by two sets of breakpoints: those of the theme's window, and those of a product whose
 /// `medium` begins at 360 points. A phone held upright that is at least 360 points wide is `compact` by the first and
@@ -651,8 +651,8 @@ private struct AdaptiveWindowBreakpointsSample: View {
     }
 }
 
-/// A product's own breakpoints and own layout measures, in a theme. The inner theme was given the window around it with
-/// a `medium` that starts at 360 points, and margins of its own with `PantrixLayouts(…)`: a phone 360 points wide is
+/// A product's own breakpoints and own layout measures, in a theme. The inner theme was given breakpoints whose
+/// `medium` starts at 360 points, and margins of its own with `PantrixLayouts(…)`: a phone 360 points wide is
 /// `medium` there, and the page's margin is 28 points. The last line reads the library's own measures for the same
 /// class, `PantrixLayouts().forWidth(_:)`.
 ///
@@ -660,16 +660,8 @@ private struct AdaptiveWindowBreakpointsSample: View {
 /// "Narrow", "Short" and "Wide" in the card's window selector: the inner theme follows. A window that is `large` takes
 /// the `large` of `PantrixLayouts`, which was not given and is the library's own.
 private struct AdaptiveWindowOwnLayoutsSample: View {
-    @Environment(\.pantrixWindow) private var window
-
-    private var ownWindow: PantrixWindow {
-        var own = window
-        own.breakpoints = PantrixBreakpoints(medium: 360)
-        return own
-    }
-
     var body: some View {
-        PantrixTheme(window: ownWindow, layouts: .product) { PageMeasures() }
+        PantrixTheme(breakpoints: PantrixBreakpoints(medium: 360), layouts: .product) { PageMeasures() }
     }
 }
 

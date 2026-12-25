@@ -71,6 +71,20 @@ final class VoiceOverTests: StageCase {
         try expect(["Delete the order? Heading", "Delete Button", "Close Button"], in: hear(3))
     }
 
+    func testWhatClosesGivesTheReaderBackToWhereItStood() throws {
+        open("overlays")
+        XCTAssertTrue(try hear(4).last?.contains("Half sheet") == true)
+        // A tap only moves the reader, so the commands are opened by their shortcut.
+        key("k", .command)
+        XCTAssertTrue(part("CommandPalette_commands").waitForExistence(timeout: 5), tree)
+        key(".", .command)
+        XCTAssertTrue(part("CommandPalette_commands").waitForNonExistence(timeout: 5), tree)
+        guard #available(iOS 27, *) else { return }
+        // What was said last may be of the keyboard. The next stop tells where it stands.
+        let next = try XCUIDevice.shared.voiceOverService.moveForward().utterance
+        XCTAssertTrue(next.contains("Menu"), "after “Half sheet” it says “\(next)”")
+    }
+
     func testTheCommandsAreReadFromTheSearchOn() throws {
         open("overlays")
         self["Button", "palette"].tap()

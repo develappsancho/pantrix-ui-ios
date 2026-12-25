@@ -239,8 +239,8 @@ a page the same question goes with `swipeBackDisabled(_:)`, and for a sheet of S
   the escape gesture, two fingers drawn as a Z, closes them, and it closes the others too.
 - **The order is the one it is written in.** Write "Cancel" before "Delete".
 - **A tooltip is not read.** The control has to say the same words in its `accessibilityLabel`.
-- **After it.** The library does not put VoiceOver back on the button that opened the layer. A screen where that matters
-  does it with SwiftUI's `@AccessibilityFocusState`.
+- **After it.** VoiceOver goes back to what it stood on as the layer opened, which is the button that opened it. If the
+  button is gone by then, it starts at the top of the screen.
 
 ## 9. One over another
 

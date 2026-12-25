@@ -86,6 +86,7 @@ struct TimeColumn: View {
         .onChange(of: keysAt.wrappedValue == part) { _, isHeld in
             keys = KeysHeld(isShown: isHeld && !keys.isByPress)
         }
+        .showsKeys($keys, while: keysAt.wrappedValue == part)
         .onChange(of: chosen) { _, value in
             walked = nil
             guard let place = value.flatMap(values.firstIndex) else { return }

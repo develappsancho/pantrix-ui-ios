@@ -71,6 +71,39 @@ final class KeyTests: StageCase {
         expect("Denmark 1")
     }
 
+    func testALayerKeepsTheKeysOnceItsFieldHasLetThemGo() {
+        open("layerKeys")
+        self["TextField", "page"].tap()
+        app.typeText("a")
+        key("k", .command)
+        XCTAssertTrue(part("Dialog_note").waitForExistence(timeout: 5), tree)
+        self["TextField", "note"].tap()
+        app.typeText("b\n")
+        key(".", .command)
+        XCTAssertTrue(part("Dialog_note").waitForNonExistence(timeout: 5), tree)
+        // The page's field had the keys before the dialog took them, and has them again.
+        app.typeText("c")
+        expect("ac/b/")
+    }
+
+    func testAShortcutOfALayerIsHeardOverThePagesOwn() {
+        open("layerKeys")
+        key("s", .command)
+        expect("//page")
+        self["Button", "open"].tap()
+        XCTAssertTrue(part("Dialog_note").waitForExistence(timeout: 5), tree)
+        key("s", .command)
+        expect("//page note")
+        // One the layer has not is not heard under it, and is again once the layer is gone.
+        key("e", .command)
+        key(".", .command)
+        XCTAssertTrue(part("Dialog_note").waitForNonExistence(timeout: 5), tree)
+        key("s", .command)
+        expect("//page note page")
+        key("e", .command)
+        expect("//page note page under")
+    }
+
     func testCommandPeriodClosesWhatIsOpenAsEscDoes() {
         open("overlays")
         for (button, part) in [("dialog", "Dialog_delete"), ("sheet", "Sheet_details"), ("menu", "Menu_file")] {

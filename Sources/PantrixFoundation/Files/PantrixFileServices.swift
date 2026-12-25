@@ -7,6 +7,10 @@ import UniformTypeIdentifiers
 public protocol PantrixFilePicker: Sendable {
     /// Shows a window to choose from, and gives what was chosen: nothing where the person closed it.
     ///
+    /// The system's window gives a copy of each file in the app's temporary folder, which stands there for a day at the
+    /// least: an app that needs it longer keeps its own. A file that iOS cannot hand over is left out. Among a person's
+    /// photos iOS shows every kind, whichever is asked for: `request.accepts(_:)` tells the ones that are.
+    ///
     /// - Parameter request: What may be chosen.
     func pick(_ request: PantrixFilePickRequest) async -> [PantrixFile]
 }
@@ -173,11 +177,26 @@ private final class PhotoWindow: NSObject, PHPickerViewControllerDelegate, UIAda
 
 /// Copies of files that another app or the photos lend, which are gone once they are handed over.
 enum TemporaryFiles {
+    /// How long a copy is left where it is, in seconds. An upload in the background may go on after the app was closed.
+    private static let age: TimeInterval = 24 * 60 * 60
+    private static let home = FileManager.default.temporaryDirectory.appending(path: "com.pantrixui.files")
+
+    /// Takes away the copies that have stood for their time: iOS empties the folder only when it needs the room.
+    static func clear(in home: URL = home, now: Date = .now) {
+        let files = FileManager.default
+        let folders = try? files.contentsOfDirectory(at: home, includingPropertiesForKeys: [.creationDateKey])
+        for folder in folders ?? [] {
+            let made = try? folder.resourceValues(forKeys: [.creationDateKey]).creationDate
+            if let made, now.timeIntervalSince(made) > age { try? files.removeItem(at: folder) }
+        }
+    }
+
     /// A place in a folder of its own for each file, so that it keeps its name. A name from another app may hold a
     /// path, which would lead out of the folder: its slashes go.
     static func place(for name: String) throws -> URL {
         let safe = [".", ".."].contains(name) ? "file" : name.replacing("/", with: "-")
-        let folder = FileManager.default.temporaryDirectory.appending(path: "com.pantrixui.files/\(UUID().uuidString)")
+        clear()
+        let folder = home.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder.appending(path: safe)
     }

@@ -178,4 +178,43 @@ struct DiagnosticsTests {
         let place = findings.all.first.flatMap(findings.boundsOf)
         #expect(place?.size == CGSize(width: 100, height: 50))
     }
+
+    @Test func `an app that lets a finding off hands the others on with their places`() async throws {
+        let findings = PantrixFindings()
+        let view = try await HostedView { [grey] in
+            PantrixTheme(diagnostics: LettingOff("Link", then: findings)) {
+                VStack {
+                    Color.clear.checkContrast("Button") { [grey] }.frame(width: 100, height: 50)
+                    Color.clear.checkContrast("Link") { [grey] }.frame(width: 80, height: 40)
+                }
+            }
+        }
+        try await view.settle { !findings.all.isEmpty }
+        #expect(findings.all.map(\.component) == ["Button"])
+        #expect(findings.all.first.flatMap(findings.boundsOf)?.size == CGSize(width: 100, height: 50))
+    }
+
+    @Test func `what is wrong with the theme itself is of no place on the screen`() async throws {
+        let findings = PantrixFindings()
+        var colors = PantrixColors.light
+        colors.textPrimary = colors.background
+        let view = try await HostedView { [colors] in
+            PantrixTheme(colors: colors, diagnostics: findings) { Color.clear }
+        }
+        try await view.settle { !findings.all.isEmpty }
+        #expect(findings.all.allSatisfy { findings.boundsOf($0) == nil })
+    }
+}
+
+/// Stands between a theme and its findings, and keeps those of one component back.
+private struct LettingOff: PantrixDiagnostics {
+    private let component: String
+    private let next: PantrixFindings
+
+    init(_ component: String, then next: PantrixFindings) {
+        self.component = component
+        self.next = next
+    }
+
+    func report(_ finding: PantrixFinding) { if finding.component != component { next.report(finding) } }
 }

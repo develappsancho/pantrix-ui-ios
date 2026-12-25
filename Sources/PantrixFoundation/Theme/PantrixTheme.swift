@@ -26,6 +26,7 @@ public struct PantrixTheme<Content: View>: View {
     private let darkTheme: Bool?
     private let given: Given
     private let window: PantrixWindow?
+    private let breakpoints: PantrixBreakpoints?
     private let followSystemBars: Bool
     private let content: Content
 
@@ -67,6 +68,8 @@ public struct PantrixTheme<Content: View>: View {
     ///   - elevation: The elevation scale.
     ///   - platform: iOS's conventions the components follow: the touch target and the focus ring.
     ///   - window: The window the content is told it is in: the one it is drawn in unless given.
+    ///   - breakpoints: The widths and the heights the window's classes start at, for the content and for what opens
+    ///     over it: those of the window around, or `standard` ones, unless given.
     ///   - layouts: The page's grid at each width of the window.
     ///   - componentOverrides: The brand's changes to the components' styles, by path.
     ///   - styles: Changes to the components' styles.
@@ -96,6 +99,7 @@ public struct PantrixTheme<Content: View>: View {
         elevation: PantrixElevation? = nil,
         platform: PantrixPlatform? = nil,
         window: PantrixWindow? = nil,
+        breakpoints: PantrixBreakpoints? = nil,
         layouts: PantrixLayouts? = nil,
         componentOverrides: PantrixComponentTokenOverrides? = nil,
         styles: PantrixStyles? = nil,
@@ -113,6 +117,7 @@ public struct PantrixTheme<Content: View>: View {
         self.preset = preset
         self.darkTheme = darkTheme
         self.window = window
+        self.breakpoints = breakpoints
         self.followSystemBars = followSystemBars
         given = Given(
             colors: colors,
@@ -151,11 +156,11 @@ public struct PantrixTheme<Content: View>: View {
             .tint(theme.colors.primary.color)
         if around == nil || root == nil {
             // The outermost theme stands for the window its content is drawn in.
-            WindowTheme(window: window) { themed.modifier(ThemeChecks(theme: theme)) }
+            WindowTheme(window: window, breakpoints: breakpoints) { themed.modifier(ThemeChecks(theme: theme)) }
                 .preferredColorScheme(barScheme(of: theme))
         } else {
             themed
-                .modifier(GivenWindow(window: window))
+                .modifier(GivenWindow(window: window, breakpoints: breakpoints))
                 .modifier(ThemeChecks(theme: theme))
         }
     }
@@ -227,13 +232,15 @@ private struct WindowTheme<Content: View>: View {
     @Environment(\.pantrixFileSaver) private var fileSaver
     @Environment(\.pantrixShareSheet) private var shareSheet
     let window: PantrixWindow?
+    let breakpoints: PantrixBreakpoints?
     @ViewBuilder let content: Content
 
     var body: some View {
+        let window = (window ?? root.reading).classed(by: breakpoints)
         content
             .environment(\.pantrixWindowRoot, root)
-            .environment(\.pantrixWindow, window ?? root.reading)
-            .environment(\.windowAround, window ?? root.reading)
+            .environment(\.pantrixWindow, window)
+            .environment(\.windowAround, window)
             .environment(\.pantrixFilePicker, filePicker ?? SystemFilePicker(root: root))
             .environment(\.pantrixFileSaver, fileSaver ?? SystemFileSaver(root: root))
             .environment(\.pantrixShareSheet, shareSheet ?? SystemShareSheet(root: root))
@@ -241,12 +248,29 @@ private struct WindowTheme<Content: View>: View {
     }
 }
 
-/// Tells the content of a theme inside another the window that theme was given.
+/// Tells the content of a theme inside another the window that theme was given, or the one around in classes of its
+/// own.
 private struct GivenWindow: ViewModifier {
     let window: PantrixWindow?
+    let breakpoints: PantrixBreakpoints?
     @Environment(\.pantrixWindow) private var around
+    @Environment(\.windowAround) private var windowAround
 
-    func body(content: Content) -> some View { content.environment(\.pantrixWindow, window ?? around) }
+    func body(content: Content) -> some View {
+        content
+            .environment(\.pantrixWindow, (window ?? around).classed(by: breakpoints))
+            // What opens over the content stands in the whole window, whose classes are the content's.
+            .environment(\.windowAround, windowAround?.classed(by: breakpoints))
+    }
+}
+
+extension PantrixWindow {
+    /// The same window in other classes, or as it is where none are given.
+    fileprivate func classed(by breakpoints: PantrixBreakpoints?) -> PantrixWindow {
+        var window = self
+        window.breakpoints = breakpoints ?? window.breakpoints
+        return window
+    }
 }
 
 /// Measures the theme's own colours, and looks whether it has words in its language, while the diagnostics are on.
@@ -258,7 +282,7 @@ private struct ThemeChecks: ViewModifier {
         content.background {
             if theme.diagnostics.isOn {
                 Color.clear
-                    .suspecting(theme.colors.suspicions(screen: screen) + wordless)
+                    .suspecting((theme.colors.suspicions(screen: screen) + wordless).map(\.ofNoPlace))
                     .environment(\.pantrixTheme, theme)
             }
         }

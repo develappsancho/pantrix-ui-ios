@@ -27,7 +27,7 @@ Gövde örneğinde Türkçe harflerin hepsi var ve paragraf birden çok satır s
 ## TypographyCode: Kod ve eş aralıklı aile
 `code` kimlik taşıyan metnin stilidir: bir sipariş numarası, bir olay adı, bir kod parçası. Eş aralıklı bir aileyle yazılır.
 
-Aile `PantrixTypography(family:)`'nin `codeFamily` parametresidir. Bir cümlenin içindeki tek bir kimlik için stilin tamamı değil yalnızca eş aralıklı bir font alınır: ikinci satırdaki numara cümlenin içinde, cümlenin kendi boyutunda durur.
+Aile `PantrixTypography(family:)`'nin `codeFamily` parametresidir. Bir cümlenin içindeki tek bir kimlik için stilin tamamı değil yalnızca ailesi alınır: ikinci satırdaki numara cümlenin içinde, cümlenin kendi boyutunda, stilin bir `AttributedString` için verdiği fontla durur, `font(for:)`.
 
 ## TypographyNoStyle: Stili verilmeyen yazı
 İlk yazıya stil verilmedi, ikincisine `label` verildi: ikisi aynı çizilir. `PantrixText` kendisine `style` verilmediğinde temanın `label` stiliyle yazılır; `PantrixLink` ve `PantrixAutoText` de öyle.
