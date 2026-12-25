@@ -145,20 +145,33 @@ final class KeyTests: StageCase {
 
     func testTheFocusBringsAColumnIntoView() {
         open("cells")
-        part("DataTable_cells.Cell_0/first").tap()
-        key(.tab)
-        key(.tab)
-        app.typeText("far")
-        let cell = part("DataTable_cells.Cell_0/third")
-        XCTAssertEqual(cell.value as? String, "far", tree)
-        XCTAssertLessThanOrEqual(cell.frame.maxX, part("DataTable_cells").frame.maxX, "at \(said)")
+        func cell(_ place: String) -> XCUIElement { part("DataTable_cells.Cell_\(place)") }
+        /// Presses Tab, and goes on once the field it leads to takes what is typed. The session puts the keyboard on
+        /// the device anew for each key, and iOS now and then moves no focus for the Tab that comes with it: that one
+        /// is pressed again.
+        func tab(to place: String, _ flags: XCUIElement.KeyModifierFlags = [], line: UInt = #line) {
+            let field = cell(place).descendants(matching: .textField).firstMatch
+            let hasFocus = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "hasKeyboardFocus == 1"),
+                object: field
+            )
+            key(.tab, flags)
+            if XCTWaiter.wait(for: [hasFocus], timeout: 3) != .completed { key(.tab, flags) }
+            expect(field, hasFocus: true, line: line)
+        }
+        cell("0/first").tap()
+        tab(to: "0/second")
+        tab(to: "0/third")
+        app.typeText("33")
+        XCTAssertEqual(cell("0/third").value as? String, "33", tree)
+        XCTAssertLessThanOrEqual(cell("0/third").frame.maxX, part("DataTable_cells").frame.maxX, "at \(said)")
         XCTAssertNotEqual(said, "at 0")
-        key(.tab)
-        app.typeText("next")
-        XCTAssertEqual(part("DataTable_cells.Cell_1/first").value as? String, "next", tree)
-        key(.tab, .shift)
-        key(.tab, .shift)
-        key(.tab, .shift)
+        tab(to: "1/first")
+        app.typeText("44")
+        XCTAssertEqual(cell("1/first").value as? String, "44", tree)
+        tab(to: "0/third", .shift)
+        tab(to: "0/second", .shift)
+        tab(to: "0/first", .shift)
         expect("at 0")
     }
 

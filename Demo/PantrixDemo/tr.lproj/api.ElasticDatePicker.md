@@ -115,8 +115,8 @@ Bu alanın, temanın `PantrixElasticDatePickerStyle`'ında yaptığı değişikl
 
 ### tagKey
 
-> The picker's automation key: it is `ElasticDatePicker_<tagKey>`, its parts are named inside it, `.Button_quick_menu`, `.Button_name`, `.Button_start`, `.Button_end` and `.Button_auto_refresh`, and the button beside the field is `Button_<tagKey>_update`.
-Seçicinin otomasyon anahtarı: seçici `ElasticDatePicker_<tagKey>` olur, parçaları onun içinde adlandırılır, `.Button_quick_menu`, `.Button_name`, `.Button_start`, `.Button_end` ve `.Button_auto_refresh`; alanın yanındaki düğme `Button_<tagKey>_update` olur.
+> The picker's automation key: it is `ElasticDatePicker_<tagKey>`, its parts are named inside it, `.Button_quick_menu`, `.Button_name`, `.Button_start`, `.Button_end` and `.Button_auto_refresh`, and the button beside the field is `Button_<tagKey>_update`, or `IconButton_<tagKey>_update` as its icon alone.
+Seçicinin otomasyon anahtarı: seçici `ElasticDatePicker_<tagKey>` olur, parçaları onun içinde adlandırılır, `.Button_quick_menu`, `.Button_name`, `.Button_start`, `.Button_end` ve `.Button_auto_refresh`; alanın yanındaki düğme `Button_<tagKey>_update`, yalnız ikonuyken `IconButton_<tagKey>_update` olur.
 
 ### timeWindowButtons
 

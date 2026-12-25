@@ -156,9 +156,21 @@ yazılır.
     *   Öneri: tarih ve saat alanları, yazılan bir gün olmayınca kuralı versin; kalkan alan denetlenmesin.
     *   Durum: açık, karar sahibinin. Tarih burada düzeltildi (2026-12-25); ekrandan kalkan alan burada da böyle ve
         `ai/skills`'teki `forms.md` onu anlatıyor.
+*   [ ] **Elastic seçicinin dar yerdeki düğmesinin etiketi belgede yok (2026-12-25, 1.0.0'da).**
+    *   Nerede: `PantrixElasticDatePicker`, `tagKey`'in belgesi.
+    *   Ne: alanın yanındaki düğme için yalnız `Button_<tagKey>_update` yazıyor; 400 dp'den dar yerde düğme ikonuna iner ve etiketi
+        `IconButton_<tagKey>_update` olur. Telefonda yazılan bir test belgedeki adı bulamaz.
+    *   Öneri: belgeye ikinci ad eklenir; burada eklendi.
 *   [ ] **`PantrixTwoPane` panellerine kendi yerlerini söylemiyor (2026-12-25, 1.0.0'da).** Kodu okunarak bulundu.
     *   Nerede: `container/twopane/TwoPane.kt`; ötekiler `container/common/ScaffoldPane.kt`, `PaneRoom`.
     *   Ne: liste ve ayrıntı, destek paneli ve masa düzeni içindekilere panelin yerini pencere olarak veriyor; `PantrixTwoPane`'in
         panelindeki bir görünüm `PantrixTheme.window`'da bütün pencereyi okuyor. Dar bir panelde geniş pencerenin düzeni çiziliyor.
     *   Öneri: iki panel de `PaneRoom`'la sarılsın.
     *   Durum: açık, karar sahibinin. Burada öyle yapıldı (2026-12-25).
+*   [ ] **Demo: yarıda kesilen bir dönüşten sonra açılan sayfa alttan gelebilir (2026-12-25).** Aynı Navigation 3 sürümünü (1.2.0)
+    kullanan başka bir uygulamada, simülatörde ve bir JVM testinde görüldü; demoda denenmedi.
+    *   Nerede: demo'nun `navigation/PageTransitions.kt`'si, `PageDisplay`; hata Navigation 3'ün `NavDisplay`'inde görünüyor.
+    *   Ne: bir sayfa daha gelirken parmakla geri dönülüp kapatılır, sonra bir sayfa açılırsa, o tek geçişte yeni sayfa üstten değil
+        altta kalan sayfanın altından gelir. Sonraki geçiş doğrudur.
+    *   Öneri: önce demoda bir testle doğrulansın: iki sayfaya ayrı renk verip üst üste geldikleri noktanın rengine bakmak yeter,
+        `PageTransitionTest` yalnız yerlerine bakıyor.

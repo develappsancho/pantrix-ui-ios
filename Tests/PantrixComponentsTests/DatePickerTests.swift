@@ -733,7 +733,9 @@ struct ElasticDatePickerTests {
                 .environment(\.pantrixClock, clock)
                 .frame(width: width)
             }
-            return try ["\(picker).Button_quick_menu", "Button_logs_update", "\(picker).Button_window_previous"].map {
+            // In a narrow row the button is its icon alone.
+            let update = width < 400 ? "IconButton_logs_update" : "Button_logs_update"
+            return try ["\(picker).Button_quick_menu", update, "\(picker).Button_window_previous"].map {
                 try stage.element($0).frame
             }
         }

@@ -763,7 +763,7 @@ Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
 
 *   **Hareket ve tuş testleri** Android'deki kadar sık olmayacak (9. bölüm). Karşılığı, hesabı görünümden ayırmak ve cihaz turlarıdır.
 *   **Açılan pencereler** sistemin sayfalarıyla birlikte denendi (6. bölüm); iOS'un bir sürümü sayfalarını başka bir pencereye taşırsa katman yeniden bakılır.
-*   **Hız:** tablo, ağaç ve uzun kod 5. aşamada simülatörde ölçüldü (14. bölüm). 13.5'te sürüm derlemesiyle ölçüldü; bir cihazda ölçülmedi.
+*   **Hız:** tablo, ağaç ve uzun kod 5. aşamada simülatörde ölçüldü (14. bölüm). 13.5'te sürüm derlemesiyle, 13.8'de bir iPhone 13 mini'de ölçüldü: karelerin %95'i en çok 15,1 ms içinde, ekranının bir karesi 16,7 ms.
 *   **Her yıl yeni iOS:** SwiftUI'ın davranışı sürümle değişir; görüntülerin kaydı tek bir simülatöre bağlı kalır ve Xcode yükseltmesinde yenilenir.
 *   **iOS 18'de denemek:** bu Mac'te yalnızca iOS 27.3 simülatörü var. Xcode 27.3 iOS 18'inkini indirmiyor. Sahibi daha eski bir simülatör istemedi (2026-12-23): en düşük sürüm derlenerek tutulur.
 *   **Testteki özel anahtar** bir iOS sürümünde çalışmayabilir; o zaman o testler XCUITest'e geçer.

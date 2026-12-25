@@ -64,7 +64,10 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Bir grafik, çevresindeki ekran her çizildiğinde satırlarını yeniden okuyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. Swift'te iki işlev karşılaştırılamaz, grafik satırlarının değişmediğini
     bilemez. Birkaç yüz noktada fark edilmez; 100.000 noktada hata ayıklama derlemesinde 0,28 saniye.
 *   [ ] **13.5'te denenmeyenler (2026-12-24).**
-    *   Ne, bir telefonda ya da iPad'de: hız; VoiceOver'ın hareketleri; titreşim; harfleri birleştirerek yazılan diller
+    *   Denendi (2026-12-25, iPhone 13 mini, iOS 27.3.1, yayın derlemesi): hız. Karelerin %95'i 10.000 satırlık tabloda 11,9,
+        100.000 noktalı grafikte 15,1, 5.000 satırlık listede 11,3, 10.000 satırlık düzenleyicide 10,8, 101.000 satırlık ağaçta
+        8,0 ms içinde; ekranının bir karesi 16,7 ms. Açılışları 0,21 ile 0,50 saniye arası.
+    *   Ne, bir telefonda ya da iPad'de: VoiceOver'ın hareketleri; titreşim; harfleri birleştirerek yazılan diller
         (Japonca, Çince), dikte ve iOS'un parola doldurması; iki uygulama arasında sürüklenen bir dosya.
     *   Ne, simülatörde: iOS'un Tam Klavye Erişimi (seçim grupları, sekmeler ve gezinme çubukları okları onunla alır); yan yana
         iki uygulama; sağdan sola bir dilde iPhone Duo'nun sütunu ve iPad'in pencere düğmeleri; Elastic seçicinin panelleri
@@ -216,6 +219,12 @@ yarım kalan ya da doğrulanamayan bir şey.
         dolduracak açık bir yol yok; `Grid` da doldurmuyor. Hücreye `accessibilityRepresentation` ile, yerini bilen bir `UIView`
         verilince VoiceOver ne satırı ne kolonu söyledi, çünkü üstündeki öğe tablo değil; hücreler ayrı bir tablo nesnesine
         bağlanınca VoiceOver onları hiç gezmedi.
+*   [x] **iPad'de Tab, kaydırılan bir görünümün görünen son alanından sonra ilk alana dönüyor (2026-12-25).** Kapandı (2026-12-25,
+    sahibinin kararıyla): kütüphanenin işi değil. Kütüphanenin hiçbir kodu olmayan, SwiftUI'ın kendi alanlarından bir `ScrollView`'da
+    da oluyor (iPad mini simülatörü, iOS 27.3). Hep değil: aynı görünümde bir koşu alttaki satırlara geçti. Fiziksel klavyeyle
+    denenmedi.
+    *   Test oturumunda Tab'ın ara sıra kaybolması da araçtandır: oturum her tuştan önce klavyeyi çıkarıp takar. Klavye takılı
+        tutulunca tablodaki 20 Tab'ın 20'si gitti; `KeyTests` kaybolanı bir kez daha basar.
 *   [x] **Yüksekliği verilen kısa tablo o yüksekliği doldurmuyor (2026-12-25).** Kapandı (2026-12-25):
     `PantrixDataTableStyle(fillsHeight: true)` tabloya verilen yüksekliğin tamamını kaplatır, ayağı dibe koyar. Verilmezse eskisi
     gibi satırları kadardır: SwiftUI kesin bir yükseklikle en çok olanı ayırmaz, düz bir sayfadaki üç satırlık tablo ekranı
