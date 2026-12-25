@@ -13,6 +13,13 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+## [1.0.0] - 2026-12-25
+
+1.0.0, Pantrix UI iOS'un ilk sürümüdür: Pantrix UI'ın 108 bileşeni iOS için, Swift ve SwiftUI ile, yalnızca Apple'ın
+çatılarıyla yazıldı; iPhone, iPad ve katlanan iPhone için, iOS 18'den başlayarak. Adları, parametreleri, token'ları, sözcükleri
+ve otomasyon etiketleri Compose Multiplatform için Pantrix UI 1.0.0'ınkilerdir. Buradan sonra 1.x'in bir sürümüyle derlenen bir
+uygulama, sonraki her sürümle olduğu gibi derlenir ([CONTRIBUTING.tr.md](./CONTRIBUTING.tr.md#uyumluluk)).
+
 ### Eklendi
 
 - `PantrixTheme`, içindeki her şeye markanın renklerini, yazısını, şekillerini, gölgelerini, boşluklarını, hareketini,
@@ -28,9 +35,9 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 - `PantrixWindow` bir pencerenin ne kadar geniş, ne kadar yüksek ve nasıl katlı olduğunu söyler; `PantrixWindowReader`,
   `PantrixFoldsReader`, `PantrixVerticalBarReader` ve `keepClearOfFolds()` ekranı ona göre yerleştirir, katlanan iPhone'da
   da.
-- `PantrixVector`, şekil olarak bir simgedir ve 59 simge taşır: `PantrixIcon(.check)`. Uygulama kendi simgesini bir SVG'nin
+- `PantrixVector`, şekil olarak bir simgedir ve 60 simge taşır: `PantrixIcon(.check)`. Uygulama kendi simgesini bir SVG'nin
   çizdiği sözlerle ekler: `PantrixVector("compass", lines: ["M3.5 12a8.5 8.5 0 1 1 17 0"])`.
-- İlk bileşenler: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
+- Öğeler ve seçimler: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
   `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
   `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,
   `PantrixText`, `PantrixAutoText`, `PantrixDivider`, `PantrixVerticalDivider`, `PantrixKeycaps`, `PantrixSpinner`,
@@ -50,8 +57,9 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 - Gezinme: `PantrixNavigationBar`, `PantrixNavigationRail`, yeri azalınca raya dönen `PantrixSidebar` ve
   `PantrixBreadcrumb`. Hangi hedefin adını yazacağını `PantrixNavigationLabels` söyler: hepsi, yalnız açık olan ya da hiçbiri.
 - Tarihler ve saatler: `PantrixDatePicker` bir takvimden bir günü ya da bir gün aralığını, `PantrixTimePicker` sütunlardan bir
-  saati seçtirir. `PantrixDateTextField` ve `PantrixTimeTextField`, dolgulu kutularıyla birlikte, dilin kendi sırasıyla yazılır
-  ve aynı seçicileri popover, sayfa ya da dialog olarak açar.
+  saati seçtirir. `PantrixDateTextField` ve `PantrixTimeTextField`, dolgulu kutularıyla birlikte
+  (`PantrixDateFilledTextField`, `PantrixTimeFilledTextField`), dilin kendi sırasıyla yazılır ve aynı seçicileri popover, sayfa
+  ya da dialog olarak açar.
 - `PantrixElasticDatePicker`, bir panonun süzüldüğü gibi, saatle birlikte ilerleyen bir zaman aralığı seçtirir: son 15 dakika,
   bu hafta ya da bir andan ötekine. Son kullanılan aralıkları taşır, istenirse kendiliğinden yeniler.
 - Bir listenin veri bileşenleri: `PantrixTag`, `PantrixListItem`, `PantrixPagination`, `PantrixPageSize`, `PantrixPageJump`
@@ -103,4 +111,6 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
   resimleri ve dille birlikte dönmeyen yanları bulur.
 - `ai/`'daki `pantrix-documents` komutu kütüphaneyi kodlama asistanları için kendi kaynağından yazar: `llms.txt`, her bileşen
   için örnekleri ve API'siyle bir sayfa, rehberler, veri olarak kütüphane ve kurallarını tutan bir beceri.
+- `ai/mcp`'deki `pantrix-mcp` sunucusu, bir kodlama asistanının sorularını aynı belgelerden, Model Context Protocol üzerinden
+  cevaplar.
 - `docs/guides`'taki rehberler, bir uygulamanın bir bölümünün kütüphaneyle nasıl yapıldığını İngilizce ve Türkçe anlatır.

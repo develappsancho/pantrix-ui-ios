@@ -4,14 +4,12 @@ English: [SECURITY.md](./SECURITY.md)
 
 ## Desteklenen sürümler
 
-Pantrix UI iOS'un henüz bir sürümü yok. İlk sürüme, 1.0.0'a kadar güvenlik düzeltmelerini ana dal, ondan sonra son sürüm
-alır.
+Güvenlik düzeltmelerini son sürüm alır, kendi başına bir sürümle.
 
 ## Bir açığı bildirmek
 
 Bir açığı bir issue'da, bir pull request'te ya da bir tartışmada bildirmeyin: onları herkes okur. GitHub'ın özel açık
-bildirimiyle bildirin: deponun **Security** sekmesi, sonra **Report a vulnerability**. O henüz açık değilse proje sahibine,
-[@developersancho](https://github.com/developersancho)'ya yazın ve yalnızca bildirecek bir şeyiniz olduğunu söyleyin.
+bildirimiyle bildirin: deponun **Security** sekmesi, sonra **Report a vulnerability**.
 
 Bir bildirim şunları söyler:
 

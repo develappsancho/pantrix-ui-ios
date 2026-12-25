@@ -68,6 +68,22 @@ reason:
 
 There is no baseline: an allowance without a reason, or one that allows nothing, is a finding too.
 
+## Compatibility
+
+From 1.0.0 on the library keeps to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), and this is what it promises an
+app within 1.x:
+
+- **Source.** An app that compiles with one version compiles with every later one as it is. A name, a parameter, a type or a
+  default that a call relies on goes only in 2.0.0. What is to go is deprecated first, with what takes its place.
+- **Two things an app sees to.** An `enum` of the library may get another case in a minor version, so a `switch` over one has a
+  `default`. A name the app gives an extension of its own does not start with `Pantrix` or `pantrix`.
+- **Automation tags** keep their form, since an app's tests find components by them.
+- **Looks and words** may be refined in a minor version, and the changelog says so.
+
+The package is built from source with the app, so there is no compiled form to promise. `./pantrix release prepare` holds the
+source promise: it reads the dumps in `API/` against the last release's, and refuses a version within 1.x that breaks a call.
+It sees a name and its arguments; a type that changed under the same name is seen in the change of the dump itself.
+
 ## A new component
 
 It comes in the same change with:
@@ -147,6 +163,20 @@ A commit message is one line, `[TYPE][Summary]`, and nothing else: no body and n
 - The summary is English, imperative, and starts with a capitalised verb; it names components and APIs by their public
   names; several changes are listed in it, each with its own verb, with commas and `and` before the last. It has no full
   stop.
+
+## Releasing
+
+A release is a tag of this repository, `1.0.0`: Swift's package manager takes the package by it, and there is nothing to
+upload. The maintainer makes it, and nothing in the tools commits, tags or pushes.
+
+1. `./pantrix release prepare 1.1.0` writes the version into the changelogs, the readmes, the skill and the demo. It refuses one
+   that does not come after the last, that breaks a call within its major version, or that adds something in a patch.
+2. `./pantrix check`, and what it leaves out: `./pantrix uitest`, `./pantrix maestro` and `./pantrix speed`. Then the commit,
+   `[RELEASE][Prepare 1.1.0]`, goes to `main`.
+3. `./pantrix release try 1.1.0 --revision <commit>` makes an app with nothing of its own that takes the package from GitHub, and
+   opens it.
+4. The commit is tagged and the tag pushed. A tag never moves afterwards: the lock files of apps hold it.
+5. `./pantrix release notes 1.1.0` writes the notes out of the changelog, and gives the command that publishes them.
 
 ## Languages
 

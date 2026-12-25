@@ -14,14 +14,15 @@ Hangi kütüphanenin alınacağı projeye bağlıdır:
 | Yalnızca Android, Jetpack Compose ile | Pantrix UI Android, `com.pantrixui.android:…` |
 | Yalnızca iOS, SwiftUI ile | Pantrix UI iOS, bu paket |
 
-**Durum:** yazılıyor, henüz bir sürümü yok. `PantrixFoundation` ve `PantrixTesting` yazıldı: tema, token'lar,
-sözcükler, uyarlanabilir pencere ve hizmetler. 108 bileşenin hepsi de yazıldı: 88'i `PantrixComponents`'te, düğmeler,
-formlar, metin alanları, kapsayıcılar ve iskeletler, gezinme, bir ekranın üstünde açılanlar, tarihler ve veri; 20'si, grafikler,
-ayrı bir ürün olan `PantrixCharts`'ta. Bütün plan [kurguda](./docs/SWIFTUI_LIBRARY.md).
+108 bileşeni var: 88'i `PantrixComponents`'te, düğmeler, formlar, metin alanları, kapsayıcılar ve iskeletler, gezinme, bir
+ekranın üstünde açılanlar, tarihler ve veri; 20'si, grafikler, ayrı bir ürün olan `PantrixCharts`'ta. 1.x içinde bir sürümle
+derlenen bir uygulama sonraki her sürümle derlenir: neyin söz verildiğini [CONTRIBUTING.tr.md](./CONTRIBUTING.tr.md#uyumluluk)
+söyler. Her sürümün ne getirdiği [değişiklik günlüğünde](./CHANGELOG.tr.md), kütüphanenin neden böyle olduğu
+[kurguda](./docs/SWIFTUI_LIBRARY.md).
 
 ## Başlarken
 
-İlk sürüm, 1.0.0, çıkınca bir uygulama paketi doğrudan bu depodan alır:
+Bir uygulama paketi doğrudan bu depodan alır, Xcode 27.3 ya da üstüyle:
 
 ```swift
 dependencies: [
@@ -94,6 +95,7 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Compose Multiplatform kütüphanesiyle eşitlik | `./pantrix parity` |
 | Rehberler ve kökteki dosyalar: iki dilleri, bağlantıları, içlerindeki kütüphane adları | `./pantrix docs` |
 | Kodlama asistanları için kütüphane, `ai/generated`'a | `./pantrix ai` |
+| Bir sürüm: dosyalardaki numarası, paketi GitHub'dan alan boş bir uygulama, notları | `./pantrix release prepare 1.1.0`, `./pantrix release try 1.1.0`, `./pantrix release notes 1.1.0` |
 | Araçların, asistan belgelerinin ve sunucusunun kendi testleri | `swift test --package-path Tools`, `swift test --package-path ai`, `swift test --package-path ai/mcp` |
 
 Testler bir iPhone 18 Pro Max simülatöründe koşar; `--device "iPhone 17"` bir başkasını alır.
@@ -140,7 +142,7 @@ söyler.
 
 | pantrix-ui-ios | Pantrix UI (Compose Multiplatform) |
 | :--- | :--- |
-| 1.0.0 (yazılıyor) | 1.0.0 (bugün izlenen commit `Parity/pin.json`'da) |
+| 1.0.0 | 1.0.0 |
 
 ## Katkı
 

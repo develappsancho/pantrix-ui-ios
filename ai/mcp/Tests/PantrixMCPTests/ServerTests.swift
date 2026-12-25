@@ -10,7 +10,7 @@ private let answers = Task { try Answers(await Documents()) }
 
 /// Asks a server as a client does, in this process.
 private func asking<Result: Sendable>(_ ask: (Client) async throws -> Result) async throws -> Result {
-    let server = try await PantrixServer.make { try await answers.value }
+    let server = try await PantrixServer.make(version: "1.0.0") { try await answers.value }
     let (mine, its) = InMemoryTransport.makePair()
     try await server.start(transport: its)
     let client = Client(name: "tests", version: "1.0.0")

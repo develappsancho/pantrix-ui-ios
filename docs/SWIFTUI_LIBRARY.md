@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. 13.7, rehberler, asistan belgeleri ve MCP sunucusu, aynı gün bitti. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. 13.7, rehberler, asistan belgeleri ve MCP sunucusu, aynı gün bitti; depo o gün açıldı. 13.8'in hazırlığı, 1.0.0'ın belgeleri ve yayın komutu, aynı gün yazıldı; etiketi sahibi atar. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -710,6 +710,16 @@ API sekmesinin Türkçesinin sonucu:
     bakılır. Araçların çıktı şeması ilan edilmez, veri yine de cevabın yanında gelir.
 *   **Nasıl tutulur:** `ServerTests` ona, SDK'nın kendi istemcisiyle, bir asistan gibi sorar; `./pantrix check` de koşar.
 
+13.8, 1.0.0'ın hazırlığı (2026-12-25):
+
+*   **Bir sürüm bir etikettir:** yüklenen bir şey yok. `./pantrix release` üç şey yapar: `prepare` numarayı dosyalara yazar ve sırası
+    yanlış, bir çağrıyı bozan ya da yamada ekleme yapan bir sürümü geri çevirir; `try` paketi GitHub'dan alan boş bir uygulama kurup
+    açar; `notes` sürüm notunu günlükten çıkarır. Git'e hiçbiri yazmaz.
+*   **Ölçütü tuttu:** boş bir uygulama paketi adresinden, `7d83bec` commit'iyle aldı, yayın ayarlarıyla derlendi ve iPhone 17e
+    simülatöründe açıldı; yazı tipi ve sözcükler de geldi. Etiketle bir kez daha denenir.
+*   **1.x'in sözü** `CONTRIBUTING.md`'de: kaynak uyumluluğu, etiketlerin biçimi; bir `enum` yeni bir değer alabilir.
+*   **Kalan:** tam denetim, commit, etiket, GitHub'daki sürüm; sonra site.
+
 Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
 
 *   **Kapananlar:** 2026-12-25'te açık duran maddelerden üçü dışında hepsi; her birinin neyle kapandığı ve hangi testin tuttuğu
@@ -717,7 +727,7 @@ Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
     okuyucunun döndüğü yer, oklarla gezilen çubuklar ve satırlar, üste açılan panelin tuşları, tuşlarla kayan tablo, kod ve
     karşılaştırma. Bir kısmı "olduğu gibi kalır" diye, nedeniyle kapandı: iOS'un kendi davranışı ya da SwiftUI'ın sınırı.
 *   **Açık kalanlar:** sahibinin telefonunda bir tur; yakından bakılan grafta yumuşayan yazı, SwiftUI'da temiz bir yolu bulunamadı;
-    GitHub'ın özel açık bildirimi, depo açılınca.
+    GitHub'ın özel açık bildirimi depo açılınca kapandı.
 *   **Genel API'ye eklenenler:** `PantrixTheme(breakpoints:)`, `PantrixTextStyle.font(for:)`, `PantrixDataTableStyle.fillsHeight` ve
     `PantrixStrings.Words`'ün `expand` ile `collapse`'ı.
 *   **Denenmeyen:** Tam Klavye Erişimi, gerçek bir klavyeyle; en dar iPad penceresinde üst çubuk; değişen çubuklar katlanan

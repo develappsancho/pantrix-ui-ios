@@ -18,12 +18,15 @@ public enum PantrixServer {
     /// - Parameter folder: The library's repository, or the checkout of it an app has.
     public static func make(from folder: LibraryFolder = .around) async throws -> Server {
         let reading = Task { try Answers(await Documents(folder)) }
-        return try await make { try await reading.value }
+        return try await make(version: try folder.version()) { try await reading.value }
     }
 
-    static func make(_ answers: @escaping @Sendable () async throws -> Answers) async throws -> Server {
+    static func make(
+        version: String,
+        _ answers: @escaping @Sendable () async throws -> Answers
+    ) async throws -> Server {
         let server = Server(
-            info: Implementation(name: "pantrix-ui-ios", version: "1.0.0", title: "Pantrix UI iOS"),
+            info: Implementation(name: "pantrix-ui-ios", version: version, title: "Pantrix UI iOS"),
             instructions: instructions
         )
         for entry in Tools.all {

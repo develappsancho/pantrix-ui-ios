@@ -160,7 +160,7 @@ public struct Xcode: Sendable {
     public static let device = "iPhone 18 Pro Max"
 
     /// A simulator's identifier by its name: one that is running before one that is not, the newest system first.
-    private func identifier(of device: String) throws -> String {
+    func identifier(of device: String) throws -> String {
         struct List: Decodable {
             struct Device: Decodable {
                 let udid: String

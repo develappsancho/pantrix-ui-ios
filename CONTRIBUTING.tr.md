@@ -71,6 +71,23 @@ bırakılır:
 
 Taban çizgisi yok: nedeni yazılmamış bir izin ve hiçbir şeye izin vermeyen bir izin de birer bulgudur.
 
+## Uyumluluk
+
+1.0.0'dan başlayarak kütüphane [Semantic Versioning](https://semver.org/lang/tr/)'e uyar ve 1.x içinde bir uygulamaya şunun
+sözünü verir:
+
+- **Kaynak.** Bir sürümle derlenen bir uygulama, sonraki her sürümle olduğu gibi derlenir. Bir çağrının dayandığı bir ad, bir
+  parametre, bir tip ya da bir varsayılan yalnızca 2.0.0'da kalkar. Kalkacak olan önce, yerini alanla birlikte, kullanımdan
+  kaldırılır.
+- **Uygulamanın gözettiği iki şey.** Kütüphanenin bir `enum`'u küçük bir sürümde yeni bir değer alabilir; bu yüzden onun
+  üzerindeki bir `switch`'in `default`'u olur. Uygulamanın kendi uzantısına verdiği ad `Pantrix` ya da `pantrix` ile başlamaz.
+- **Otomasyon etiketleri** biçimlerini korur: bir uygulamanın testleri bileşenleri onlarla bulur.
+- **Görünüş ve sözler** küçük bir sürümde inceltilebilir; değişiklik günlüğü bunu söyler.
+
+Paket uygulamayla birlikte kaynaktan derlenir, bu yüzden sözü verilecek derlenmiş bir hâli yoktur. Kaynak sözünü `./pantrix
+release prepare` tutar: `API/`'deki dökümleri son sürümünküyle karşılaştırır ve 1.x içinde bir çağrıyı bozan bir sürümü geri
+çevirir. Bir adı ve aldıklarını görür; aynı adın altında değişen bir tip, dökümün kendi değişikliğinde görülür.
+
 ## Yeni bir bileşen
 
 Aynı değişiklikte şunlarla gelir:
@@ -147,6 +164,20 @@ Bir commit mesajı tek satırdır, `[TYPE][Summary]`, başka hiçbir şey değil
 - Karışık bir commit ana amacının türünü alır; bir kerede teslim edilen iş tek mesajlı tek bir commit'tir.
 - Özet İngilizcedir, emir kipindedir ve büyük harfle başlayan bir fiille başlar; bileşenleri ve API'leri genel adlarıyla
   anar; birkaç değişiklik, her biri kendi fiiliyle, virgüllerle ve sonuncusundan önce `and` ile sıralanır. Nokta almaz.
+
+## Sürüm çıkarmak
+
+Bir sürüm bu deponun bir etiketidir, `1.0.0`: Swift'in paket yöneticisi paketi onunla alır, yüklenecek bir şey yoktur. Onu proje
+sahibi çıkarır; araçlardan hiçbiri commit, etiket ya da push yapmaz.
+
+1. `./pantrix release prepare 1.1.0` numarayı değişiklik günlüklerine, README'lere, beceriye ve demo'ya yazar. Son sürümden sonra
+   gelmeyen, ana sürümü içinde bir çağrıyı bozan ya da yama sürümünde bir şey ekleyen bir numarayı geri çevirir.
+2. `./pantrix check` ve onun dışında kalanlar: `./pantrix uitest`, `./pantrix maestro` ve `./pantrix speed`. Sonra commit,
+   `[RELEASE][Prepare 1.1.0]`, `main`'e gider.
+3. `./pantrix release try 1.1.0 --revision <commit>` kendine ait hiçbir şeyi olmayan, paketi GitHub'dan alan bir uygulama kurar ve
+   açar.
+4. Commit etiketlenir, etiket gönderilir. Bir etiket sonra yerinden oynamaz: uygulamaların kilit dosyaları onu tutar.
+5. `./pantrix release notes 1.1.0` notları değişiklik günlüğünden yazar ve onları yayımlayan komutu verir.
 
 ## Diller
 

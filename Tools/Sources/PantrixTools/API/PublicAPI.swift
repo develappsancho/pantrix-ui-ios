@@ -17,6 +17,19 @@ public struct PublicAPI {
         symbols.map { "\($0.path.joined(separator: ".")) | \($0.declaration)\n" }.joined()
     }
 
+    /// The symbols a dump was written of, by what it says of them.
+    static func symbols(in dump: String, of module: String) -> [SwiftSymbol] {
+        lines(dump).compactMap { line in
+            guard let bar = line.firstRange(of: " | ") else { return nil }
+            return SwiftSymbol(
+                module: module,
+                kind: .other(""),
+                path: path(String(line[..<bar.lowerBound])),
+                declaration: String(line[bar.upperBound...])
+            )
+        }
+    }
+
     /// The dump that is kept of a module: nothing for one that is new.
     private func kept(of module: String) throws -> String {
         let file = file(of: module)

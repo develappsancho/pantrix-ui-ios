@@ -74,17 +74,11 @@ public struct LibraryReader: Sendable {
         return LibraryDocument.Library(
             name: "Pantrix UI iOS",
             package: LibraryFolder.address,
-            version: try version(),
+            version: try folder.version(),
             platform: "iOS 18",
             description: first,
             modules: modules
         )
-    }
-
-    /// The version the changelog is at: the first one it names, or the one being written.
-    private func version() throws -> String {
-        let released = try folder.text("CHANGELOG.md").firstMatch(of: #/(?m)^## \[?(\d+\.\d+\.\d+\S*?)\]?(?:\s|$)/#)
-        return released.map { String($0.output.1) } ?? "unreleased"
     }
 
     private func categories(in language: DocumentLanguage) -> [LibraryDocument.Category] {

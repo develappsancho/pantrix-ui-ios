@@ -37,6 +37,14 @@ let help = """
           names the calls that would no longer compile.
       ./pantrix measure [--device <name or identifier>]
           How many of each module's lines the tests run through, and what each module adds to an app.
+      ./pantrix release prepare <version>
+          Writes the version into the changelogs, the readmes, the skill and the demo, and says what is left to do. It
+          commits, tags and pushes nothing. A version that breaks a call within its major one is refused.
+      ./pantrix release try <version> [--revision <commit>] [--stay] [--device <name or identifier>]
+          Makes an app with nothing of its own that takes the package from GitHub, by the version's tag or by a commit,
+          and opens it on a simulator. --stay leaves it open.
+      ./pantrix release notes <version>
+          Writes the release's notes out of the changelog, and gives the command that publishes them.
       ./pantrix parity
           Compares the public API with the Compose Multiplatform library's; what is to write goes to build/parity.txt.
       ./pantrix parity follow [<commit>]
@@ -117,6 +125,24 @@ do {
         passed = check.report("Public API", try PublicAPI(repository: repository).findings(for: symbols))
     case "measure":
         passed = try await check.measure(on: device)
+    case "release" where arguments.count >= 2:
+        let revision = take("--revision", from: &arguments)
+        let stays = has("--stay", in: &arguments)
+        let release = try Release(arguments[1], of: repository)
+        switch arguments[0] {
+        case "prepare": try release.prepare().enumerated().forEach { print("\($0.offset + 1). \($0.element)") }
+        case "try":
+            let taken = revision.map(EmptyApp.Requirement.revision) ?? .version(arguments[1])
+            let (findings, said) = try EmptyApp(repository: repository).run(taken, on: device, stays: stays)
+            passed = check.report("An app that takes it from GitHub", findings)
+            if !said.isEmpty { print("  \(said)") }
+        case "notes":
+            let notes = try release.notes()
+            print("Written to \(notes). To publish it:")
+            let title = "Pantrix UI iOS \(arguments[1])"
+            print("  gh release create \(arguments[1]) --verify-tag --title \"\(title)\" --notes-file \(notes)")
+        default: throw Release.Problem(description: "it is release prepare, release try or release notes")
+        }
     case "parity" where arguments.first == "follow":
         try ParityStore(repository: repository).follow(arguments.dropFirst().first, in: repository.compose).forEach {
             print($0)

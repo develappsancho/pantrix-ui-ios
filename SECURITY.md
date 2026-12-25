@@ -4,15 +4,12 @@ Türkçesi: [SECURITY.tr.md](./SECURITY.tr.md)
 
 ## Supported versions
 
-Pantrix UI iOS has not had a release yet. Until the first one, 1.0.0, the main branch gets security fixes; after it, the
-latest release does.
+The latest release gets security fixes, as a release of its own.
 
 ## Reporting a vulnerability
 
 Do not report a vulnerability in an issue, a pull request or a discussion: everyone can read those. Report it through
-GitHub's private vulnerability reporting: the repository's **Security** tab, then **Report a vulnerability**. Where that is
-not open yet, write to the maintainer, [@developersancho](https://github.com/developersancho), and say only that there is
-something to report.
+GitHub's private vulnerability reporting: the repository's **Security** tab, then **Report a vulnerability**.
 
 A report says:
 

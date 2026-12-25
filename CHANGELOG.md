@@ -13,6 +13,13 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
+1.0.0 is the first version of Pantrix UI iOS: the 108 components of Pantrix UI written for iOS in Swift and SwiftUI, on
+Apple's frameworks alone, for the iPhone, the iPad and the folding iPhone from iOS 18 on. Its names, parameters, tokens, words
+and automation tags are those of Pantrix UI 1.0.0 for Compose Multiplatform. From here on an app that compiles with one version
+of 1.x compiles with every later one as it is ([CONTRIBUTING.md](./CONTRIBUTING.md#compatibility)).
+
 ### Added
 
 - `PantrixTheme` gives everything inside it the brand's colours, type, shapes, shadows, spacing, motion, density, language
@@ -26,9 +33,9 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   screen its now.
 - `PantrixWindow` says how wide, how tall and how folded a window is; `PantrixWindowReader`, `PantrixFoldsReader`,
   `PantrixVerticalBarReader` and `keepClearOfFolds()` lay a screen out by it, the folding iPhone included.
-- `PantrixVector` is an icon as a shape, and has 59 of them: `PantrixIcon(.check)`. An app adds its own in the words an
+- `PantrixVector` is an icon as a shape, and has 60 of them: `PantrixIcon(.check)`. An app adds its own in the words an
   SVG draws them with: `PantrixVector("compass", lines: ["M3.5 12a8.5 8.5 0 1 1 17 0"])`.
-- The first components: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
+- The elements and the choices: `PantrixButton`, `PantrixIconButton`, `PantrixButtonGroup`, `PantrixLink`, `PantrixCheckbox`,
   `PantrixTriStateCheckbox`, `PantrixRadioButton`, `PantrixRadioGroup`, `PantrixSwitchButton`, `PantrixSegmentButton`,
   `PantrixChip`, `PantrixChoiceChip`, `PantrixBadge`, `PantrixBadgedBox`, `PantrixAvatar`, `PantrixIcon`, `PantrixImage`,
   `PantrixText`, `PantrixAutoText`, `PantrixDivider`, `PantrixVerticalDivider`, `PantrixKeycaps`, `PantrixSpinner`,
@@ -49,7 +56,8 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   room, and `PantrixBreadcrumb`. `PantrixNavigationLabels` says which destinations write their name: all of them, the one that
   is shown, or none.
 - The dates and the times: `PantrixDatePicker` chooses a day or a range of days on a calendar and `PantrixTimePicker` a time in
-  columns. `PantrixDateTextField` and `PantrixTimeTextField`, and both as a filled box, are typed into in the language's own
+  columns. `PantrixDateTextField` and `PantrixTimeTextField`, and both as a filled box, `PantrixDateFilledTextField` and
+  `PantrixTimeFilledTextField`, are typed into in the language's own
   order, and open the same pickers in a popover, a sheet or a dialog.
 - `PantrixElasticDatePicker` chooses a range of time that moves with the clock, as a dashboard is filtered by: the last 15
   minutes, this week, or from one moment to another. It has the ranges used lately and refreshes by itself where it is asked to.
@@ -100,4 +108,6 @@ What changed in Pantrix UI iOS, for someone who uses the library.
   what they show and sides that do not turn with the language.
 - `pantrix-documents`, a command in `ai/`, writes the library for coding assistants out of its own sources: `llms.txt`, a page
   for each component with its examples and its API, the guides, the library as data, and a skill with its rules.
+- `pantrix-mcp`, a server in `ai/mcp`, answers a coding assistant's questions out of the same documents, over the Model Context
+  Protocol.
 - The guides in `docs/guides` say how one part of an app is done with the library, in English and in Turkish.

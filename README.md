@@ -14,15 +14,15 @@ Which library to take depends on the project:
 | Android alone, with Jetpack Compose | Pantrix UI Android, `com.pantrixui.android:…` |
 | iOS alone, with SwiftUI | Pantrix UI iOS, this package |
 
-**Status:** being written, and not released yet. `PantrixFoundation` and `PantrixTesting` are written: the theme, the
-tokens, the words, the adaptive window and the services. So are all 108 components: 88 in `PantrixComponents`, buttons, forms,
-text fields, containers and scaffolds, navigation, what opens over a screen, dates and data, and 20 charts in `PantrixCharts`,
-a product of its own.
-[The design](./docs/SWIFTUI_LIBRARY.md), in Turkish, has the whole plan.
+It has 108 components: 88 in `PantrixComponents`, buttons, forms, text fields, containers and scaffolds, navigation, what
+opens over a screen, dates and data, and 20 charts in `PantrixCharts`, a product of its own. Within 1.x an app that compiles
+with one version compiles with every later one: [CONTRIBUTING.md](./CONTRIBUTING.md#compatibility) says what is promised.
+[The changelog](./CHANGELOG.md) has what each version brought, and [the design](./docs/SWIFTUI_LIBRARY.md), in Turkish, why
+the library is as it is.
 
 ## Getting started
 
-Once the first release, 1.0.0, is out, an app takes the package straight from this repository:
+An app takes the package straight from this repository, with Xcode 27.3 or newer:
 
 ```swift
 dependencies: [
@@ -95,6 +95,7 @@ Xcode 27.3 or newer. One command runs everything a change has to pass:
 | Parity with the Compose Multiplatform library | `./pantrix parity` |
 | The guides and the files at the root: their two languages, their links, the library's names in them | `./pantrix docs` |
 | The library for coding assistants, into `ai/generated` | `./pantrix ai` |
+| A release: its version in the files, an empty app that takes the package from GitHub, its notes | `./pantrix release prepare 1.1.0`, `./pantrix release try 1.1.0`, `./pantrix release notes 1.1.0` |
 | The tools' own tests, and those of the documents and the server for assistants | `swift test --package-path Tools`, `swift test --package-path ai`, `swift test --package-path ai/mcp` |
 
 The tests run on an iPhone 18 Pro Max simulator; `--device "iPhone 17"` takes another.
@@ -141,7 +142,7 @@ of.
 
 | pantrix-ui-ios | Pantrix UI (Compose Multiplatform) |
 | :--- | :--- |
-| 1.0.0 (being written) | 1.0.0 (`Parity/pin.json` has the commit that is followed today) |
+| 1.0.0 | 1.0.0 |
 
 ## Contributing
 

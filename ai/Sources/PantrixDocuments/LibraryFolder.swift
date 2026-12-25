@@ -15,6 +15,12 @@ public struct LibraryFolder: Sendable {
     /// The address the package is taken from.
     static let address = "https://github.com/develappsancho/pantrix-ui-ios"
 
+    /// The version the changelog is at: the first one it names, or the one being written.
+    public func version() throws -> String {
+        let released = try text("CHANGELOG.md").firstMatch(of: #/(?m)^## \[?(\d+\.\d+\.\d+\S*?)\]?(?:\s|$)/#)
+        return released.map { String($0.output.1) } ?? "unreleased"
+    }
+
     func text(_ path: String) throws -> String {
         try String(contentsOf: root.appending(path: path), encoding: .utf8)
     }

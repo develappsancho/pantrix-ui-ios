@@ -1,0 +1,90 @@
+import Foundation
+import Testing
+
+@testable import PantrixTools
+
+struct ReleaseTests {
+    private func version(_ text: String) throws -> Version { try #require(Version(text)) }
+
+    @Test func `a version is three numbers, and they are in their order`() throws {
+        #expect(
+            Version("1.0") == nil && Version("1.0.0-beta") == nil && Version("01.0.0") == nil
+                && Version("v1.0.0") == nil
+        )
+        #expect(try version("1.10.0") > version("1.9.3"))
+        #expect(try version("2.0.0") > version("1.10.0"))
+    }
+
+    @Test func `what was unreleased stands under the version, and the ones before it stay`() throws {
+        let log = """
+            # Changelog
+
+            ## [Unreleased]
+
+            ### Fixed
+
+            - A thing.
+
+            ## [1.0.0] - 2026-12-25
+
+            ### Added
+
+            - Another.
+            """
+        let released = Changelog(Changelog(log).releasing(try version("1.0.1"), from: "Unreleased", on: "2027-01-02"))
+        #expect(released.section("Unreleased")?.isEmpty == true)
+        #expect(released.section("1.0.1") == "### Fixed\n\n- A thing.")
+        #expect(released.section("1.0.0") == "### Added\n\n- Another.")
+        #expect(released.section("2.0.0") == nil)
+        #expect(released.text.contains("\n## [1.0.1] - 2027-01-02\n"))
+    }
+
+    @Test func `a version comes after the last, breaks nothing in its major one and adds in a minor one`() throws {
+        let last = try version("1.2.3")
+        func check(_ text: String, _ entries: String = "### Fixed\n- A thing.", broken: [String] = []) throws {
+            try Release.check(try version(text), after: last, saying: entries, broken: broken)
+        }
+        try check("1.2.4")
+        try check("1.3.0", "### Added\n- A thing.")
+        try check("2.0.0", broken: ["PantrixButton.init(_:action:)"])
+        #expect(throws: Release.Problem.self) { try check("1.2.3") }
+        #expect(throws: Release.Problem.self) { try check("1.2.4", "### Added\n- A thing.") }
+        #expect(throws: Release.Problem.self) { try check("1.3.0", broken: ["PantrixButton.init(_:action:)"]) }
+        #expect(throws: Release.Problem.self) { try check("1.3.0", "") }
+        try Release.check(try version("1.0.0"), after: nil, saying: "- A thing.", broken: [])
+    }
+
+    @Test func `the table says which release a version follows, the newest first and each once`() throws {
+        let readme = """
+            | pantrix-ui-ios | Pantrix UI (Compose Multiplatform) |
+            | :--- | :--- |
+
+            ## Contributing
+            """
+        let first = Release.mapping(try version("1.0.0"), to: "1.0.0", in: readme)
+        let second = Release.mapping(try version("1.1.0"), to: "1.2.0", in: first)
+        #expect(second.contains("| :--- | :--- |\n| 1.1.0 | 1.2.0 |\n| 1.0.0 | 1.0.0 |\n\n## Contributing"))
+        #expect(Release.mapping(try version("1.1.0"), to: "1.2.0", in: second) == second)
+    }
+
+    @Test func `the notes have an item on a line, and a heading by itself`() {
+        let text = "The first\nversion.\n\n### Added\n\n- One that\n  runs on.\n- Two."
+        #expect(Release.unwrapped(text) == "The first version.\n\n### Added\n\n- One that runs on.\n- Two.")
+    }
+
+    @Test func `the calls of an older dump are held against a newer one`() {
+        let old = "A.init(_:size:) | init(_ text: String, size: Size = .medium)\nB | struct B\n"
+        let new = "A.init(_:size:color:) | init(_ text: String, size: Size = .medium, color: Color? = nil)\n"
+        #expect(PublicAPI.broken(from: old, to: PublicAPI.symbols(in: new, of: "A")) == ["B"])
+    }
+
+    @Test func `an empty app takes the package from its address, by a version or a commit`() throws {
+        for (requirement, kind) in [
+            (EmptyApp.Requirement.version("1.0.0"), "exactVersion"), (.revision("7d83bec"), "revision")
+        ] {
+            let project = EmptyApp.project(requirement, "https://example.com/package")
+            let data = try PropertyListSerialization.data(fromPropertyList: project, format: .xml, options: 0)
+            #expect(String(decoding: data, as: UTF8.self).contains(kind))
+        }
+    }
+}

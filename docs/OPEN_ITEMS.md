@@ -288,5 +288,5 @@ yarım kalan ya da doğrulanamayan bir şey.
 
 ## 4. Depo
 
-*   [ ] **GitHub'ın özel açık bildirimi, depo açılınca elle açılacak (2026-12-22).** `SECURITY.md` onu asıl kanal diye
-    anlatıyor; ayar deponun Settings → Security bölümünde ve kendiliğinden açık gelmiyor.
+*   [x] **GitHub'ın özel açık bildirimi, depo açılınca elle açılacak (2026-12-22).** Kapandı (2026-12-25): sahibi açtı;
+    `SECURITY.md` onu tek kanal olarak gösteriyor.
