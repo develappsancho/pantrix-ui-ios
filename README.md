@@ -58,11 +58,19 @@ How one part of an app is done with the library, from the problem to the test:
 ## Coding assistants
 
 The package writes itself for coding assistants, out of the sources of the version you take: an index, a page for each
-component with examples that compile, the API, the guides, and a skill with the library's rules. An MCP server answers an
-assistant's questions out of the same documents. [The guide](./docs/guides/ai.md) says how an assistant is given them.
+component with examples that compile, the API, the guides, and a skill with the library's rules.
+[The guide](./docs/guides/ai.md) says how an assistant is given them. The skill, into a project:
 
 ```bash
 swift run --package-path .build/checkouts/pantrix-ui-ios/ai pantrix-documents skill .claude/skills
+```
+
+An MCP server, in [`ai/mcp`](./ai/mcp/README.md), answers an assistant's questions out of the same documents. For Claude
+Code:
+
+```bash
+swift build -c release --package-path .build/checkouts/pantrix-ui-ios/ai/mcp
+claude mcp add pantrix-ui-ios -- "$PWD/.build/checkouts/pantrix-ui-ios/ai/mcp/.build/release/pantrix-mcp"
 ```
 
 ## Building and checking

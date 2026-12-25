@@ -57,11 +57,19 @@ Bir uygulamanın bir bölümünün kütüphaneyle nasıl yapıldığı, sorundan
 ## Kodlama asistanları
 
 Paket kendini kodlama asistanları için, aldığınız sürümün kaynağından yazar: bir dizin, her bileşen için derlenen
-örnekleriyle bir sayfa, API, rehberler ve kütüphanenin kurallarını tutan bir beceri. Bir MCP sunucusu asistanın
-sorularını aynı belgelerden cevaplar. Bir asistana nasıl verildiklerini [rehberi](./docs/guides/ai.tr.md) anlatır.
+örnekleriyle bir sayfa, API, rehberler ve kütüphanenin kurallarını tutan bir beceri. Bir asistana nasıl verildiklerini
+[rehberi](./docs/guides/ai.tr.md) anlatır. Beceriyi bir projeye koymak için:
 
 ```bash
 swift run --package-path .build/checkouts/pantrix-ui-ios/ai pantrix-documents skill .claude/skills
+```
+
+[`ai/mcp`](./ai/mcp/README.md) klasöründeki MCP sunucusu, asistanın sorularını aynı belgelerden cevaplar. Claude Code
+için:
+
+```bash
+swift build -c release --package-path .build/checkouts/pantrix-ui-ios/ai/mcp
+claude mcp add pantrix-ui-ios -- "$PWD/.build/checkouts/pantrix-ui-ios/ai/mcp/.build/release/pantrix-mcp"
 ```
 
 ## Derlemek ve denetlemek
