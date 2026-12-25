@@ -335,6 +335,67 @@ struct CodeEditorTests {
         try await stage.view.settle { stage.has("CodeEditor_code.Note_3") }
     }
 
+    @Test func `a message stays while a pointer is on it`() async throws {
+        let marks = [
+            PantrixCodeRangeMark(0..<3, PantrixCodeMark(.info, message: "One.")),
+            PantrixCodeRangeMark(4..<7, PantrixCodeMark(.info, message: "Two."))
+        ]
+        let stage = try await Stage {
+            PantrixCodeEditor(PantrixCodeEditorState("one\ntwo\nthree"), rangeMarks: marks, tagKey: "code").frame(
+                height: 240
+            )
+        }
+        let view = try #require((try editor(stage) as? CodeTextView)?.owner)
+        let (one, two) = ("CodeEditor_code.Note_1", "CodeEditor_code.Note_2")
+        view.point(at: 1)
+        try await stage.view.settle { stage.has(one) }
+        view.point(at: 5)
+        try await stage.view.settle { stage.has(two) && !stage.has(one) }
+        view.point(at: nil)
+        await stage.view.settle()
+        #expect(stage.has(two), "the pointer is on its way to it")
+        view.holdNote(true)
+        view.point(at: 1)
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(stage.has(two), "it is over the message")
+        view.holdNote(false)
+        await stage.view.settle()
+        #expect(stage.has(two), "it has slipped off it")
+        view.holdNote(true)
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(stage.has(two), "it has come back")
+        view.holdNote(false)
+        try await stage.view.settle { !stage.has(two) }
+        view.point(at: 1)
+        try await stage.view.settle { stage.has(one) }
+        view.point(at: 9)
+        try await stage.view.settle { !stage.has(one) }
+    }
+
+    @Test func `a screen reader is told what a mark says of its words`() async throws {
+        let code = PantrixCodeEditorState("one\ntwo\nthree")
+        let marks: [PantrixCodeRangeMark] = [
+            PantrixCodeRangeMark(4..<5, PantrixCodeMark(.info, description: "Renamed")),
+            PantrixCodeRangeMark(4..<6, PantrixCodeMark(.danger, description: "Misspelt"))
+        ]
+        let lines = [1: PantrixCodeMark(.warning, description: "Changed")]
+        let stage = try await Stage {
+            PantrixCodeEditor(code, lineMarks: lines, rangeMarks: marks, tagKey: "code").frame(height: 240)
+        }
+        let text = try editor(stage)
+        func told(_ place: Int) -> [String]? {
+            text.textStorage.attribute(.accessibilityTextCustom, at: place, effectiveRange: nil) as? [String]
+        }
+        #expect(told(0) == nil && told(9) == nil)
+        #expect(told(6) == ["Changed"])
+        #expect(told(4) == ["Changed", "Renamed", "Misspelt"] && told(5) == ["Changed", "Misspelt"])
+        #expect(text.text == "one\ntwo\nthree", "the text is left as it is")
+        // The marks still are those of the longer text as its lines are drawn again.
+        code.replace(5..<13, with: "")
+        await stage.view.settle()
+        #expect(text.text == "one\nt" && told(4)?.contains("Changed") == true)
+    }
+
     @Test func `an editor that cannot be changed is not`() async throws {
         let code = PantrixCodeEditorState("a")
         let stage = try await Stage {

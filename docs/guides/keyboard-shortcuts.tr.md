@@ -194,8 +194,9 @@ Harfler, oklar ve return odakta olana gider. Mac'ten gelen birinin beklediğinde
 | Açık bir menü ya da bir seçim listesi | Açılınca | Yukarı, Aşağı, Home ve End satırları gezer, return ile boşluk seçer |
 | Komut paleti | Açılınca: odak alanındadır | 4. bölüm |
 | Bir takvim, saat seçici, ağaç, grafik, graf | İçine basınca ya da Tab ile | Oklar içinde gezer. Takvimde Page Up ile Page Down ay değiştirir |
+| Bir `PantrixDataTable`'ın satırları, bir `PantrixCodeBlock`'un ya da `PantrixDiffView`'ün satırları, görünenden çoğu varken | Tab ile | Oklar onları kaydırır, Page Up ile Page Down görünen kadar, Home ile End ilk ve son satıra |
 | `PantrixCodeEditor` | Bir basışla | Bir düzenleyicinin kendi kısayolları: 8. bölüm |
-| Düğmeler, sekmeler, radyo grupları, segmentler | Yalnızca iOS'un Tam Klavye Erişimi ayarı açıkken | Boşluk basar. Oklar bir grubun içinde gezer |
+| Düğmeler, sekmeler, radyo grupları, segmentler; bir çubuğun, rayın ve yan menünün hedefleri | Yalnızca iOS'un Tam Klavye Erişimi ayarı açıkken | Boşluk basar. Oklar bir grubun içinde gezer, Home ile End ilkine ve sonuncusuna gider |
 
 - Bir grafik tuşları imlecin tıklamasıyla alır. Üstündeki bir parmak bir değeri gösterir ve odağı olduğu yerde bırakır.
 - Kütüphane, klavyenin odağında olanın çevresine temanın `focusRing` renginde bir halka çizer. Tuşları bir basışla alan,

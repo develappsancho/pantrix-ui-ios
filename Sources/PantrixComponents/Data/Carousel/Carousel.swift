@@ -4,9 +4,10 @@ import SwiftUI
 /// Slides one beside another, one of them on screen: pictures, cards, the steps of an introduction.
 ///
 /// A swipe turns them, and what is under them says where the carousel is: a dot for each slide, a count, or nothing.
-/// The dots are one thing to press: before their middle for the slide before, and after it for the slide after. While a
-/// pointer is used on the carousel two buttons turn the slides back and on. The arrow keys turn them, and Home and End
-/// go to the first and the last.
+/// Under a finger the dots are one thing to press: before their middle for the slide before, and after it for the slide
+/// after. A pointer presses the dot of the slide it asks for. While a pointer is over the carousel, or the keyboard's
+/// focus is in it, two buttons turn the slides back and on. The arrow keys turn them, and Home and End go to the first
+/// and the last.
 ///
 /// With `autoAdvanceMillis` the carousel turns by itself. It waits while the reader holds a slide, while a pointer is
 /// over it and while the keyboard's focus is in it, and has a button that stops it and lets it turn again. Where less
@@ -33,8 +34,13 @@ public struct PantrixCarousel<Page: View>: View {
     @State private var lets: Bool?
     @State private var isHeld = false
     @State private var isPointedAt = false
-    @State private var hasPointer = false
+    /// Whether a pointer or the keys have been on the carousel, whose buttons keep their room from then on.
+    @State private var isLed = false
+    /// Whether the keyboard's focus is on the slides, or on something in one of them.
     @FocusState private var holdsTheKeys: Bool
+    @FocusState private var isInASlide: Bool
+    /// The button of the carousel that has it.
+    @FocusState private var held: CarouselButton?
     private let ring: CarouselRing
     private let accessibilityLabel: String?
     private let swipeEnabled: Bool
@@ -101,10 +107,11 @@ public struct PantrixCarousel<Page: View>: View {
             slides(look).layoutValue(key: CarouselPart.self, value: .slides)
             if ring.count > 1 { foot(look) }
         }
-        .onHover { isOver in
-            isPointedAt = isOver
-            if isOver { hasPointer = true }
-        }
+        .onHover { isPointedAt = $0 }
+        .onChange(of: showsButtons) { _, isShown in if isShown { isLed = true } }
+        .onChange(of: next) { handOver(held) }
+        // What can no longer be pressed may have dropped the focus already.
+        .onChange(of: held) { before, now in if now == nil { handOver(before) } }
         .onKeyPress(keys: [.leftArrow, .rightArrow, .home, .end], phases: [.down, .repeat]) { turn(by: $0.key) }
         .onChange(of: told) { _, slide in go(to: slide) }
         .onChange(of: ring) { stand(on: told) }
@@ -150,8 +157,14 @@ public struct PantrixCarousel<Page: View>: View {
     }
 
     private var isRunning: Bool {
-        turnsByItself && lets != false && !isHeld && (lets == true || !(isPointedAt || holdsTheKeys))
+        turnsByItself && lets != false && !isHeld && (lets == true || !(isPointedAt || holdsTheKeys || held != nil))
     }
+
+    /// Whether the slides themselves have the focus: a text field in one of them keeps its keys.
+    private var isWalked: Bool { holdsTheKeys && !isInASlide }
+
+    /// Whether the two buttons are shown where a style leaves that to what the carousel is used with.
+    private var showsButtons: Bool { isPointedAt || isWalked || held != nil }
 
     // MARK: What happens
 
@@ -194,7 +207,15 @@ public struct PantrixCarousel<Page: View>: View {
         if next != told { tell(next, via: "swipe") }
     }
 
+    /// A button at the end it turns to can no longer be pressed, and gives the focus it has to the slides: the arrows
+    /// turn them from there.
+    private func handOver(_ button: CarouselButton?) {
+        guard let button, button != .pause, beside(button == .next ? 1 : -1) == nil else { return }
+        holdsTheKeys = true
+    }
+
     private func turn(by key: KeyEquivalent) -> KeyPress.Result {
+        guard !isInASlide else { return .ignored }
         let on = direction == .rightToLeft ? -1 : 1
         let steps = key == .rightArrow ? on : key == .leftArrow ? -on : 0
         let slide = steps != 0 ? beside(steps) : key == .home ? 0 : max(0, ring.count - 1)
@@ -245,11 +266,12 @@ public struct PantrixCarousel<Page: View>: View {
         .id(ring)
         // A slide on its way to a lower one is cut at the height the slides have come to.
         .clipped()
+        .focused($isInASlide)
         .focusable(interactions: .activate)
         .focused($holdsTheKeys)
         .focusEffectDisabled()
         .focusRing(
-            holdsTheKeys,
+            isWalked,
             shape: .rectangle,
             color: around.ring,
             width: theme.platform.focusRingWidth,
@@ -266,39 +288,49 @@ public struct PantrixCarousel<Page: View>: View {
             switch look.style.controls {
             case .always: true
             case .never: false
-            case .withoutTouch, nil: hasPointer
+            case .withoutTouch, nil: isLed || showsButtons
             }
         if hasControls {
-            control(.chevronBack, strings.previousSlide, "previous", steps: -1, look)
+            control(.chevronBack, strings.previousSlide, .previous, look)
                 .layoutValue(key: CarouselPart.self, value: .previous)
         }
         middle(look).layoutValue(key: CarouselPart.self, value: .middle)
         if hasControls {
-            control(.chevronForward, strings.nextSlide, "next", steps: 1, look)
+            control(.chevronForward, strings.nextSlide, .next, look)
                 .layoutValue(key: CarouselPart.self, value: .next)
         }
     }
 
-    /// One of the two buttons. Over the slides one that has nowhere to go is not seen at all.
+    /// One of the two buttons. Over the slides one that has nowhere to go is not seen at all, and neither is one whose
+    /// pointer has gone: its room stays, so that the page under the carousel does not move as a pointer passes over it.
     private func control(
         _ icon: PantrixVector,
         _ name: String,
-        _ key: String,
-        steps: Int,
+        _ key: CarouselButton,
         _ look: CarouselLook
     ) -> some View {
+        let steps = key == .next ? 1 : -1
         let slide = beside(steps)
-        return button(icon, name, key, size: .small, target: around.theme.platform.minTouchTarget, look) {
-            if let slide { ask(slide, via: key, by: steps) }
+        let isShown = look.style.controls == .always || showsButtons
+        let motion = around.theme.motion
+        let button = button(icon, name, key, size: .small, target: around.theme.platform.minTouchTarget, look) {
+            if let slide { ask(slide, via: key.rawValue, by: steps) }
         }
         .disabled(slide == nil)
-        .opacity(look.isOverlaid && slide == nil ? 0 : 1)
+        return Group {
+            if isShown {
+                button.opacity(look.isOverlaid && slide == nil ? 0 : 1).transition(.opacity)
+            } else {
+                button.hidden()
+            }
+        }
+        .animation(motion.animation(motion.fast), value: isShown)
     }
 
     private func button(
         _ icon: PantrixVector,
         _ name: String,
-        _ key: String,
+        _ key: CarouselButton,
         size: PantrixButtonSize,
         target: CGFloat,
         _ look: CarouselLook,
@@ -314,7 +346,7 @@ public struct PantrixCarousel<Page: View>: View {
                 container: size == .small ? look.paint.overlay ?? .clear : .clear,
                 content: look.paint.control
             ),
-            tag: look.tag.map { "\($0).Control_\(key)" },
+            tag: look.tag.map { "\($0).Control_\(key.rawValue)" },
             touchTarget: target,
             insetRing: look.isOverlaid,
             style: style,
@@ -324,6 +356,7 @@ public struct PantrixCarousel<Page: View>: View {
             PantrixIcon(icon, size: around.theme.iconSize(style[size].iconSize ?? .medium))
         }
         .environment(\.pantrixContentColor, look.paint.written)
+        .focused($held, equals: key)
     }
 
     /// The button that stops a carousel that turns by itself, where it does, and what says where the carousel is. Over
@@ -339,7 +372,7 @@ public struct PantrixCarousel<Page: View>: View {
                     button(
                         isStopped ? .play : .pause,
                         isStopped ? strings.playSlides : strings.pauseSlides,
-                        "pause",
+                        .pause,
                         size: .extraSmall,
                         target: 0,
                         look
@@ -351,6 +384,9 @@ public struct PantrixCarousel<Page: View>: View {
                 if look.style.indicator != PantrixCarouselIndicator.none {
                     CarouselPosition(current: current, count: ring.count, isQuiet: isRunning, look: look) { steps in
                         if let slide = beside(steps) { ask(slide, via: "indicator", by: steps) }
+                    } pick: { share in
+                        let slide = ring.dot(at: share)
+                        if slide != next { ask(slide, via: "indicator") }
                     }
                 }
             }
@@ -359,6 +395,13 @@ public struct PantrixCarousel<Page: View>: View {
             .background { if let overlay = look.paint.overlay { Capsule().fill(overlay) } }
         }
     }
+}
+
+/// The buttons of a carousel, by the names they are tagged and reported with.
+enum CarouselButton: String {
+    case previous
+    case next
+    case pause
 }
 
 /// What a carousel's parts are made with.
@@ -438,7 +481,12 @@ private struct CarouselPosition: View {
     let count: Int
     let isQuiet: Bool
     let look: CarouselLook
+    /// Asks for the slide some steps on, or back.
     let step: (Int) -> Void
+    /// Asks for the slide whose dot is so far along the row of them, as a share of it.
+    let pick: (CGFloat) -> Void
+    /// Whether a pointer is over the dots.
+    @State private var isPointedAt = false
     @Environment(\.pantrixTheme) private var theme
     @Environment(\.layoutDirection) private var direction
 
@@ -478,10 +526,12 @@ private struct CarouselPosition: View {
                 min: theme.platform.minTouchTarget,
                 beyond: CGSize(width: theme.platform.minTouchTarget / 2, height: theme.platform.minTouchTarget / 2)
             )
+            .onHover { isPointedAt = $0 }
             .gesture(
                 SpatialTapGesture().onEnded { tap in
-                    let isAfter = tap.location.x >= width / 2
-                    step(isAfter == (direction == .leftToRight) ? 1 : -1)
+                    let along = direction == .leftToRight ? tap.location.x : width - tap.location.x
+                    // A dot is too small a thing for a finger, which presses the half of the row it is on.
+                    if isPointedAt { pick(along / width) } else { step(along >= width / 2 ? 1 : -1) }
                 }
             )
         }

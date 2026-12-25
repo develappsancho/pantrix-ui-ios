@@ -34,7 +34,8 @@ import SwiftUI
 ///   have a tone of its own (`bar`) or be left out (`showBar`), and the number can have a sign before it (`gutter`).
 ///   With the caret on a marked line, the line stays on its own band. A stretch's mark (`PantrixCodeRangeMark`) puts a
 ///   wavy line under it and a dot at the start of its line, or a fill behind it (`PantrixCodeRangeStyle`). A mark's
-///   message shows while the caret is there, and a stretch's while a pointer is over it too.
+///   message shows while the caret is there, and a stretch's while a pointer is over it or over the message itself,
+///   whose buttons it can press.
 /// - **Find and replace.** `⌘F` opens the find bar, and `⌥⌘F` opens it with its replace row; matching case, whole words
 ///   and regular expressions are chosen there. Every match is marked in the text, and by a tick at the editor's side.
 ///   The app opens the bar with `find`, as it has to on a phone, and does the same without it with `findNext(_:)`,
@@ -49,7 +50,8 @@ import SwiftUI
 ///   `PantrixCodeEditorStyle` changes the corners, the spacing and the edge's width.
 /// - **Keyboard.** Tab indents; after Escape, Tab leaves the editor, so that the keyboard is never held in it.
 /// - **VoiceOver.** The editor's name is `accessibilityLabel`, "Code editor" in the theme's language where it is not
-///   given. A mark's message and the find bar's count are said as they change; the line numbers are not read.
+///   given. A mark's message and the find bar's count are said as they change, and its `description` after the words of
+///   the line it is on, as the caret comes there; the line numbers are not read.
 /// - **Automation.** With `tagKey` the editor's text is `CodeEditor_<tagKey>`, a mark's message
 ///   `CodeEditor_<tagKey>.Note_<number>` and its actions `CodeEditor_<tagKey>.NoteAction_<n>`, the search field
 ///   `CodeEditor_<tagKey>.TextField_find`, and the keys of the row `CodeEditor_<tagKey>.IconButton_<name>` and
@@ -355,7 +357,8 @@ private struct CodeEditorReadOnlySample: View {
 /// the caret or the selection. With the caret on a marked line, the line stays on its own band. The value of the change
 /// shown also stands in a frame (`PantrixCodeRangeStyle.current`).
 ///
-/// VoiceOver does not read the sign: what each change is stands in words under the editor.
+/// VoiceOver does not read the sign: what each change is it says after the line's words (`description`), and stands in
+/// words under the editor.
 private struct CodeEditorCompareSample: View {
     @Environment(\.pantrixTheme) private var theme
     @State private var order = PantrixCodeEditorState(OrderFile.text)

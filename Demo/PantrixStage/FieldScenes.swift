@@ -30,3 +30,31 @@ struct EditorScene: View {
         }
     }
 }
+
+/// Code with marks: one whose message has an action, and two that are only told to a screen reader.
+struct MarksScene: View {
+    @State private var code = PantrixCodeEditorState("let name = 1\nlet old = 2\nlet last = 3")
+    @State private var fixed = 0
+
+    var body: some View {
+        SceneFrame("fixed \(fixed)") {
+            PantrixCodeEditor(
+                code,
+                lineMarks: [0: PantrixCodeMark(.info, gutter: "~", description: "Changed")],
+                rangeMarks: [
+                    PantrixCodeRangeMark(
+                        4..<8,
+                        PantrixCodeMark(
+                            .danger,
+                            message: "Too short a name.",
+                            actions: [PantrixCodeMarkAction("Rename") { fixed += 1 }]
+                        )
+                    ),
+                    PantrixCodeRangeMark(29..<33, PantrixCodeMark(.neutral, description: "Unused"), style: .highlight)
+                ],
+                tagKey: "code"
+            )
+            .frame(height: 240)
+        }
+    }
+}

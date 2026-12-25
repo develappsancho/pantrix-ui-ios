@@ -64,6 +64,20 @@ final class VoiceOverTests: StageCase {
         try expect(["open []", "app Collapsed, Items: 2, Level 1", "docs Level 1"], in: hear(3))
     }
 
+    func testAnEditorSaysWhatAMarkMeansAfterTheWordsItReads() throws {
+        open("marks")
+        guard #available(iOS 27, *) else { return }
+        let voice = XCUIDevice.shared.voiceOverService
+        try voice.enable()
+        let text = self["CodeEditor", "code"]
+        for (line, words) in ["let name = 1 Changed", "let old = 2", "let last = 3 Unused"].enumerated() {
+            text.at(0, 0).withOffset(CGVector(dx: 105, dy: 20 + 23 * line)).tap()
+            sleep(1)
+            let said = try voice.currentSpeech().utterance
+            XCTAssertTrue(said.hasSuffix(words), "it says “\(said)”, not “\(words)”")
+        }
+    }
+
     func testADialogIsReadAloneAndCanBeClosed() throws {
         open("overlays")
         self["Button", "dialog"].tap()

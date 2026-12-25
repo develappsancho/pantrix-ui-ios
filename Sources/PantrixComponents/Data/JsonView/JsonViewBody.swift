@@ -196,9 +196,11 @@ struct JsonViewBody: View {
         options.onSelect?(line.path)
     }
 
+    /// The keys go on from the line that was pressed.
     private func walked(to line: JsonLine) {
         if !holdsTheKeys { keys = KeysHeld(isByPress: true) }
         walked = line.number
+        holdsTheKeys = true
     }
 
     private func pressed(_ key: KeyEquivalent, _ look: JsonViewLook) -> Bool {

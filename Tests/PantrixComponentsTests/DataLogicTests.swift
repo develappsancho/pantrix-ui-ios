@@ -18,6 +18,29 @@ struct DataLogicTests {
         #expect(PaginationFold(siblings: 2, boundaries: 2).narrower(than: 50).map(\.siblings) == [2, 1, 0, 0])
     }
 
+    @Test func `a button at the row's end hands its focus on`() {
+        let (previous, next, last) = (
+            PaginationStop.step(.previous), PaginationStop.step(.next), PaginationStop.step(.last)
+        )
+        #expect(next.onward(at: 9, of: 9, isNumbered: true) == .page(9))
+        #expect(last.onward(at: 9, of: 9, isNumbered: true) == .page(9))
+        #expect(PaginationStop.step(.first).onward(at: 1, of: 9, isNumbered: true) == .page(1))
+        #expect(next.onward(at: 9, of: 9, isNumbered: false) == previous)
+        #expect(previous.onward(at: 1, of: 9, isNumbered: false) == next)
+        #expect(next.onward(at: 8, of: 9, isNumbered: true) == nil, "it can still be pressed")
+        #expect(previous.onward(at: 9, of: 9, isNumbered: true) == nil)
+        #expect(PaginationStop.page(9).onward(at: 9, of: 9, isNumbered: true) == nil, "a page keeps the focus it has")
+        #expect(next.onward(at: 1, of: 1, isNumbered: false) == nil, "nothing else can be pressed")
+    }
+
+    // MARK: Slides
+
+    @Test func `a pointer presses the dot it is over`() {
+        let ring = CarouselRing(count: 4, loop: false)
+        #expect([0.01, 0.24, 0.26, 0.6, 0.99].map { ring.dot(at: $0) } == [0, 0, 1, 2, 3])
+        #expect([-0.2, 1, 1.3].map { ring.dot(at: $0) } == [0, 3, 3], "past the row's ends")
+    }
+
     @Test func `slides that go round are counted on past the last`() {
         let ring = CarouselRing(count: 3, loop: true)
         #expect(ring.page(of: 0) % 3 == 0)
@@ -57,6 +80,31 @@ struct DataLogicTests {
         let narrow = TableGeometry(asks, viewport: 250, controls: 0)
         #expect(narrow.startWidth == 0 && narrow.endWidth == 0, "too little would be left to scroll in")
         #expect(narrow.columns(in: .middle).map(\.index) == [3, 1, 2, 0])
+    }
+
+    @Test func `a cell the focus comes to is brought into the window by the shorter way`() {
+        func way(_ span: ClosedRange<CGFloat>) -> CGFloat { SidewaysScroll.way(to: span, from: 100, window: 200) }
+        #expect(way(120...280) == 0 && way(100...300) == 0)
+        #expect(way(40...120) == -60, "to its start")
+        #expect(way(280...360) == 60, "to its end")
+        #expect(way(150...500) == 50, "one wider than the window, to its start")
+    }
+
+    @Test func `the keys scroll the rows as far as there are any`() {
+        let rows = RowsGone(offset: 100, range: 500, window: 300)
+        #expect(rows.target(of: .downArrow, row: 44) == 144)
+        #expect(rows.target(of: .upArrow, row: 44) == 56)
+        #expect(rows.target(of: .pageDown, row: 44) == 400)
+        #expect(rows.target(of: .pageUp, row: 44) == 0, "no further than the first row")
+        #expect(rows.target(of: .home, row: 44) == 0 && rows.target(of: .end, row: 44) == 500)
+        #expect(rows.target(of: .return, row: 44) == nil)
+        let atTheEnd = RowsGone(offset: 500, range: 500, window: 300)
+        #expect(atTheEnd.target(of: .downArrow, row: 44) == nil, "the key is the page's")
+        #expect(atTheEnd.target(of: .end, row: 44) == nil)
+        #expect(RowsGone().target(of: .pageDown, row: 44) == nil)
+        #expect(RowsGone.sideways(.rightArrow, isFromTheRight: false) == 1)
+        #expect(RowsGone.sideways(.rightArrow, isFromTheRight: true) == -1, "back to the start")
+        #expect(RowsGone.sideways(.downArrow, isFromTheRight: false) == nil)
     }
 
     @Test func `a cell stands across the columns it spans`() {

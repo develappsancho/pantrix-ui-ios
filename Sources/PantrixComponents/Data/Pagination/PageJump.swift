@@ -5,9 +5,9 @@ import SwiftUI
 /// typed in.
 ///
 /// It stands beside a `PantrixPagination` in a table's foot, for a list of more pages than a reader steps through. The
-/// return key asks for the page that was typed and empties the field for the next number. A number that is no page's is
-/// taken as the nearest page. The field takes digits alone, of any script, and no more of them than the last page's
-/// number has.
+/// return key asks for the page that was typed and empties the field for the next number, which is typed without
+/// another press: the field keeps the focus. A number that is no page's is taken as the nearest page. The field takes
+/// digits alone, of any script, and no more of them than the last page's number has.
 ///
 /// ```swift
 /// PantrixPageJump(pageCount: orders.pages, tagKey: "orders") { page = $0 }
@@ -16,6 +16,7 @@ public struct PantrixPageJump: View {
     private var around = Surroundings()
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var typed = ""
+    @FocusState private var isTyping: Bool
     private let pageCount: Int
     private let label: String?
     private let tagKey: String?
@@ -56,7 +57,12 @@ public struct PantrixPageJump: View {
             )
             .numberKeyboard(withReturnKey: true)
             .submitLabel(.go)
-            .onSubmit { go(tag) }
+            .focused($isTyping)
+            .onSubmit {
+                go(tag)
+                // The system's field lets the focus go with the return key.
+                isTyping = true
+            }
             .frame(width: width)
             .reported(as: "PageJump", tag: tag, itself: "select")
         }

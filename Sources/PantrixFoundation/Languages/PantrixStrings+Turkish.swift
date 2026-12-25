@@ -19,6 +19,8 @@ extension PantrixStrings {
         words.back = "Geri"
         words.expanded = "Genişletildi"
         words.collapsed = "Daraltıldı"
+        words.expand = "Genişlet"
+        words.collapse = "Daralt"
         words.breadcrumb = "Gezinti yolu"
         words.currentPage = "Geçerli sayfa"
         words.showFullPath = "Tüm yolu göster"

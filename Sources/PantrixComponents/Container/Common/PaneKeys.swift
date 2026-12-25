@@ -112,12 +112,3 @@ private struct PaneKeys: ViewModifier {
         }
     }
 }
-
-extension UIView {
-    /// The view in this one that is typed into, or nil while nothing is.
-    fileprivate var typedInto: UIView? {
-        if isFirstResponder { return self is any UITextInput ? self : nil }
-        for view in subviews { if let found = view.typedInto { return found } }
-        return nil
-    }
-}

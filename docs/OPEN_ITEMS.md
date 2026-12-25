@@ -48,7 +48,13 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [ ] **Graf yakından bakılınca kartların yazısı yumuşuyor (2026-12-24).**
     *   Nerede: `Sources/PantrixComponents/Data/Graph/Graph.swift`, `OnTheGround`.
     *   Ne: zemin bir bütün olarak büyütülüyor; SwiftUI kartları kendi boyunda çizip resmi büyütüyor, yazı yeniden çizilmiyor.
-    *   Öneri: sahibinin telefonunda bakılır; rahatsız ederse kartlar durunca yakın hâliyle yeniden çizilir.
+    *   Denendi (2026-12-25, iki kat yakından, ekran görüntüsünde ölçülerek): yumuşayan yalnızca yazı; ikonlar, kenarlar ve şekiller
+        keskin kalıyor. Kartlara daha ince bir `displayScale` vermek (ortamdan ya da ayrı bir `UIHostingController`'ın özelliklerinden),
+        `contentScaleFactor` ve `TextRenderer` yazıyı değiştirmiyor: SwiftUI onu pencerenin ölçeğinde çiziyor ve bunun açık bir
+        ayarı yok. Keskin çizen tek yol `drawingGroup()`; o da kartın içindeki UIKit görünümlerini (metin alanı) çizmiyor, kartı
+        kendi boyunda kesiyor ve yakınlaşırken her karede yeniden çiziyor.
+    *   Öneri: sahibinin telefonunda bakılır. Rahatsız ederse grafın yakınlığı `pantrixGraphCard`'a eklenir: kendi yazısını o boyda
+        çizmek isteyen uygulama çizer.
 *   [x] **Veri bileşenlerinde denenmeyenler (2026-12-24).** Kapandı (2026-12-24, 13.5): VoiceOver'la dinlendi, graf ve sütun
     kenarı fareyle sürüklendi, düzenleyicinin kısayolları gönderildi, veri sayfası iPhone Duo'da gezildi, hız sürüm
     derlemesiyle ölçüldü. Bulunan ve düzeltilen: tablo, yanında çentik ya da sütun olan bir ekranda pencere kadar genişliyordu.
@@ -121,8 +127,8 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Seçim listesinde ve sayaçta dört eksik (2026-12-24).** Kapandı (2026-12-24, 13.6): geçersiz bir form listeyi hatasının
     üstüne açmıyor, kutuyu görünür yere getiriyor; dar bir kutuda önce seçim kısalıyor, ardındaki not değil; sheet'te açılan
     etiketsiz bir listenin adı var; uzun bir metinle açılan alan sayacını kimse yazmadan söylemiyor.
-*   [x] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).** Kapandı (2026-12-25): notu olan bir kutunun adında artık seçimi ve notu da okunur; notsuz kutuda seçim, önceki gibi
-    değeridir. `OverlayTests` tutar.
+*   [x] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).** Kapandı (2026-12-25): notu olan
+    bir kutunun adından sonra notu da okunur; seçim, her kutudaki gibi değeridir. `OverlayTests` tutar.
 *   [ ] **Dar bir telefonda Elastic seçicinin aralığı kesiliyor (2026-12-24).**
     *   Nerede: `PantrixElasticDatePicker`, `timeWindowButtons` verilince.
     *   Ne: 326 punto genişlikte düğmeler aralığın sözlerine 23–68 punto bırakıyor, "Son 1 saat" kesiliyor. Compose
@@ -163,13 +169,21 @@ yarım kalan ya da doğrulanamayan bir şey.
     seriye basabiliyordu, gezgin şeridi sayfayı kaydıran parmağı da alıyordu; grafta tuşla tekerlek yakınlaştırmıyordu; kısa sayfalama satırı sayfanın değiştiğini söylemiyordu.
     `DataTests`, `DataLogicTests`, `ChartViewTests` ve `ChartHandTests` tutar; çerçeveye, adsız başlığa ve sayfalamanın söylediğine ekranda ve
     kodda bakıldı.
-*   [ ] **Veri bileşenlerinde klavye ve imleç (2026-12-25).** Hepsi kodu okunarak bulundu.
-    *   Nerede: `Sources/PantrixComponents/Data`.
-    *   Ne: tabloda klavyenin odağı görünmeyen bir kolondaki düğmeye gelince tablo oraya kaymıyor, ok ve Page tuşları da onu
-        kaydırmıyor. Sayfalamada son sayfaya klavyeyle gelince basılamaz olan düğmenin odağı kayboluyor; "sayfaya git"
-        alanı Return'den sonra odağını bırakıyor. Slaytta düğmeler, imleç gittikten sonra da duruyor ve klavye için hiç
-        çıkmıyor; bir noktaya tıklamak o slayta değil bir sonrakine götürüyor. Compose Multiplatform kütüphanesinde hepsi var.
-    *   Öneri: yukarıdaki maddeyle birlikte.
+*   [x] **Veri bileşenlerinde klavye ve imleç (2026-12-25).** Kapandı (2026-12-25).
+    *   Tablo: odağın geldiği hücre görünmeyen bir kolondaysa tablo oraya kayar (`KeyTests`). Kaydırılacak bir şey varken satırların
+        kendisi bir duraktır; oklar, Page Up, Page Down, Home ve End onu kaydırır (`ScrolledByKeys`, hesabını `DataLogicTests` tutar).
+    *   Sayfalama: uca gelen düğme odağını ekrandaki sayfaya, kısa satırda öteki yandaki düğmeye verir (`DataLogicTests`); "sayfaya
+        git" alanı Return'den sonra odağını tutar (`KeyTests`).
+    *   Slayt: iki düğme imleç üstündeyken ya da klavyenin odağı slaytlarda veya düğmelerdeyken görünür, sonra kaybolur ve yeri
+        kalır; imleç bastığı noktanın slaydına gider, parmak yine yarılara basar (`PointerTests`, `TouchTests`). Bulunan ve
+        düzeltilen: bir slaydın içindeki metin alanında ok tuşu slaydı çeviriyordu (`KeyTests`).
+    *   Kod bloğu ve karşılaştırma: tabloyla aynı tuşlar satırlarını kaydırır; karşılaştırmada `⌥` ile oklar değişiklikten değişikliğe
+        gider. Tuşları alan bir bileşenin içinde bir metin alanına yazılıyorsa tuşlar alanındır (`KeysHeld`).
+    *   Bulunan ve düzeltilen: iPad'de Tab, tuşlarla kayan bir tablonun bir alanından ötekine geçmiyordu (`KeyTests`); ağaç ve JSON
+        görünümü basılan satırdan oklarla devam etmiyordu.
+    *   Denendi (iPhone 17e simülatörü, dışarıdan gönderilen tuşlarla): tablonun, kod bloğunun ve karşılaştırmanın satırları oklarla,
+        Page Down ve End ile kaydı; takvim ve ağaç basılan yerden oklarla gezildi. Test oturumu tuştan önce klavyeyi çıkardığı için
+        bunları bir test tutmuyor. Denenmedi: sayfalamanın ve slaytın düğmeleri Tam Klavye Erişimi'yle.
 *   [x] **Uyarlanabilir sayfaların bulduğu dört eksik (2026-12-25).** Kapandı (2026-12-25, 13.6): analitik olaylarının değerleri küçük harfle
     başlıyordu (`solid`), öteki kütüphanede büyük (`Solid`); destek panelinin yanındaki içeriğin en dar yeri 320 yazılmıştı, ölçüde
     360; durum çubuğunda dar basılan düğmeyi tanılama çubuğun adıyla bildiriyordu; `minTouchTarget` belgesi yapmadığı bir
@@ -190,26 +204,32 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **`PantrixTopBar`'da boş bir gezinme düğmesi yer kaplıyor (2026-12-25).** Kapandı (2026-12-25): hiçbir şey vermeyen bir
     `navigationIcon` ya da `actions` başlıktan yer almıyor, katlanan iPhone'un kapağındaki sütunda da boş bir kapsül çizmiyor.
     `ContainerTests` tutar; kapaktaki sütuna bakılmadı.
-*   [ ] **Bir dalı açan eylemin adı bir durum sözü (2026-12-25).**
-    *   Nerede: `Data/Common/TreeRow.swift`, `Data/JsonView/JsonRow.swift`, `Data/Graph/GraphCard.swift`.
-    *   Ne: VoiceOver'ın eylemler listesinde "Genişlet" ve "Daralt" yerine "Genişletildi" ve "Daraltıldı" yazıyor; kütüphanenin
-        sözlerinde eylemin kendisi yok. Compose Multiplatform'da onu ekran okuyucu söyler.
-    *   Öneri: `PantrixStrings`'e üç dilde iki söz.
+*   [x] **Bir dalı açan eylemin adı bir durum sözü (2026-12-25).** Kapandı (2026-12-25): `PantrixStrings`'in iki yeni sözü var,
+    `expand` ve `collapse` (Genişlet, Daralt; توسيع, طي). Ağacın dalı, JSON görünümünün değeri ve grafın kartı VoiceOver'ın
+    eylemler listesinde onlarla adlanır; değerleri "Genişletildi" ve "Daraltıldı" olarak kalır. Ölçüde bu sözler yok, gerekçesi
+    `Parity/known-differences.txt`'de. `DataTests` ("what opens a branch, a value and a card says what it does") ve
+    `LanguageTests` tutar.
 *   [ ] **Tablo, VoiceOver'a hücrenin satırını ve kolonunu söylemiyor (2026-12-25).**
     *   Ne: Compose Multiplatform kütüphanesi tablonun boyutunu ve her hücrenin yerini bildirir. SwiftUI'da bunun değiştiricisi yok.
-    *   Öneri: `UIAccessibilityContainerDataTable` ile denensin.
-*   [ ] **Yüksekliği verilen kısa tablo o yüksekliği doldurmuyor (2026-12-25).**
-    *   Ne: üç satırlık bir tabloya 320 punto verilince satırları kadar kalıyor, altlığı da yukarı çıkıyor; Compose Multiplatform
-        kütüphanesinde altlık yerinde durur. SwiftUI'da bir görünüm, verilen yerin kesin mi en çok mu olduğunu bilmiyor.
-    *   Öneri: tablonun `State`'ine ya da stiline bir seçenek; demo'nun örneği `alignment: .top` ile yazıldı.
-*   [ ] **Kod düzenleyicide iki eksik (2026-12-25).** İkisi de kodu okunarak bulundu.
-    *   Nerede: `Sources/PantrixComponents/Data/CodeEditor`.
-    *   Ne: bir satırın işaretine verilen açıklama (`PantrixCodeMark.description`) VoiceOver'a söylenmiyor; kod bloğu ile fark
-        görünümü söylüyor. İmleçle açılan bir ileti, imleç onun üstüne gidince büyük ihtimalle kapanıyor, düğmelerine imleçle
-        ulaşılamıyor. Compose Multiplatform kütüphanesinde ikisi de çalışıyor.
-    *   Öneri: açıklama satırın değerine eklensin; ileti, imleç onun üstündeyken dursun.
-*   [ ] **Kendi düğmelerinden dar kalan sayfalama yerinden taşıyor (2026-12-25).** Compose Multiplatform kütüphanesi kısa satırı
-    küçülterek çizer. Kodu okunarak bulundu.
+    *   Denendi (2026-12-25, iOS 27.3, VoiceOver'la dinlenerek): SwiftUI'ın kendi erişilebilirlik öğesi iki protokolü de
+        (`UIAccessibilityContainerDataTable`, `…DataTableCell`) taşıyor ama hep boş cevap veriyor (0 satır, `NSNotFound`), onu
+        dolduracak açık bir yol yok; `Grid` da doldurmuyor. Hücreye `accessibilityRepresentation` ile, yerini bilen bir `UIView`
+        verilince VoiceOver ne satırı ne kolonu söyledi, çünkü üstündeki öğe tablo değil; hücreler ayrı bir tablo nesnesine
+        bağlanınca VoiceOver onları hiç gezmedi.
+    *   Öneri: bütün tabloyu bir `UIView`'ın içindeki ayrı bir SwiftUI ağacına koymak denenebilir, ama temayı, odağı ve ölçüyü oraya
+        taşımak gerekir. Daha küçük yol, kolonun adını hücreye sözle eklemek (`accessibilityCustomContent`); karar sahibinin.
+*   [x] **Yüksekliği verilen kısa tablo o yüksekliği doldurmuyor (2026-12-25).** Kapandı (2026-12-25):
+    `PantrixDataTableStyle(fillsHeight: true)` tabloya verilen yüksekliğin tamamını kaplatır, ayağı dibe koyar. Verilmezse eskisi
+    gibi satırları kadardır: SwiftUI kesin bir yükseklikle en çok olanı ayırmaz, düz bir sayfadaki üç satırlık tablo ekranı
+    doldururdu. Kayan bir sayfada bir şey değiştirmez. Demo'nun sayfalı tablosu onu kullanır; `DataTests` tutar.
+*   [x] **Kod düzenleyicide iki eksik (2026-12-25).** Kapandı (2026-12-25): bir işaretin `description`'ı üstünde durduğu harflere
+    bağlanır (`accessibilityTextCustom`); imleç satıra gelince VoiceOver onu satırın sözlerinden sonra okur: "let name = 1 Changed"
+    (`VoiceOverTests`, `CodeEditorTests`). Düzenleyiciye ilk gelişte okunan metinde söylenmez, boş bir satırın işareti de
+    söylenmez: bağlanacak harfi yoktur. İmleçle açılan ileti, imleç sözcükten ya da iletinin kendisinden ayrılınca
+    0,3 saniye, üstündeyken hep durur (`CodeEditorTests`; dışarıdan basan `PointerTests` pencerede gösterilen bir iPad ister).
+    Kalan: imlecin değil yazı imlecinin satırındaki ileti, başka bir sözcüğün üstüne gelinince onunkine yer verir; ölçüde de öyle.
+*   [x] **Kendi düğmelerinden dar kalan sayfalama yerinden taşıyor (2026-12-25).** Kapandı (2026-12-25): düğmelerinden de dar bir
+    yerde kısa satır, başladığı yandan küçültülerek çizilir ve küçük hâliyle basılır. `DataTests` soldan ve sağdan tutar.
 *   [x] **Kendiliğinden daralan yan menü pencerenin genişliğine bakıyor (2026-12-25).** Kapandı (2026-12-25): menü, içinde durduğu
     `PantrixScaffold`'un ya da panelin genişliğine bakıyor (`PantrixTwoPane`'inki de içinde). Uygulamanın kendi kutusunun genişliğini
     SwiftUI içindekine söylemiyor; orada yeri bir `PantrixWindowFrame` söyler, belgesinde yazıyor. `NavigationTests` tutar.

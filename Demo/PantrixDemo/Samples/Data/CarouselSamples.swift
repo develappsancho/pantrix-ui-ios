@@ -11,8 +11,9 @@ import SwiftUI
 ///
 /// - **Indicators.** Dots under the slides, a count ("2 / 4") or nothing: `PantrixCarouselStyle.indicator`. In a
 ///   carousel of more than ten slides a count stands in the dots' place.
-/// - **Previous and next buttons.** They show once a pointer comes over the carousel, on an iPad with a mouse or a
-///   trackpad; for a finger a swipe is enough. `PantrixCarouselStyle.controls` shows them always or never.
+/// - **Previous and next buttons.** They show while a pointer is over the carousel, on an iPad with a mouse or a
+///   trackpad, and while the keyboard's focus is on the slides or on the buttons themselves; for a finger a swipe is
+///   enough. `PantrixCarouselStyle.controls` shows them always or never.
 /// - **Neighbouring slides.** With `peek` the edges of the slides at the two sides show: what a swipe will bring is
 ///   already in sight.
 /// - **Slides that go round.** With `loop` the first comes after the last.
@@ -23,9 +24,10 @@ import SwiftUI
 ///   their own: in a gallery they take no room.
 /// - **Height.** In a carousel given a height, the slides fill the room the dots leave. A carousel given none is as
 ///   tall as the slide on screen, and its height changes without a jump on the way from one slide to another.
-/// - **Keyboard.** The slides are one stop: the arrow keys turn them, and Home and End go to the first and the last.
+/// - **Keyboard.** The slides are one stop: the arrow keys turn them, and Home and End go to the first and the last. A
+///   text field in a slide keeps its own arrows.
 /// - **Touch.** For a finger the dots are one target: its left half goes one slide back and its right half one slide
-///   forward; in a right-to-left layout the halves change places.
+///   forward; in a right-to-left layout the halves change places. A pointer presses the dot of the slide it goes to.
 /// - **VoiceOver.** It says where the carousel is at every change: "Slide 2 of 4". A carousel that turns by itself does
 ///   not break in at every turn.
 enum CarouselSamples: DemoSamples {
@@ -50,8 +52,8 @@ enum CarouselSamples: DemoSamples {
 /// state.
 ///
 /// The height was given to the carousel (`.frame(height: 180)`): the slides fill the room the dots leave. On an iPad
-/// the previous and next buttons show at the two sides of the dots as well, once a pointer comes over the carousel; for
-/// a finger a swipe is enough.
+/// the previous and next buttons show at the two sides of the dots as well, while a pointer is over the carousel; for a
+/// finger a swipe is enough.
 private struct CarouselFeaturedSample: View {
     @Environment(\.pantrixTheme) private var theme
     @State private var slide = 0

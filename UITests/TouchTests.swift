@@ -111,6 +111,15 @@ final class TouchTests: StageCase {
         expect("page 1, pressed 0")
     }
 
+    func testAFingerPressesTheHalvesOfTheDots() {
+        open("pointer")
+        let dots = part("Carousel_slides.Indicator_position")
+        dots.at(0.9, 0.5).tap()
+        expect("page 1, pressed 0")
+        dots.at(0.1, 0.5).tap()
+        expect("page 0, pressed 0")
+    }
+
     func testAListScrollsUnderAFingerAndIsPressed() {
         open("list")
         let row = self["ListItem", "row_3"]

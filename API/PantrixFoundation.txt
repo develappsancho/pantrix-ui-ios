@@ -496,6 +496,7 @@ PantrixStrings.Words.close | var close: String
 PantrixStrings.Words.closingValue | var closingValue: String
 PantrixStrings.Words.codeEditor | var codeEditor: String
 PantrixStrings.Words.codeEditorKeysTemplate | var codeEditorKeysTemplate: String
+PantrixStrings.Words.collapse | var collapse: String
 PantrixStrings.Words.collapsed | var collapsed: String
 PantrixStrings.Words.columnWidthTemplate | var columnWidthTemplate: String
 PantrixStrings.Words.commands | var commands: String
@@ -524,6 +525,7 @@ PantrixStrings.Words.diffUnchangedLinesTemplate | var diffUnchangedLinesTemplate
 PantrixStrings.Words.digits | var digits: String
 PantrixStrings.Words.dropToAdd | var dropToAdd: String
 PantrixStrings.Words.endDate | var endDate: String
+PantrixStrings.Words.expand | var expand: String
 PantrixStrings.Words.expanded | var expanded: String
 PantrixStrings.Words.exportChart | var exportChart: String
 PantrixStrings.Words.filesAddedTemplate | var filesAddedTemplate: String

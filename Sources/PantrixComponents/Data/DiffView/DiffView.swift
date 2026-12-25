@@ -22,9 +22,9 @@ public enum PantrixDiffLayout: CaseIterable, Hashable, Sendable {
 /// and opens at a press.
 ///
 /// The state holds the changes and the one shown to the reader. With a keyboard's focus in the view, Option and the
-/// down arrow go to the next change, Option and the up arrow to the one before. The view is as tall as its rows, and
-/// scrolls in the height it is given; more than three hundred rows are no taller than the window in a page that
-/// scrolls.
+/// down arrow go to the next change, Option and the up arrow to the one before, and the arrows, Page Up, Page Down,
+/// Home and End alone scroll the rows. The view is as tall as its rows, and scrolls in the height it is given; more
+/// than three hundred rows are no taller than the window in a page that scrolls.
 ///
 /// Two long texts are compared away from the main actor, with a spinner the first time. A screen that has its own
 /// comparison, or marks lines of one, gives it as `PantrixDiffLine`s. Code is laid out from the left in every language.

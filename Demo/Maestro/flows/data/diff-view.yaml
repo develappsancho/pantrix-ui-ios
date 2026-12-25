@@ -56,6 +56,13 @@ tags:
     file: ../../subflows/show.yaml
     env:
       ID: "DiffView_marks.NoteAction_5_after_1"
+# Maestro takes a button half under the bar at the foot for seen: the page goes on a little, so that the press is on it.
+- swipe:
+    start: "98%, 60%"
+    end: "98%, 45%"
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 1500
 - tapOn:
     id: "DiffView_marks.NoteAction_5_after_1"
 - scrollUntilVisible:

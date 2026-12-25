@@ -48,8 +48,9 @@ import SwiftUI
 ///   words too.
 /// - **Height.** A table given no height is as tall as its rows: that is for a page of rows, in a page that scrolls,
 ///   and its header scrolls with the page. A table given one with SwiftUI's `frame` keeps its header in place and
-///   scrolls the rows it has no room for under it. A table of more than a hundred rows is no taller than the window,
-///   and builds only the rows in view: it holds thousands.
+///   scrolls the rows it has no room for under it; one of a few rows is still no taller than they are, unless
+///   `PantrixDataTableStyle(fillsHeight: true)` has it take all of that height, its footer at the foot. A table of more
+///   than a hundred rows is no taller than the window, and builds only the rows in view: it holds thousands.
 /// - **State.** How far the columns are scrolled and the widths they were given are kept in a `PantrixDataTableState`.
 ///   A screen that holds one itself, in a `@State`, reads the widths, keeps them, resets them (`columnWidths`), and
 ///   brings a column or a row into view (`scrollToColumn`, `scrollToRow`).
@@ -93,8 +94,10 @@ import SwiftUI
 /// - **Colours.** `PantrixDataTableColors` paints the table's fill, its text, the header's band and its text, the
 ///   stripe, the fill of a chosen row and the lines one by one; what is not given is the theme's.
 /// - **Keyboard.** With Full Keyboard Access, Tab goes through the headers that sort, the boxes, the chevrons, the rows
-///   that are pressed and whatever the cells hold. A cell that holds nothing to press is no stop: this is a table to
-///   read and to act on, and not a grid to walk cell by cell.
+///   that are pressed and whatever the cells hold; what the focus comes to in a column out of sight is scrolled to. A
+///   cell that holds nothing to press is no stop: this is a table to read and to act on, and not a grid to walk cell by
+///   cell. While there are more rows or columns than are in view, the rows are a stop of their own: the arrows scroll
+///   them, Page Up and Page Down by what is in view, Home and End to the first row and the last.
 /// - **VoiceOver.** A header says that it is a header and how the rows are ordered by its column. Where `rowLabel` is
 ///   given a row's box and its chevron are read by the row's name: "Select Ada Lovelace". A cell is read as one thing,
 ///   and a row that is pressed as one button that says all its texts.
@@ -509,8 +512,8 @@ private struct DataTablePinnedSample: View {
 /// second; "Keep it loading" holds the skeleton in place to look at.
 ///
 /// The table is given a height (320 points): the rows it has no room for scroll between its header and its footer,
-/// which stay in place. The last page has two orders, and there the table may be shorter: `alignment: .top` keeps it at
-/// the top of its room, and what stands under it does not move.
+/// which stay in place. The last page has two orders, and `PantrixDataTableStyle(fillsHeight: true)` keeps the table as
+/// tall there as on the others: the room is left under the rows, and the footer stays where it is pressed.
 private struct DataTablePagedSample: View {
     private static let pageSize = 5
 
@@ -531,6 +534,7 @@ private struct DataTablePagedSample: View {
             loading: page != shown || isHeld,
             loadingRows: Self.pageSize,
             variant: .bordered,
+            style: PantrixDataTableStyle(fillsHeight: true),
             tagKey: "paged",
             footer: {
                 FlowRow(spacing: theme.spacing.md) {
@@ -547,7 +551,7 @@ private struct DataTablePagedSample: View {
                 }
             }
         )
-        .frame(height: 320, alignment: .top)
+        .frame(height: 320)
         // In place of a server: the page that was asked for comes half a second later.
         .task(id: page) {
             guard page != shown else { return }

@@ -2,6 +2,7 @@
 # the example's, as its tags have it. The cards are visited in the page's order, so each is further down than the last.
 appId: com.pantrixui.ios.demo
 ---
+# The switch is pressed at its top: one that stands half under the bar at the foot is not under it there.
 # A press while the page still slides from its scroll only stops it: the switch is pressed again until it has turned.
 - retry:
     maxRetries: 2
@@ -12,11 +13,22 @@ appId: com.pantrixui.ios.demo
             ID: "SegmentButton_view_${KEY}.Segment_code"
       - tapOn:
           id: "SegmentButton_view_${KEY}.Segment_code"
+          point: "50%, 5%"
       - assertVisible:
           id: "SegmentButton_view_${KEY}.Segment_code"
           selected: true
 # The code stands under the card's description, which can be long enough to push it below the screen; a long code is never
-# seen whole.
+# seen whole. The page is swiped in its margin first: what stands in the middle may scroll by itself.
+- repeat:
+    times: 4
+    while:
+      notVisible:
+        id: "CodeBlock_copy_${KEY}"
+    commands:
+      - swipe:
+          start: "98%, 60%"
+          end: "98%, 35%"
+          duration: 400
 - scrollUntilVisible:
     element:
       id: "CodeBlock_copy_${KEY}"
@@ -31,5 +43,6 @@ appId: com.pantrixui.ios.demo
             ID: "SegmentButton_view_${KEY}.Segment_preview"
       - tapOn:
           id: "SegmentButton_view_${KEY}.Segment_preview"
+          point: "50%, 5%"
       - assertNotVisible:
           id: "CodeBlock_copy_${KEY}"

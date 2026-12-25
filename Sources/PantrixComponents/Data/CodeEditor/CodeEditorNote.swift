@@ -7,6 +7,8 @@ import SwiftUI
 struct CodeEditorNote: View {
     let shown: ShownNote
     let look: EditorLook
+    /// Told whether a pointer is over the message.
+    let hold: (Bool) -> Void
     /// Runs after an action has: the text takes the focus back.
     let done: () -> Void
     @Environment(\.pantrixTheme) private var theme
@@ -41,6 +43,7 @@ struct CodeEditorNote: View {
         .padding(.horizontal, Self.side)
         .padding(.vertical, Self.over)
         .background(role.container, in: theme.shapes.sm)
+        .onHover(perform: hold)
         .frame(maxWidth: Self.widest, alignment: .leading)
         .accessibilityElement(children: .contain)
         .pantrixTestTag(look.tag.map { "\($0).Note_\(shown.line + 1)" })

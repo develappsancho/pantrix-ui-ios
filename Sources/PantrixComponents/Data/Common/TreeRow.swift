@@ -260,7 +260,7 @@ private struct TreeRowActions: ViewModifier {
             .accessibilityAction { press?() }
             .accessibilityActions {
                 if scene.chooses, node.hasChildren {
-                    Button(scene.isOpen(node) ? theme.strings.collapsed : theme.strings.expanded) {
+                    Button(scene.isOpen(node) ? theme.strings.collapse : theme.strings.expand) {
                         scene.acts.toggle(node)
                     }
                 }

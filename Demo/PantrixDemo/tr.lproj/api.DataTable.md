@@ -6,8 +6,11 @@ Kayıtları satır satır, değerlerini kolon kolon gösterir: satırları sıra
 > The rows are the caller's: the table shows them in the order they are given and changes nothing by itself. A press on a header asks its `sort` binding for an order, a box its `selected` for a choice, a chevron its `expanded` for a row to be opened. The rows given are the page: the box in the header chooses those, and keeps what was chosen on others.
 Satırlar çağıranındır: tablo onları verildikleri sırayla gösterir ve kendiliğinden hiçbir şeyi değiştirmez. Bir başlığa basılınca istenen sırayı `sort` bağına, bir kutuya basılınca seçilecek satırları `selected`'a, bir oka basılınca açılacak satırları `expanded`'a yazar. Verilen satırlar sayfadır: başlıktaki kutu onları seçer ve başka sayfalarda seçilmiş olanları tutar.
 
-> Where the columns do not fit at their least widths the table scrolls sideways, and one pinned to an edge stays there. The table is as tall as its rows, and scrolls them in the height it is given, under a header that stays; one of more than a hundred rows is no taller than the window and builds the rows on the screen alone. A table of `PantrixDataTableLayout.auto` narrower than the style's `compactWidth` is a list of records: each row a block, a column's name before each of its values, and the names of the columns that sort in a strip over them.
-Kolonlar en dar hâlleriyle sığmıyorsa tablo yana kayar, bir kenara sabitlenen kolon orada kalır. Tablo satırları kadar yüksektir; yükseklik verilirse satırlarını o yüksekliğin içinde, yerinde duran bir başlığın altında kaydırır. Yüzden çok satırı olan bir tablo pencereden uzun olmaz ve yalnızca ekrandaki satırları kurar. Stilin `compactWidth`'inden dar olan bir `PantrixDataTableLayout.auto` tablosu kayıtların listesidir: her satır bir blok, her değerin önünde kolonunun adı, sıralayan kolonların adları da kayıtların üstünde bir şeritte.
+> Where the columns do not fit at their least widths the table scrolls sideways, and one pinned to an edge stays there. The table is as tall as its rows, and scrolls them in the height it is given, under a header that stays; one of more than a hundred rows is no taller than the window and builds the rows on the screen alone. A style with `fillsHeight` has a table of a few rows take all of the height it is given, its footer at the foot. A table of `PantrixDataTableLayout.auto` narrower than the style's `compactWidth` is a list of records: each row a block, a column's name before each of its values, and the names of the columns that sort in a strip over them.
+Kolonlar en dar hâlleriyle sığmıyorsa tablo yana kayar, bir kenara sabitlenen kolon orada kalır. Tablo satırları kadar yüksektir; yükseklik verilirse satırlarını o yüksekliğin içinde, yerinde duran bir başlığın altında kaydırır. Yüzden çok satırı olan bir tablo pencereden uzun olmaz ve yalnızca ekrandaki satırları kurar. Stilinde `fillsHeight` olan birkaç satırlık bir tablo verilen yüksekliğin tamamını kaplar, ayağı dipte durur. Stilin `compactWidth`'inden dar olan bir `PantrixDataTableLayout.auto` tablosu kayıtların listesidir: her satır bir blok, her değerin önünde kolonunun adı, sıralayan kolonların adları da kayıtların üstünde bir şeritte.
+
+> With a keyboard attached the rows are a stop of their own while there is something to scroll: the arrows scroll them by a row and the columns by a step, Page Up and Page Down by what is in view, and Home and End go to the first row and to the last. A cell the focus comes to out of sight is scrolled to.
+Bağlı bir klavyede, kaydırılacak bir şey varken satırların kendisi bir duraktır: oklar satırları birer satır, kolonları birer adım kaydırır, Page Up ile Page Down görünen kadar, Home ile End ilk ve son satıra gider. Odağın geldiği görünmeyen bir hücreye tablo kayar.
 
 ### colors
 
@@ -606,8 +609,8 @@ Satırın, tablonun `rowKey`'inin verdiği biçimde anahtarı.
 > `PantrixDataTable`'s geometry: the height of its header and rows, the room in its cells, the lines and the edge.
 `PantrixDataTable`'ın geometrisi: başlığının ve satırlarının yüksekliği, hücrelerindeki boşluk, çizgiler ve kenar.
 
-> A style that sets what it is given of `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset` and `accentCorner`.
-Şunlardan verilenleri belirleyen bir stil: `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset` ve `accentCorner`.
+> A style that sets what it is given of `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`, `accentCorner` and `fillsHeight`.
+Şunlardan verilenleri belirleyen bir stil: `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`, `accentCorner` ve `fillsHeight`.
 
 ### shape
 
@@ -683,6 +686,11 @@ O işaretin satırın üstünden ve altından ne kadar uzakta durduğu.
 
 > How round the mark's two corners away from the edge are.
 İşaretin kenardan uzak iki köşesinin ne kadar yuvarlak olduğu.
+
+### fillsHeight
+
+> Whether the table takes all of the height it is given where its rows need less of it: the room is left under the last row, and the footer stands at the table's foot. Unless set, the table is as tall as its rows.
+Satırlarına daha azı yetse de tablonun verilen yüksekliğin tamamını kaplayıp kaplamadığı: boş yer son satırın altında kalır, ayak tablonun dibinde durur. Verilmezse tablo satırları kadar yüksektir.
 
 ### scaled
 

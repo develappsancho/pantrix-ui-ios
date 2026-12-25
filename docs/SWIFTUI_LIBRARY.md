@@ -700,6 +700,20 @@ API sekmesinin Türkçesinin sonucu:
     görmemiş bir asistan yalnız belgelerden iki ekran ve testlerini yazdı (713 satır). Hepsi ilk seferde derlendi, 11 testin 10'u
     geçti; düşen, beceride metnin forma ulaşmasını beklemeyen bir örnekten kopyalanmıştı ve örnek düzeltildi.
 
+Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
+
+*   **Kapananlar:** 2026-12-25'te açık duran maddelerden beşi dışında hepsi; her birinin neyle kapandığı ve hangi testin tuttuğu
+    `docs/OPEN_ITEMS.md`'de. Düzeltilenlerin çoğu bir klavyesi olan iPad ve VoiceOver için: katmanların kısayolları ve kapanınca
+    okuyucunun döndüğü yer, oklarla gezilen çubuklar ve satırlar, üste açılan panelin tuşları, tuşlarla kayan tablo, kod ve
+    karşılaştırma. Bir kısmı "olduğu gibi kalır" diye, nedeniyle kapandı: iOS'un kendi davranışı ya da SwiftUI'ın sınırı.
+*   **Açık kalanlar:** sahibinin telefonunda bir tur; Elastic seçicinin dar bir telefonda kesilen aralığı ve tablonun VoiceOver'a
+    satırını söylemesi, ikisi de sahibinin kararı; yakından bakılan grafta yumuşayan yazı, SwiftUI'da temiz bir yolu bulunamadı;
+    GitHub'ın özel açık bildirimi, depo açılınca.
+*   **Genel API'ye eklenenler:** `PantrixTheme(breakpoints:)`, `PantrixTextStyle.font(for:)`, `PantrixDataTableStyle.fillsHeight` ve
+    `PantrixStrings.Words`'ün `expand` ile `collapse`'ı.
+*   **Denenmeyen:** Tam Klavye Erişimi, gerçek bir klavyeyle; en dar iPad penceresinde üst çubuk; değişen çubuklar katlanan
+    iPhone'un kapağında.
+
 13.4'ün aşamaları:
 
 | Aşama | Gruplar | Bileşen | En zoru |

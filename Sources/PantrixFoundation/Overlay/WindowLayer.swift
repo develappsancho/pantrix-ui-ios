@@ -231,8 +231,9 @@ private final class LayerController {
         guard stage.window != nil else { return }
         leaveKeyboard()
         stage.removeFromSuperview()
-        // One that is taken away while it is open has not let the reader go yet.
-        if isModal { leaveReader() }
+        // Once more: the reader may have been on something in the layer until now, and look for a place by itself.
+        leaveReader()
+        readBefore = nil
     }
 
     private func takeReader() {
@@ -243,8 +244,8 @@ private final class LayerController {
     /// The reader goes back to what it stood on, which is what opened the layer: from the start of the screen a person
     /// would have to find the way there again.
     private func leaveReader() {
+        guard let readBefore else { return }
         UIAccessibility.post(notification: .screenChanged, argument: readBefore)
-        readBefore = nil
     }
 
     /// A controller that no other one holds is told nothing of the bars its view reaches under: this one is told what

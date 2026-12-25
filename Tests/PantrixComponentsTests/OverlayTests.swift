@@ -202,7 +202,7 @@ struct OverlayTests {
         #expect(try stage.element("TextField_name").frame.height < 120)
     }
 
-    @Test func `a select says the note after its choice`() async throws {
+    @Test func `a select says its note, and its choice as its value`() async throws {
         let stage = try await Stage {
             PantrixSelect(
                 options: [.init(value: 1, label: "Standard", tagKey: "one")],
@@ -213,8 +213,9 @@ struct OverlayTests {
                 PantrixText("Free")
             }
         }
-        let said = try stage.element("Select_delivery").label
-        #expect(["Delivery", "Standard", "Free"].allSatisfy(said.contains), "\(said)")
+        let box = try stage.element("Select_delivery")
+        #expect(box.label.contains("Delivery") && box.label.contains("Free"), "\(box.label)")
+        #expect(box.value == "Standard")
     }
 
     @Test func `a select shows what is chosen, and its list chooses`() async throws {

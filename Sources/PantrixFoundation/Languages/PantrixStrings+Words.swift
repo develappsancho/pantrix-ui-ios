@@ -66,6 +66,13 @@ extension PantrixStrings {
         /// The same of what is closed.
         public var collapsed: String = "Collapsed"
 
+        /// What opening a branch of a tree, a folded value of a JSON view or a card of a graph is called, among the
+        /// actions a screen reader offers on it.
+        public var expand: String = "Expand"
+
+        /// What closing it again is called, among the same actions.
+        public var collapse: String = "Collapse"
+
         /// What a trail of the pages above the one on screen is called: a breadcrumb's row.
         public var breadcrumb: String = "Breadcrumb"
 

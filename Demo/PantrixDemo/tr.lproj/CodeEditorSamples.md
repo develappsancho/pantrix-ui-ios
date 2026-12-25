@@ -8,13 +8,13 @@ Editör gösterdiği dili bilmez. Kodu renklendiren, çağıranın verdiği boya
 - **Sözdizimi.** `PantrixCodeSyntax` dilin parantezlerini, tırnaklarını ve yorumlarını söyler: yazılan parantez ve tırnak hemen kapanır (`closesPairs`), editörün koyduğu kapanış yazılınca üstünden geçilir; `⌘/` satırları yoruma alır.
 - **Girinti.** `indent` bir girinti adımıdır: verilmezse iki boşluk; başka sayıda boşluk ya da bir sekme de olur. Tab girer, `⇧Tab` çıkar, bir seçimin satırları birlikte; Return satırın girintisini taşır, açılan bir parantezden sonra bir adım fazlasını.
 - **Satır tuşları.** Bağlı bir klavyeyle `⌥↑` ve `⌥↓` satırları taşır, `⇧` ile kopyalar; `⇧⌘K` siler; `⇧⌘\` eşleşen paranteze gider.
-- **İşaretler.** Bir satırın işareti (`lineMarks`) satırın arkasına tonunun dolgusunu, kenarına bir çubuk çizer; çubuğun kendi tonu (`bar`) olabilir ya da hiç çubuğu olmayabilir (`showBar`), numarasının önünde bir işareti (`gutter`) olabilir. İmleç işaretli bir satıra gelince satır kendi bandında kalır. Bir parçanın işareti (`PantrixCodeRangeMark`) altına dalgalı bir çizgi, satırının başına bir nokta koyar, ya da arkasını bir dolguyla boyar (`PantrixCodeRangeStyle`). Bir işaretin mesajı imleç oradayken görünür; bir parçanınki, bir işaretçi üstündeyken de.
+- **İşaretler.** Bir satırın işareti (`lineMarks`) satırın arkasına tonunun dolgusunu, kenarına bir çubuk çizer; çubuğun kendi tonu (`bar`) olabilir ya da hiç çubuğu olmayabilir (`showBar`), numarasının önünde bir işareti (`gutter`) olabilir. İmleç işaretli bir satıra gelince satır kendi bandında kalır. Bir parçanın işareti (`PantrixCodeRangeMark`) altına dalgalı bir çizgi, satırının başına bir nokta koyar, ya da arkasını bir dolguyla boyar (`PantrixCodeRangeStyle`). Bir işaretin mesajı imleç oradayken görünür; bir parçanınki, bir işaretçi onun ya da mesajın kendisinin üstündeyken de: düğmelerine işaretçiyle basılır.
 - **Bul ve değiştir.** `⌘F` bul çubuğunu açar, `⌥⌘F` değiştirme satırıyla; büyük-küçük harf, tam sözcük ve düzenli ifade orada seçilir. Bütün eşleşmeler metinde ve editörün kenarında birer çentikle işaretlenir. Uygulama çubuğu `find` ile açar, bir telefonda açması da gerekir; aynı işleri çubuksuz `findNext(_:)`, `findAll(_:)`, `replaceNext(_:with:)` ve `replaceAll(_:with:)` ile yapar.
 - **Tuş satırı.** Editör odaktayken klavyenin üstünde bir tuş satırı durur: Tab, kod yazılan parantez ve işaretler, geri al, yinele ve oklar. Uygulama kendi satırını `keyRow` ile verir (`PantrixCodeKey`); boş bir liste satırı kaldırır.
 - **Uzun satırlar.** Sığmayan satır bölünmez: kod yana kayar, satır numaraları yerinde durur. `softWrap` ile satır editörün genişliğinde alttan devam eder, numarası ilk sırasının yanında durur. Bir satır ne kadar uzun olursa olsun bütün olarak tutulur ve gösterilir.
 - **Renk ve stil.** `PantrixCodeEditorColors` ile verilen renk kullanılır, verilmeyen temanınki kalır; `PantrixCodeEditorStyle` köşeleri, boşlukları ve kenarın kalınlığını değiştirir.
 - **Klavye.** Tab girinti ekler; Escape'ten sonra Tab editörden çıkar: klavye onun içinde kalmaz.
-- **VoiceOver.** Editörün adı `accessibilityLabel`'dır, verilmezse temanın dilinde "Kod düzenleyici". Bir işaretin mesajı ve bul çubuğunun sayacı değiştikçe söylenir; satır numaraları okunmaz.
+- **VoiceOver.** Editörün adı `accessibilityLabel`'dır, verilmezse temanın dilinde "Kod düzenleyici". Bir işaretin mesajı ve bul çubuğunun sayacı değiştikçe söylenir; `description`'ı, imleç oraya gelince satırın sözlerinden sonra; satır numaraları okunmaz.
 - **Otomasyon.** `tagKey` ile editörün metni `CodeEditor_<tagKey>`, bir işaretin mesajı `CodeEditor_<tagKey>.Note_<number>`, eylemleri `CodeEditor_<tagKey>.NoteAction_<n>`, bul alanı `CodeEditor_<tagKey>.TextField_find`, satırın tuşları `CodeEditor_<tagKey>.IconButton_<name>` ve `CodeEditor_<tagKey>.Button_text<place>` olur.
 
 ## CodeEditorJson: Bir JSON belgesi
@@ -45,7 +45,7 @@ Bir siparişin iki sürümünün farkı, tek metinde, okunmak için: değişen s
 
 "Sonraki fark" ve "Önceki fark" bir farkı gösterir: `revealLines(_:)` satırını ekrana getirir, imleci ve seçimi taşımadan. İmleç işaretli bir satıra gelince satır kendi bandında kalır. Gösterilen farkın değeri ayrıca bir çerçeveyle durur (`PantrixCodeRangeStyle.current`).
 
-İşareti VoiceOver okumaz: her farkın ne olduğu editörün altında sözle yazar.
+İşareti VoiceOver okumaz: her farkın ne olduğunu satırın sözlerinden sonra söyler (`description`), editörün altında da sözle yazar.
 
 ## CodeEditorSoftWrap: Uzun satırlar alttan devam eder
 Satırları uzun bir dosya: tek satırlık bir JSON nesnesi ve uzun bir açıklama. Satır kaydırma kapalıyken kod yana kayar; açıkken (`softWrap`) uzun satır editörün genişliğinde alttan devam eder, devamı kodun başladığı yerden başlar ve yanında numara olmaz.

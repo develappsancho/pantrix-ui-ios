@@ -180,7 +180,7 @@ struct SelectControl: View {
             SpokenBox(
                 name: spoken,
                 value: valueText ?? words.placeholder ?? "",
-                hasNote: trailing != nil && valueText != nil
+                note: valueText == nil ? nil : trailing
             )
         )
         .accessibilityHint(isInError ? "" : supportingText ?? "")
@@ -364,18 +364,21 @@ private final class SelectWidth {
 private struct SpokenBox: ViewModifier {
     let name: String
     let value: String
-    /// Whether a note of the app's stands after the choice. It is a view, whose words only SwiftUI knows: the box is
-    /// then called by its name and by what is written in it, the choice and the note.
-    let hasNote: Bool
+    /// A note of the app's after the choice. It is a view, whose words only SwiftUI knows, and it takes a view's words
+    /// for a name and not for a value: the note is heard after the name.
+    let note: (() -> AnyView)?
 
     func body(content: Content) -> some View {
-        if hasNote {
-            content.accessibilityLabel { written in
-                Text(name)  // lint:allow BareText: It is heard and not drawn.
-                written
+        Group {
+            if let note {
+                content.accessibilityLabel { _ in
+                    Text(name)  // lint:allow BareText: It is heard and not drawn.
+                    note()
+                }
+            } else {
+                content.accessibilityLabel(name)
             }
-        } else {
-            content.accessibilityLabel(name).accessibilityValue(value)
         }
+        .accessibilityValue(value)
     }
 }

@@ -178,6 +178,7 @@ struct StyleAndLayoutTests {
     @Test func `a brand says by their paths what a component does`() {
         checkBrand(PantrixCardStyle.self, flags: ["hairline"])
         checkBrand(PantrixChipStyle.self, flags: ["reservesTouchTarget"])
+        checkBrand(PantrixDataTableStyle.self, flags: ["fillsHeight"])
         checkBrand(PantrixElasticDatePickerStyle.self, flags: ["fillsWidth"])
         checkBrand(PantrixMenuStyle.self, flags: ["checksSelected"])
         checkBrand(PantrixNavigationBarStyle.self, flags: ["divider"])

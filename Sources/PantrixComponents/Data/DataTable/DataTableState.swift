@@ -61,12 +61,7 @@ public final class PantrixDataTableState {
         guard let shown, let index = shown.keys.firstIndex(of: columnKey),
             let column = shown.geometry.columns.first(where: { $0.index == index && $0.zone == .middle })
         else { return }
-        let (left, right) = (column.x, column.x + column.width)
-        if left < scroll.offset {
-            scrollColumns(by: left - scroll.offset, animated: animated)
-        } else if right > scroll.offset + scroll.window {
-            scrollColumns(by: min(right - scroll.window, left) - scroll.offset, animated: animated)
-        }
+        scroll.reveal(column.x...(column.x + column.width), animated: animated)
     }
 
     /// Brings a row into view, no further than it has to go.

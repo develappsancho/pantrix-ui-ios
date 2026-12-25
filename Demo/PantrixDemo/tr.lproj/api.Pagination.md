@@ -6,11 +6,11 @@ Uzun bir listenin ya da bir tablonun sayfaları arasında gezdirir.
 > A row of numbers has previous, the first and the last `boundaryCount` pages, `siblingCount` pages on each side of the page on screen with the pages between folded into gaps, and next. It has as many items whichever page is on screen, so the row stands still as the page moves.
 Numaralı bir satırda önceki, ilk ve son `boundaryCount` sayfa, ekrandaki sayfanın iki yanında `siblingCount` sayfa ve sonraki vardır; aradaki sayfalar boşluklara katlanır. Hangi sayfa ekranda olursa olsun satırda aynı sayıda öğe vardır: böylece sayfa değiştikçe satır yerinde durur.
 
-> The row fits itself to the room it is given: where the numbers do not fit as they are asked for it shows fewer pages beside the page on screen, and then fewer at its ends. Where no row of numbers fits it is previous, "Page 3 of 10" and next.
-Satır kendini verilen yere uydurur: numaralar istendiği gibi sığmıyorsa önce ekrandaki sayfanın yanında, sonra uçlarda daha az sayfa gösterir. Numaralı hiçbir satırın sığmadığı yerde önceki, "Sayfa 3 / 10" ve sonraki olarak dizilir.
+> The row fits itself to the room it is given: where the numbers do not fit as they are asked for it shows fewer pages beside the page on screen, and then fewer at its ends. Where no row of numbers fits it is previous, "Page 3 of 10" and next. In a place narrower than its buttons that short row is drawn smaller, and nothing of it is cut.
+Satır kendini verilen yere uydurur: numaralar istendiği gibi sığmıyorsa önce ekrandaki sayfanın yanında, sonra uçlarda daha az sayfa gösterir. Numaralı hiçbir satırın sığmadığı yerde önceki, "Sayfa 3 / 10" ve sonraki olarak dizilir. Düğmelerinden de dar bir yerde bu kısa satır küçültülerek çizilir, hiçbir yeri kesilmez.
 
-> A page's number is a button a screen reader calls by what it opens, "Page 4". The page on screen offers no press and is said to be the current one.
-Bir sayfanın numarası, ekran okuyucunun açtığı sayfayla adlandırdığı bir düğmedir: "Sayfa 4". Ekrandaki sayfa basılmak üzere sunulmaz, geçerli sayfa olduğu söylenir.
+> A page's number is a button a screen reader calls by what it opens, "Page 4". The page on screen offers no press and is said to be the current one. A button that has taken the row to its end can no longer be pressed, and gives the keyboard's focus to the page on screen, or in the short row to the button on the other side.
+Bir sayfanın numarası, ekran okuyucunun açtığı sayfayla adlandırdığı bir düğmedir: "Sayfa 4". Ekrandaki sayfa basılmak üzere sunulmaz, geçerli sayfa olduğu söylenir. Satırı ucuna getiren bir düğmeye artık basılamaz; klavyenin odağını ekrandaki sayfaya verir, kısa satırda öteki yandaki düğmeye.
 
 ### boundaryCount
 
@@ -90,8 +90,8 @@ Verilmediğinde sunulan boylar.
 > Goes to a page of a long list by its number: the words "Go to page" and, beside them, a short field the number is typed in.
 Uzun bir listenin bir sayfasına numarasıyla gider: "Sayfaya git" sözleri ve yanında numaranın yazıldığı kısa bir alan.
 
-> It stands beside a `PantrixPagination` in a table's foot, for a list of more pages than a reader steps through. The return key asks for the page that was typed and empties the field for the next number. A number that is no page's is taken as the nearest page. The field takes digits alone, of any script, and no more of them than the last page's number has.
-Bir tablonun ayağında bir `PantrixPagination`'ın yanında durur; sayfaları, okuyucunun tek tek geçeceğinden çok olan bir liste içindir. Return tuşu yazılan sayfayı ister ve alanı bir sonraki numara için boşaltır. Hiçbir sayfanın olmayan bir numara en yakın sayfa sayılır. Alan, hangi yazının olursa olsun, yalnızca rakam alır ve son sayfanın numarasındakinden çok hane tutmaz.
+> It stands beside a `PantrixPagination` in a table's foot, for a list of more pages than a reader steps through. The return key asks for the page that was typed and empties the field for the next number, which is typed without another press: the field keeps the focus. A number that is no page's is taken as the nearest page. The field takes digits alone, of any script, and no more of them than the last page's number has.
+Bir tablonun ayağında bir `PantrixPagination`'ın yanında durur; sayfaları, okuyucunun tek tek geçeceğinden çok olan bir liste içindir. Return tuşu yazılan sayfayı ister ve alanı bir sonraki numara için boşaltır; odak alanda kalır, o numara yeniden basmadan yazılır. Hiçbir sayfanın olmayan bir numara en yakın sayfa sayılır. Alan, hangi yazının olursa olsun, yalnızca rakam alır ve son sayfanın numarasındakinden çok hane tutmaz.
 
 ### label
 

@@ -41,6 +41,9 @@ final class TableLook {
     }
 
     var isEdged: Bool { variant != .plain }
+    /// How tall what stands between the header and the footer may be: all of what they leave, or nil for as tall as it
+    /// is.
+    var bodyHeight: CGFloat? { style.fillsHeight == true ? .infinity : nil }
     var lineWidth: CGFloat { style.borderWidth ?? 0 }
     var cellPadding: CGFloat { style.cellPadding ?? 0 }
     /// How wide the box that chooses a row is, and the one that opens it: room for a finger.
@@ -295,7 +298,7 @@ struct NoRows: View {
         }
         .environment(\.pantrixContentColor, look.paint.slots)
         .padding(look.cellPadding)
-        .frame(maxWidth: .infinity, minHeight: look.rowMinHeight * 3)
+        .frame(maxWidth: .infinity, minHeight: look.rowMinHeight * 3, maxHeight: look.bodyHeight)
         .accessibilityElement(children: .contain)
         .pantrixTestTag(look.tag("State", "empty"))
     }
@@ -306,16 +309,21 @@ struct RowsScroll<Rows: View>: View {
     let isLong: Bool
     let keys: [String]
     let state: PantrixDataTableState
+    let look: TableLook
+    /// What the rows' columns are scrolled by, or nil for a list, which has none.
+    let columns: SidewaysScroll?
     @ViewBuilder let rows: Rows
 
     var body: some View {
         ScrollViewReader { reader in
             DocumentScroll(isLong: isLong) { rows }
+                .modifier(ScrolledByKeys(row: look.rowMinHeight, columns: columns, ring: look.paint.ring))
                 .onChange(of: state.wanted, initial: true) { _, wanted in
                     guard let wanted, keys.contains(wanted.row) else { return }
                     reader.scrollTo(wanted.row)
                     state.wanted = nil
                 }
         }
+        .frame(maxHeight: look.bodyHeight, alignment: .top)
     }
 }

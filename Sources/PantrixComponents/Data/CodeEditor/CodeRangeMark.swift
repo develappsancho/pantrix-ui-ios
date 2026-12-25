@@ -57,6 +57,15 @@ extension PantrixCodeTone {
 struct EditorMarks {
     let lines: [Int: PantrixCodeMark]
     private(set) var ranges: [Int: [PantrixCodeRangeMark]] = [:]
+    /// What a screen reader is told of each line beside its words, by the parts of it that it is told of.
+    let descriptions: [Int: [Description]]
+
+    /// What a screen reader is told of a part of a line, by its places on the line: they stay as they are while another
+    /// line is changed.
+    struct Description: Equatable {
+        let range: Range<Int>
+        let words: [String]
+    }
 
     init(_ lines: [Int: PantrixCodeMark], _ ranges: [PantrixCodeRangeMark], in document: CodeDocument) {
         self.lines = lines.filter { $0.key >= 0 && $0.key < document.lineCount }
@@ -66,6 +75,33 @@ struct EditorMarks {
             for line in document.line(at: mark.range.lowerBound)...document.line(at: mark.range.upperBound) {
                 self.ranges[line, default: []].append(mark)
             }
+        }
+        var descriptions: [Int: [Description]] = [:]
+        for line in Set(self.lines.keys).union(self.ranges.keys) {
+            let row = document.range(ofLine: line)
+            let told = Self.descriptions(of: row, self.lines[line]?.description, self.ranges[line] ?? [])
+            if !told.isEmpty { descriptions[line] = told }
+        }
+        self.descriptions = descriptions
+    }
+
+    /// What is told of the parts of a line: of each the line's own words, and those of the stretches it lies in.
+    private static func descriptions(of row: Range<Int>, _ own: String?, _ marks: [PantrixCodeRangeMark])
+        -> [Description]
+    {
+        let told = marks.compactMap { mark -> (range: Range<Int>, words: String)? in
+            // A mark of nothing is on the character it stands before.
+            let range = mark.range.lowerBound..<max(mark.range.upperBound, mark.range.lowerBound + 1)
+            guard let words = mark.mark.description, range.overlaps(row) else { return nil }
+            return (range.clamped(to: row), words)
+        }
+        let edges = Set([row.lowerBound, row.upperBound] + told.flatMap { [$0.range.lowerBound, $0.range.upperBound] })
+        let sorted = edges.sorted()
+        return zip(sorted, sorted.dropFirst()).compactMap { start, end in
+            var words = own.map { [$0] } ?? []
+            for (range, more) in told where range.contains(start) && !words.contains(more) { words.append(more) }
+            let range = (start - row.lowerBound)..<(end - row.lowerBound)
+            return words.isEmpty ? nil : Description(range: range, words: words)
         }
     }
 

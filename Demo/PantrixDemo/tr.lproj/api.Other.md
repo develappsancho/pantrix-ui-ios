@@ -1047,6 +1047,9 @@ Ekrandaki sayfanın üstündeki sayfaların izinin adı: bir breadcrumb'ın sat�
 > What an elastic date picker's choice of a range by an amount and a unit is called, over it.
 Bir elastic tarih seçicide bir miktar ve bir birimle aralık seçmenin, üstüne yazılan adı.
 
+> What closing it again is called, among the same actions.
+Onu yeniden kapatmanın adı, aynı eylemler arasında.
+
 > What gathers the findings of the diagnostics, for `settled()` to read.
 Tanılamanın bulgularını, `settled()`'ın okuması için toplayan.
 
@@ -1106,6 +1109,9 @@ Saat 12 saatlik düzendeyken günün iki yarısının sütununun adı: `AM/PM`, 
 
 > What its end is called.
 Bitişinin adı.
+
+> What opening a branch of a tree, a folded value of a JSON view or a card of a graph is called, among the actions a screen reader offers on it.
+Bir ağacın dalını, bir JSON görünümünün katlanmış değerini ya da bir grafın kartını açmanın adı, ekran okuyucunun onun üstünde sunduğu eylemler arasında.
 
 > What pressing a calendar's title does, as a screen reader tells it: it shows the years to choose from in place of the days.
 Bir takvimin başlığına basmanın yaptığı, ekran okuyucunun söylediği hâliyle: günlerin yerine seçilecek yılları gösterir.

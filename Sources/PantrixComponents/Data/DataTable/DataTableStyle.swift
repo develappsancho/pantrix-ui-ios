@@ -40,11 +40,14 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
     public var accentInset: CGFloat?
     /// How round the mark's two corners away from the edge are.
     public var accentCorner: CGFloat?
+    /// Whether the table takes all of the height it is given where its rows need less of it: the room is left under the
+    /// last row, and the footer stands at the table's foot. Unless set, the table is as tall as its rows.
+    public var fillsHeight: Bool?
 
     /// A style that sets what it is given of `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`,
     /// `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`,
-    /// `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset` and
-    /// `accentCorner`.
+    /// `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`,
+    /// `accentCorner` and `fillsHeight`.
     public init(
         shape: PantrixShapeSpec? = nil,
         headerMinHeight: CGFloat? = nil,
@@ -63,7 +66,8 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
         expanderChevron: PantrixDataTableChevron? = nil,
         accentWidth: CGFloat? = nil,
         accentInset: CGFloat? = nil,
-        accentCorner: CGFloat? = nil
+        accentCorner: CGFloat? = nil,
+        fillsHeight: Bool? = nil
     ) {
         self.shape = shape
         self.headerMinHeight = headerMinHeight
@@ -83,6 +87,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
         self.accentWidth = accentWidth
         self.accentInset = accentInset
         self.accentCorner = accentCorner
+        self.fillsHeight = fillsHeight
     }
 
     public static let name = "dataTable"
@@ -103,7 +108,8 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
         expanderChevron: .down,
         accentWidth: 3,
         accentInset: 0,
-        accentCorner: 0
+        accentCorner: 0,
+        fillsHeight: false
     )
 
     public static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixDataTableStyle? {
@@ -121,7 +127,8 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
             edgePadding: overrides.dimension("dataTable.edgePadding"),
             accentWidth: overrides.dimension("dataTable.accentWidth"),
             accentInset: overrides.dimension("dataTable.accentInset"),
-            accentCorner: overrides.dimension("dataTable.accentCorner")
+            accentCorner: overrides.dimension("dataTable.accentCorner"),
+            fillsHeight: overrides.flag("dataTable.fillsHeight")
         )
     }
 
@@ -144,7 +151,8 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
             expanderChevron: other?.expanderChevron ?? expanderChevron,
             accentWidth: other?.accentWidth ?? accentWidth,
             accentInset: other?.accentInset ?? accentInset,
-            accentCorner: other?.accentCorner ?? accentCorner
+            accentCorner: other?.accentCorner ?? accentCorner,
+            fillsHeight: other?.fillsHeight ?? fillsHeight
         )
     }
 

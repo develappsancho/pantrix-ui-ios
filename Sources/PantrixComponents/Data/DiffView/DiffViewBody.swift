@@ -67,8 +67,6 @@ struct DiffViewBody: View {
     @State private var opened: Set<Int> = []
     /// The row that is on its way into view, and the one that follows it there.
     @State private var brought: [String] = []
-    @State private var keys = KeysHeld()
-    @FocusState private var holdsTheKeys: Bool
     /// How tall the view is while its first comparison is made.
     private static let waiting: CGFloat = 96
 
@@ -103,14 +101,8 @@ struct DiffViewBody: View {
         .background(paint.code.container ?? .clear)
         .clipShape(shape)
         .edge(paint.code.border, width: edge, in: shape)
-        .takesKeys(content?.changes.isEmpty == false, holds: $holdsTheKeys, keys: $keys) { pressed($0, tag) }
-        .focusRing(
-            keys.isShown,
-            shape: shape,
-            color: paint.code.ring,
-            width: theme.platform.focusRingWidth,
-            inset: true
-        )
+        // The rows are the stop, and hand on what does not scroll them.
+        .onKeyPress(phases: [.down, .repeat]) { pressed($0, tag) ? .handled : .ignored }
         .accessibilityElement(children: .contain)
         .checkContrast("DiffView") { paint.pairs }
         .pantrixTestTag(tag)
@@ -169,6 +161,14 @@ struct DiffViewBody: View {
                 }
                 Color.clear.frame(height: look.style.verticalPadding ?? 0)
             }
+            .modifier(
+                ScrolledByKeys(
+                    row: look.type.lineHeight,
+                    columns: options.softWrap ? nil : scroll,
+                    ring: look.paint.code.ring,
+                    isStop: !content.changes.isEmpty
+                )
+            )
             .onChange(of: brought) {
                 guard isLong, !brought.isEmpty else { return }
                 for row in brought { reader.scrollTo(row) }

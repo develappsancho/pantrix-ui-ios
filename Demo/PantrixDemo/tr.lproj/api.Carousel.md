@@ -3,8 +3,8 @@
 > Slides one beside another, one of them on screen: pictures, cards, the steps of an introduction.
 Yan yana duran slaytlar, biri ekranda: resimler, kartlar, bir tanıtımın adımları.
 
-> A swipe turns them, and what is under them says where the carousel is: a dot for each slide, a count, or nothing. The dots are one thing to press: before their middle for the slide before, and after it for the slide after. While a pointer is used on the carousel two buttons turn the slides back and on. The arrow keys turn them, and Home and End go to the first and the last.
-Kaydırmak onları çevirir. Carousel'in nerede olduğunu altlarında duran söyler: her slayt için bir nokta, bir sayaç ya da hiçbir şey. Noktalar basılacak tek bir şeydir: ortalarından öncesi önceki slayt, sonrası sonraki slayt içindir. Carousel'de bir imleç kullanılırken iki düğme slaytları geri ve ileri çevirir. Ok tuşları onları çevirir, Home ve End ilkine ve sonuncusuna gider.
+> A swipe turns them, and what is under them says where the carousel is: a dot for each slide, a count, or nothing. Under a finger the dots are one thing to press: before their middle for the slide before, and after it for the slide after. A pointer presses the dot of the slide it asks for. While a pointer is over the carousel, or the keyboard's focus is in it, two buttons turn the slides back and on. The arrow keys turn them, and Home and End go to the first and the last.
+Kaydırmak onları çevirir. Carousel'in nerede olduğunu altlarında duran söyler: her slayt için bir nokta, bir sayaç ya da hiçbir şey. Parmak için noktalar basılacak tek bir şeydir: ortalarından öncesi önceki slayt, sonrası sonraki slayt içindir. Bir imleç, istediği slaydın noktasına basar. İmleç carousel'in üstündeyken ya da klavyenin odağı içindeyken iki düğme slaytları geri ve ileri çevirir. Ok tuşları onları çevirir, Home ve End ilkine ve sonuncusuna gider.
 
 > With `autoAdvanceMillis` the carousel turns by itself. It waits while the reader holds a slide, while a pointer is over it and while the keyboard's focus is in it, and has a button that stops it and lets it turn again. Where less motion is asked for it does not turn by itself at all.
 `autoAdvanceMillis` ile carousel kendiliğinden ilerler. Okuyucu bir slaydı tutarken, bir imleç üstündeyken ve klavyenin odağı içindeyken bekler; onu durduran ve yeniden başlatan bir düğmesi vardır. Daha az hareket istendiğinde kendiliğinden hiç ilerlemez.
@@ -147,8 +147,8 @@ Her zaman.
 
 ### withoutTouch
 
-> While a pointer is used on the carousel, on an iPad with a mouse or a trackpad: with no swipe, the buttons are how the slides are turned.
-Carousel'de bir imleç kullanılırken, faresi ya da dokunma yüzeyi olan bir iPad'de: kaydırma olmayınca slaytlar düğmelerle çevrilir.
+> While a pointer is over the carousel, on an iPad with a mouse or a trackpad, or the keyboard's focus is in it: with no swipe, the buttons are how the slides are turned.
+Faresi ya da dokunma yüzeyi olan bir iPad'de imleç carousel'in üstündeyken, ya da klavyenin odağı içindeyken: kaydırma olmayınca slaytlar düğmelerle çevrilir.
 
 ### never
 

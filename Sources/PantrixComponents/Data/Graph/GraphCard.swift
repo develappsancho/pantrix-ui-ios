@@ -105,7 +105,7 @@ struct GraphCardView: View {
             .accessibilityAction { choose?() }
             .accessibilityActions {
                 if card.folds, card.hasChildren {
-                    Button(card.expanded ? theme.strings.collapsed : theme.strings.expanded, action: card.toggle)
+                    Button(card.expanded ? theme.strings.collapse : theme.strings.expand, action: card.toggle)
                 }
             }
             .accessibilitySortPriority(-Double(order))

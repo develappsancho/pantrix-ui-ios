@@ -19,6 +19,8 @@ extension PantrixStrings {
         words.back = "رجوع"
         words.expanded = "موسّع"
         words.collapsed = "مطوي"
+        words.expand = "توسيع"
+        words.collapse = "طي"
         words.breadcrumb = "مسار التنقل"
         words.currentPage = "الصفحة الحالية"
         words.showFullPath = "إظهار المسار الكامل"

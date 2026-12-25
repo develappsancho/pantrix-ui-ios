@@ -9,10 +9,11 @@ import SwiftUI
 ///
 /// The row fits itself to the room it is given: where the numbers do not fit as they are asked for it shows fewer pages
 /// beside the page on screen, and then fewer at its ends. Where no row of numbers fits it is previous, "Page 3 of 10"
-/// and next.
+/// and next. In a place narrower than its buttons that short row is drawn smaller, and nothing of it is cut.
 ///
 /// A page's number is a button a screen reader calls by what it opens, "Page 4". The page on screen offers no press and
-/// is said to be the current one.
+/// is said to be the current one. A button that has taken the row to its end can no longer be pressed, and gives the
+/// keyboard's focus to the page on screen, or in the short row to the button on the other side.
 ///
 /// ```swift
 /// PantrixPagination(page: $page, pageCount: orders.pages, tagKey: "orders")
@@ -21,6 +22,8 @@ public struct PantrixPagination: View {
     private var around = Surroundings()
     @Environment(\.dynamicTypeSize) private var typeSize
     @Binding private var page: Int
+    /// What of the row has the keyboard's focus.
+    @FocusState private var held: PaginationStop?
     private let pageCount: Int
     private let fold: PaginationFold
     private let firstAndLast: Bool
@@ -92,7 +95,7 @@ public struct PantrixPagination: View {
                     AsksForTheWidest(width: widest(fold, look)) { numbered(fold, look) }
                 }
             }
-            compact(look)
+            compact(look).modifier(DrawnToFit())
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(theme.strings.pagination)
@@ -140,12 +143,14 @@ public struct PantrixPagination: View {
             ForEach(known, id: \.self) { number in
                 if number > 0 {
                     PageNumber(number: number, isCurrent: number == current, look: look) { go(to: number, via: "page") }
+                        .focused($held, equals: .page(number))
                 } else {
                     PaginationMark(icon: .moreHorizontal, look: look).accessibilityHidden(true)
                 }
             }
             steps(back: false, look)
         }
+        .modifier(keepsTheFocus(isNumbered: true))
     }
 
     private func compact(_ look: PaginationLook) -> some View {
@@ -168,36 +173,29 @@ public struct PantrixPagination: View {
                 .padding(.horizontal, around.theme.spacing.sm)
             steps(back: false, look).layoutPriority(1)
         }
+        .modifier(keepsTheFocus(isNumbered: false))
         // No page is chosen here for a screen reader to tell: the words between the buttons change, and are said.
         .onChange(of: current) { announce(strings.pageOf(current, count: pageCount), isUrgent: false) }
+    }
+
+    private func keepsTheFocus(isNumbered: Bool) -> KeepsTheFocus {
+        KeepsTheFocus(held: $held, page: current, pageCount: pageCount, isNumbered: isNumbered)
     }
 
     /// The buttons before the pages, previous and the one to the first page, or the ones after them.
     @ViewBuilder
     private func steps(back isBack: Bool, _ look: PaginationLook) -> some View {
-        let strings = around.theme.strings
         let goes = around.isEnabled && (isBack ? current > 1 : current < pageCount)
-        let far = PageStep(
-            icon: isBack ? .firstPage : .lastPage,
-            name: isBack ? strings.firstPage : strings.lastPage,
-            key: isBack ? "first" : "last",
-            look: look
-        ) {
-            go(to: isBack ? 1 : pageCount, via: $0)
-        }
         HStack(spacing: look.style.itemGap) {
-            if firstAndLast, isBack { far }
-            PageStep(
-                icon: isBack ? .chevronBack : .chevronForward,
-                name: isBack ? strings.previousPage : strings.nextPage,
-                key: isBack ? "previous" : "next",
-                look: look
-            ) {
-                go(to: current + (isBack ? -1 : 1), via: $0)
-            }
-            if firstAndLast, !isBack { far }
+            if firstAndLast, isBack { step(.first, look) { 1 } }
+            step(isBack ? .previous : .next, look) { current + (isBack ? -1 : 1) }
+            if firstAndLast, !isBack { step(.last, look) { pageCount } }
         }
         .disabled(!goes)
+    }
+
+    private func step(_ step: PaginationStep, _ look: PaginationLook, to page: @escaping () -> Int) -> some View {
+        PageStep(step: step, look: look) { go(to: page(), via: step.rawValue) }.focused($held, equals: .step(step))
     }
 
     private func go(to number: Int, via way: String) {
@@ -283,40 +281,102 @@ private struct PageNumber: View {
 
 /// A button of the row: one of the pages' size with an arrow in it.
 private struct PageStep: View {
-    let icon: PantrixVector
-    let name: String
-    let key: String
+    let step: PaginationStep
     let look: PaginationLook
-    let go: (String) -> Void
+    let go: () -> Void
     @Environment(\.pantrixTheme) private var theme
 
     var body: some View {
-        Button {
-            go(key)
-        } label: {
-            PaginationMark(icon: icon, look: look)
+        Button(action: go) { PaginationMark(icon: icon, look: look) }
+            .buttonStyle(
+                PressStyle { label, state in
+                    label
+                        .overlay {
+                            PressCover(state: state, ink: look.paint.control, shape: look.shape)
+                                .frame(width: look.size, height: look.size)
+                        }
+                        .overlay {
+                            Color.clear.frame(width: look.size, height: look.size)
+                                .focusRing(
+                                    state.isFocused,
+                                    shape: look.shape,
+                                    color: look.ring,
+                                    width: theme.platform.focusRingWidth
+                                )
+                        }
+                        .contentShape(.rect)
+                }
+            )
+            .accessibilityLabel(name)
+            .pantrixTestTag(look.tag.map { "\($0).Step_\(step.rawValue)" })
+    }
+
+    private var icon: PantrixVector {
+        switch step {
+        case .first: .firstPage
+        case .previous: .chevronBack
+        case .next: .chevronForward
+        case .last: .lastPage
         }
-        .buttonStyle(
-            PressStyle { label, state in
-                label
-                    .overlay {
-                        PressCover(state: state, ink: look.paint.control, shape: look.shape)
-                            .frame(width: look.size, height: look.size)
-                    }
-                    .overlay {
-                        Color.clear.frame(width: look.size, height: look.size)
-                            .focusRing(
-                                state.isFocused,
-                                shape: look.shape,
-                                color: look.ring,
-                                width: theme.platform.focusRingWidth
-                            )
-                    }
-                    .contentShape(.rect)
+    }
+
+    private var name: String {
+        switch step {
+        case .first: theme.strings.firstPage
+        case .previous: theme.strings.previousPage
+        case .next: theme.strings.nextPage
+        case .last: theme.strings.lastPage
+        }
+    }
+}
+
+/// Keeps the keyboard's focus in the row as the button that has it comes to the row's end and can no longer be pressed.
+private struct KeepsTheFocus: ViewModifier {
+    let held: FocusState<PaginationStop?>.Binding
+    let page: Int
+    let pageCount: Int
+    let isNumbered: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: page) { handOver(held.wrappedValue) }
+            // What can no longer be pressed may have dropped it already.
+            .onChange(of: held.wrappedValue) { before, now in if now == nil { handOver(before) } }
+    }
+
+    private func handOver(_ stop: PaginationStop?) {
+        guard isEnabled, let next = stop?.onward(at: page, of: pageCount, isNumbered: isNumbered) else { return }
+        held.wrappedValue = next
+    }
+}
+
+/// Draws a row that has no room even at its narrowest smaller, from the side it starts at, so that nothing of it is
+/// cut.
+private struct DrawnToFit: ViewModifier {
+    func body(content: Content) -> some View {
+        NoWiderThanItsRoom {
+            content.visualEffect { row, place in
+                let room = place.bounds(of: .named(Self.room))?.width ?? place.size.width
+                return row.scaleEffect(place.size.width > room ? room / place.size.width : 1, anchor: .leading)
             }
-        )
-        .accessibilityLabel(name)
-        .pantrixTestTag(look.tag.map { "\($0).Step_\(key)" })
+        }
+        .coordinateSpace(.named(Self.room))
+    }
+
+    private nonisolated static let room = "PantrixPagination.room"
+}
+
+/// As wide as what it holds, and no wider than the room it is given: what needs more goes on past its end.
+private struct NoWiderThanItsRoom: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        var size = subviews.first?.sizeThatFits(proposal) ?? .zero
+        size.width = min(size.width, proposal.width ?? .infinity)
+        return size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
 

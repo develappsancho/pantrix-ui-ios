@@ -99,7 +99,7 @@ struct JsonRow: View {
         .accessibilityAction { press?() }
         .accessibilityActions {
             if select != nil, line.folds {
-                Button(line.kind == .open ? theme.strings.collapsed : theme.strings.expanded, action: toggle)
+                Button(line.kind == .open ? theme.strings.collapse : theme.strings.expand, action: toggle)
             }
         }
         // The bracket that closes a value says nothing of its own: the value was read where it opens.

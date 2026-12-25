@@ -69,6 +69,61 @@ struct TableScene: View {
     }
 }
 
+/// A table whose cells are typed into, with columns past its edge and more rows than are in view.
+struct CellsScene: View {
+    @State private var state = PantrixDataTableState()
+    @State private var typed: [String: String] = [:]
+
+    var body: some View {
+        SceneFrame("at \(Int(state.columnScroll))") {
+            PantrixDataTable(
+                rows: (0..<30).map(String.init),
+                columns: [
+                    .text(key: "name", header: "Name", width: 120, pin: .start) { "Row \($0)" },
+                    field("first"), field("second"), field("third")
+                ],
+                rowKey: { $0 },
+                layout: .table,
+                state: state,
+                tagKey: "cells"
+            )
+            .frame(height: 280)
+        }
+    }
+
+    private func field(_ key: String) -> PantrixDataTableColumn<String> {
+        PantrixDataTableColumn(key: key, header: key, width: 200) { row in
+            let place = "\(key)_\(row)"
+            PantrixTextField(
+                text: Binding {
+                    typed[place] ?? ""
+                } set: {
+                    typed[place] = $0
+                },
+                accessibilityLabel: place,
+                tagKey: place
+            )
+        }
+    }
+}
+
+/// The parts that turn pages, typed into and gone through by the keys.
+struct PagesScene: View {
+    @State private var page = 1
+    @State private var slide = 0
+    @State private var typed = ""
+
+    var body: some View {
+        SceneFrame("page \(page), slide \(slide), \(typed)") {
+            PantrixPageJump(pageCount: 90, tagKey: "orders") { page = $0 }
+            PantrixPagination(page: $page, pageCount: 90, tagKey: "orders")
+            PantrixCarousel(pageCount: 4, currentPage: $slide, tagKey: "slides") { index in
+                PantrixTextField(text: $typed, label: "Note \(index)", tagKey: "note_\(index)").padding(16)
+            }
+        }
+    }
+}
+
 /// A graph that is taken hold of and looked at closer.
 struct GraphScene: View {
     @State private var graph = PantrixGraphState()

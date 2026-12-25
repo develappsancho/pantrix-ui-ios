@@ -10,6 +10,12 @@ struct LanguageTests {
     /// The words this library has no use for (`Parity/known-differences.txt`).
     private nonisolated static let left: Set = ["dropFilesHere", "orChooseFiles", "saveFile"]
 
+    /// The words that library leaves to the platform's own screen reader, and what they are in each language.
+    private nonisolated static let added: [String: [String: String]] = [
+        "expand": ["English": "Expand", "Turkish": "Genişlet", "Arabic": "توسيع"],
+        "collapse": ["English": "Collapse", "Turkish": "Daralt", "Arabic": "طي"]
+    ]
+
     @Test(arguments: packs.keys.sorted())
     func `the words are the Compose Multiplatform library's`(_ language: String) throws {
         let pinned = try Pinned.words()
@@ -22,7 +28,10 @@ struct LanguageTests {
             if let text = child.value as? String { written[name] = .one(text) }
             if let list = child.value as? [String] { written[name] = .many(list) }
         }
-        #expect(Set(written.keys) == Set(english.keys).subtracting(Self.left))
+        #expect(Set(written.keys) == Set(english.keys).subtracting(Self.left).union(Self.added.keys))
+        for (name, words) in Self.added {
+            #expect(written.removeValue(forKey: name) == words[language].map(Pinned.Word.one))
+        }
         for (name, word) in written {
             #expect(word == own[name] ?? english[name], "\(name)")
         }

@@ -58,6 +58,26 @@ struct DataTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test(arguments: [PantrixLocale.english, .arabic])
+    func `a pagination narrower than its buttons is drawn smaller, and whole`(_ locale: PantrixLocale) async throws {
+        let page = Box(5)
+        let room = Box(CGRect.zero)
+        let stage = try await Stage(locale: locale) {
+            PantrixPagination(page: Bindable(page).value, pageCount: 90, firstAndLast: true, tagKey: "narrow")
+                .frame(width: 120, alignment: .leading)
+                .placed { room.value = $0 }
+                .padding(.leading, 40)
+        }
+        let steps = ["first", "previous", "next", "last"].map { "Pagination_narrow.Step_\($0)" }
+        let frames = try steps.map { try stage.element($0).frame }
+        #expect(frames.allSatisfy { room.value.insetBy(dx: -1, dy: -1).contains($0) }, "\(frames) in \(room.value)")
+        let edges = locale == .arabic ? (frames[0].maxX, room.value.maxX) : (frames[0].minX, room.value.minX)
+        #expect(abs(edges.0 - edges.1) < 1, "it starts where its place does")
+        #expect(frames.allSatisfy { $0.width > 20 })
+        try await stage.activate(steps[2])
+        #expect(page.value == 6)
+    }
+
     @Test func `a carousel is turned by its buttons and by its caller`() async throws {
         let slide = Box(0)
         let stage = try await Stage {
@@ -192,6 +212,44 @@ struct DataTests {
             try await Task.sleep(for: .milliseconds(400))
             #expect(stage.inSight("LazyTreeView_orders.Node_\(key)", of: room.value), "\(key) stays")
         }
+    }
+
+    @Test func `what opens a branch, a value and a card says what it does`() async throws {
+        let branches = Box<Set<String>>([])
+        let values = Box<Set<String>>([""])
+        let cards = Box<Set<String>>(["a"])
+        let stage = try await Stage(locale: .turkish) {
+            PantrixTreeView(
+                nodes: files,
+                expanded: Bindable(branches).value,
+                selection: .single,
+                selected: .constant([]),
+                tagKey: "files"
+            )
+            PantrixJsonView(
+                #"{"user": {"name": "Ada"}}"#,
+                expanded: Bindable(values).value,
+                tagKey: "a",
+                onSelect: { _ in }
+            )
+            PantrixGraph(
+                nodes: ["a", "b"].map { PantrixGraphNode(key: $0, label: $0) },
+                links: [PantrixGraphLink(from: "a", to: "b")],
+                expanded: Bindable(cards).value,
+                tagKey: "g"
+            ) { PantrixText($0.label) }
+            .frame(height: 300)
+        }
+        try await stage.view.act("Genişlet", on: "TreeView_files.Node_app")
+        #expect(branches.value == ["app"])
+        #expect(try stage.element("TreeView_files.Node_app").value.contains("Genişletildi"))
+        try await stage.view.act("Daralt", on: "TreeView_files.Node_app")
+        #expect(branches.value.isEmpty)
+        try await stage.view.act("Genişlet", on: "JsonView_a.Row_/user")
+        #expect(values.value == ["", "/user"])
+        try await stage.view.settle { stage.has("Graph_g.Node_a") }
+        try await stage.view.act("Daralt", on: "Graph_g.Node_a")
+        #expect(cards.value.isEmpty)
     }
 
     // MARK: Code
@@ -490,6 +548,50 @@ struct DataTests {
         let (room, rows) = (try stage.element("room").frame, try stage.element("DataTable_e.State_loading").frame)
         #expect(room.height < 250 && rows.height <= room.height, "they keep to the room they have")
         #expect(stage.said.contains("No rows") && stage.said.contains("Nobody yet"))
+    }
+
+    @Test(arguments: [PantrixDataTableLayout.table, .list])
+    func `a table of few rows takes the height it is given where its style asks`(
+        _ layout: PantrixDataTableLayout
+    ) async throws {
+        let room = Box<[String: CGRect]>([:])
+        let stage = try await Stage {
+            ForEach(["fills", "hugs", "waits", "empty"], id: \.self) { key in
+                PantrixDataTable(
+                    rows: key == "empty" ? [] : Array(guests.prefix(1)),
+                    columns: columns,
+                    loading: key == "waits",
+                    loadingRows: 1,
+                    layout: layout,
+                    style: key == "hugs" ? nil : PantrixDataTableStyle(fillsHeight: true),
+                    tagKey: key,
+                    footer: { PantrixText("Foot").placed { room.value[key + ".foot"] = $0 } }
+                )
+                .placed { room.value[key] = $0 }
+                .frame(height: 240, alignment: .top)
+            }
+        }
+        for key in ["fills", "waits", "empty"] {
+            let table = try #require(room.value[key])
+            #expect(table.height == 240, "\(key)")
+            #expect(try table.maxY - #require(room.value[key + ".foot"]).maxY < 20, "the foot of \(key) is at its foot")
+        }
+        #expect(try #require(room.value["hugs"]).height < 200)
+        let first = try stage.element("DataTable_fills.Row_0").frame
+        #expect(try first.minY - #require(room.value["fills"]).minY < 60, "the rows stay under the header")
+    }
+
+    @Test func `a table that fills its height is as tall as its rows in a page that scrolls`() async throws {
+        let tall = Box<[Bool: CGFloat]>([:])
+        _ = try await Stage {
+            ScrollView {
+                ForEach([true, false], id: \.self) { fills in
+                    PantrixDataTable(rows: guests, columns: columns, style: PantrixDataTableStyle(fillsHeight: fills))
+                        .sized { tall.value[fills] = $0.height }
+                }
+            }
+        }
+        #expect(tall.value.count == 2 && tall.value[true] == tall.value[false])
     }
 
     @Test func `a table of ten thousand rows builds the ones in view`() async throws {

@@ -101,6 +101,9 @@ struct CodeLines: View {
             }
             Color.clear.frame(height: look.style.verticalPadding ?? 0)
         }
+        .modifier(
+            ScrolledByKeys(row: look.type.lineHeight, columns: softWrap ? nil : scroll, ring: look.paint.ring)
+        )
         .frame(idealWidth: look.codeStart + widest + look.side, maxWidth: .infinity)
         .environment(\.layoutDirection, .leftToRight)
         .onGeometryChange(for: CGFloat.self, of: \.size.width) { width in

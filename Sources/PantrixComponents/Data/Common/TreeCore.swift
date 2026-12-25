@@ -94,7 +94,10 @@ struct TreeCore: View {
             tag: tag,
             acts: TreeActs(
                 choose: { choose($0, tag) },
-                toggle: { setOpen([$0.key], !shape.open.contains($0.key), tag) },
+                toggle: {
+                    takeKeys(at: $0.key)
+                    setOpen([$0.key], !shape.open.contains($0.key), tag)
+                },
                 run: { action, node in
                     report("action", node.key, tag)
                     action.action()
@@ -170,10 +173,16 @@ struct TreeCore: View {
         around.track(options.component, action, tag: tag, props: ["node": key])
     }
 
+    /// The keys go on from the row that was pressed.
+    private func takeKeys(at key: String) {
+        if !holdsTheKeys { keys = KeysHeld(isByPress: true) }
+        walked = key
+        holdsTheKeys = true
+    }
+
     private func choose(_ node: PantrixTreeNode, _ tag: String?) {
         guard let selected = options.selected else { return }
-        if !holdsTheKeys { keys = KeysHeld(isByPress: true) }
-        walked = node.key
+        takeKeys(at: node.key)
         if options.selection == .checkbox {
             let checks = TreeChecks(nodes, given: selected.wrappedValue)
             report(checks.checked.contains(node.key) ? "uncheck" : "check", node.key, tag)

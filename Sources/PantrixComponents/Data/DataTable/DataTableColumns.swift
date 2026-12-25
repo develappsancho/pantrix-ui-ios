@@ -41,7 +41,7 @@ struct TableColumns<Row>: View {
             } else if table.rows.isEmpty {
                 NoRows(look: look, content: options.empty)
             } else {
-                RowsScroll(isLong: table.isLong, keys: table.keys, state: state) {
+                RowsScroll(isLong: table.isLong, keys: table.keys, state: state, look: look, columns: state.scroll) {
                     ForEach(table.rows.indices, id: \.self) { index in
                         TableBodyRow(
                             table: table,
@@ -78,6 +78,7 @@ struct TableColumns<Row>: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(look.theme.strings.loading)
         .pantrixTestTag(look.tag("State", "loading"))
+        .frame(maxHeight: look.bodyHeight, alignment: .top)
     }
 }
 
@@ -91,6 +92,8 @@ struct TableRow<Box: View, Cell: View>: View {
     /// What stands in a box, by its place: the ones before the first column first.
     @ViewBuilder let box: (Int) -> Box
     @ViewBuilder let cell: (PlacedColumn) -> Cell
+    /// The column, of those that scroll, whose cell has the keyboard's focus in it.
+    @FocusState private var held: Int?
 
     var body: some View {
         let look = frame.look
@@ -99,7 +102,7 @@ struct TableRow<Box: View, Cell: View>: View {
             ForEach(0..<look.startBoxes, id: \.self) { box($0) }
             ForEach(frame.start, id: \.index) { cell($0) }
             SlidingCells(scroll: frame.scroll, width: frame.geometry.middleViewport) {
-                HStack(spacing: 0) { ForEach(frame.middle, id: \.index) { cell($0) } }
+                HStack(spacing: 0) { ForEach(frame.middle, id: \.index) { cell($0).focused($held, equals: $0.index) } }
             }
             ForEach(frame.end, id: \.index) { cell($0) }
             ForEach(0..<look.endBoxes, id: \.self) { box(look.startBoxes + $0) }
@@ -108,6 +111,11 @@ struct TableRow<Box: View, Cell: View>: View {
         .frame(width: frame.geometry.viewport, alignment: .leading)
         .frame(minHeight: minHeight)
         .overlay { TableLines(frame: frame, chosen: chosen) }
+        .onChange(of: held) {
+            // What the focus comes to under a pinned column, or past the window's end, is scrolled to.
+            guard let column = frame.middle.first(where: { $0.index == held }) else { return }
+            frame.scroll.reveal(column.x...(column.x + column.width), animated: !look.theme.motion.reduceMotion)
+        }
     }
 }
 

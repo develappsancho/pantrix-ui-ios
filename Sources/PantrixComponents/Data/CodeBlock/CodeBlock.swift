@@ -13,7 +13,8 @@ import SwiftUI
 /// A line too long for the block is not broken: the code scrolls sideways, under line numbers that stay where they are.
 /// With `softWrap` a line goes on under itself. The block is as tall as its lines, and scrolls in the height it is
 /// given under a header that stays. Code of more than three hundred lines is no taller than the window in a page that
-/// scrolls, and builds the lines on the screen alone.
+/// scrolls, and builds the lines on the screen alone. With a keyboard's focus on the lines the arrows, Page Up, Page
+/// Down, Home and End scroll them.
 ///
 /// Code is written from left to right in every language, and so are its lines here. A screen reader reads it a line at
 /// a time and passes the numbers.

@@ -16,8 +16,8 @@ public enum PantrixCarouselIndicator: CaseIterable, Hashable, Sendable {
 public enum PantrixCarouselControls: CaseIterable, Hashable, Sendable {
     /// Always.
     case always
-    /// While a pointer is used on the carousel, on an iPad with a mouse or a trackpad: with no swipe, the buttons are
-    /// how the slides are turned.
+    /// While a pointer is over the carousel, on an iPad with a mouse or a trackpad, or the keyboard's focus is in it:
+    /// with no swipe, the buttons are how the slides are turned.
     case withoutTouch
     /// Never: the slides are turned by a swipe, by the arrow keys, and by what the caller puts beside them.
     case never

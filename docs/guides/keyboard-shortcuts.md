@@ -192,8 +192,9 @@ expects:
 | An open menu, or the list of a select | By opening | Up, Down, Home and End walk the rows, return and Space choose |
 | The command palette | By opening: its field has the focus | Section 4 |
 | A calendar, a time picker, a tree, a chart, a graph | A press in it, or Tab | The arrows walk it. The calendar turns a month with Page Up and Page Down |
+| The rows of a `PantrixDataTable`, the lines of a `PantrixCodeBlock` or a `PantrixDiffView`, while there are more than are in view | Tab | The arrows scroll them, Page Up and Page Down by what is in view, Home and End to the first row and the last |
 | `PantrixCodeEditor` | A press | An editor's own shortcuts: section 8 |
-| Buttons, tabs, radio groups, segments | Only with Full Keyboard Access, a setting of iOS | Space presses. The arrows go through a group |
+| Buttons, tabs, radio groups, segments, and the destinations of a bar, a rail and a sidebar | Only with Full Keyboard Access, a setting of iOS | Space presses. The arrows go through a group, and Home and End to its first and last |
 
 - A chart takes the keys from a pointer's click. A finger on it shows a value and leaves the focus where it is.
 - The library draws a ring round what has the keyboard's focus, in the theme's `focusRing` colour. What a press gave the

@@ -142,4 +142,43 @@ final class KeyTests: StageCase {
             XCTAssertTrue(self.part(part).waitForNonExistence(timeout: 5), button)
         }
     }
+
+    func testTheFocusBringsAColumnIntoView() {
+        open("cells")
+        part("DataTable_cells.Cell_0/first").tap()
+        key(.tab)
+        key(.tab)
+        app.typeText("far")
+        let cell = part("DataTable_cells.Cell_0/third")
+        XCTAssertEqual(cell.value as? String, "far", tree)
+        XCTAssertLessThanOrEqual(cell.frame.maxX, part("DataTable_cells").frame.maxX, "at \(said)")
+        XCTAssertNotEqual(said, "at 0")
+        key(.tab)
+        app.typeText("next")
+        XCTAssertEqual(part("DataTable_cells.Cell_1/first").value as? String, "next", tree)
+        key(.tab, .shift)
+        key(.tab, .shift)
+        key(.tab, .shift)
+        expect("at 0")
+    }
+
+    func testAPageIsAskedForAfterAnother() {
+        open("pages")
+        self["TextField", "orders_page_jump"].tap()
+        app.typeText("3\n")
+        expect("page 3, slide 0, ")
+        app.typeText("90\n")
+        expect("page 90, slide 0, ")
+    }
+
+    func testAFieldInASlideKeepsItsArrows() {
+        open("pages")
+        self["TextField", "note_0"].tap()
+        app.typeText("ab")
+        key(.leftArrow, times: 2)
+        // There is a slide after this one for the arrow to turn to.
+        key(.rightArrow)
+        app.typeText("c")
+        expect("page 1, slide 0, acb")
+    }
 }

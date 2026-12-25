@@ -23,9 +23,14 @@ import SwiftUI
 ///
 /// Where the columns do not fit at their least widths the table scrolls sideways, and one pinned to an edge stays
 /// there. The table is as tall as its rows, and scrolls them in the height it is given, under a header that stays; one
-/// of more than a hundred rows is no taller than the window and builds the rows on the screen alone. A table of
+/// of more than a hundred rows is no taller than the window and builds the rows on the screen alone. A style with
+/// `fillsHeight` has a table of a few rows take all of the height it is given, its footer at the foot. A table of
 /// `PantrixDataTableLayout.auto` narrower than the style's `compactWidth` is a list of records: each row a block, a
 /// column's name before each of its values, and the names of the columns that sort in a strip over them.
+///
+/// With a keyboard attached the rows are a stop of their own while there is something to scroll: the arrows scroll them
+/// by a row and the columns by a step, Page Up and Page Down by what is in view, and Home and End go to the first row
+/// and to the last. A cell the focus comes to out of sight is scrolled to.
 public struct PantrixDataTable<Row>: View {
     private let table: TableContent<Row>
     private let options: TableOptions

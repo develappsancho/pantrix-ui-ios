@@ -145,7 +145,11 @@ public struct PantrixCodeEditor: View {
             .overlay {
                 if let note = screen.note {
                     NoteLayout(at: note.at, rowHeight: look.rowHeight, codeStart: look.codeStart) {
-                        CodeEditorNote(shown: note.shown, look: look) { screen.view?.text.becomeFirstResponder() }
+                        CodeEditorNote(shown: note.shown, look: look) {
+                            screen.view?.holdNote($0)
+                        } done: {
+                            screen.view?.text.becomeFirstResponder()
+                        }
                     }
                 }
             }

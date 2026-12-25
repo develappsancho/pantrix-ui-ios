@@ -26,7 +26,7 @@ import SwiftUI
 ///   numbers fits it is laid out as previous, "Page 3 of 10" and next. The room is asked for the page on which the row
 ///   is widest: the row folds the same way on every page, and its layout does not change as the page moves. How it is
 ///   laid out is decided by the width left to the row, not by the window. `PantrixPaginationLayout.compact` asks for
-///   the short row at every width.
+///   the short row at every width. In a place narrower than its buttons the short row is drawn smaller, and is not cut.
 /// - **First and last page.** `firstAndLast: true` puts one more button outside previous and outside next: one goes to
 ///   the first page, the other to the last. On the first page the two buttons at the start cannot be pressed, nor the
 ///   two at the end on the last page. Four buttons leave less room for the numbers.
@@ -37,7 +37,9 @@ import SwiftUI
 /// - **A row that cannot be pressed.** `.disabled(true)` turns the whole row off: no part of it can be pressed, and the
 ///   row is drawn in the theme's disabled colours.
 /// - **Keyboard.** With Full Keyboard Access the numbers and the arrows are each a stop of their own, and the space bar
-///   presses them. The page on screen is a stop too: on a page opened by the keyboard the focus stays where it is.
+///   presses them. The page on screen is a stop too: on a page opened by the keyboard the focus stays where it is. An
+///   arrow that has come to the last page, or the first, can no longer be pressed, and gives its focus to the page on
+///   screen; in the short row, to the arrow on the other side.
 /// - **Sizes.** `PantrixPaginationStyle.itemSize` is the size of a number, of previous and of next: 36 points. A number
 ///   too long for it makes its item wider; the icon of previous and of next is 4 points more than half the item.
 ///   `itemShape` gives the corners, fully round unless given. `itemGap` is the room between two neighbours, and follows
@@ -64,9 +66,10 @@ import SwiftUI
 ///   chosen too, and stands in the list before the first size larger than itself. The select is as wide as the longest
 ///   size needs: the row stands still as the choice changes.
 /// - **Go to page.** `PantrixPageJump` is the words "Go to page" and, beside them, a short field. The return key
-///   reports the page that was typed through `onPageChange` and empties the field. A number outside the pages is taken
-///   as the nearest page; an empty field reports nothing. The field takes digits alone, those of any script, and holds
-///   as many digits as the last page's number has.
+///   reports the page that was typed through `onPageChange` and empties the field, which keeps the focus: the next
+///   number is typed without another press. A number outside the pages is taken as the nearest page; an empty field
+///   reports nothing. The field takes digits alone, those of any script, and holds as many digits as the last page's
+///   number has.
 /// - **The companions' words.** In both the words stand before the control, on the side where the row starts, and are
 ///   for the eye: VoiceOver is given one control, named by those words. `label` changes the words. In a narrow place
 ///   the words give way and the control does not. `.disabled(true)` writes the words in the disabled text colour and

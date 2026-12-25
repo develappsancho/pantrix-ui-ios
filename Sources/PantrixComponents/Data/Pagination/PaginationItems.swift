@@ -54,3 +54,29 @@ struct PaginationFold: Hashable {
         return (beside + ends).filter { counts.insert($0.count(of: pages)).inserted }
     }
 }
+
+/// A button of a row of pages besides their numbers, by the name it is tagged and reported with.
+enum PaginationStep: String {
+    case first
+    case previous
+    case next
+    case last
+
+    /// Whether it goes towards the first page.
+    var isBack: Bool { self == .first || self == .previous }
+}
+
+/// What of a row of pages the keyboard's focus can be on.
+enum PaginationStop: Hashable {
+    case step(PaginationStep)
+    case page(Int)
+
+    /// What the focus goes to from here on a page, or nil where it stays: a button at the end it goes towards can no
+    /// longer be pressed, and would drop it. The page on screen takes it, and in a row without numbers the button on
+    /// the other side.
+    func onward(at page: Int, of pages: Int, isNumbered: Bool) -> PaginationStop? {
+        guard case .step(let step) = self, page == (step.isBack ? 1 : pages) else { return nil }
+        if isNumbered { return .page(page) }
+        return pages > 1 ? .step(step.isBack ? .next : .previous) : nil
+    }
+}

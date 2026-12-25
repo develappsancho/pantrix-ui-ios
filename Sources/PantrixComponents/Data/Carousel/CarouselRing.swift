@@ -1,3 +1,5 @@
+import CoreGraphics
+
 /// How a carousel's slides stand in the pages it scrolls through.
 ///
 /// In a row a slide is the page of its own number. In a ring, where the last slide goes on to the first, there are more
@@ -41,4 +43,8 @@ struct CarouselRing: Hashable {
     func beside(_ slide: Int, steps: Int) -> Int {
         turns ? ((slide + steps) % count + count) % count : min(max(0, slide + steps), max(0, count - 1))
     }
+
+    /// The slide whose dot is so far along the row of them, a share of it, each in the middle of an even part: the
+    /// first or the last for a place past the row's ends.
+    func dot(at share: CGFloat) -> Int { min(max(0, Int((share * CGFloat(count)).rounded(.down))), max(0, count - 1)) }
 }

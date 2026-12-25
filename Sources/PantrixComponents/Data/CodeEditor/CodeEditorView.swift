@@ -34,8 +34,12 @@ final class CodeEditorView: UIView {
     private var widest: CGFloat = 0
     private var reading: Task<Void, Never>?
     private var searching: Task<Void, Never>?
-    /// The place in the text a pointer is over.
+    /// The place in the text a pointer is over, or was before it came to the message that opened there.
     private var hover: Int?
+    /// Whether a pointer is over the message that is shown.
+    private var isNoteHeld = false
+    /// What has the message go a moment after the pointer left the words it is about.
+    private var leaving: Task<Void, Never>?
     /// The bracket by the caret and the one it pairs with.
     private var match: (near: Int, far: Int)?
     /// Whether Escape was the last key: a Tab after it leaves the editor instead of indenting.
@@ -85,6 +89,7 @@ final class CodeEditorView: UIView {
     deinit {
         reading?.cancel()
         searching?.cancel()
+        leaving?.cancel()
     }
 
     // MARK: What it is given
@@ -94,6 +99,7 @@ final class CodeEditorView: UIView {
         let isSetAnew = !look.isSetAs(self.look)
         let isColouredAnew =
             look.paint != self.look.paint || marks.lines.mapValues(\.tone) != self.marks.lines.mapValues(\.tone)
+            || marks.descriptions != self.marks.descriptions
         self.look = look
         self.marks = marks
         self.isEditable = isEnabled && isEditable
@@ -311,6 +317,13 @@ final class CodeEditorView: UIView {
                 let font = token.kind == .comment ? look.type.slantedFont : look.type.font
                 storage.addAttribute(.font, value: font, range: run)
             }
+            // A screen reader says what a mark means after the words it reads of the line.
+            for told in marks.descriptions[line] ?? [] {
+                // The marks are those of the text before the last change, until the app gives them anew.
+                let part = told.range.clamped(to: 0..<range.count)
+                let place = (range.lowerBound + part.lowerBound)..<(range.lowerBound + part.upperBound)
+                storage.addAttribute(.accessibilityTextCustom, value: told.words, range: NSRange(place))
+            }
         }
         storage.endEditing()
         isWriting = false
@@ -385,6 +398,7 @@ final class CodeEditorView: UIView {
             !bounds.isEmpty,
             visibleLines.contains(shown.line)
         else {
+            isNoteHeld = false
             if screen.note != nil { screen.note = nil }
             return
         }
@@ -395,10 +409,37 @@ final class CodeEditorView: UIView {
 
     @objc private func hovered(_ pointer: UIHoverGestureRecognizer) {
         let isOver = pointer.state == .began || pointer.state == .changed
-        let place = isOver ? place(at: pointer.location(in: self)) : nil
+        point(at: isOver ? place(at: pointer.location(in: self)) : nil)
+    }
+
+    /// Takes the place a pointer came to. Its message shows at once, and the one it left stays for a moment: on its way
+    /// there the pointer passes over other words, or over none.
+    func point(at place: Int?) {
+        guard !isNoteHeld else { return }
+        leaving?.cancel()
         guard place != hover else { return }
-        hover = place
-        note()
+        let document = state.document
+        func hasMessage(_ place: Int?) -> Bool {
+            place.flatMap { marks.stretch(at: $0, in: document) }?.mark.message != nil
+        }
+        guard hasMessage(hover), !hasMessage(place) else {
+            hover = place
+            return note()
+        }
+        leaving = Task { [weak self] in
+            guard (try? await Task.sleep(for: .milliseconds(300))) != nil, let self else { return }
+            self.hover = place
+            self.note()
+        }
+    }
+
+    /// Has the message stay while a pointer is over it, for its actions to be pressed. One that slips off it has the
+    /// same moment to come back.
+    func holdNote(_ isHeld: Bool) {
+        guard isHeld != isNoteHeld else { return }
+        isNoteHeld = isHeld
+        leaving?.cancel()
+        if !isHeld { point(at: nil) }
     }
 
     /// Brings the lines the state asks for onto the screen, as little as that takes.

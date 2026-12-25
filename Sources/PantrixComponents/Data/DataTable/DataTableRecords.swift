@@ -17,7 +17,7 @@ struct TableRecords<Row>: View {
             } else if table.rows.isEmpty {
                 NoRows(look: look, content: options.empty)
             } else {
-                RowsScroll(isLong: table.isLong, keys: table.keys, state: state) {
+                RowsScroll(isLong: table.isLong, keys: table.keys, state: state, look: look, columns: nil) {
                     ForEach(table.rows.indices, id: \.self) { index in
                         TableRecord(table: table, row: table.at(index, options), look: look, acts: acts)
                             .id(table.keys[index])
@@ -60,6 +60,7 @@ struct TableRecords<Row>: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(look.theme.strings.loading)
         .pantrixTestTag(look.tag("State", "loading"))
+        .frame(maxHeight: look.bodyHeight, alignment: .top)
     }
 }
 

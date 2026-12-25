@@ -39,19 +39,29 @@ final class SidewaysScroll {
     }
 
     /// Brings what lies between two places of the parts into the window, no further than it has to go.
-    func reveal(_ span: ClosedRange<CGFloat>) {
+    ///
+    /// - Parameters:
+    ///   - span: The two places, from the parts' start.
+    ///   - animated: Whether the parts glide there.
+    func reveal(_ span: ClosedRange<CGFloat>, animated: Bool = false) {
         halt()
-        if span.lowerBound < offset {
-            move(by: span.lowerBound - offset)
-        } else if span.upperBound > offset + window {
-            move(by: min(span.upperBound - window, span.lowerBound) - offset)
-        }
+        let way = Self.way(to: span, from: offset, window: window)
+        if animated { _ = step(by: way) } else { move(by: way) }
+    }
+
+    /// How far the parts have to go for a span of them to be in the window: nothing where it is, else the shorter way,
+    /// and of a span wider than the window as far as its start.
+    nonisolated static func way(to span: ClosedRange<CGFloat>, from offset: CGFloat, window: CGFloat) -> CGFloat {
+        if span.lowerBound < offset { return span.lowerBound - offset }
+        guard span.upperBound > offset + window else { return 0 }
+        return min(span.upperBound - window, span.lowerBound) - offset
     }
 
     /// Stops the parts where they are.
     func halt() {
         glide?.stop()
         glide = nil
+        left = 0
         if isMoving { isMoving = false }
     }
 
@@ -85,7 +95,6 @@ final class SidewaysScroll {
             self.left -= share
             return self.move(by: share) != 0 && self.left != 0
         } done: { [weak self] in
-            self?.left = 0
             self?.halt()
         }
         return true

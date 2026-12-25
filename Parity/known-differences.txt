@@ -17,6 +17,8 @@ com.pantrixui.foundation.platform/LocalPantrixWindowTitleFormat # iOS shows no w
 com.pantrixui.foundation.l10n/PantrixStrings*.dropFilesHere # Said where a pointer drags files in; a phone is asked to choose first
 com.pantrixui.foundation.l10n/PantrixStrings*.orChooseFiles # Said where a pointer drags files in; a phone is asked to choose first
 com.pantrixui.foundation.l10n/PantrixStrings*.saveFile # The title of the desktop's window
+PantrixFoundation/PantrixStrings.Words.expand # Compose tells a screen reader that a thing opens, which names it by itself; VoiceOver lists an action by the app's own name
+PantrixFoundation/PantrixStrings.Words.collapse # Compose tells a screen reader that a thing closes, which names it by itself; VoiceOver lists an action by the app's own name
 com.pantrixui.foundation.token.typography/PantrixTypefaceGate* # A font is read where it is asked for
 com.pantrixui.foundation.token.typography/areTypefacesLoaded # A font is read where it is asked for
 com.pantrixui.foundation.token.typography/isPantrixTypefaceLoaded # A font is read where it is asked for
@@ -141,6 +143,8 @@ com.pantrixui.components.data.datatable/DataTableState.Companion.saver # @SceneS
 com.pantrixui.components.data.diffview/DiffLine.copy # A line is a value whose parts are set
 PantrixComponents/PantrixSlotBuilder* # Builds a table's slots that are told a row
 PantrixComponents/PantrixDataTableState.scrollToRow # Kotlin's `listState` does it
+PantrixComponents/PantrixDataTableStyle.fillsHeight # Compose tells a height that is meant from one that is the most; SwiftUI does not, and the style says which
+PantrixComponents/PantrixDataTableStyle(fillsHeight) # Said as on the style's own field
 PantrixComponents/EnvironmentValues.pantrixGraphCard # Kotlin's `node` is written in the card's scope
 
 # The charts.

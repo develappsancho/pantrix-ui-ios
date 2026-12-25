@@ -88,4 +88,42 @@ final class PointerTests: StageCase {
         edge.at(0.5, 0.5).click(forDuration: 0.1, thenDragTo: edge.at(0.5, 0.5).withOffset(CGVector(dx: 80, dy: 0)))
         XCTAssertEqual(part("DataTable_people.Header_length").frame.minX, second.minX + 80, accuracy: 8)
     }
+
+    func testACarouselsButtonsComeAndGoWithThePointer() {
+        open("pointer")
+        let next = part("Carousel_slides.Control_next")
+        XCTAssertFalse(next.exists)
+        let carousel = self["Carousel", "slides"]
+        // A click brings the pointer there too, for a moment even on a simulator that no window shows.
+        carousel.at(0.5, 0.3).click()
+        XCTAssertTrue(next.exists, tree)
+        let height = carousel.frame.height
+        app.staticTexts["said"].click()
+        XCTAssertTrue(next.waitForNonExistence(timeout: 5), tree)
+        XCTAssertEqual(carousel.frame.height, height, "what is under the carousel stays where it is")
+    }
+
+    func testAPointerPressesTheDotOfASlide() {
+        open("pointer")
+        let dots = part("Carousel_slides.Indicator_position")
+        dots.at(0.875, 0.5).click()
+        expect("page 3, pressed 0")
+        dots.at(0.375, 0.5).click()
+        expect("page 1, pressed 0")
+    }
+
+    func testAMessageStaysUnderThePointer() {
+        open("marks")
+        // The word the mark is on, past the number of its line.
+        self["CodeEditor", "code"].at(0, 0).withOffset(CGVector(dx: 105, dy: 20)).hover()
+        let action = part("CodeEditor_code.NoteAction_1")
+        XCTAssertTrue(action.waitForExistence(timeout: 5), tree)
+        action.hover()
+        sleep(1)
+        XCTAssertTrue(action.exists, "it stays while the pointer is on it")
+        action.click()
+        expect("fixed 1")
+        app.staticTexts["said"].hover()
+        XCTAssertTrue(action.waitForNonExistence(timeout: 5), tree)
+    }
 }
