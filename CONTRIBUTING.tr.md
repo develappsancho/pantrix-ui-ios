@@ -177,7 +177,9 @@ sahibi çıkarır; araçlardan hiçbiri commit, etiket ya da push yapmaz.
 3. `./pantrix release try 1.1.0 --revision <commit>` kendine ait hiçbir şeyi olmayan, paketi GitHub'dan alan bir uygulama kurar ve
    açar.
 4. Commit etiketlenir, etiket gönderilir. Bir etiket sonra yerinden oynamaz: uygulamaların kilit dosyaları onu tutar.
-5. `./pantrix release notes 1.1.0` notları değişiklik günlüğünden yazar ve onları yayımlayan komutu verir.
+5. `./pantrix release documents 1.1.0` kod asistanları için belgeleri etiketten tek bir dosyaya yazar; site onu okur:
+   `pantrix-ui-ios-documents-1.1.0.zip`.
+6. `./pantrix release notes 1.1.0` notları değişiklik günlüğünden yazar ve onları o dosyayla birlikte yayımlayan komutu verir.
 
 ## Diller
 

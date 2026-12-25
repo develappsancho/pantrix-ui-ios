@@ -176,7 +176,10 @@ upload. The maintainer makes it, and nothing in the tools commits, tags or pushe
 3. `./pantrix release try 1.1.0 --revision <commit>` makes an app with nothing of its own that takes the package from GitHub, and
    opens it.
 4. The commit is tagged and the tag pushed. A tag never moves afterwards: the lock files of apps hold it.
-5. `./pantrix release notes 1.1.0` writes the notes out of the changelog, and gives the command that publishes them.
+5. `./pantrix release documents 1.1.0` writes the documents for coding assistants out of the tag into one file, which the
+   site reads: `pantrix-ui-ios-documents-1.1.0.zip`.
+6. `./pantrix release notes 1.1.0` writes the notes out of the changelog, and gives the command that publishes them with that
+   file.
 
 ## Languages
 

@@ -43,6 +43,8 @@ let help = """
       ./pantrix release try <version> [--revision <commit>] [--stay] [--device <name or identifier>]
           Makes an app with nothing of its own that takes the package from GitHub, by the version's tag or by a commit,
           and opens it on a simulator. --stay leaves it open.
+      ./pantrix release documents <version>
+          Writes the tagged version's documents for coding assistants into one file, which is published with it.
       ./pantrix release notes <version>
           Writes the release's notes out of the changelog, and gives the command that publishes them.
       ./pantrix parity
@@ -136,12 +138,17 @@ do {
             let (findings, said) = try EmptyApp(repository: repository).run(taken, on: device, stays: stays)
             passed = check.report("An app that takes it from GitHub", findings)
             if !said.isEmpty { print("  \(said)") }
+        case "documents":
+            let documents = try release.assistantDocuments()
+            print("Written to \(documents). It goes up with the release; to one that is up already:")
+            print("  gh release upload \(arguments[1]) \(documents)")
         case "notes":
             let notes = try release.notes()
             print("Written to \(notes). To publish it:")
             let title = "Pantrix UI iOS \(arguments[1])"
-            print("  gh release create \(arguments[1]) --verify-tag --title \"\(title)\" --notes-file \(notes)")
-        default: throw Release.Problem(description: "it is release prepare, release try or release notes")
+            print("  gh release create \(arguments[1]) --verify-tag --title \"\(title)\" --notes-file \(notes) \\")
+            print("    build/release/\(release.documentsName)")
+        default: throw Release.Problem(description: "it is release prepare, try, documents or notes")
         }
     case "parity" where arguments.first == "follow":
         try ParityStore(repository: repository).follow(arguments.dropFirst().first, in: repository.compose).forEach {

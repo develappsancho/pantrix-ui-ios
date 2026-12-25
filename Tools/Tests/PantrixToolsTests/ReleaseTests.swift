@@ -72,6 +72,20 @@ struct ReleaseTests {
         #expect(Release.unwrapped(text) == "The first version.\n\n### Added\n\n- One that runs on.\n- Two.")
     }
 
+    @Test func `the documents' file is named by its version and holds them from its root on`() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "release-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pages = folder.appending(path: "written/pages")
+        try FileManager.default.createDirectory(at: pages, withIntermediateDirectories: true)
+        try "One".write(to: pages.appending(path: "button.md"), atomically: true, encoding: .utf8)
+        let release = try Release("1.2.0", of: Repository(root: folder))
+        let file = folder.appending(path: release.documentsName)
+        try Release.zip(folder.appending(path: "written"), into: file)
+        #expect(file.lastPathComponent == "pantrix-ui-ios-documents-1.2.0.zip")
+        let names = try Shell.run(["unzip", "-Z1", file.path]).split(separator: "\n")
+        #expect(names.contains("pages/button.md"))
+    }
+
     @Test func `the calls of an older dump are held against a newer one`() {
         let old = "A.init(_:size:) | init(_ text: String, size: Size = .medium)\nB | struct B\n"
         let new = "A.init(_:size:color:) | init(_ text: String, size: Size = .medium, color: Color? = nil)\n"

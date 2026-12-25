@@ -75,6 +75,7 @@ public struct Release {
             "Commit it: [RELEASE][Prepare \(version)], and push main.",
             "Try it as an app takes it: ./pantrix release try \(version) --revision <the commit>.",
             "Tag that commit and push the tag: git tag \(version) && git push origin \(version).",
+            "Write its documents: ./pantrix release documents \(version).",
             "Write the release: ./pantrix release notes \(version), and the command it gives."
         ]
     }
