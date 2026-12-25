@@ -156,3 +156,9 @@ yazılır.
     *   Öneri: tarih ve saat alanları, yazılan bir gün olmayınca kuralı versin; kalkan alan denetlenmesin.
     *   Durum: açık, karar sahibinin. Tarih burada düzeltildi (2026-12-25); ekrandan kalkan alan burada da böyle ve
         `ai/skills`'teki `forms.md` onu anlatıyor.
+*   [ ] **`PantrixTwoPane` panellerine kendi yerlerini söylemiyor (2026-12-25, 1.0.0'da).** Kodu okunarak bulundu.
+    *   Nerede: `container/twopane/TwoPane.kt`; ötekiler `container/common/ScaffoldPane.kt`, `PaneRoom`.
+    *   Ne: liste ve ayrıntı, destek paneli ve masa düzeni içindekilere panelin yerini pencere olarak veriyor; `PantrixTwoPane`'in
+        panelindeki bir görünüm `PantrixTheme.window`'da bütün pencereyi okuyor. Dar bir panelde geniş pencerenin düzeni çiziliyor.
+    *   Öneri: iki panel de `PaneRoom`'la sarılsın.
+    *   Durum: açık, karar sahibinin. Burada öyle yapıldı (2026-12-25).

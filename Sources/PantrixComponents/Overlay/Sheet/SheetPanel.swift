@@ -34,7 +34,11 @@ struct SheetPanel<Trailing: View, Content: View>: View {
                     .padding(.top, topInset)
                     .contentShape(.rect)
                     .modifier(MovedByPan(pan: headerPan))
-                contents.contentShape(.rect).modifier(MovedByPan(pan: contentPan)).layoutPriority(-1)
+                contents
+                    // For the drag alone: a screen reader would take it for the frame of a single thing in the sheet.
+                    .contentShape(.interaction, .rect)
+                    .modifier(MovedByPan(pan: contentPan))
+                    .layoutPriority(-1)
             }
             .padding(reached)
             .frame(

@@ -197,6 +197,43 @@ struct NavigationTests {
         }
     }
 
+    @Test func `a sidebar narrows by the room of the scaffold or the pane it stands in`() async throws {
+        func sidebar(_ key: String) -> some View {
+            PantrixSidebar(groups: groups, selected: .constant("home"), expanded: .constant([])) { isRail in
+                PantrixText(isRail ? "rail" : "column", tagKey: key)
+            }
+        }
+        let stage = try await Stage(size: CGSize(width: 1800, height: 800)) {
+            PantrixScaffold {
+                Color.clear
+            } sideBar: {
+                sidebar("wide")
+            }
+            PantrixScaffold {
+                Color.clear
+            } sideBar: {
+                sidebar("narrow")
+            }
+            .frame(width: 700)
+            PantrixScaffold {
+                Color.clear
+            } navigation: { _ in
+                sidebar("navigation")
+            }
+            .frame(width: 700)
+            PantrixTwoPane(firstSize: .fixed(900)) {
+                sidebar("pane")
+            } second: {
+                sidebar("half")
+            }
+        }
+        try await stage.view.settle { (try? stage.element("Text_pane").label) == "rail" }
+        #expect(try stage.element("Text_wide").label == "column")
+        #expect(try stage.element("Text_narrow").label == "rail")
+        #expect(try stage.element("Text_navigation").label == "rail")
+        #expect(try stage.element("Text_half").label == "rail")
+    }
+
     @Test func `a long count on a rail's icon stays in the rail`() async throws {
         let (outside, inside) = (Box(CGRect.zero), Box(CGRect.zero))
         func badge(_ width: CGFloat) -> some View {

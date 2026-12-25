@@ -3,7 +3,8 @@ import SwiftUI
 
 /// How a section of a sidebar that is a rail shows its destinations.
 public enum PantrixSidebarFlyout: CaseIterable, Hashable, Sendable {
-    /// In a card beside the rail, over the page.
+    /// In a card beside the rail, over the page: while a pointer rests on the section, or from a press on until it is
+    /// closed.
     case popup
     /// In a column of its own beside the rail, which moves the page.
     case panel
@@ -12,7 +13,12 @@ public enum PantrixSidebarFlyout: CaseIterable, Hashable, Sendable {
 /// The column at the start of a wide window with all of the app's destinations, in groups and sections that open.
 ///
 /// Where the room beside it would be narrower than an expanded window the sidebar is a rail of icons, unless `adaptive`
-/// is false: a section of the rail shows its destinations in a card or in a column of its own.
+/// is false: a section of the rail shows its destinations in a card or in a column of its own. The room is that of the
+/// window, or of the `PantrixScaffold` or the pane the sidebar stands in. In a box of the app's own a
+/// `PantrixWindowFrame` says how large that is.
+///
+/// The up and the down arrow of a keyboard take the focus from one row to the next, the ones that stay in view after
+/// the rest, and Home and End to the first and the last. None of them chooses a row.
 ///
 /// ```swift
 /// PantrixSidebar(
@@ -30,6 +36,8 @@ public struct PantrixSidebar<Header: View, Footer: View>: View {
     @Environment(\.pantrixWindow) private var window
     /// The section whose column stands beside the rail.
     @State private var panel: String?
+    /// The row that has the keyboard's focus.
+    @FocusState private var focused: String?
     @Binding private var selected: String?
     @Binding private var expanded: Set<String>
     private let groups: [PantrixSidebarGroup]
@@ -110,11 +118,17 @@ public struct PantrixSidebar<Header: View, Footer: View>: View {
             paint: SidebarPaint(colors, in: theme.colors),
             text: textStyle ?? theme.typography.label,
             title: titleTextStyle ?? theme.typography.caption.merged(with: PantrixTextStyle(weight: .bold)),
-            tag: around.tag("Sidebar", tagKey)
+            tag: around.tag("Sidebar", tagKey),
+            focused: $focused
         )
         let motion = theme.motion
         HStack(spacing: 0) {
             column(look, isRail: isRail)
+                .walkedByArrows(
+                    $focused,
+                    among: groups.walked(expanded: expanded, pinned: footerItems, isRail: isRail),
+                    along: .vertical
+                )
                 .frame(width: isRail ? resolved.collapsedWidth : width)
                 .clearOfWindowControls(.top)
                 .background(look.paint.container)
@@ -213,16 +227,25 @@ public struct PantrixSidebar<Header: View, Footer: View>: View {
 
     private func panelColumn(_ section: PantrixSidebarItem, _ look: SidebarLook) -> some View {
         SidebarPanel(section: section, selected: selected, look: look) {
-            panel = nil
+            close(section)
             select($0, look, true)
         }
-        .onShortcut(PantrixShortcut(.escape)) { panel = nil }
+        .walkedByArrows($focused, among: section.children.walked, along: .vertical)
+        .onShortcut(PantrixShortcut(.escape)) { close(section) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(section.label)
-        .accessibilityAction(.escape) { panel = nil }
+        .accessibilityAction(.escape) { close(section) }
+        // Opened by the keyboard, the column has the focus. A finger leaves it where it was.
+        .task(id: section.key) { if focused == section.key { focused = section.children.walked.first } }
         .pantrixTestTag(around.partTag("Panel", section.tagKey ?? section.key, at: 0, in: look.tag))
         .transition(.opacity.combined(with: .move(edge: .leading)))
         .zIndex(-1)
+    }
+
+    /// Closes the column a section has beside the rail, and gives the section's row the focus the column had.
+    private func close(_ section: PantrixSidebarItem) {
+        if let focused, section.children.contains(where: { $0.key == focused }) { self.focused = section.key }
+        panel = nil
     }
 
     // MARK: What happens

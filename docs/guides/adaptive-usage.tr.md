@@ -73,8 +73,9 @@ struct AppFrame: View {
 
 - Bakılan genişlik scaffold'un kendisininkidir. Gezinme başka bir genişlikte yer değiştirsin diye scaffold'a
   `PantrixScaffoldStyle(sideNavigationMinWidth: 700)` ver ya da stili bütün scaffold'lar için temaya koy.
-- Rayın yerinde tek başına bir `PantrixSidebar` da durabilir. Yanında 840 puntodan az yer kaldıkça kendiliğinden
-  ikonlardan bir ray olur; 248 puntoluk olağan genişliğiyle, 1088 puntodan itibaren açıktır.
+- Rayın yerinde tek başına bir `PantrixSidebar` da durabilir. Yanında scaffold'un 840 puntosundan azı kaldıkça
+  kendiliğinden ikonlardan bir ray olur; 248 puntoluk olağan genişliğiyle, 1088 puntoluk bir scaffold'dan itibaren
+  açıktır.
 - Gezinme yer değiştirirken scaffold'un içindeki ekran aynı görünüm olarak kalır. Yarım yazılmış bir metin yerinde
   durur.
 - Scaffold'un içinde `\.pantrixWindow` hâlâ pencerenin tamamıdır, yan menünün yanında kalan yer değil. Aşağıdaki
@@ -134,12 +135,12 @@ struct InboxScreen: View {
 | 1200 puntodan itibaren, `extra` verilmişse | Üç |
 | Kitap gibi tutulurken, her genişlikte | En az iki; kat yerinde buluşurlar |
 
-- Tek panelde, ayrıntının baştaki kenarından kaydırmak ve VoiceOver'ın kapatma hareketi listeye döndürür. İki panelde
-  geri uygulamanın kendisinindir.
+- Tek panelde, ayrıntının baştaki kenarından kaydırmak, Escape ve VoiceOver'ın kapatma hareketi listeye döndürür. İki
+  panelde geri uygulamanın kendisinindir.
 - `emptyDetail` yalnızca iki panel varken ve hiçbir öğe açık değilken kurulur. Bir ayarlar ekranı ilk bölümünü orada
   açar: `Color.clear.onAppear { settings.select("general") }`. Telefonda bu hiç çalışmaz, önce liste görünür.
 - `extra`, açık öğenin üçüncü panelidir. Onu durumun `showExtra()`'sı açar: üç panele yer varsa ayrıntının yanında,
-  yoksa ayrıntının üstünde bir sheet'te.
+  yoksa ayrıntının üstünde bir sheet'te. Tek panelde ayrıntıyı kapatanlar önce sheet'i kapatır.
 - `resizable: true` panellerin arasına bir tutamaç koyar. Genişlik durumun `listWidth`'inde durur.
 - Bırakıldığı yerde açılacak bir uygulama anahtarı kendisi `@SceneStorage`'da saklar ve
   `PantrixListDetailState(initialSelectedKey:)` ile geri verir.
@@ -216,6 +217,7 @@ struct CompareScreen: View {
   gelir; düz bir değerle gelmez.
 - Panellerin arasından bir kat yeri geçiyorsa paneller onun iki yanını alır; o zaman ne boyut ne de aradaki boşluk
   geçerlidir.
+- Bir panelin içindekiler, yukarıdaki scaffold'larda olduğu gibi, panelin boyutunu `\.pantrixWindow`'ları olarak okur.
 
 ## 6. Bir resmin yanında form
 

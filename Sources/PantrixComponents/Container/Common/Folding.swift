@@ -13,7 +13,15 @@ struct FoldEntry {
     var isDivider = false
     /// Whether it stands in the menu alone.
     var isAlwaysFolded = false
+    /// Whether it can be pressed, for a row that a keyboard's arrows walk.
+    var isEnabled = true
     let content: (_ form: Int) -> AnyView
+}
+
+/// A place in a row that a keyboard's arrows come to.
+enum FoldStop: Hashable {
+    case entry(String)
+    case menu
 }
 
 /// What of a row is shown, and in which form.
@@ -63,6 +71,12 @@ struct FoldPlan: Equatable {
         }
         return drawn
     }
+
+    /// The buttons that are shown and can be pressed, in the row's order, and the menu's after them.
+    func stops(of entries: [FoldEntry]) -> [FoldStop] {
+        let buttons = entries.filter { $0.isEnabled && !$0.isDivider && forms[$0.key] != nil }
+        return buttons.map { .entry($0.key) } + (hasMenu ? [.menu] : [])
+    }
 }
 
 /// A row that shows as much of itself as there is room for, and has a menu for the rest.
@@ -74,8 +88,11 @@ struct FoldingRow<More: View, Trailing: View>: View {
     var hasOwnMenu = false
     /// Whether the row fills the room it is given, its end at the room's.
     var fills = true
+    /// Whether a keyboard's arrows walk its buttons.
+    var isWalked = false
     @ViewBuilder let more: (_ folded: [String]) -> More
     @ViewBuilder let trailing: () -> Trailing
+    @FocusState private var focused: FoldStop?
 
     var body: some View {
         let plans = FoldPlan.all(start + end, hasOwnMenu: hasOwnMenu)
@@ -96,13 +113,17 @@ struct FoldingRow<More: View, Trailing: View>: View {
                     .frame(maxWidth: isParted ? .infinity : nil, alignment: .leading)
             }
             entries(plan.shown(of: end), plan)
-            if plan.hasMenu { more(plan.folded) }
+            if plan.hasMenu { more(plan.folded).focused($focused, equals: .menu) }
             if Trailing.self != EmptyView.self { trailing() }
         }
         .frame(maxWidth: isParted ? .infinity : nil, alignment: .trailing)
+        // Here, where it is known what of the row is shown.
+        .walkedByArrows($focused, among: isWalked ? plan.stops(of: start + end) : [], along: .horizontal)
     }
 
     private func entries(_ shown: [FoldEntry], _ plan: FoldPlan) -> some View {
-        ForEach(shown, id: \.key) { $0.content(plan.forms[$0.key] ?? 0) }
+        ForEach(shown, id: \.key) { entry in
+            entry.content(plan.forms[entry.key] ?? 0).focused($focused, equals: .entry(entry.key))
+        }
     }
 }

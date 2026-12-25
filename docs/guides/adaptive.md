@@ -234,9 +234,9 @@ struct OrdersTable: View {
 - Inside the reader `\.pantrixWindow` is still the window. Hand the room on with `.environment(\.pantrixWindow, room)`
   where everything inside is to go by it.
 
-The panes of `PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold` and `PantrixTabletopLayout` do that last step
-themselves: what stands in a pane reads the size of the pane as its window. The posture stays that of the whole window.
-`PantrixTwoPane` does not do it: what stands in its panes reads the window around.
+The panes of `PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold`, `PantrixTwoPane` and `PantrixTabletopLayout`
+do that last step themselves: what stands in a pane reads the size of the pane as its window. The posture stays that of
+the whole window.
 
 ## 9. The components that arrange themselves
 
@@ -245,7 +245,7 @@ These need no `if` in the app. The second column says what a component asks.
 | Component | Asks | What it does |
 | :--- | :--- | :--- |
 | `PantrixScaffold` with a `navigation` | Its own width, the fold, the column | Bottom under 600 points, leading edge from there on; bottom at any width where a fold lies across it; the column of an outer screen |
-| `PantrixSidebar` | The window's width | A rail of icons where less than 840 points would be left beside it |
+| `PantrixSidebar` | The width of the window, or of the scaffold or the pane it stands in | A rail of icons where less than 840 points would be left beside it |
 | `PantrixPageScaffold` | Its own width | Actions as icons in `compact`, written out from `medium` on; with `titlePlacement: .adaptive` the title over the content from `expanded` on |
 | `PantrixListDetailScaffold` | Its own room, the fold | One pane, two from `expanded` on, three from `large` on with an `extra`; two at the fold of a book |
 | `PantrixSupportingPaneScaffold` | Its own room, the fold | A sheet from the bottom, a sheet from the side in `medium`, a pane beside from `expanded` on; parted at any fold |
@@ -385,8 +385,8 @@ These are about where a value comes from. What a layout should do with it is in
   one pane. In a pane, ask what the scaffold tells: `isSinglePane`, `supportingPlace`.
 - **The posture in a pane.** `\.pantrixWindow` in a pane has the size of the pane and the folds of the window. In a
   book, `paneCount()` says two there although the pane is one half. Use `PantrixFoldsReader` in a pane.
-- **The sheet of a scaffold.** An extra or a supporting pane that is shown in a sheet reads the window around the
-  scaffold, not the room of the sheet.
+- **The sheet of a scaffold.** An extra or a supporting pane that is shown in a sheet reads the room of the sheet. In
+  `pantrixSheet` it is the window: that sheet stands over all of it.
 - **UIKit around SwiftUI.** In a `UIHostingController` that has a part of a screen, and in the system's own `.sheet` on
   an iPad, the window is larger than the content. Put a `PantrixWindowReader` round the content and hand its room on.
 

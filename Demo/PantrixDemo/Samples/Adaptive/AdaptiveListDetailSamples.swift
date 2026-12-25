@@ -18,9 +18,9 @@ import SwiftUI
 /// - **How many panes.** One in a `compact` or `medium` room, two from `expanded` on, three from `large` on where an
 ///   extra pane is given. Two at any width on a folding iPhone held like a book: the list and the detail meet at the
 ///   fold.
-/// - **Back in one pane.** While the detail is open, a swipe from its leading edge and VoiceOver's escape gesture call
-///   `back()`. The detail moves with the finger; let go too soon, it goes back to its place. The back button is the
-///   detail's own.
+/// - **Back in one pane.** While the detail is open, a swipe from its leading edge, Escape and VoiceOver's escape
+///   gesture call `back()`. The detail moves with the finger; let go too soon, it goes back to its place. The back
+///   button is the detail's own.
 /// - **In two panes back is the app's.** With the list beside it the scaffold leaves back alone; the screen's own back
 ///   runs.
 /// - **Empty detail.** In two panes, while no item is open, `emptyDetail` stands in the detail's place.
@@ -31,9 +31,11 @@ import SwiftUI
 ///   panes, elsewhere in a sheet that slides in from the trailing edge over the detail, in the scaffold's own room,
 ///   titled `extraTitle`. It stays open as the room changes, and is made anew as it goes from one place to the other:
 ///   what it has to remember is kept with the screen.
-/// - **Each pane a window.** What stands in the list, in the detail or in an extra pane beside them reads that pane's
-///   size as its window: `\.pantrixWindow` in the environment, its classes and the theme's `layout(for:)` answer for
-///   the pane. The posture stays the window's.
+/// - **The keyboard goes along.** A field that is typed into lets go of the keyboard as a pane or the sheet comes over
+///   it, and has it back as that goes.
+/// - **Each pane a window.** What stands in the list, in the detail, in an extra pane beside them or in the sheet reads
+///   that pane's size as its window: `\.pantrixWindow` in the environment, its classes and the theme's `layout(for:)`
+///   answer for the pane. The posture stays the window's.
 /// - **The panes' names.** `listTitle`, `detailTitle` and `extraTitle` are what VoiceOver calls the panes.
 /// - **The list's width.** `resizable: true` puts a handle between the panes: it is dragged, moved with the arrow keys
 ///   while it has the keyboard's focus, and VoiceOver can change its value. The width stays in the state's `listWidth`.
@@ -133,8 +135,9 @@ private struct AdaptiveListDetailSettingsSample: View {
 /// Pick "Wide": there is room for three panes, and the history stands beside the detail, at the end, with its title and
 /// close button inside it. Pick "Short": there is room for two, and the history shows in a sheet that slides in from
 /// the trailing edge over the detail, inside the scaffold. The sheet's title is `extraTitle` and the close button is
-/// the sheet's, so the pane leaves its own title out by `isExtraInSheet`. A press on the scrim, the close button and a
-/// drag towards the sheet's edge close it. In "Narrow" it opens in the sheet too.
+/// the sheet's, so the pane leaves its own title out by `isExtraInSheet`. A press on the scrim, the close button,
+/// Escape, a swipe from the scaffold's leading edge and a drag towards the sheet's edge close it. In "Narrow" it opens
+/// in the sheet too.
 ///
 /// With the sheet open, switch to "Wide": the history moves beside the detail and stays open. The pane is made anew
 /// there: whatever it has to remember from one place to the other is kept with the screen, as `contacts` is.

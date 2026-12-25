@@ -23,7 +23,7 @@ import SwiftUI
 ///   the theme's disabled text colour whatever colour is given.
 /// - **Keyboard.** With Full Keyboard Access, while a tab has the focus the arrow keys select the next or the previous
 ///   one and take the focus along; they go round from the last to the first, and the other way in a right-to-left
-///   layout.
+///   layout. Home and End select the first and the last tab, and Delete closes one that is given `onClose`.
 /// - **VoiceOver.** The row is read as a tab bar, and each tab says whether it is selected. The badge's description is
 ///   read after the label, as a part of the tab.
 /// - **Size.** A tab is 44 points tall, what a finger needs, and never less than that, whatever `height` the style is

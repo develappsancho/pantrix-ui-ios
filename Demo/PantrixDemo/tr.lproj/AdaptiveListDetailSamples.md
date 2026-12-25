@@ -5,12 +5,13 @@ Bir liste ve listede açılan öğenin ayrıntısı: yer varsa yan yana, yoksa b
 Ne açık olduğunu `PantrixListDetailState` tutar, ekran da onu `@State`'te: cihaz döndürülünce ve pencerenin boyutu değişince kaybolmaz. Liste bir öğeyi `select(_:)` ile açar, ayrıntı `back()` ile kapanır. Bırakıldığı yerde açılacak bir uygulama anahtarı kendisi saklar ve `initialSelectedKey` ile geri verir.
 
 - **Kaç panel.** `compact` ve `medium` bir yerde bir panel, `expanded`'dan itibaren iki, `large`'dan itibaren ekstra panel verilmişse üç. Kitap gibi tutulan katlanan bir iPhone'da her genişlikte iki: liste ve ayrıntı kat yerinde buluşur.
-- **Tek panelde geri.** Ayrıntı açıkken onun baştaki kenarından kaydırmak ve VoiceOver'ın kapatma hareketi `back()`'i çağırır. Ayrıntı parmakla birlikte kayar; erken bırakılırsa yerine döner. Geri düğmesi ayrıntının kendisinindir.
+- **Tek panelde geri.** Ayrıntı açıkken onun baştaki kenarından kaydırmak, Escape ve VoiceOver'ın kapatma hareketi `back()`'i çağırır. Ayrıntı parmakla birlikte kayar; erken bırakılırsa yerine döner. Geri düğmesi ayrıntının kendisinindir.
 - **İki panelde geri uygulamanındır.** Liste yanda dururken scaffold geriye dokunmaz; ekranın kendi geri davranışı çalışır.
 - **Boş ayrıntı.** İki panelde açık bir öğe yokken ayrıntının yerinde `emptyDetail` durur.
 - **Panellere söylenen.** Her panele bir `PantrixListDetailScope` verilir: `isSinglePane` tek panelde geri düğmesini, `isExtraInSheet` ekstra panelin başlığını göstermeyi seçtirir; `paneCount` kaç panele yer olduğunu söyler.
 - **Ekstra panel.** `extra` verilmişse `showExtra()` onu açar: üç panele yer varsa ayrıntının yanında, yoksa scaffold'un kendi yerinde, ayrıntının üstüne sondan kayarak gelen bir sheet'te, başlığı `extraTitle`. Yer değişince açık kalır, ama birinden ötekine geçerken yeniden kurulur: hatırlaması gereken ekranla birlikte tutulur.
-- **Her panel bir pencere.** Listenin, ayrıntının ve yanlarında duran ekstra panelin içindekiler o panelin ölçüsünü pencere olarak okur: ortamdaki `\.pantrixWindow`, sınıfları ve temanın `layout(for:)`'u panele göre cevap verir. Duruş pencerenin kalır.
+- **Klavye birlikte gider.** Yazılan bir alan, üstüne bir panel ya da sheet gelince klavyeyi bırakır, o gidince geri alır.
+- **Her panel bir pencere.** Listenin, ayrıntının, yanlarında ya da sheet'te duran ekstra panelin içindekiler o panelin ölçüsünü pencere olarak okur: ortamdaki `\.pantrixWindow`, sınıfları ve temanın `layout(for:)`'u panele göre cevap verir. Duruş pencerenin kalır.
 - **Panellerin adı.** `listTitle`, `detailTitle` ve `extraTitle` VoiceOver'ın panellere verdiği adlardır.
 - **Listenin genişliği.** `resizable: true` panellerin arasına bir tutamaç koyar: sürüklenir, klavyenin odağı ondayken ok tuşlarıyla kaydırılır, VoiceOver değerini değiştirebilir. Genişlik durumun `listWidth`'inde kalır.
 - **Durum korunur.** Yer değişip bir panelden ikiye geçilince liste ve açık ayrıntı aynı görünümler olarak kalır: kaydırma yeri, yazılan metin kaybolmaz.
@@ -34,7 +35,7 @@ Ayarların değerleri ayrıntıda değil, örnekte tutulur: `values`. Her bölü
 ## AdaptiveListDetailContacts: Kişiler ve yanlarında geçmişleri
 Bir kişinin yanında üçüncü bir panel: geçmişi. Ayrıntıdaki "Geçmiş" düğmesi `contacts.showExtra()` ile onu açar.
 
-"Geniş"i seç: üç panele yer vardır ve geçmiş ayrıntının yanında, sonda durur; başlığı ve kapatma düğmesi kendi içindedir. "Kısa"yı seç: iki panele yer vardır, geçmiş scaffold'un içinde, ayrıntının üstüne sondan kayarak gelen bir sheet'te görünür. Sheet'in başlığı `extraTitle`'dır ve kapatma düğmesi sheet'indir; panel kendi başlığını bu yüzden `isExtraInSheet`'e bakarak göstermez. Scrim'e basmak, kapatma düğmesi ve sheet'i kenarına doğru sürüklemek onu kapatır. "Dar"da da sheet'te açılır.
+"Geniş"i seç: üç panele yer vardır ve geçmiş ayrıntının yanında, sonda durur; başlığı ve kapatma düğmesi kendi içindedir. "Kısa"yı seç: iki panele yer vardır, geçmiş scaffold'un içinde, ayrıntının üstüne sondan kayarak gelen bir sheet'te görünür. Sheet'in başlığı `extraTitle`'dır ve kapatma düğmesi sheet'indir; panel kendi başlığını bu yüzden `isExtraInSheet`'e bakarak göstermez. Scrim'e basmak, kapatma düğmesi, Escape, scaffold'un baştaki kenarından kaydırmak ve sheet'i kenarına doğru sürüklemek onu kapatır. "Dar"da da sheet'te açılır.
 
 Sheet açıkken "Geniş"e geç: geçmiş ayrıntının yanına geçer ve açık kalır. Panel orada yeniden kurulur: bir yerden ötekine hatırlaması gereken ne varsa, `contacts` gibi, ekranla birlikte tutulur.
 

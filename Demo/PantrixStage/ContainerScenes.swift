@@ -148,3 +148,130 @@ struct FootScene: View {
         }
     }
 }
+
+/// A field in each of three panes, of which a phone shows one at a time: which of them the keys go to as one opens over
+/// another.
+struct OverScene: View {
+    @State private var orders = PantrixListDetailState()
+    @State private var search = ""
+    @State private var reply = ""
+    @State private var tag = ""
+    @State private var room: CGFloat = 0
+
+    private var shown: String {
+        orders.selectedKey == nil ? "list" : orders.isExtraVisible ? "sheet \(Int(room))" : "detail"
+    }
+
+    var body: some View {
+        // Not in the scenes' frame: a pane is swiped away from the edge of the screen.
+        VStack(alignment: .leading, spacing: 0) {
+            PantrixText("\(search)|\(reply)|\(tag) \(shown)").accessibilityIdentifier("said")
+            PantrixListDetailScaffold(state: orders, extraTitle: "Tags", tagKey: "orders") { _ in
+                pane($search, "search")
+                PantrixButton("Open", tagKey: "open") { orders.select("one") }.padding(.leading, 120)
+            } detail: { _, _ in
+                VStack(alignment: .leading) {
+                    pane($reply, "reply")
+                    PantrixButton("Tags", tagKey: "tags") { orders.showExtra() }
+                }
+            } extra: { _, _ in
+                VStack(alignment: .leading) {
+                    pane($tag, "tag")
+                    PantrixText("What the order is found by.").padding(24)
+                }
+                .background { RoomReader { room = $0 } }
+            }
+        }
+    }
+
+    private func pane(_ text: Binding<String>, _ key: String) -> some View {
+        PantrixTextField(text: text, label: key.capitalized, tagKey: key).padding(.horizontal, 24).padding(.top, 60)
+    }
+
+    /// Reads how wide the window is that a pane is told.
+    private struct RoomReader: View {
+        @Environment(\.pantrixWindow.size.width) private var width
+        let tell: (CGFloat) -> Void
+
+        var body: some View { Color.clear.onChange(of: width, initial: true) { tell(width) } }
+    }
+}
+
+/// Two panes with less room between them than a finger needs: what stands at their edges is pressed and scrolled there.
+struct GripScene: View {
+    @State private var size = PantrixPaneSize.fixed(160)
+    @State private var pressed = 0
+
+    var body: some View {
+        SceneFrame("pressed \(pressed)") {
+            PantrixTwoPane(firstSize: $size, gap: 4, tagKey: "halves") {
+                Color.blue.opacity(0.2)
+            } second: {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ForEach(1..<31) { row in
+                            Button {
+                                pressed = row
+                            } label: {
+                                PantrixText("Row \(row)").frame(maxWidth: .infinity, minHeight: 60).contentShape(.rect)
+                            }
+                            .accessibilityIdentifier("row_\(row)")
+                        }
+                    }
+                }
+            }
+            .frame(height: 400)
+        }
+    }
+}
+
+/// An alert with a small button, which a finger presses past its edges.
+struct AlertScene: View {
+    @State private var count = 0
+
+    var body: some View {
+        SceneFrame("pressed \(count)") {
+            PantrixAlert("Your card runs out this month.", title: "Check your payment", tagKey: "card") {
+                PantrixButton("Update", variant: .outline, size: .small, tagKey: "update") { count += 1 }
+            }
+        }
+    }
+}
+
+/// A rail whose sections open beside it: in a card under a pointer, and in a column.
+struct RailScene: View {
+    @State private var page: String? = "home"
+
+    var body: some View {
+        // Not in the scenes' frame: a rail is as tall as its window.
+        VStack(alignment: .leading, spacing: 0) {
+            PantrixText(page ?? "none").accessibilityIdentifier("said")
+            HStack(spacing: 0) {
+                rail(.popup, "cards")
+                rail(.panel, "columns")
+                Color.clear
+            }
+        }
+    }
+
+    private func rail(_ flyout: PantrixSidebarFlyout, _ key: String) -> some View {
+        PantrixSidebar(
+            groups: [
+                .init(items: [
+                    .init(key: "home", label: "Home", icon: .inbox),
+                    .init(
+                        key: "reports",
+                        label: "Reports",
+                        icon: .file,
+                        children: [.init(key: "sales", label: "Sales"), .init(key: "stock", label: "Stock")]
+                    )
+                ])
+            ],
+            selected: $page,
+            expanded: .constant([]),
+            collapsed: true,
+            flyout: flyout,
+            tagKey: key
+        )
+    }
+}

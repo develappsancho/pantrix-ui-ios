@@ -192,6 +192,16 @@ struct OverlayTests {
         #expect(!stage.has("Tooltip_refresh"))
     }
 
+    @Test func `a single field in a sheet stands where it is drawn`() async throws {
+        let stage = try await Stage {
+            Color.clear.pantrixSheet(visible: .constant(true), title: "Tag", tagKey: "tag") {
+                PantrixTextField(text: .constant(""), label: "Name", tagKey: "name").padding(16)
+            }
+        }
+        try await stage.view.settle { stage.has("TextField_name") }
+        #expect(try stage.element("TextField_name").frame.height < 120)
+    }
+
     @Test func `a select says the note after its choice`() async throws {
         let stage = try await Stage {
             PantrixSelect(

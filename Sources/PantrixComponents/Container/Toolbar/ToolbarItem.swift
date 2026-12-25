@@ -139,6 +139,14 @@ public struct PantrixToolbarItem {
 
     var isDivider: Bool { if case .divider = kind { true } else { false } }
 
+    /// Whether the item can be pressed now, which a line cannot.
+    var isEnabled: Bool {
+        switch kind {
+        case .button(let press, _, _), .iconButton(let press), .menu(let press, _, _): press.isEnabled
+        case .divider: false
+        }
+    }
+
     /// How many forms the item has: its words, and its icon alone.
     var forms: Int {
         switch kind {

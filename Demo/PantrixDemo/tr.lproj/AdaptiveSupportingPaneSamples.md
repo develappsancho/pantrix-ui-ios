@@ -5,13 +5,14 @@ Ekranın asıl içeriği ve onu destekleyen bir panel: belge ve yorumları, graf
 Ne gösterildiğini `PantrixSupportingPaneState` tutar, ekran da onu `@State`'te: cihaz döndürülünce ve pencerenin boyutu değişince kaybolmaz. `show()` ve `hide()` paneli o anki yerine göre açar ve kapatır.
 
 - **Yanda.** Geniş bir yerde destek paneli baştan açıktır; `hide()` onu kaldırır, ana içerik bütün yeri alır. Geri uygulamanındır: scaffold dokunmaz.
-- **Dar yerde sheet.** `presentation` varsayılanı `.sheet`: destek paneli scaffold'un kendi yerinde, ana içeriğin üstünde bir sheet'te açılır. `compact` bir yerde, dik tutulan bir iPhone'da, alttan gelir ve aşağı sürüklenince kapanır; daha geniş bir yerde yandan gelir ve o yana sürüklenince kapanır. Başlığı `supportingTitle`, yanında bir kapatma düğmesi durur; scrim'e basmak da kapatır.
-- **Dar yerde ana içeriğin yerinde.** `.pane` destek panelini ana içeriğin yerine, sondan kaydırarak getirir. Baştaki kenarından kaydırmak, panel parmakla gider, ve VoiceOver'ın kapatma hareketi ana içeriğe döndürür.
+- **Dar yerde sheet.** `presentation` varsayılanı `.sheet`: destek paneli scaffold'un kendi yerinde, ana içeriğin üstünde bir sheet'te açılır. `compact` bir yerde, dik tutulan bir iPhone'da, alttan gelir ve aşağı sürüklenince kapanır; daha geniş bir yerde yandan gelir ve o yana sürüklenince kapanır. Başlığı `supportingTitle`, yanında bir kapatma düğmesi durur; scrim'e basmak, scaffold'un baştaki kenarından kaydırmak, Escape ve VoiceOver'ın kapatma hareketi de kapatır.
+- **Dar yerde ana içeriğin yerinde.** `.pane` destek panelini ana içeriğin yerine, sondan kaydırarak getirir. Baştaki kenarından kaydırmak, panel parmakla gider, Escape ve VoiceOver'ın kapatma hareketi ana içeriğe döndürür.
+- **Klavye birlikte gider.** Ana içerikte yazılan bir alan, üstüne panel gelince klavyeyi bırakır, panel gidince geri alır.
 - **Yer değişince.** Pencere daralınca sheet kendiliğinden açılmaz, ana içeriği örtmez. Üstte açık olan destek paneli pencere genişleyince yanda kalır.
 - **Panellere söylenen.** Her panele bir `PantrixSupportingPaneScope` verilir: `supportingPlace` destek panelinin nerede olduğunu (`.beside`, `.sheet`, `.inPlaceOfMain`), `isSupportingShown` görünüp görünmediğini söyler. Yanda panel kendi başlığını ve gizle düğmesini çizer; sheet'te başlık scaffold'undur.
 - **Genişliği değişebilir.** `resizable: true` yan yana duran panellerin arasına bir tutamaç koyar: sürüklenir, klavyenin odağı ondayken ok tuşlarıyla kaydırılır, VoiceOver değerini değiştirebilir. Genişlik durumun `supportingWidth`'inde kalır.
 - **Katlanan iPhone.** Kitap gibi tutulunca iki panel her genişlikte kat yerinde buluşur; masaya konunca ana içerik kat yerinin üstünde, destek paneli altında durur.
-- **Her panel bir pencere.** Ana içerikte ya da onun yanında veya yerinde duran destek panelinde ne varsa, o panelin ölçüsünü pencere olarak okur: ortamdaki `\.pantrixWindow`.
+- **Her panel bir pencere.** Ana içerikte ya da, nerede durursa dursun, destek panelinde ne varsa, o panelin ölçüsünü pencere olarak okur: ortamdaki `\.pantrixWindow`.
 - **Durum korunur.** Yer değişirken ana içerik aynı görünüm olarak kalır: kaydırma yeri, yazılan metin kaybolmaz. Destek paneli her açılışında ve yandan sheet'e geçerken yeniden kurulur: yazılan yorum, seçilen filtre ekranla birlikte tutulur ve panele verilir.
 - **Başta.** Stildeki `side: .start` destek panelini ana içeriğin başına koyar: bir sohbetin konuşmaları gibi. Yan sheet'i de o yandan gelir.
 - **Okuma yönü.** Sağdan sola düzende sondaki destek paneli soldadır, baştaki sağdadır.

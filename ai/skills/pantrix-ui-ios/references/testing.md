@@ -81,7 +81,9 @@ struct SignUpFormTests {
     private func type(_ text: String, in field: UITextField, of screen: HostedView) async throws {
         #expect(field.becomeFirstResponder())
         field.insertText(text)
-        try await screen.settle { field.text == text }
+        // The field has the text at once, and the screen's binding a moment later.
+        await screen.settle()
+        #expect(field.text == text)
     }
 }
 ```
@@ -91,6 +93,7 @@ struct SignUpFormTests {
 | `HostedView(size:content:)` | Shows the view in a window of its own, an iPhone's size unless told |
 | `element(tagged:)`, `elements` | What VoiceOver finds: `tag`, `label`, `value`, `traits`, `isEnabled`, `frame`; dialogs, sheets and menus too |
 | `activate(_:)` | Presses by the tag, as VoiceOver does, and lets SwiftUI draw |
+| `settle()` | Lets SwiftUI draw what changed: after each `insertText`, or the next press finds the old value |
 | `settle(until:)` | Waits until something holds, two seconds at the most: for what a `Task` does after a press |
 | `fields`, `inputs` | UIKit's own fields, of one line and of any, to type into |
 | `adjust(_:larger:)`, `act(_:on:)`, `escape()`, `resize(to:)` | A step, a named action, the way out of an overlay, another window |
@@ -98,6 +101,8 @@ struct SignUpFormTests {
 - **The main actor.** Views and all stand-ins but the clock belong to it. `HostedView.swift` is written for a target
   whose Default Actor Isolation is `MainActor`; in another the compiler warns in that file, and each test type is
   written `@MainActor`.
+- **An overlay's tags** have the scope of the view its modifier is written on. `.pantrixDialog` on the page itself makes
+  `Dialog_delete`; inside a page with `tagKey: "orders"` it is `orders.Dialog_delete`. A snackbar's are those of its host.
 - **An activation is no touch.** It reaches a button that something lies over: a UI test says whether a finger does.
 - **`findings.settled()`** waits as long as the slowest check takes. `findings.all` is empty right after the start.
 - **A tag is not found:** `pantrixTags(in: screen.elements.map(\.tag))` lists what is there.

@@ -44,6 +44,13 @@ class StageCase: XCTestCase {
         app.descendants(matching: .any).matching(hasPantrixTag(component, tagKey: key)).firstMatch
     }
 
+    /// Waits until a field takes what is typed, or no longer does.
+    func expect(_ field: XCUIElement, hasFocus: Bool, line: UInt = #line) {
+        let isSo = NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: hasFocus))
+        let waiting = XCTNSPredicateExpectation(predicate: isSo, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [waiting], timeout: 5), .completed, tree, line: line)
+    }
+
     /// Something in the scene by its whole identifier.
     func part(_ identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch

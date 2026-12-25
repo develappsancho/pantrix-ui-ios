@@ -229,6 +229,8 @@ A dialog, a sheet, a modal, a popover, a menu and the command palette take the k
   keyboard stays away: it would cover what was chosen. A calendar that was opened with `⌥↓` on an attached keyboard
   gives the focus back.
 - A tooltip and a snackbar leave the keyboard where it is.
+- A pane that comes over another in `PantrixListDetailScaffold` or `PantrixSupportingPaneScaffold`, and the sheet of
+  either, do as a layer does: the field they cover lets go, and has the keyboard back as they go.
 
 A layer is not part of the page, so the page's `clearFocusOnTap()` does not hear a tap in it. A sheet or a dialog that
 holds a field of several lines or a number pad needs the modifier on its own content:

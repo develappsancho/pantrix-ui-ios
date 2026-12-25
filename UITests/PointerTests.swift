@@ -41,6 +41,29 @@ final class PointerTests: StageCase {
         expect("page 0, pressed 0")
     }
 
+    func testASectionOfARailOpensUnderAPointer() {
+        open("rail")
+        let section = part("Sidebar_cards.Section_reports")
+        let page = part("Sidebar_cards.Item_sales")
+        section.hover()
+        XCTAssertTrue(page.waitForExistence(timeout: 5), tree)
+        // The click of the pointer that brought the card up changes nothing.
+        section.click()
+        XCTAssertTrue(page.exists, tree)
+        // It stays while the pointer goes on to it, and leaves with the pointer.
+        page.hover()
+        XCTAssertFalse(page.waitForNonExistence(timeout: 1))
+        app.staticTexts["said"].hover()
+        XCTAssertTrue(page.waitForNonExistence(timeout: 5))
+        section.hover()
+        XCTAssertTrue(page.waitForExistence(timeout: 5), tree)
+        page.click()
+        expect("sales")
+        // A section that opens a column does that at a press alone.
+        part("Sidebar_columns.Section_reports").hover()
+        XCTAssertFalse(part("Sidebar_columns.Item_stock").waitForExistence(timeout: 1))
+    }
+
     func testAGraphIsTakenHoldOfByAPointer() {
         open("graph")
         let node = part("Graph_order.Node_order")

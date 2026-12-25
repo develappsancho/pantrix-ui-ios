@@ -27,7 +27,7 @@ private struct ClearOfWindowControls: ViewModifier {
 }
 
 /// The room the window's buttons take of a view's upper corner at the start, or none where there are none.
-private func windowControls(in view: GeometryProxy) -> CGSize {
+func windowControls(in view: GeometryProxy) -> CGSize {
     guard #available(iOS 26, *) else { return .zero }
     return controlsRoom(at: view.containerCornerInsets.topLeading)
 }

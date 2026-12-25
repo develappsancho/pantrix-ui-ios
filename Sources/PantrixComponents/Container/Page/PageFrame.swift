@@ -143,6 +143,8 @@ private struct PageBar: View {
     let form: PageActionForm
     let room: CGFloat
     let tag: String?
+    /// How much of the bar's start the buttons take that iPadOS closes and resizes the window with.
+    @State private var controls: CGFloat = 0
 
     var body: some View {
         PantrixTopBar(
@@ -156,9 +158,14 @@ private struct PageBar: View {
         ) {
             PageBackButton(parts: parts)
         } actions: {
-            PageActionRow(parts: parts, form: form, gap: style.actionGap ?? 0, room: room, tag: tag)
+            PageActionRow(parts: parts, form: form, gap: style.actionGap ?? 0, room: room - controls, tag: tag)
         }
         .showing(icon: parts.onBack != nil, actions: parts.hasActions)
+        .onGeometryChange(for: CGFloat.self) {
+            windowControls(in: $0).width
+        } action: {
+            controls = $0
+        }
     }
 }
 

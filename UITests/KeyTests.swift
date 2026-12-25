@@ -104,6 +104,35 @@ final class KeyTests: StageCase {
         expect("//page note page under")
     }
 
+    func testTheKeysGoAlongWithThePaneThatOpensAndComeBack() {
+        open("over")
+        let (search, reply, tag) = (self["TextField", "search"], self["TextField", "reply"], self["TextField", "tag"])
+        search.tap()
+        app.typeText("a")
+        self["Button", "open"].tap()
+        expect("a|| detail")
+        expect(search, hasFocus: false)
+        reply.tap()
+        app.typeText("b")
+        self["Button", "tags"].tap()
+        XCTAssertTrue(tag.waitForExistence(timeout: 5), tree)
+        expect(reply, hasFocus: false)
+        tag.tap()
+        app.typeText("c")
+        // There is no other field in the sheet, and the ones it covers are passed over.
+        key(.tab)
+        app.typeText("d")
+        XCTAssertTrue(said.hasPrefix("a|b|") && said.contains("d sheet"), said)
+        key(".", .command)
+        expect(reply, hasFocus: true)
+        app.typeText("e")
+        XCTAssertTrue(said.hasPrefix("a|be|"), said)
+        key(".", .command)
+        expect(search, hasFocus: true)
+        app.typeText("f")
+        XCTAssertTrue(said.hasPrefix("af|be|"), said)
+    }
+
     func testCommandPeriodClosesWhatIsOpenAsEscDoes() {
         open("overlays")
         for (button, part) in [("dialog", "Dialog_delete"), ("sheet", "Sheet_details"), ("menu", "Menu_file")] {

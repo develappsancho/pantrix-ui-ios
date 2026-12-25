@@ -45,6 +45,8 @@ public struct PantrixSupportingPaneScaffold<Main: View, Supporting: View>: View 
     private var around = Surroundings()
     @Environment(\.pantrixWindow) private var window
     @Environment(\.layoutDirection) private var direction
+    @State private var grip = PaneGrip()
+    @FocusState private var focused: PaneLevel?
     private let state: PantrixSupportingPaneState
     private let mainTitle: String?
     private let supportingTitle: String?
@@ -156,22 +158,30 @@ public struct PantrixSupportingPaneScaffold<Main: View, Supporting: View>: View 
             if isBeside || isOver {
                 supportingPane(scope)
                     .modifier(SlidesOver(isOn: isInPlace, width: size.width, onBack: state.hide))
+                    .focused($focused, equals: isInPlace ? .over : .panes)
                     .stretched(isBeside ? (isFirst ? pair.first : pair.second) : whole, isSideBySide, size)
                     .transition(isInPlace ? .move(edge: .trailing) : .identity)
             }
             if isBeside, resizable, isSideBySide, strip == nil { handle(rules, span, pair, length, size.height) }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
+        .gripped(by: grip)
         .slidesPanes(isOver: isOver, onBack: state.hide)
         .scaffoldSheet(
             isOpen: isInSheet && state.isOpenOver,
             sheet: sheet(arrangement, rules),
             insets: insets,
             scrimTag: around.tag("SupportingPaneScrim", tagKey),
+            focused: $focused,
             onClose: state.hide
         ) {
             supporting(scope)
         }
+        .keysFollow(
+            $focused,
+            top: arrangement.isBeside || !state.isOpenOver ? .panes : isInPlace ? .over : .sheet,
+            layout: arrangement
+        )
     }
 
     private func handle(
@@ -186,6 +196,8 @@ public struct PantrixSupportingPaneScaffold<Main: View, Supporting: View>: View 
             span: span,
             room: room,
             growsTowardsEnd: rules.isAtTheStart,
+            gap: rules.gap,
+            grip: grip,
             name: around.theme.strings.supportingPaneWidth,
             look: PaneHandleLook(
                 width: rules.style.handleWidth ?? 0,
@@ -214,6 +226,7 @@ public struct PantrixSupportingPaneScaffold<Main: View, Supporting: View>: View 
         ZStack(alignment: .topLeading) { main(scope) }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .scaffoldPane(tag: around.tag("SupportingPaneMain", tagKey), title: mainTitle, isCovered: isCovered)
+            .focused($focused, equals: .panes)
     }
 
     private func supportingPane(_ scope: PantrixSupportingPaneScope) -> some View {

@@ -67,6 +67,8 @@ public struct PantrixScaffold<
                         navigation(.start)
                     }
                 }
+                // A sidebar that narrows by itself asks how much room there is beside it: the scaffold's.
+                .environment(\.pantrixWindow, window(of: size))
                 .ignoresSafeArea(.keyboard)
                 .accessibilitySortPriority(5)
                 .zIndex(1)
@@ -125,6 +127,13 @@ public struct PantrixScaffold<
                     .accessibilitySortPriority(2)
                 }
             }
+    }
+
+    /// The window around, as large as the scaffold.
+    private func window(of size: CGSize) -> PantrixWindow {
+        var own = window
+        own.size = size
+        return own
     }
 
     /// Where bars stand upright beside the scaffold, or nil where the system keeps no column for them, a scaffold

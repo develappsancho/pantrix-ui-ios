@@ -4,6 +4,8 @@ import SwiftUI
 /// A row of what a screen or a part of it can do: buttons with words, buttons with an icon, buttons that open a menu,
 /// and lines between their groups. What has no room goes into a menu behind a "…" at its end.
 ///
+/// The arrows of a keyboard go from one of its buttons to the next, and Home and End to the first and the last.
+///
 /// ```swift
 /// PantrixToolbar(
 ///     start: [
@@ -74,7 +76,8 @@ public struct PantrixToolbar: View {
             end: end.map { entry($0, look) },
             gap: resolved.gap ?? 0,
             hasOwnMenu: !menuItems.isEmpty,
-            fills: !end.isEmpty
+            fills: !end.isEmpty,
+            isWalked: true
         ) { folded in
             ToolbarMore(items: (start + end).filter { folded.contains($0.key) }, own: menuItems, look: look)
         } trailing: {
@@ -86,7 +89,13 @@ public struct PantrixToolbar: View {
     }
 
     private func entry(_ item: PantrixToolbarItem, _ look: ToolbarLook) -> FoldEntry {
-        FoldEntry(key: item.key, priority: item.priority, forms: item.forms, isDivider: item.isDivider) { form in
+        FoldEntry(
+            key: item.key,
+            priority: item.priority,
+            forms: item.forms,
+            isDivider: item.isDivider,
+            isEnabled: item.isEnabled
+        ) { form in
             AnyView(ToolbarEntry(item: item, isWorded: form == 0, look: look))
         }
     }

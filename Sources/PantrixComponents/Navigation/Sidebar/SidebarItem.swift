@@ -80,4 +80,23 @@ extension [PantrixSidebarGroup] {
     func section(of key: String?) -> PantrixSidebarItem? {
         lazy.flatMap(\.items).first { section in section.children.contains { $0.key == key } }
     }
+
+    /// The keys of the rows a keyboard walks in a sidebar, in the order they stand: a section's destinations after it
+    /// while it is open in the column, and the rows that stay in view after the rest.
+    ///
+    /// - Parameters:
+    ///   - expanded: The sections that are open.
+    ///   - pinned: The rows that stay in view.
+    ///   - isRail: Whether the sidebar is a rail, which has no destinations of a section's.
+    func walked(expanded: Set<String>, pinned: [PantrixSidebarItem], isRail: Bool) -> [String] {
+        let rows = flatMap(\.items).flatMap { item in
+            isRail || !expanded.contains(item.key) ? [item] : [item] + item.children
+        }
+        return (rows + pinned).walked
+    }
+}
+
+extension [PantrixSidebarItem] {
+    /// The keys of those that can be pressed.
+    var walked: [String] { filter(\.enabled).map(\.key) }
 }

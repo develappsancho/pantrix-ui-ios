@@ -239,9 +239,9 @@ struct OrdersTable: View {
 - İçeride `\.pantrixWindow` yine penceredir. Oradaki her şey yere uyacaksa yer aşağıya
   `.environment(\.pantrixWindow, room)` ile verilir.
 
-`PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold` ve `PantrixTabletopLayout`'un panelleri bu son adımı
-kendileri atar: bir panelin içindekiler panelin boyutunu pencere olarak okur. Duruş bütün pencerenin duruşu olarak
-kalır. `PantrixTwoPane` bunu yapmaz: panellerinin içindekiler çevredeki pencereyi okur.
+`PantrixListDetailScaffold`, `PantrixSupportingPaneScaffold`, `PantrixTwoPane` ve `PantrixTabletopLayout`'un panelleri bu
+son adımı kendileri atar: bir panelin içindekiler panelin boyutunu pencere olarak okur. Duruş bütün pencerenin duruşu
+olarak kalır.
 
 ## 9. Kendini dizen bileşenler
 
@@ -250,7 +250,7 @@ Bunlar için uygulamada bir `if` gerekmez. İkinci sütun, bileşenin neye bakt�
 | Bileşen | Neye bakar | Ne yapar |
 | :--- | :--- | :--- |
 | `navigation` verilen `PantrixScaffold` | Kendi genişliğine, kat yerine, sütuna | Scaffold 600 puntodan darsa gezinme altta, oradan itibaren baştaki kenarda; yatay bir kat yeri onu kesiyorsa her genişlikte altta; dış ekranda sütunda |
-| `PantrixSidebar` | Pencerenin genişliğine | Yanında 840 puntodan az yer kalacaksa simgelerden bir ray olur |
+| `PantrixSidebar` | Pencerenin ya da içinde durduğu scaffold'un, panelin genişliğine | Yanında 840 puntodan az yer kalacaksa simgelerden bir ray olur |
 | `PantrixPageScaffold` | Kendi genişliğine | Eylemler `compact`'ta simge, `medium`'dan itibaren yazılı; `titlePlacement: .adaptive` ile başlık `expanded`'dan itibaren içeriğin başında |
 | `PantrixListDetailScaffold` | Kendi yerine, kat yerine | Bir panel, `expanded`'dan itibaren iki, `extra` verilmişse `large`'dan itibaren üç; kitapta kat yerinde iki |
 | `PantrixSupportingPaneScaffold` | Kendi yerine, kat yerine | Alttan bir sheet, `medium`'da yandan bir sheet, `expanded`'dan itibaren yanda bir panel; her kat yerinde ikiye ayrılır |
@@ -391,8 +391,8 @@ Bunlar bir değerin nereden geldiğiyle ilgilidir. Bir düzenin onunla ne yapaca
   Bir panelde, scaffold'un söylediğine bak: `isSinglePane`, `supportingPlace`.
 - **Paneldeki duruş.** Bir panelde `\.pantrixWindow`, panelin boyutunu ve pencerenin kat yerlerini taşır. Kitapta
   `paneCount()` orada iki der, oysa panel yarılardan yalnızca biridir. Bir panelde `PantrixFoldsReader` kullan.
-- **Bir scaffold'un sheet'i.** Sheet'te gösterilen bir ekstra panel ya da destek paneli, sheet'in yerini değil
-  scaffold'un çevresindeki pencereyi okur.
+- **Bir scaffold'un sheet'i.** Sheet'te gösterilen bir ekstra panel ya da destek paneli sheet'in yerini okur.
+  `pantrixSheet`'te okunan penceredir: o sheet pencerenin tamamının üstünde durur.
 - **SwiftUI'ın çevresinde UIKit.** Ekranın bir parçasını alan bir `UIHostingController`'da ve iPad'de sistemin kendi
   `.sheet`'inde pencere içerikten büyüktür. İçeriğin çevresine bir `PantrixWindowReader` koy ve yerini aşağıya ver.
 

@@ -3,6 +3,9 @@
 > A row of tabs that switches between views of the same content: one is selected, and a mark slides to the one that is selected next.
 Aynı içeriğin görünümleri arasında geçen bir sekme satırı: biri seçilidir ve bir işaret, bir sonraki seçilene kayar.
 
+> The arrows of a keyboard select the tab beside the one that has the focus, and Home and End the first and the last.
+Bir klavyenin okları odağı alan sekmenin yanındakini, Home ve End ilk ve son sekmeyi seçer.
+
 ### colors
 
 > The row's own colours, in place of the theme's.
@@ -100,8 +103,8 @@ Sekmenin otomasyon anahtarı, her dilde aynıdır: sekme `Tab_<tagKey>`, anahtar
 
 ### onClose
 
-> Closes the tab, as a document's: a cross at its end. Nil for a tab that is not closed.
-Sekmeyi bir belgeninki gibi kapatır: sonunda bir çarpı. Kapatılmayan bir sekme için nil.
+> Closes the tab, as a document's: a cross at its end, and the Delete key while the tab has the keyboard's focus. Nil for a tab that is not closed.
+Sekmeyi bir belgeninki gibi kapatır: sonunda bir çarpı, klavyenin odağı sekmedeyken de Delete tuşu. Kapatılmayan bir sekme için nil.
 
 ## PantrixItemBadge
 

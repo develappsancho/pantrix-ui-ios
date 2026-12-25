@@ -229,6 +229,8 @@ Bir dialog, sheet, modal, popover, menü ve komut paleti açılırken klavyeyi a
   sonra klavye kapalı kalır: yoksa seçileni örterdi. Bağlı bir klavyede `⌥↓` ile açılan takvim ise odağı alana geri
   verir.
 - Bir tooltip ile bir snackbar klavyeye dokunmaz.
+- `PantrixListDetailScaffold`'da ya da `PantrixSupportingPaneScaffold`'da bir ötekinin üstüne gelen panel ve ikisinin
+  sheet'i de bir katman gibi yapar: örttükleri alan klavyeyi bırakır, onlar gidince geri alır.
 
 Bir katman sayfanın parçası değildir; sayfanın `clearFocusOnTap()`'i oradaki dokunuşu duymaz. İçinde birkaç satırlık bir
 alan ya da sayı tuş takımı olan bir sheet ya da dialog, değiştiriciyi kendi içeriğinde ister:

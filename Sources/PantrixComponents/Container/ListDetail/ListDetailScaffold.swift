@@ -37,6 +37,8 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
     @Environment(\.pantrixWindow) private var window
     @Environment(\.layoutDirection) private var direction
     @State private var kept = KeptWhileOpen<String?>()
+    @State private var grip = PaneGrip()
+    @FocusState private var focused: PaneLevel?
     private let state: PantrixListDetailState
     private let listTitle: String?
     private let detailTitle: ((String) -> String)?
@@ -116,6 +118,7 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
                         sheet: sheet,
                         insets: place.safeAreaInsets,
                         scrimTag: around.tag("ListDetailScrim", tagKey),
+                        focused: $focused,
                         onClose: state.hideExtra
                     ) {
                         // As the item it was opened for while it leaves.
@@ -123,6 +126,7 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
                             extra(key, scope).id(key)
                         }
                     }
+                    .keysFollow($focused, top: top(scope), layout: scope.paneCount)
             }
         }
         .accessibilityElement(children: .contain)
@@ -131,6 +135,12 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
 
     private func isSheetOpen(_ scope: PantrixListDetailScope) -> Bool {
         hasExtra && scope.isExtraInSheet && state.isExtraVisible && state.selectedKey != nil
+    }
+
+    /// What the keys go to: the sheet while it is open, and the detail in the list's place.
+    private func top(_ scope: PantrixListDetailScope) -> PaneLevel {
+        if isSheetOpen(scope) { return .sheet }
+        return scope.isSinglePane && state.selectedKey != nil ? .over : .panes
     }
 
     private var sheet: SheetTraits {
@@ -171,6 +181,7 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
             if !isSingle || isOver {
                 detailPane(scope, isCovered)
                     .modifier(SlidesOver(isOn: isSingle, width: size.width, onBack: state.back))
+                    .focused($focused, equals: isSingle ? .over : .panes)
                     .frame(width: detailWidth, height: size.height)
                     .offset(x: isSingle ? 0 : panes.second.start)
                     .transition(isSingle ? .move(edge: .trailing) : .identity)
@@ -189,6 +200,8 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
                     span: span,
                     room: size.width,
                     growsTowardsEnd: true,
+                    gap: gap,
+                    grip: grip,
                     name: around.theme.strings.listWidth,
                     look: style.handle(handleColors),
                     tag: around.tag("ListDetailHandle", tagKey)
@@ -201,13 +214,15 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
         }
         // As wide as the room, wherever in it the panes are moved to.
         .frame(width: size.width, height: size.height, alignment: .topLeading)
-        .slidesPanes(isOver: isOver, onBack: state.back)
+        .gripped(by: grip)
+        .slidesPanes(isOver: isOver, isCovered: isCovered, onBack: state.back)
     }
 
     private func listPane(_ scope: PantrixListDetailScope, _ isCovered: Bool) -> some View {
         ZStack(alignment: .topLeading) { list(scope) }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .scaffoldPane(tag: around.tag("ListDetailList", tagKey), title: listTitle, isCovered: isCovered)
+            .focused($focused, equals: .panes)
     }
 
     private func detailPane(_ scope: PantrixListDetailScope, _ isCovered: Bool) -> some View {

@@ -66,11 +66,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Neden: simülatörde Tam Klavye Erişimi komutla açılmıyor; test aracı Esc'i ve bir alanın dışındaki okları iletmiyor.
         Esc'in iPad'deki karşılığı olan `⌘.` denendi ve çalışıyor.
     *   Öneri: sahibinin telefonunda ve iPad'inde bir tur; kalanı 13.6'nın demo'suyla.
-*   [ ] **En dar iPad penceresinde üst çubuğun başlığı kısalıyor (2026-12-24).**
-    *   Nerede: `PantrixPageScaffold`, dört eylemle.
-    *   Ne: iPadOS'un pencere düğmeleri çubuğun başından 66 nokta alıyor; eylemler pencerenin genişliğine göre toplandığı için
-        başlığa birkaç harflik yer kalıyor.
-    *   Öneri: eylemlerin kaçının sığdığı, düğmelerin aldığı yer çıkarılarak hesaplanır.
+*   [x] **En dar iPad penceresinde üst çubuğun başlığı kısalıyor (2026-12-24).** Kapandı (2026-12-25): `PantrixPageScaffold`'un
+    eylemleri, iPadOS'un pencere düğmelerinden kalan yere göre toplanıyor; 375 puntoluk bir pencerede dört eylemin ikisi menüye
+    gidiyor, yerleri başlığa kalıyor. Toplanmayı `ContainerTests` tutar; küçültülmüş bir iPad penceresinde bakılmadı.
 *   [x] **`pantrix-lint` Xcode'un bir derleme adımında denenmedi (2026-12-24).** Kapandı (2026-12-25, 13.7): örnek uygulamanın bir
     kopyasında denendi, uyarı Xcode'da kendi satırında çıkıyor. Betiklerin korumalı alanı kapalı olmalı, komut da `env -i` ile
     çalışmalı; ikisi de `docs/guides/lint.md`'de.
@@ -147,22 +145,17 @@ yarım kalan ya da doğrulanamayan bir şey.
     açıkken VoiceOver başlığını hiç duymuyordu; bir sayfanın içindeki örnek çubuk, katlanan iPhone'un kapağında düğmelerini
     sayfanınkilerin yerine veriyordu; durum çubuğunun "…" düğmesi 40 puntoda basılıyordu; "99+" yazan bir rozetin sayısı
     iki kez okunuyordu. Başlığı `ContainerTests`, rozeti `ChipBadgeTests` tutar.
-*   [ ] **Bir uyarının içindeki küçük düğme 32 puntoda basılıyor (2026-12-24).**
-    *   Nerede: `Sources/PantrixComponents/Container/Alert/Alert.swift`, `actions`.
-    *   Ne: düğme uyarıyı büyütmesin diye çizildiği kadar yer kaplıyor; Compose Multiplatform kütüphanesinde parmak uyarının iç
-        boşluğundan da basıyor. Denetim de bunu bildirmiyor.
-    *   Öneri: düğmelere, yer kaplamadan kenarlarının dışından basılabileceklerini söyleyen bir ortam değeri.
-*   [ ] **Yan menünün rayında imleç ve klavye odağı (2026-12-24).**
-    *   Nerede: `Sources/PantrixComponents/Navigation/Sidebar`.
-    *   Ne: Compose Multiplatform kütüphanesinde bölümün kartı imleç üstünde durunca da açılır; `flyout: .panel` açılınca odak
-        sütuna, kapanınca bölümün satırına gider. Burada kart yalnız basınca açılıyor, odak taşınmıyor.
-    *   Öneri: imleci olan bir iPad için, 1.0.0'dan önce sahibinin kararıyla.
-*   [ ] **Üç bileşende klavyeyle yürüyüş eksik (2026-12-25).**
-    *   Nerede: `Container/Toolbar`, `Navigation/Sidebar`, `Container/Tab`.
-    *   Ne: Compose Multiplatform kütüphanesinde araç çubuğunun düğmeleri ok, Home ve End ile, yan menünün satırları yukarı ve aşağı
-        okla gezilir; sekmelerde Home ve End ilk ve son sekmeye gider, Delete kapatılabilen sekmeyi kapatır. Burada
-        sekmelerde yalnız oklar var, öteki ikisinde hiçbiri yok.
-    *   Öneri: klavyesi olan bir iPad için, 1.0.0'dan önce, imleç ve odak maddesiyle birlikte.
+*   [x] **Bir uyarının içindeki küçük düğme 32 puntoda basılıyor (2026-12-24).** Kapandı (2026-12-25): düğme yine çizildiği kadar yer
+    kaplıyor, ama uyarının iç boşluğundan ve iki düğmenin arasının yarısından da basılıyor, 44 puntoya kadar (`pressesBeyond`, bir ortam
+    değeri). Buna da yer yoksa denetim bildirir. `TouchTests` tutar.
+*   [x] **Yan menünün rayında imleç ve klavye odağı (2026-12-24).** Kapandı (2026-12-25): bölümün kartı imleç bölümün ya da kartın
+    üstünde durdukça açık, bu sırada kimsenin klavyesini almıyor; basınca açılan kart klavyeyi alıyor ve satırları oklarla
+    geziliyor. `flyout: .panel` klavyeyle açılınca odağı sütunun ilk satırına alıyor, kapanınca bölümün satırına veriyor. Basışı
+    `TouchTests`, imleci `PointerTests` tutar; ikincisi iPad ister ve henüz çalıştırılmadı; kartın okları ve odağın gidip gelişi de elle denenmedi.
+*   [x] **Üç bileşende klavyeyle yürüyüş eksik (2026-12-25).** Kapandı (2026-12-25): araç çubuğunun gösterilen düğmeleri ve en sonda
+    "…" sol ve sağ okla, yan menünün satırları yukarı ve aşağı okla gezilir, uçlarda durur; ikisinde de Home ve End ilk ve sonuncuya
+    gider. Sekmelerde Home ve End seçer, Delete kapatılabilen sekmeyi kapatır ve odak seçili sekmeye geçer. Hangi tuşun nereye
+    gittiğini `WalkLogicTests` tutar; Tam Klavye Erişimi'yle elle denenmedi, çünkü test aracı okları bir alanın dışına iletmiyor.
 *   [x] **Veri ve grafiklerde demo'nun bulduğu on bir eksik (2026-12-25).** Kapandı (2026-12-25, 13.6): tabloda kapalı bir satırın oku
     basılmıyordu, yüklenen satırlar verilen yükseklikten taşıyordu, adsız bir başlık okunuyordu, listede seçili hücrenin
     çerçevesi üstteki yazıya biniyordu; JSON ve fark görünümü bir satıra giderken sayfayı da kaydırıyordu; tembel ağaç,
@@ -181,13 +174,12 @@ yarım kalan ya da doğrulanamayan bir şey.
     başlıyordu (`solid`), öteki kütüphanede büyük (`Solid`); destek panelinin yanındaki içeriğin en dar yeri 320 yazılmıştı, ölçüde
     360; durum çubuğunda dar basılan düğmeyi tanılama çubuğun adıyla bildiriyordu; `minTouchTarget` belgesi yapmadığı bir
     denetimi vaat ediyordu. `ButtonTests` ve `ContainerTests` ilk ile üçüncüyü tutar.
-*   [ ] **İki panelli iskeletlerde klavye ve VoiceOver (2026-12-25).** Hepsi kodu okunarak bulundu.
-    *   Nerede: `Sources/PantrixComponents/Container/Common/PaneRoom.swift`, `PaneHandle.swift`.
-    *   Ne: Escape ne üste açılan paneli ne sheet'i kapatıyor; VoiceOver'ın kaçış hareketi ile kenardan kaydırma sheet'i kapatmıyor. Klavyenin
-        odağı açılan panele ya da sheet'e geçmiyor, orada da tutulmuyor. Bir sheet'in içi `pantrixWindow`'da kendi yerini
-        değil dıştaki pencereyi okuyor. İki panelin arasındaki tutamacın 44 puntoluk şeridi, panellerin kenarına yapılan
-        dokunuşu ve kaydırmayı da alıyor. Compose Multiplatform kütüphanesinde hepsi var.
-    *   Öneri: 1.0.0'dan önce.
+*   [x] **İki panelli iskeletlerde klavye ve VoiceOver (2026-12-25).** Kapandı (2026-12-25): üste açılan paneli ve sheet'i Escape,
+    `⌘.` ve VoiceOver'ın kaçış hareketi, sheet'i kenardan kaydırma da kapatıyor; ikisi birden açıkken önce sheet kapanır. Örtülen
+    alan klavyeyi bırakıyor, örten gidince geri alıyor; Tab örtülen bir alana gitmiyor. Sheet'in içi `pantrixWindow`'da kendi yerini
+    okuyor. Tutamacı parmak yine 44 puntoda tutuyor, ama panellerin kenarındaki basış ve kaydırma panelin; imleç yalnız aradaki
+    boşluktan tutuyor. `KeyTests`, `TouchTests` ve `PaneTests` tutar. Alan olmayan bir düğmenin odağı (Tam Klavye Erişimi) sheet'e
+    ve panele taşınıyor, dönüşte çıktığı düğmeye değil panelin ilk düğmesine gider; elle denenmedi.
 *   [x] **Açılan pencere, klavyeyle basılan düğmenin yarısını bilmiyor (2026-12-25).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'ta bir düğme klavyenin odağını yalnız Tam Klavye Erişimi açıkken alır;
     simülatörde açılamıyor, denenmeden yazılmadı. Dokunarak açılanlar doğru yarıda.
 *   [x] **Bir uygulama en dıştaki temaya kendi pencere sınırlarını veremiyor (2026-12-25).** Kapandı (2026-12-25): `PantrixTheme(breakpoints:)`. İçerik de üstünde açılanlar da onlarla sınıflanır; içerideki bir
@@ -195,9 +187,9 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **`PantrixPlatform.showFocusRingOnlyForKeyboard` hiçbir şey yapmıyor (2026-12-25).** Kapandı (2026-12-25): `false` iken, basılınca tuşları alan bir takvim, ağaç ya da grafik halkasını basınca da
     gösterir. Temadan okunup başka bir temaya verilen dokunma hedefi bir daha büyümez. `DatePickerTests` ve
     `PlatformTests` tutar.
-*   [ ] **`PantrixTopBar`'da boş bir gezinme düğmesi yer kaplıyor (2026-12-25).**
-    *   Ne: `navigationIcon`'a yazılan bir `if` hiçbir şey vermeyince de başlık, yanında düğme varmış gibi duruyor.
-    *   Öneri: düğmenin genişliği ölçülsün.
+*   [x] **`PantrixTopBar`'da boş bir gezinme düğmesi yer kaplıyor (2026-12-25).** Kapandı (2026-12-25): hiçbir şey vermeyen bir
+    `navigationIcon` ya da `actions` başlıktan yer almıyor, katlanan iPhone'un kapağındaki sütunda da boş bir kapsül çizmiyor.
+    `ContainerTests` tutar; kapaktaki sütuna bakılmadı.
 *   [ ] **Bir dalı açan eylemin adı bir durum sözü (2026-12-25).**
     *   Nerede: `Data/Common/TreeRow.swift`, `Data/JsonView/JsonRow.swift`, `Data/Graph/GraphCard.swift`.
     *   Ne: VoiceOver'ın eylemler listesinde "Genişlet" ve "Daralt" yerine "Genişletildi" ve "Daraltıldı" yazıyor; kütüphanenin
@@ -218,11 +210,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Öneri: açıklama satırın değerine eklensin; ileti, imleç onun üstündeyken dursun.
 *   [ ] **Kendi düğmelerinden dar kalan sayfalama yerinden taşıyor (2026-12-25).** Compose Multiplatform kütüphanesi kısa satırı
     küçülterek çizer. Kodu okunarak bulundu.
-*   [ ] **Kendiliğinden daralan yan menü pencerenin genişliğine bakıyor (2026-12-25).**
-    *   Nerede: `Sources/PantrixComponents/Navigation/Sidebar`, `adaptive`.
-    *   Ne: Compose Multiplatform kütüphanesinde menü, içinde durduğu yerin genişliğine bakar; burada pencereninkine. Menü bir
-        bölmenin içindeyken sonuç ayrılır, pencerenin kenarındayken aynıdır.
-    *   Öneri: bir uygulama buna ihtiyaç duyunca; demo'nun metni burada olanı anlatıyor.
+*   [x] **Kendiliğinden daralan yan menü pencerenin genişliğine bakıyor (2026-12-25).** Kapandı (2026-12-25): menü, içinde durduğu
+    `PantrixScaffold`'un ya da panelin genişliğine bakıyor (`PantrixTwoPane`'inki de içinde). Uygulamanın kendi kutusunun genişliğini
+    SwiftUI içindekine söylemiyor; orada yeri bir `PantrixWindowFrame` söyler, belgesinde yazıyor. `NavigationTests` tutar.
 *   [x] **Klavyenin odağı bir ipucunu açmıyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'ta düğmeler klavyenin odağını yalnız Tam Klavye Erişimi açıkken alır, o
     da adını kendisi gösterebilir.
 *   [x] **Kapanan bir katman VoiceOver'a söylenmiyor olabilir (2026-12-25).** Kapandı (2026-12-25): doğruydu. Katman kapanırken VoiceOver, açılırken üstünde durduğu şeye döner (`WindowLayer`);
@@ -240,9 +230,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     bir düğmedir ve belgesi bunu söyler. Bildirilen, adı boş yazılandır.
 *   [x] **İskeletler yatay bir telefonda iki ayrı genişlik okuyor (2026-12-25).** Kapandı (2026-12-25): olduğu gibi kalır; ölçüde de panellere, güvenli alanın içinde kalan yer sorulur. Çentiğin iki
     yanı panele yer vermez, iki panel dar kalırdı. Rehberler tuzak olarak anlatıyor.
-*   [ ] **`PantrixTwoPane` panellerine kendi yerlerini söylemiyor (2026-12-25).**
-    *   Ne: liste ve ayrıntı, yardımcı panel ve masa düzeni içindekilere kendi yerlerini `pantrixWindow` olarak veriyor,
-        `PantrixTwoPane` vermiyor. Bir kitabın yarısındaki panelde `paneCount()` 2 diyor, çünkü panel pencerenin duruşunu koruyor.
+*   [x] **`PantrixTwoPane` panellerine kendi yerlerini söylemiyor (2026-12-25).** Kapandı (2026-12-25): panelin içindekiler, öteki
+    iskeletlerdeki gibi, panelin kendi boyutunu `pantrixWindow` olarak okuyor. Duruş pencereninki kalıyor, bir kitabın yarısında
+    `paneCount()` yine 2 der; rehberde yazıyor. Compose Multiplatform kütüphanesinde panel pencereyi okuyor. `PaneTests` tutar.
 *   [x] **Önizleme temasına dil ve yazı boyutu verilemiyor (2026-12-25).** Kapandı (2026-12-25): yeni parametre gerekmiyor. Temanın dışına konan SwiftUI'ın kendi `.environment(\.locale, …)`
     ve `.dynamicTypeSize(…)`'ı çalışıyor; `docs/guides/previews.md` anlatıyor.
 *   [x] **`PantrixTextArea(…) { gönder() }` derlenmiyor (2026-12-25).** Kapandı (2026-12-25): `onSubmit`'in belgesi adıyla yazıldığını ve sondaki closure'ın `leadingIcon` olduğunu
@@ -250,6 +240,10 @@ yarım kalan ya da doğrulanamayan bir şey.
 *   [x] **Testi olmayanlar (2026-12-25).** Kapandı (2026-12-25): iskeletin alt çubuğunun üstüne gelen klavyeyi ve SwiftUI'ın `.sheet`'inin üstünde açılan
     dialog'u `TouchTests`, uygulamanın verdiği `accessibilityIdentifier`'ı ve yazılan metnin hiçbir olayda
     geçmediğini `TextFieldTests` tutar.
+*   [x] **Gezinme çubuğu ile rayın hedefleri oklarla gezilmiyor (2026-12-25).** Kapandı (2026-12-25): ikisi de yan menü gibi oklarla, Home ve End ile gezilir ve hiçbir hedefi seçmez. Yürüyüşün
+    kuralını `WalkLogicTests` tutar; tuşlar elle denenmedi.
+*   [x] **İçinde tek bir alan olan sheet'te VoiceOver alanın yerini yanlış biliyor (2026-12-25).** Kapandı (2026-12-25): sürükleme alanı artık yalnız parmak için; öğe ekran okuyucuda çizildiği yerde. `OverlayTests`
+    tutar.
 
 ## 2. Eşitlik
 

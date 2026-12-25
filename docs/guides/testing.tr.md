@@ -147,9 +147,10 @@ struct CheckoutTests {
 | :--- | :--- |
 | `elements`, `element(tagged:)` | Bir ekran okuyucunun bulacakları; her birinin `tag`'i, `label`'ı, `value`'su, `traits`'i ve `frame`'i vardır |
 | `activate(_:)` | Etiketi taşıyan öğeye basar ve SwiftUI'ın çizmesini bekler |
+| `settle()` | SwiftUI'ın değişeni çizmesini bekler: yazılan her metinden sonra, yoksa sonraki basış eski değeri bulur |
 | `settle(until:)` | Bir şey doğru olana kadar bekler, en çok iki saniye: basıştan sonra bir `Task`'ın yaptığı için |
 | `adjust(_:larger:)`, `act(_:on:)`, `escape()` | Bir kaydırıcının adımı, bir öğenin eylemlerinden biri, açılan bir şeyden çıkış |
-| `inputs` | Metin alanları: birine `becomeFirstResponder()`, sonra `insertText("ada@example.com")` |
+| `fields`, `inputs` | Metin alanları, tek satırlık olanlar ve hepsi: `becomeFirstResponder()`, `insertText("ada@example.com")`, `settle()` |
 | `resize(to:)` | Pencereye başka bir boyut verir |
 
 - **Kütüphanenin dialog'ları, menüleri ve sheet'leri** de `elements`'tedir. Ekranın üstünde, pencerede dururlar.

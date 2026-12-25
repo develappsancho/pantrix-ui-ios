@@ -287,7 +287,8 @@ says where the findings are read.
 - **A shortcut as the only way.** Most iPhones never see a keyboard. Whatever a shortcut does has a control on the
   screen as well.
 - **Escape on a page.** A tooltip and whatever says that it came up with `pantrixTransient` use Escape as well. A page
-  that binds it around them takes it from them.
+  that binds it around them takes it from them. So does one that binds it around a list and detail or a supporting pane
+  scaffold, whose detail and whose sheet Escape closes.
 
 ## 12. Testing
 

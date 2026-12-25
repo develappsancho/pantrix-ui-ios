@@ -18,6 +18,8 @@ import SwiftUI
 /// - **Start and end.** `start` stands at the bar's start, `end` at its end, the "…" button last. A line is drawn only
 ///   where something stands on either side of it.
 /// - **VoiceOver.** The bar is one group, by the name `accessibilityLabel` gives it.
+/// - **Keyboard.** With Full Keyboard Access the left and right arrows go from button to button, the "…" one last, and
+///   Home and End to the first and the last. They press nothing.
 /// - **Automation.** With a `tagKey` the bar is `Toolbar_<tagKey>`, its items `Action_<key>` in the bar and in the menu
 ///   alike, and the "…" button `More_actions`.
 /// - **Style and colour.** `PantrixToolbarStyle` gives the room between items and the line's height,

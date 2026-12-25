@@ -4,6 +4,9 @@ import SwiftUI
 /// The column at the start of a medium window with the app's main destinations, in place of the bar along the bottom of
 /// a narrow one.
 ///
+/// The arrows of a keyboard take the focus from one destination to the next, and Home and End to the first and the
+/// last. None of them chooses one.
+///
 /// ```swift
 /// PantrixNavigationRail(items: destinations, selected: $destination, tagKey: "main") {
 ///     PantrixIconButton(.plus, accessibilityLabel: String(localized: "New order")) { create() }
@@ -13,6 +16,8 @@ import SwiftUI
 /// ```
 public struct PantrixNavigationRail<Header: View, Footer: View>: View {
     private var around = Surroundings()
+    /// The destination that has the keyboard's focus.
+    @FocusState private var focused: String?
     @Binding private var selected: String?
     private let items: [PantrixNavigationItem]
     private let labelStyle: PantrixTextStyle?
@@ -141,6 +146,7 @@ public struct PantrixNavigationRail<Header: View, Footer: View>: View {
             }
         }
         .background(paint.container)
+        .walkedByArrows($focused, among: items.map(\.key), along: .vertical)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
         .pantrixTestTag(tag)
@@ -178,6 +184,7 @@ public struct PantrixNavigationRail<Header: View, Footer: View>: View {
                 )
                 selected = item.key
             }
+            .focused($focused, equals: item.key)
         }
     }
 }

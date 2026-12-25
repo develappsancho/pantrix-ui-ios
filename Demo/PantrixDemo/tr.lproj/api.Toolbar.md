@@ -3,6 +3,9 @@
 > A row of what a screen or a part of it can do: buttons with words, buttons with an icon, buttons that open a menu, and lines between their groups. What has no room goes into a menu behind a "…" at its end.
 Bir ekranın ya da bir bölümünün yapabildikleri bir satırda: sözcüklü düğmeler, simge düğmeleri, menü açan düğmeler ve gruplarının arasında çizgiler. Yeri olmayan, sonundaki "…" düğmesinin menüsüne gider.
 
+> The arrows of a keyboard go from one of its buttons to the next, and Home and End to the first and the last.
+Bir klavyenin okları düğmelerinin birinden sonrakine, Home ve End ilkine ve sonuncusuna gider.
+
 ### accessibilityLabel
 
 > What a screen reader calls the bar, or nil for one it hears only the buttons of.

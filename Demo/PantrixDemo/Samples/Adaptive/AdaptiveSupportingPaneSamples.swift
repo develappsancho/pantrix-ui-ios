@@ -21,10 +21,13 @@ import SwiftUI
 /// - **A sheet in a narrow room.** `presentation` is `.sheet` by default: the supporting pane opens in a sheet in the
 ///   scaffold's own room, over the main content. In a `compact` room, an iPhone held upright, it comes from the bottom
 ///   and closes when dragged down; in a wider room it comes from the side, and closes when dragged towards it. Its
-///   title is `supportingTitle`, with a close button beside it; a press on the scrim closes it too.
+///   title is `supportingTitle`, with a close button beside it; a press on the scrim, a swipe from the scaffold's
+///   leading edge, Escape and VoiceOver's escape gesture close it too.
 /// - **In the main content's place in a narrow room.** `.pane` brings the supporting pane into the main content's
-///   place, sliding in from the trailing edge. A swipe from its leading edge, which the pane follows, and VoiceOver's
-///   escape gesture bring the main content back.
+///   place, sliding in from the trailing edge. A swipe from its leading edge, which the pane follows, Escape and
+///   VoiceOver's escape gesture bring the main content back.
+/// - **The keyboard goes along.** A field of the main content that is typed into lets go of the keyboard as the pane
+///   comes over it, and has it back as the pane goes.
 /// - **As the room changes.** A narrower window does not open the sheet by itself, nor cover the main content. A
 ///   supporting pane open over the main content stays beside it as the window grows wider.
 /// - **What the panes are told.** Each pane is given a `PantrixSupportingPaneScope`: `supportingPlace` says where the
@@ -35,8 +38,8 @@ import SwiftUI
 ///   state's `supportingWidth`.
 /// - **A folding iPhone.** Held like a book, the two panes meet at the fold at any width; laid on a table, the main
 ///   content is above the fold and the supporting pane below it.
-/// - **Each pane a window.** What stands in the main content, or in a supporting pane beside it or in its place, reads
-///   that pane's size as its window: `\.pantrixWindow` in the environment.
+/// - **Each pane a window.** What stands in the main content, or in a supporting pane wherever that is, reads that
+///   pane's size as its window: `\.pantrixWindow` in the environment.
 /// - **State is kept.** The main content stays the same view as the room changes: a scroll and a text typed in it are
 ///   not lost. The supporting pane is made anew as it opens, and as it goes from beside the main content into the
 ///   sheet: a comment being written and a chosen filter are kept with the screen, and handed to the pane.

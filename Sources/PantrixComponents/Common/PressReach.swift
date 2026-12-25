@@ -15,6 +15,28 @@ extension View {
     }
 }
 
+/// How far past their own edges the buttons in a component are pressed, where it lays them out as they are drawn.
+struct PressesBeyond: Equatable {
+    /// The least a button is pressed in, each way.
+    let min: CGFloat
+    /// How far beyond its own edges one may be pressed, on each side.
+    let beyond: CGSize
+}
+
+extension EnvironmentValues {
+    /// Has the buttons around be pressed past their edges, or nil for ones that are pressed as they are laid out.
+    @Entry var pressesBeyond: PressesBeyond?
+}
+
+/// Has a button be pressed past its edges, where the component around it says so.
+struct ReachesBeyond: ViewModifier {
+    let reach: PressesBeyond?
+
+    func body(content: Content) -> some View {
+        if let reach { content.pressReach(min: reach.min, beyond: reach.beyond) } else { content }
+    }
+}
+
 private struct Reach: Shape {
     let min: CGFloat
     let beyond: CGSize

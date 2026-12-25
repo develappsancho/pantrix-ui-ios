@@ -152,16 +152,21 @@ public struct PantrixTopBar<Title: View, NavigationIcon: View, Actions: View>: V
     /// bar's fill, and the actions one above another in another under it.
     private func upright(_ paint: TopBarPaint) -> AnyView {
         let spacing = around.theme.spacing
-        func capsule(_ content: some View) -> some View {
-            content.padding(spacing.xs)
-                .background(paint.container, in: .capsule)
-                .edge(paint.divider, width: hairline, in: .capsule)
+        func capsule(_ slot: some View, holding content: some View) -> some View {
+            // None for a slot that gives nothing now.
+            Group(subviews: slot) { parts in
+                if !parts.isEmpty {
+                    content.padding(spacing.xs)
+                        .background(paint.container, in: .capsule)
+                        .edge(paint.divider, width: hairline, in: .capsule)
+                }
+            }
         }
         return AnyView(
             VStack(spacing: spacing.sm) {
-                if hasIcon { capsule(icon) }
+                if hasIcon { capsule(navigationIcon, holding: icon) }
                 if hasActions {
-                    capsule(VStack(spacing: 0) { actions }.environment(\.standsUpright, true))
+                    capsule(actions, holding: VStack(spacing: 0) { actions }.environment(\.standsUpright, true))
                 }
             }
             .environment(\.pantrixContentColor, paint.slots)
@@ -279,7 +284,8 @@ private struct TitleBand: View {
     }
 }
 
-/// The bar's row: the title at its place between what stands beside it.
+/// The bar's row: the title at its place between what stands beside it. A slot that was given something which gives
+/// nothing now, a button behind an `if`, has no width, and the title no gap to it.
 private struct TopBarRow: Layout {
     let style: PantrixTopBarStyle
     let hasIcon: Bool
@@ -316,9 +322,10 @@ private struct TopBarRow: Layout {
 
     private func sides(_ sizes: [CGSize]) -> (CGFloat, CGFloat) {
         let gap = style.titleGap ?? 0
-        return (
-            hasIcon ? sizes[0].width + gap : style.innerInset, hasActions ? sizes[2].width + gap : style.innerInset
-        )
+        func side(_ isGiven: Bool, _ width: CGFloat) -> CGFloat {
+            isGiven && width > 0 ? width + gap : style.innerInset
+        }
+        return (side(hasIcon, sizes[0].width), side(hasActions, sizes[2].width))
     }
 
     private func sizes(_ subviews: Subviews, width: CGFloat?) -> [CGSize] {

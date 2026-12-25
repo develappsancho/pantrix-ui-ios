@@ -8,6 +8,8 @@ struct SidebarRailRow: View {
     let isCurrent: Bool
     /// Whether the bar at the edge marks the row.
     let isMarked: Bool
+    /// Whether the name comes up in a tooltip: not where a card that has it comes up instead.
+    let hasTooltip: Bool
     let look: SidebarLook
     let press: () -> Void
     private var around = Surroundings()
@@ -17,6 +19,7 @@ struct SidebarRailRow: View {
         part: String,
         isCurrent: Bool,
         isMarked: Bool,
+        hasTooltip: Bool = true,
         look: SidebarLook,
         press: @escaping () -> Void
     ) {
@@ -24,6 +27,7 @@ struct SidebarRailRow: View {
         self.part = part
         self.isCurrent = isCurrent
         self.isMarked = isMarked
+        self.hasTooltip = hasTooltip
         self.look = look
         self.press = press
     }
@@ -67,13 +71,14 @@ struct SidebarRailRow: View {
             }
         )
         .disabled(!item.enabled)
+        .modifier(SidebarStop(key: item.key, focused: look.focused))
         .accessibilityLabel(theme.strings.listed(item.label, item.badge?.accessibilityLabel))
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
         .checkContrast("Sidebar") { [container = look.paint.container, isEnabled = item.enabled] in
             isEnabled ? [.init("icon on its fill", ink, on: fill ?? container, need: .mark)] : []
         }
         .pantrixTestTag(tag(part))
-        .modifier(TooltipModifier(text: item.label, side: .end, tag: tag("Tooltip")))
+        .modifier(TooltipModifier(text: item.label, side: .end, isEnabled: hasTooltip, tag: tag("Tooltip")))
         .frame(maxWidth: .infinity, minHeight: square + theme.spacing.xs)
         .background(alignment: .leading) { if isMarked { SidebarMarker(look: look) } }
     }
@@ -121,6 +126,10 @@ extension Substring {
 }
 
 /// A section of the rail whose destinations stand in a card beside it.
+///
+/// A pointer that rests on the section brings the card up, and it stays while the pointer is on either. It is in no
+/// one's way then: it takes no keys, and a press beside it is the page's. A press of a finger, a key or a screen reader
+/// opens the card for itself, with the keys in it, until it is closed.
 struct SidebarRailPopup: View {
     let section: PantrixSidebarItem
     let holdsTheCurrent: Bool
@@ -129,7 +138,14 @@ struct SidebarRailPopup: View {
     let told: (_ isOpen: Bool) -> Void
     let select: (PantrixSidebarItem) -> Void
     private var around = Surroundings()
+    @Environment(\.pantrixWindow) private var window
+    @Environment(\.isUnderPantrixModal) private var isUnderModal
+    /// Whether the card was pressed for.
     @State private var isOpen = false
+    /// Whether it is up for a pointer, which comes and goes as it does with a tooltip.
+    @State private var hover = PantrixTooltipState()
+    @State private var pointer = PointerOver()
+    @State private var isOverTheRow = false
 
     init(
         section: PantrixSidebarItem,
@@ -150,37 +166,75 @@ struct SidebarRailPopup: View {
     var body: some View {
         let theme = around.theme
         let popover = theme.style(PantrixPopoverStyle.self)
+        // Under a layer nothing is believed of a pointer.
+        let isHeard = section.enabled && !isUnderModal
+        let isUp = hover.visible && isHeard && !isOpen
         SidebarRailRow(
             item: section,
             part: "Section",
             isCurrent: holdsTheCurrent,
             isMarked: holdsTheCurrent,
-            look: look
-        ) {
-            told(true)
-            isOpen = true
-        }
+            // One that cannot be pressed has no card to say its name in.
+            hasTooltip: !section.enabled,
+            look: look,
+            press: press
+        )
         .accessibilityValue(isOpen ? theme.strings.expanded : theme.strings.collapsed)
-        .anchoredOverlay(
-            isShown: isOpen,
-            traits: AnchoredTraits(
-                placement: AnchoredPlacement(
-                    side: .end,
-                    alignment: .start,
-                    gap: popover.gap ?? 0,
-                    margin: popover.margin ?? 0
-                ),
-                paneTitle: section.label,
-                tag: around.partTag("Flyout", section.tagKey ?? section.key, at: 0, in: look.tag)
-            ),
-            onDismiss: { isOpen = false }
-        ) { _ in
-            SidebarFlyoutCard(section: section, selected: selected, look: look, popover: popover) {
-                isOpen = false
-                select($0)
-            }
+        .onHover {
+            isOverTheRow = $0
+            pointer.over(.control, $0, rest: 0, state: hover)
+        }
+        .anchoredOverlay(isShown: isUp, traits: traits(popover, isLabel: true), onDismiss: putAwayByAPress) { _ in
+            card(popover, isWalked: false)
+                .onHover { pointer.over(.label, $0, rest: 0, state: hover) }
+                .onDisappear { pointer.labelGone() }
+        }
+        // It is the window's one card then: the next section's puts it away, and so does the Escape key.
+        .pantrixTransient(isUp, onDismiss: putAway)
+        .onChange(of: isHeard) { if !isHeard { putAway() } }
+        .onChange(of: window.size) { putAway() }
+        .anchoredOverlay(isShown: isOpen, traits: traits(popover), onDismiss: { isOpen = false }) { _ in
+            card(popover, isWalked: true)
         }
     }
+
+    private func traits(_ popover: PantrixPopoverStyle, isLabel: Bool = false) -> AnchoredTraits {
+        AnchoredTraits(
+            placement: AnchoredPlacement(
+                side: .end,
+                alignment: .start,
+                gap: popover.gap ?? 0,
+                margin: popover.margin ?? 0
+            ),
+            isLabel: isLabel,
+            paneTitle: section.label,
+            tag: around.partTag("Flyout", section.tagKey ?? section.key, at: 0, in: look.tag)
+        )
+    }
+
+    private func card(_ popover: PantrixPopoverStyle, isWalked: Bool) -> some View {
+        SidebarFlyoutCard(section: section, selected: selected, look: look, popover: popover, isWalked: isWalked) {
+            isOpen = false
+            putAway()
+            select($0)
+        }
+    }
+
+    /// A press of the pointer that brought the card up changes nothing. A key on the section presses it for itself.
+    private func press() {
+        guard !hover.visible || look.focused?.wrappedValue == section.key else { return }
+        putAway()
+        told(true)
+        isOpen = true
+    }
+
+    private func putAway() {
+        pointer.stop()
+        hover.dismiss()
+    }
+
+    /// A press beside the card puts it away, but for the pointer's own on the section.
+    private func putAwayByAPress() { if !isOverTheRow { putAway() } }
 }
 
 /// The card a section of the rail opens.
@@ -189,10 +243,24 @@ struct SidebarFlyoutCard: View {
     let selected: String?
     let look: SidebarLook
     let popover: PantrixPopoverStyle
+    /// Whether the card has the keyboard, whose arrows walk its rows.
+    var isWalked = false
     let select: (PantrixSidebarItem) -> Void
     @Environment(\.pantrixTheme) private var theme
+    @State private var walk = RowWalk()
 
     var body: some View {
+        if isWalked { surface.walkedByKeys(walk) } else { surface }
+    }
+
+    /// The rows in the card have no focus of the rail's: the card has it, and walks them itself.
+    private var rows: some View {
+        var look = look
+        look.focused = nil
+        return SidebarFlyoutRows(section: section, selected: selected, look: look, select: select)
+    }
+
+    private var surface: some View {
         PantrixSurface(
             color: look.paint.container,
             shape: theme.shape(popover.shape ?? .medium),
@@ -204,9 +272,7 @@ struct SidebarFlyoutCard: View {
                 maxWidth: look.style.width ?? .infinity,
                 takesIdealWidth: true
             ) {
-                HuggingColumn {
-                    SidebarFlyoutRows(section: section, selected: selected, look: look, select: select)
-                }
+                HuggingColumn { rows }
             }
         }
     }
@@ -241,6 +307,7 @@ struct SidebarFlyoutRows: View {
     var fills = false
     let select: (PantrixSidebarItem) -> Void
     @Environment(\.pantrixTheme) private var theme
+    @Environment(\.rowWalk) private var walk
 
     var body: some View {
         let spacing = theme.spacing
@@ -265,6 +332,8 @@ struct SidebarFlyoutRows: View {
         .padding(.bottom, spacing.xs)
         if fills {
             ScrollView(.vertical) { rows }.scrollBounceBehavior(.basedOnSize)
+        } else if let walk {
+            WalkedScroll(walk: walk) { rows }.layoutPriority(-1)
         } else {
             HuggingScroll { rows }.layoutPriority(-1)
         }

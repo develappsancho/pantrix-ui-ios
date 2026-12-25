@@ -17,7 +17,8 @@ public struct PantrixTabItem {
     /// The tab's automation key, the same in every language: it is `Tab_<tagKey>`, or `Tab_<index>` without one, inside
     /// the tag of a row that has a key.
     public let tagKey: String?
-    /// Closes the tab, as a document's: a cross at its end. Nil for a tab that is not closed.
+    /// Closes the tab, as a document's: a cross at its end, and the Delete key while the tab has the keyboard's focus.
+    /// Nil for a tab that is not closed.
     public let onClose: (@MainActor () -> Void)?
     let leading: (@MainActor () -> AnyView)?
     let trailing: (@MainActor () -> AnyView)?
@@ -58,6 +59,8 @@ public struct PantrixTabItem {
 
 /// A row of tabs that switches between views of the same content: one is selected, and a mark slides to the one that is
 /// selected next.
+///
+/// The arrows of a keyboard select the tab beside the one that has the focus, and Home and End the first and the last.
 ///
 /// ```swift
 /// PantrixTabs(
@@ -166,6 +169,7 @@ struct TabRow<Trailing: View>: View {
             if indicator != .pill { paint.divider.frame(height: style.dividerWidth ?? 0) }
         }
         .arrowKeys(among: $focused, count: tabs.count, isEnabled: { tabs[$0].enabled }) { select($0, "key") }
+        .tabKeys(on: $focused, of: tabs, selected: selectedIndex) { select($0, "key") }
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
         .checkContrast("Tabs") { [indicator] in

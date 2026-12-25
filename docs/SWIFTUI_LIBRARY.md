@@ -696,7 +696,9 @@ API sekmesinin Türkçesinin sonucu:
     yazılıyordu.
 *   **Bulunan ve bekleyenler** `docs/OPEN_ITEMS.md`'de, 2026-12-25 tarihiyle.
 *   **Denenmeyen:** rehberlerin iOS'un kendi davranışını anlattığı yerler Apple'ın belgelerine dayanıyor; hangileri olduğunu her
-    rehber kendi sonunda söylüyor. Beceri bir asistanla denenmedi.
+    rehber kendi sonunda söylüyor. Beceri 2026-12-25'te denendi: kütüphaneyi hiç
+    görmemiş bir asistan yalnız belgelerden iki ekran ve testlerini yazdı (713 satır). Hepsi ilk seferde derlendi, 11 testin 10'u
+    geçti; düşen, beceride metnin forma ulaşmasını beklemeyen bir örnekten kopyalanmıştı ve örnek düzeltildi.
 
 13.4'ün aşamaları:
 

@@ -73,8 +73,8 @@ struct AppFrame: View {
 
 - The width is the scaffold's own. To move the navigation at another width, give the scaffold
   `PantrixScaffoldStyle(sideNavigationMinWidth: 700)`, or put the style in the theme for every scaffold.
-- A `PantrixSidebar` can stand alone in place of the rail. While less than 840 points are left beside it, it is a rail
-  of icons by itself; at its usual 248 points it is open in a window of 1088 points and wider.
+- A `PantrixSidebar` can stand alone in place of the rail. While less than 840 points of the scaffold are left beside it,
+  it is a rail of icons by itself; at its usual 248 points it is open in a scaffold of 1088 points and wider.
 - The screen in the scaffold stays the same view as the navigation moves. A text that is half written stays.
 - `\.pantrixWindow` inside the scaffold is still the whole window, not the room beside a sidebar. The scaffolds below
   measure their own room. A layout of your own does it with `PantrixWindowReader`.
@@ -133,12 +133,12 @@ struct InboxScreen: View {
 | From 1200 points, where `extra` is given | Three |
 | Any width, held like a book | Two at the least; they meet at the fold |
 
-- In one pane a swipe from the detail's leading edge and VoiceOver's escape gesture go back. In two panes back is the
-  app's own.
+- In one pane a swipe from the detail's leading edge, Escape and VoiceOver's escape gesture go back. In two panes back is
+  the app's own.
 - `emptyDetail` is made only while two panes are there and no item is open. Settings open their first section there:
   `Color.clear.onAppear { settings.select("general") }`. On a phone it never runs, and the list shows first.
 - `extra` is a third pane for the open item. `showExtra()` on the state opens it: beside the detail where there is room
-  for three, and in a sheet over it elsewhere.
+  for three, and in a sheet over it elsewhere. What closes the detail in one pane closes the sheet first.
 - `resizable: true` puts a handle between the panes. The width is the state's `listWidth`.
 - An app that opens where it was left keeps the key itself, in `@SceneStorage`, and gives it back as
   `PantrixListDetailState(initialSelectedKey:)`.
@@ -214,6 +214,7 @@ struct CompareScreen: View {
 - The first pane takes a share, `.fraction(0.4)`, or points, `.fixed(320)`. A binding brings a handle to drag; a plain
   value does not.
 - Where a fold runs between the panes, they take its two sides and neither the size nor the gap counts.
+- What stands in a pane reads the pane's size as its `\.pantrixWindow`, as it does in the scaffolds above.
 
 ## 6. A form beside a picture
 

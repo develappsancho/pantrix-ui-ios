@@ -186,6 +186,26 @@ struct ContainerTests {
         #expect(stage.has("TopBar_inbox.Title_large") == (fraction == 0))
     }
 
+    @Test func `a slot of a bar that gives nothing takes no room from the title`() async throws {
+        let isDeep = Box(false)
+        let style = PantrixTopBarStyle(titleGap: 20, titleAlignment: .start)
+        let stage = try await Stage {
+            PantrixTopBar(style: style) { PantrixText("Orders", tagKey: "plain") }
+            PantrixTopBar(style: style) {
+                PantrixText("Orders", tagKey: "given")
+            } navigationIcon: {
+                if isDeep.value { PantrixBackButton(tagKey: "back") {} }
+            } actions: {
+                if isDeep.value { PantrixIconButton(.share, accessibilityLabel: "Share") {} }
+            }
+        }
+        let start = try stage.element("Text_plain").frame.minX
+        #expect(try stage.element("Text_given").frame.minX == start)
+        isDeep.value = true
+        try await stage.view.settle { stage.has("IconButton_back") }
+        #expect(try stage.element("Text_given").frame.minX >= start + 44)
+    }
+
     @Test func `the large title of a collapsing bar is set in what it is given`() async throws {
         func height(_ style: PantrixTextStyle?) async throws -> CGFloat {
             let state = PantrixTopBarState()
@@ -415,6 +435,35 @@ struct ContainerTests {
         }
         #expect(stage.told.first == "PageScaffold.show(PageScaffold_orders)")
         #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `a page's actions leave its title the room beside the window's buttons`() async throws {
+        let parts = PageParts(
+            title: "Orders",
+            subtitle: nil,
+            onBack: nil,
+            actions: ["new", "share", "print", "copy"].map { .init(key: $0, label: $0, icon: .plus) },
+            onAction: { _ in },
+            titlePlacement: .bar,
+            largeTitle: false,
+            width: .full,
+            style: nil,
+            titleStyle: nil,
+            subtitleStyle: nil,
+            colors: nil,
+            tagKey: nil
+        )
+        func row(_ key: String, _ room: CGFloat) -> some View {
+            PageActionRow(parts: parts, form: .icon, gap: 8, room: room, tag: key)
+        }
+        // The narrowest window of an iPad, and what is left of it beside the buttons of iPadOS.
+        let stage = try await Stage {
+            row("whole", 375)
+            row("beside", 375 - 66)
+        }
+        #expect(stage.has("whole.Action_copy") && !stage.has("whole.More_actions"))
+        #expect(stage.has("beside.Action_share") && !stage.has("beside.Action_print"))
+        #expect(stage.has("beside.More_actions"))
     }
 
     @Test func `a page's title stands in its content in a wide window`() async throws {

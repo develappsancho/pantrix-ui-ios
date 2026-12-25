@@ -21,8 +21,8 @@ import SwiftUI
 /// - **Icon rail.** `collapsed` reduces the sidebar to a rail of icons: a destination's icon carries its name, and
 ///   shows a tooltip. A section opens what it holds beside the rail (`flyout`): in a card, or in a column that moves
 ///   the page over. A top-level row without an icon stands on the rail as the first letter of its name.
-/// - **Narrows by itself.** With `adaptive`, which is the default, the sidebar takes the rail by itself in a window
-///   where its column would leave the page less than 840 points.
+/// - **Narrows by itself.** With `adaptive`, which is the default, the sidebar takes the rail by itself in a window, a
+///   `PantrixScaffold` or a pane where its column would leave the page less than 840 points.
 /// - **Header, pinned destinations, footer.** `header` stands above the rows, `footerItems` and `footer` below them;
 ///   none of them scrolls. The closures of the header and the footer are given `collapsed`: whether the sidebar is a
 ///   rail.
@@ -37,7 +37,10 @@ import SwiftUI
 ///   a style says otherwise. `textStyle` gives the rows' type and `titleTextStyle` the groups' titles'; the current
 ///   destination is a step heavier than the type given.
 /// - **VoiceOver and keyboard.** A section says whether it is open; a closed one has none of its rows on the screen.
-///   What a rail opens, the card or the column, closes with Escape and with VoiceOver's two-finger scrub.
+///   What a rail opens, the card or the column, closes with Escape and with VoiceOver's two-finger scrub. With Full
+///   Keyboard Access the up and down arrows go from row to row, Home and End to the first and the last, and none of
+///   them chooses; a column that was opened with the keyboard has the focus, and gives it back to its section as it
+///   closes.
 enum SidebarSamples: DemoSamples {
     static let api = [
         "PantrixSidebar", "PantrixSidebarGroup", "PantrixSidebarItem", "PantrixSidebarFlyout", "PantrixSidebarStyle",
@@ -404,7 +407,8 @@ private struct RailLetters: View {
 /// `collapsed` reduces the sidebar to a rail of icons. A destination's icon carries its name: a pointer resting on it
 /// or a long press shows the name in a tooltip. A press on a section opens what it holds beside the rail; with
 /// `.popup`, the default, that is a card. It stays until a press outside it or Escape puts it away, and closes once a
-/// destination in it is chosen.
+/// destination in it is chosen. On an iPad with a pointer the card is up while the pointer rests on the section or on
+/// the card, with no press.
 ///
 /// A row's `detail` ("87 open") is written only in what a rail opens, where there is room for it; the section's ("3
 /// warnings") is at the top of the card, beside its name. It is not written in the column: the column is a list of
@@ -476,8 +480,9 @@ private struct SidebarPanelSample: View {
 /// no room for two panes. So in a window narrower than 1088 points the rail shows, and otherwise the column.
 ///
 /// The selector changes the width of the window the sidebar stands in: in the 1200-point one it is the column, in the
-/// 700-point one the rail. The sidebar looks at its window, and not at the room it is given in it; here
-/// `PantrixWindowFrame` tells it that the box is its window. When the box does not fit on the page it scrolls sideways.
+/// 700-point one the rail. In a `PantrixScaffold` or in a pane of the library's the sidebar looks at that one's room. A
+/// box of the app's own tells it nothing, so here `PantrixWindowFrame` says that the box is its window. When the box
+/// does not fit on the page it scrolls sideways.
 ///
 /// The app's own side menu is an `adaptive` `PantrixSidebar` too: make the window narrower on an iPad and it takes the
 /// rail; under 600 points the bar along the bottom edge takes its place.

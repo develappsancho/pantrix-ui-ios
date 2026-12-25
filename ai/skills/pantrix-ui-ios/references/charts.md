@@ -146,7 +146,7 @@ Series that name one `stack` stand on one another; a stack is of series of one a
   leisure, never a dialog of the screen's own over the chart.
 - **Heatmap thresholds.** `scale: PantrixChartColorScale(bands: [PantrixChartColorBand(from:color:name:)])` colours by
   named bands, from the lowest up; `plainColumns: ["size"]` leaves a column unshaded, a cohort's size.
-- **Size.** A chart fills its width. `.frame(height:)` is the whole chart's, legend and buttons in it; without one its
+- **Size.** A chart fills its width. Its height is the one number a screen gives it: `.frame(height:)` is the whole chart's, legend and buttons in it; without one its
   plot is as tall as the style says, `PantrixChartStyle(height:)`.
 - **Colours.** A series with none of its own takes the theme's `chart` colours in turn, and keeps its place among them
   while another is hidden. Give a colour from the theme, or `colors: PantrixChartColors(series:)`, never a literal.

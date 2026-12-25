@@ -356,15 +356,17 @@ struct MailScreen: View {
 
 - **List and detail.** One pane in a `.compact` or `.medium` room, two from `.expanded` on, three from `.large` on where an
   `extra` pane is given and `showExtra()` was called; in less room the extra pane is a side sheet, whose title is
-  `extraTitle`. In one pane a swipe from the edge and VoiceOver's escape call `back()`; the back button is the detail's.
+  `extraTitle`. In one pane a swipe from the edge, Escape and VoiceOver's escape call `back()`, and close the sheet first;
+  the back button is the detail's.
 - **Supporting pane.** Beside the main content from `.expanded` on, at the end. In less room `show()` opens it in a sheet,
   or in the main content's place with `presentation: .pane`. A list at the start, a chat's conversations, is
   `PantrixSupportingPaneScaffoldStyle(side: .start, besideFrom: .medium)`.
 - **What a pane remembers.** The list, an open detail and the main content stay the same views. An extra or a supporting
   pane is made anew as it goes from beside into a sheet: a text typed in it is kept with the screen.
-- **A pane is a window.** In a pane of the list, supporting and tabletop scaffolds `\.pantrixWindow` has the pane's size;
-  in a `PantrixTwoPane` it is the window around. How many panes there are is `scaffold.isSinglePane` and
-  `scaffold.supportingPlace`, not `window.paneCount()`: an iPhone on its side is `.expanded` and shows one.
+- **A pane is a window.** In a pane of the list, supporting and tabletop scaffolds and of `PantrixTwoPane`
+  `\.pantrixWindow` has the pane's size, and in a scaffold's sheet the sheet's. How many panes there are is
+  `scaffold.isSinglePane` and `scaffold.supportingPlace`, not `window.paneCount()`: an iPhone on its side is `.expanded`
+  and shows one.
 - **`resizable: true`** puts a handle between two panes, for a finger, the arrow keys and VoiceOver. The width is the
   state's `listWidth` or `supportingWidth`.
 

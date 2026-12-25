@@ -14,6 +14,9 @@ public enum PantrixNavigationBarOrientation: CaseIterable, Hashable, Sendable {
 /// Its fill runs behind the home indicator. Choosing the destination that is shown asks for it again, which is where an
 /// app goes back to that destination's top.
 ///
+/// The arrows of a keyboard take the focus from one destination to the next, and Home and End to the first and the
+/// last. None of them chooses one.
+///
 /// ```swift
 /// PantrixNavigationBar(
 ///     items: [
@@ -26,6 +29,8 @@ public enum PantrixNavigationBarOrientation: CaseIterable, Hashable, Sendable {
 /// ```
 public struct PantrixNavigationBar: View {
     private var around = Surroundings()
+    /// The destination that has the keyboard's focus.
+    @FocusState private var focused: String?
     @Binding private var selected: String?
     private let items: [PantrixNavigationItem]
     private let orientation: PantrixNavigationBarOrientation
@@ -120,6 +125,7 @@ public struct PantrixNavigationBar: View {
                 upright(resolved, paint, tag)
             }
         }
+        .walkedByArrows($focused, among: items.map(\.key), along: orientation == .horizontal ? .horizontal : .vertical)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
         .pantrixTestTag(tag)
@@ -183,6 +189,7 @@ public struct PantrixNavigationBar: View {
                 )
                 selected = item.key
             }
+            .focused($focused, equals: item.key)
         }
     }
 }

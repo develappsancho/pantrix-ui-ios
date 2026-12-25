@@ -37,9 +37,11 @@ private struct PressLook<Label: View, Look: View>: View {
     @State private var isHovered = false
     @Environment(\.isFocused) private var isFocused
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.pressesBeyond) private var pressesBeyond
 
     var body: some View {
         look(label, PressState(isPressed: isPressed, isHovered: isHovered && isEnabled, isFocused: isFocused))
+            .modifier(ReachesBeyond(reach: pressesBeyond))
             .onHover { isHovered = $0 }
     }
 }

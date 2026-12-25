@@ -6,6 +6,9 @@ Telefon kadar dar bir pencerenin alt kenarındaki bar; uygulamanın ana hedefler
 > Its fill runs behind the home indicator. Choosing the destination that is shown asks for it again, which is where an app goes back to that destination's top.
 Dolgusu ana ekran çizgisinin arkasına uzanır. Bulunulan hedefi seçmek onu bir kez daha ister; bir uygulama orada o hedefin başına döner.
 
+> The arrows of a keyboard take the focus from one destination to the next, and Home and End to the first and the last. None of them chooses one.
+Klavyenin okları odağı bir hedeften ötekine, Home ve End ilk ve son hedefe taşır. Hiçbiri bir hedefi seçmez.
+
 ### items
 
 > The destinations, in order.

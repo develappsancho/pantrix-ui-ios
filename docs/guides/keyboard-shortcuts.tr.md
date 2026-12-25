@@ -289,7 +289,8 @@ Yan yana duran iki görünüm bildirilmez. SwiftUI önce bulduğunu çalıştır
 - **Tek yolu kısayol olan bir iş.** Çoğu iPhone hiç klavye görmez. Bir kısayolun yaptığının ekranda bir kontrolü de
   olmalıdır.
 - **Sayfada Escape.** Bir tooltip ve kendiliğinden çıktığını `pantrixTransient` ile söyleyen her şey de Escape'i
-  kullanır. Onu bunların çevresinde bağlayan bir sayfa tuşu onlardan alır.
+  kullanır. Onu bunların çevresinde bağlayan bir sayfa tuşu onlardan alır. Escape'in ayrıntısını ve sheet'ini kapattığı
+  liste ve ayrıntı ya da destek paneli scaffold'unun çevresinde bağlayan da öyle.
 
 ## 12. Sınamak
 

@@ -38,6 +38,8 @@ public enum PantrixPaneSize: Hashable, Sendable {
 /// Where a fold runs through the room between them the panes take its two sides. Given a binding for the first pane's
 /// size, a handle between the two resizes it.
 ///
+/// What a pane holds reads the pane's own room as its `pantrixWindow`, with the folds of the window around.
+///
 /// ```swift
 /// PantrixTwoPane(firstSize: $listSize) { OrderList() } second: { OrderDetail() }
 /// ```
@@ -46,6 +48,7 @@ public struct PantrixTwoPane<First: View, Second: View>: View {
     @Environment(\.pantrixWindow) private var window
     @Environment(\.layoutDirection) private var direction
     @State private var size = CGSize.zero
+    @State private var grip = PaneGrip()
     private let orientation: PantrixTwoPaneOrientation
     private let firstSize: PantrixPaneSize
     private let gap: CGFloat?
@@ -119,18 +122,43 @@ public struct PantrixTwoPane<First: View, Second: View>: View {
                 length: size.width,
                 direction: direction
             )
+            let panes = windows(gap: gap, strip: strip)
             TwoPaneLayout(isSideBySide: isSideBySide, firstSize: firstSize, gap: gap, strip: strip) {
-                ZStack(alignment: .topLeading) { first }
-                    .frame(maxWidth: .infinity, maxHeight: isSideBySide ? nil : .infinity, alignment: .topLeading)
-                ZStack(alignment: .topLeading) { second }
-                    .frame(maxWidth: .infinity, maxHeight: isSideBySide ? nil : .infinity, alignment: .topLeading)
+                pane(first, window: panes?.first)
+                pane(second, window: panes?.second)
                 // A fold that parts the room places the panes itself.
                 if onFirstSizeChange != nil, strip == nil { handle(gap, isSideBySide) }
             }
+            .gripped(by: grip)
         }
         .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
         .accessibilityElement(children: .contain)
         .pantrixTestTag(around.tag("TwoPane", tagKey))
+    }
+
+    /// What each of the two panes is told is its window, or nil before the room is known.
+    private func windows(gap: CGFloat, strip: PaneStretch?) -> (first: PantrixWindow, second: PantrixWindow)? {
+        guard size != .zero else { return nil }
+        let isSideBySide = orientation == .sideBySide
+        let panes = PanePair(length: isSideBySide ? size.width : size.height, first: firstSize, gap: gap, strip: strip)
+        func own(_ stretch: PaneStretch) -> PantrixWindow {
+            var pane = window
+            pane.size =
+                isSideBySide
+                ? CGSize(width: stretch.length, height: size.height) : CGSize(width: size.width, height: stretch.length)
+            return pane
+        }
+        return (own(panes.first), own(panes.second))
+    }
+
+    private func pane(_ content: some View, window own: PantrixWindow?) -> some View {
+        ZStack(alignment: .topLeading) { content }
+            .frame(
+                maxWidth: .infinity,
+                maxHeight: orientation == .sideBySide ? nil : .infinity,
+                alignment: .topLeading
+            )
+            .environment(\.pantrixWindow, own ?? window)
     }
 
     private func handle(_ gap: CGFloat, _ isSideBySide: Bool) -> some View {
@@ -143,6 +171,8 @@ public struct PantrixTwoPane<First: View, Second: View>: View {
             room: length,
             growsTowardsEnd: true,
             isStacked: !isSideBySide,
+            gap: gap,
+            grip: grip,
             name: around.theme.strings.paneSize,
             look: style.handle(handleColors),
             tag: around.tag("TwoPaneHandle", tagKey)
@@ -153,6 +183,13 @@ public struct PantrixTwoPane<First: View, Second: View>: View {
     }
 }
 
+extension PanePair {
+    /// The two panes of a room, the first as long as it is told to be past the gap.
+    fileprivate init(length: CGFloat, first: PantrixPaneSize, gap: CGFloat, strip: PaneStretch?) {
+        self.init(length: length, first: first.length(in: max(0, length - gap)), gap: gap, strip: strip)
+    }
+}
+
 private struct TwoPaneLayout: Layout {
     let isSideBySide: Bool
     let firstSize: PantrixPaneSize
@@ -160,7 +197,7 @@ private struct TwoPaneLayout: Layout {
     let strip: PaneStretch?
 
     private func panes(_ length: CGFloat) -> PanePair {
-        PanePair(length: length, first: firstSize.length(in: max(0, length - gap)), gap: gap, strip: strip)
+        PanePair(length: length, first: firstSize, gap: gap, strip: strip)
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {

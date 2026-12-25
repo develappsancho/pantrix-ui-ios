@@ -234,9 +234,9 @@ public struct PantrixAlert<Action: View>: View {
         return HStack(alignment: isBeside ? .center : .firstTextBaseline, spacing: gap) {
             HStack(alignment: .firstTextBaseline, spacing: gap) {
                 if let icon { PantrixIcon(icon, size: size, tint: paint.accent).onTheFirstLine(baseline) }
-                text(type, title: paint.title, leastHeight: size)
+                text(style, type, title: paint.title, leastHeight: size)
             }
-            if isBeside { actions }
+            if isBeside { actions(style) }
             if onDismiss != nil {
                 CloseButton(
                     size: .small,
@@ -250,7 +250,12 @@ public struct PantrixAlert<Action: View>: View {
     }
 
     /// The words, the first line as tall as the icon beside it: an alert without an icon is as tall as one with it.
-    private func text(_ type: PantrixTextStyle, title ink: Color?, leastHeight: CGFloat) -> some View {
+    private func text(
+        _ style: PantrixAlertStyle,
+        _ type: PantrixTextStyle,
+        title ink: Color?,
+        leastHeight: CGFloat
+    ) -> some View {
         let spacing = around.theme.spacing
         return VStack(alignment: .leading, spacing: spacing.xs) {
             VStack(alignment: .leading, spacing: spacing.xs) {
@@ -263,20 +268,27 @@ public struct PantrixAlert<Action: View>: View {
             // Heard as one, but for a message with a link in it, which has to be reached.
             .accessibilityElement(children: message.runs.contains { $0.link != nil } ? .contain : .combine)
             if !isBeside, Action.self != EmptyView.self {
-                actions.padding(.top, spacing.xs).frame(maxWidth: .infinity, alignment: .trailing)
+                actions(style).padding(.top, spacing.xs).frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// The buttons, as large as they are drawn: the room round the alert's text is not theirs to widen.
-    private var actions: some View {
+    /// The buttons, as large as they are drawn: the room round the alert's text is not theirs to widen. A finger has
+    /// the room it needs all the same, in the alert's own padding and up to the middle between two buttons.
+    private func actions(_ style: PantrixAlertStyle) -> some View {
         var platform = around.theme.platform
+        let gap = around.theme.spacing.sm
+        let reach = PressesBeyond(
+            min: platform.minTouchTarget,
+            beyond: CGSize(width: gap / 2, height: style.verticalPadding ?? style.padding ?? 0)
+        )
         platform.minTouchTarget = 0
         return PantrixTheme(platform: platform) {
-            HStack(spacing: around.theme.spacing.sm) { action }
+            HStack(spacing: gap) { action }
         }
         .environment(\.pantrixContentColor, around.contentColor)
+        .environment(\.pressesBeyond, reach)
     }
 
     private func dismiss() {

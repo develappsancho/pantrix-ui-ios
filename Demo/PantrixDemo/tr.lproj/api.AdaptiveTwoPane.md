@@ -6,6 +6,9 @@ Bir yeri paylaşan iki panel, yan yana ya da alt alta; birincisi bir payla ya da
 > Where a fold runs through the room between them the panes take its two sides. Given a binding for the first pane's size, a handle between the two resizes it.
 Yerin içinden, ikisinin arasından bir kat yeri geçiyorsa paneller onun iki yanını alır. Birinci panelin boyutu için bir bağ verilince ikisinin arasındaki bir tutamak onu yeniden boyutlandırır.
 
+> What a pane holds reads the pane's own room as its `pantrixWindow`, with the folds of the window around.
+Bir panelin içindekiler panelin kendi yerini `pantrixWindow`'u olarak, çevredeki pencerenin kat yerleriyle birlikte okur.
+
 ### first
 
 > The first pane.

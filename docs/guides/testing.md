@@ -147,9 +147,10 @@ struct CheckoutTests {
 | :--- | :--- |
 | `elements`, `element(tagged:)` | What a screen reader would find, each with its `tag`, `label`, `value`, `traits` and `frame` |
 | `activate(_:)` | Presses the element with a tag, and lets SwiftUI draw |
+| `settle()` | Lets SwiftUI draw what changed: after each text that is typed, or the next press finds the old value |
 | `settle(until:)` | Waits until something holds, two seconds at the most: for what a `Task` does after a press |
 | `adjust(_:larger:)`, `act(_:on:)`, `escape()` | A step of a slider, one of an element's actions, the way out of an overlay |
-| `inputs` | The text fields: `becomeFirstResponder()` on one, then `insertText("ada@example.com")` |
+| `fields`, `inputs` | The text fields, of one line and of any: `becomeFirstResponder()`, `insertText("ada@example.com")`, `settle()` |
 | `resize(to:)` | Gives the window another size |
 
 - **The library's dialogs, menus and sheets** are in `elements` too. They stand on the window, over the screen.

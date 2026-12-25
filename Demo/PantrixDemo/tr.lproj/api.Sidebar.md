@@ -3,8 +3,11 @@
 > The column at the start of a wide window with all of the app's destinations, in groups and sections that open.
 Geniş bir pencerenin başlangıç kenarında, uygulamanın bütün hedeflerini gruplar ve açılan bölümler hâlinde tutan sütun.
 
-> Where the room beside it would be narrower than an expanded window the sidebar is a rail of icons, unless `adaptive` is false: a section of the rail shows its destinations in a card or in a column of its own.
-Yanında geniş bir pencere kadar yer kalmayacaksa sidebar ikonlardan bir raydır, `adaptive` false olmadıkça: rayın bir bölümü hedeflerini bir kartta ya da kendi sütununda gösterir.
+> Where the room beside it would be narrower than an expanded window the sidebar is a rail of icons, unless `adaptive` is false: a section of the rail shows its destinations in a card or in a column of its own. The room is that of the window, or of the `PantrixScaffold` or the pane the sidebar stands in. In a box of the app's own a `PantrixWindowFrame` says how large that is.
+Yanında geniş bir pencere kadar yer kalmayacaksa sidebar ikonlardan bir raydır, `adaptive` false olmadıkça: rayın bir bölümü hedeflerini bir kartta ya da kendi sütununda gösterir. Bakılan yer pencereninkidir, ya da sidebar'ın içinde durduğu `PantrixScaffold`'un ya da panelinki. Uygulamanın kendi kutusunda o yerin ne kadar olduğunu bir `PantrixWindowFrame` söyler.
+
+> The up and the down arrow of a keyboard take the focus from one row to the next, the ones that stay in view after the rest, and Home and End to the first and the last. None of them chooses a row.
+Bir klavyenin yukarı ve aşağı oku odağı bir satırdan sonrakine taşır, hep görünen satırlar ötekilerin ardından gelir; Home ve End ilk ve son satıra götürür. Hiçbiri bir satırı seçmez.
 
 ### adaptive
 
@@ -146,8 +149,8 @@ Ray olan bir sidebar'ın bir bölümünün hedeflerini nasıl gösterdiği.
 
 ### popup
 
-> In a card beside the rail, over the page.
-Rayın yanında, sayfanın üstünde duran bir kartta.
+> In a card beside the rail, over the page: while a pointer rests on the section, or from a press on until it is closed.
+Rayın yanında, sayfanın üstünde duran bir kartta: bir işaretçi bölümün üstünde durdukça, ya da basıldıktan sonra kapatılana kadar.
 
 ### panel
 

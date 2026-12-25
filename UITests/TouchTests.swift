@@ -43,6 +43,68 @@ final class TouchTests: StageCase {
         XCTAssertEqual(handle.frame.midX, start - 30, accuracy: 6)
     }
 
+    func testAPaneKeepsWhatIsPressedAndScrolledBesideTheHandle() {
+        open("grip")
+        let handle = part("TwoPaneHandle_halves")
+        XCTAssertTrue(handle.exists, tree)
+        // Past the gap, which is 4 points wide, and within the 44 a finger takes hold of the handle in.
+        let edge = handle.at(0.5, 0.5).withOffset(CGVector(dx: 14, dy: 0))
+        let start = handle.frame.midX
+        edge.tap()
+        XCTAssertNotEqual(said, "pressed 0")
+        XCTAssertEqual(handle.frame.midX, start, accuracy: 1)
+        let row = part("row_1").frame.minY
+        edge.press(forDuration: 0.05, thenDragTo: edge.withOffset(CGVector(dx: 0, dy: -150)))
+        XCTAssertLessThan(part("row_1").frame.minY, row - 60)
+        XCTAssertEqual(handle.frame.midX, start, accuracy: 1)
+        let pressed = said
+        edge.press(forDuration: 0.1, thenDragTo: edge.withOffset(CGVector(dx: -30, dy: 0)))
+        XCTAssertEqual(handle.frame.midX, start - 30, accuracy: 6)
+        expect(pressed)
+    }
+
+    func testAScaffoldsSheetIsSwipedAwayBeforeThePaneUnderIt() {
+        open("over")
+        let window = app.windows.firstMatch
+        func swipe() { window.at(0, 0.6).press(forDuration: 0.05, thenDragTo: window.at(0.9, 0.6)) }
+        self["Button", "open"].tap()
+        expect("|| detail")
+        self["Button", "tags"].tap()
+        // The sheet leaves a strip of the scrim, and what it holds is told the room that is left.
+        XCTAssertTrue(part("ListDetailExtra_orders").waitForExistence(timeout: 5), tree)
+        expect("|| sheet \(Int(part("ListDetailExtra_orders").frame.width))")
+        swipe()
+        expect("|| detail")
+        swipe()
+        expect("|| list")
+    }
+
+    func testASectionOfARailIsPressedForItsCard() {
+        open("rail")
+        let page = part("Sidebar_cards.Item_sales")
+        part("Sidebar_cards.Section_reports").tap()
+        XCTAssertTrue(page.waitForExistence(timeout: 5), tree)
+        // A press beside the card closes it, and goes no further.
+        app.windows.firstMatch.at(0.9, 0.9).tap()
+        XCTAssertTrue(page.waitForNonExistence(timeout: 5))
+        part("Sidebar_cards.Section_reports").tap()
+        XCTAssertTrue(page.waitForExistence(timeout: 5), tree)
+        page.tap()
+        expect("sales")
+        XCTAssertTrue(page.waitForNonExistence(timeout: 5))
+    }
+
+    func testAnAlertsSmallButtonIsPressedPastItsEdges() {
+        open("alert")
+        let button = self["Button", "update"]
+        // It is drawn 32 points tall, and is there for a finger in 44.
+        XCTAssertEqual(button.frame.height, 44, accuracy: 1)
+        button.at(0.5, 0).withOffset(CGVector(dx: 0, dy: 2)).tap()
+        expect("pressed 1")
+        button.at(0.5, 1).withOffset(CGVector(dx: 0, dy: -2)).tap()
+        expect("pressed 2")
+    }
+
     func testASlideIsThrownAside() {
         open("pointer")
         self["Carousel", "slides"].swipeLeft()
@@ -162,12 +224,5 @@ final class TouchTests: StageCase {
         let control = self["SwitchButton", "wifi"]
         control.at(0.1, 0.5).press(forDuration: 0.05, thenDragTo: control.at(0.9, 0.5))
         expect("1 day 0 on")
-    }
-
-    /// Waits until a field takes what is typed, or no longer does.
-    private func expect(_ field: XCUIElement, hasFocus: Bool, line: UInt = #line) {
-        let isSo = NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: hasFocus))
-        let waiting = XCTNSPredicateExpectation(predicate: isSo, object: field)
-        XCTAssertEqual(XCTWaiter.wait(for: [waiting], timeout: 5), .completed, tree, line: line)
     }
 }

@@ -8,8 +8,37 @@ struct SidebarLook {
     let text: PantrixTextStyle
     let title: PantrixTextStyle
     let tag: String?
+    /// The row that has the keyboard's focus, by its key, or nil where the rows are walked in another way.
+    var focused: FocusState<String?>.Binding?
 
     var padding: CGFloat { style.horizontalPadding ?? 0 }
+}
+
+/// Makes a row one that the keyboard's focus is taken to by its key.
+struct SidebarStop: ViewModifier {
+    let key: String
+    let focused: FocusState<String?>.Binding?
+
+    func body(content: Content) -> some View {
+        if let focused { content.focused(focused, equals: key) } else { content }
+    }
+}
+
+/// Makes a row one of those a card's arrows walk, where it stands in a card that has the keyboard.
+struct SidebarStep: ViewModifier {
+    let isEnabled: Bool
+    let shape: PantrixShape
+    let ring: Color
+    let press: () -> Void
+    @Environment(\.rowWalk) private var walk
+
+    func body(content: Content) -> some View {
+        if walk == nil {
+            content
+        } else {
+            content.walkedRow(isEnabled: isEnabled, shape: shape, ring: ring, press: press)
+        }
+    }
 }
 
 /// What a group of rows is called, in capitals.
@@ -112,6 +141,15 @@ struct SidebarRow<End: View>: View {
             }
         )
         .disabled(!item.enabled)
+        .modifier(SidebarStop(key: item.key, focused: look.focused))
+        .modifier(
+            SidebarStep(
+                isEnabled: item.enabled,
+                shape: shape,
+                ring: look.paint.ring(isFilled: fill != nil, ink: ink),
+                press: press
+            )
+        )
         .checkContrast("Sidebar") { [ink, fill, container = look.paint.container, isEnabled = item.enabled] in
             isEnabled ? [.init("content on its fill", ink, on: fill ?? container, need: .text)] : []
         }

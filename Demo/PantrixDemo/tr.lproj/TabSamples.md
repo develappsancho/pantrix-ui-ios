@@ -6,7 +6,7 @@ Sekmeler yalnızca satırdır; seçilen görünümü uygulama, satırın altınd
 - **Paylaşılan ya da kayan satır.** Sekmeler satırın genişliğini paylaşır. `scrollable` ile her biri etiketi kadar geniştir ve satır yana kayar: seçili sekmede açılır, sonra seçileni ortasına getirir.
 - **İkon ve rozet.** `PantrixTabItem(icon:)` etiketin önünde, `badge` arkasında durur: bir sayı ya da bir nokta. Sekme dar kaldığında kısaltılan etikettir, rozet bütün kalır. Rozet 99'u aşan sayıyı "99+" diye yazar; `PantrixItemBadge(maxCount:)` bu sınırı yükseltir, `compact` sayıyı temanın dilinde binlerle kısaltır.
 - **Devre dışı sekme.** `enabled: false` verilen sekmeye basmak bir şey yapmaz, ok tuşları onu atlar ve hangi renk verilirse verilsin temanın devre dışı yazı rengiyle çizilir.
-- **Klavye.** Tam Klavye Erişimi'nde, odak bir sekmedeyken ok tuşları sonraki ya da önceki sekmeyi seçer ve odağı da taşır; sondan başa döner, sağdan sola düzende ters yönde gider.
+- **Klavye.** Tam Klavye Erişimi'nde, odak bir sekmedeyken ok tuşları sonraki ya da önceki sekmeyi seçer ve odağı da taşır; sondan başa döner, sağdan sola düzende ters yönde gider. Home ve End ilk ve son sekmeyi seçer, Delete `onClose` verilen sekmeyi kapatır.
 - **VoiceOver.** Satır bir sekme çubuğu olarak okunur ve her sekme seçili olup olmadığını söyler. Rozetin açıklaması etiketten sonra, sekmenin parçası olarak okunur.
 - **Boyut.** Bir sekme 44 punto, bir parmağa gereken kadar yüksektir ve stile hangi `height` verilirse verilsin bundan alçak olmaz; Dynamic Type yazıyı büyütünce etiketiyle birlikte uzar.
 - **Renk.** Satırın kendi dolgusu yoktur: sayfanın ya da bir yüzeyin üstünde durur. `PantrixTabsColors` seçili ve seçili olmayan sekmelerin, işaretin ve alttaki ince çizginin rengini verir.

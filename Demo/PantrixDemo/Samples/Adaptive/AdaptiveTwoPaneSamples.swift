@@ -20,9 +20,11 @@ import SwiftUI
 /// - **A handle to drag.** Given a binding, `firstSize: $size`, a handle stands in the gap between the panes: a finger,
 ///   a pointer and a keyboard make the first pane larger and smaller by it. The size is written into the binding in the
 ///   kind it had, a share as a share. The handle's bar takes colours of its own with `PantrixPaneHandleColors`.
-/// - **A strip over the edges.** The handle is caught by a strip 44 points wide. Where the gap is narrower the strip
-///   lies over the panes' edges, and a press there is the handle's: what is to be pressed in a pane keeps clear of that
-///   edge.
+/// - **A strip over the edges.** A finger catches the handle by a strip 44 points wide. Where the gap is narrower the
+///   strip lies over the panes' edges, and there only a drag along the handle's way moves it: a press and a scroll are
+///   the pane's.
+/// - **Each pane a window.** What stands in a pane reads that pane's size as its window: `\.pantrixWindow` in the
+///   environment. The posture stays the window's, so `paneCount()` in one half of a book still says two.
 /// - **They meet at the fold.** On an iPhone held like a book, the upright fold parts panes side by side; put on a
 ///   table, the fold lying across parts panes one above the other. Then neither the share nor the gap holds: the split
 ///   is at the fold, and the gap is the strip the system asks to keep clear around it, `PantrixWindowFold.clearance`:

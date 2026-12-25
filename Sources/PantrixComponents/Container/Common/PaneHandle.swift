@@ -27,6 +27,8 @@ struct PaneHandleLook: Equatable {
 }
 
 /// The handle in the gap between two panes, by which one of them is made wider and narrower.
+///
+/// What holds the two panes says with `gripped(by:)` that it is taken hold of over their edges as well.
 struct PaneHandle: View {
     let span: PaneWidth
     /// How long the split is.
@@ -35,6 +37,9 @@ struct PaneHandle: View {
     let growsTowardsEnd: Bool
     /// Whether the panes stand one above the other.
     var isStacked = false
+    /// How wide the gap is between the panes, which is the handle's own.
+    let gap: CGFloat
+    let grip: PaneGrip
     /// What a screen reader calls the handle.
     let name: String
     let look: PaneHandleLook
@@ -50,19 +55,30 @@ struct PaneHandle: View {
     private var ink: Color {
         let quiet = theme.colors.textSecondary
         if isFocused { return look.colors?.focusedBar ?? theme.colors.focusRing }
-        return isHovered || from != nil
+        return isHovered || grip.isHeld
             ? look.colors?.hoveredBar ?? quiet : look.colors?.bar ?? quiet.opacity(0.4)
     }
 
     var body: some View {
-        Capsule()
+        grip.isStacked = isStacked
+        grip.gap = gap
+        grip.onHold = { from = span.width }
+        grip.onMove = { set((from ?? span.width) + (isForward ? $0 : -$0)) }
+        return Capsule()
             .fill(ink)
             .frame(maxWidth: isStacked ? look.height : look.width, maxHeight: isStacked ? look.width : look.height)
             .frame(maxWidth: isStacked ? .infinity : look.target, maxHeight: isStacked ? look.target : .infinity)
-            .contentShape(.rect)
+            // Past the gap a press is the pane's. A screen reader has the whole strip.
+            .contentShape(.accessibility, .rect)
+            .contentShape(.interaction, Gap(width: max(gap, look.width), isStacked: isStacked))
             .hoverEffect(.automatic)
             .onHover { isHovered = $0 }
-            .gesture(drag)
+            .onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .global)
+            } action: {
+                grip.strip = $0
+            }
+            .onDisappear { grip.strip = .null }
             .focusable()
             .focused($isFocused)
             .focusEffectDisabled()
@@ -76,18 +92,18 @@ struct PaneHandle: View {
             .pantrixTestTag(tag)
     }
 
-    private let step: CGFloat = 16
+    /// The middle of the strip, as wide as what is between the panes.
+    private struct Gap: Shape {
+        let width: CGFloat
+        let isStacked: Bool
 
-    private var drag: some Gesture {
-        DragGesture(minimumDistance: 2, coordinateSpace: .global)
-            .onChanged { drag in
-                let start = from ?? span.width
-                if from == nil { from = start }
-                let moved = isStacked ? drag.translation.height : drag.translation.width
-                set(start + (isForward ? moved : -moved))
-            }
-            .onEnded { _ in from = nil }
+        func path(in rect: CGRect) -> Path {
+            let past = max(0, ((isStacked ? rect.height : rect.width) - width) / 2)
+            return Path(rect.insetBy(dx: isStacked ? 0 : past, dy: isStacked ? past : 0))
+        }
     }
+
+    private let step: CGFloat = 16
 
     /// Whether the pane grows as a finger goes to the right, or down.
     private var isForward: Bool { isStacked ? growsTowardsEnd : growsTowardsEnd != (direction == .rightToLeft) }

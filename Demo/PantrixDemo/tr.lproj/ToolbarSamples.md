@@ -5,6 +5,7 @@ Bir ekranın ya da bir bölümünün yapabildikleri bir satırda: sözcüklü d�
 - **Menü.** "…" menüsünde düşenler verildikleri sırayla, altlarında `menuItems`, menünün her zaman tuttuğu satırlar. Bir `.menu` orada tek satırdır; satırlarını menünün yerinde, geri dönen bir satırın altında açar. Düşen olmazsa ve menünün kendi satırı yoksa "…" düğmesi de yoktur.
 - **Başı ve sonu.** `start` bar'ın başında, `end` sonunda, "…" düğmesi en sonda. Bir çizgi yalnızca iki yanında bir şey varken çizilir.
 - **VoiceOver.** Bar, `accessibilityLabel` adıyla tek bir gruptur.
+- **Klavye.** Tam Klavye Erişimi'nde sol ve sağ ok düğmeden düğmeye gider, "…" en sonda; Home ve End ilk ve son düğmeye götürür. Hiçbiri bir şeye basmaz.
 - **Otomasyon.** `tagKey` ile bar `Toolbar_<tagKey>`, öğeleri bar'da da menüde de `Action_<key>`, "…" düğmesi `More_actions` olur.
 - **Stil ve renk.** `PantrixToolbarStyle` öğeler arasını ve çizginin boyunu, `PantrixToolbarColors` çizginin rengini verir; `buttonSize` düğmelerin boyudur.
 
