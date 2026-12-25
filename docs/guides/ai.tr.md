@@ -92,6 +92,50 @@ sonra bir bileşeni çağırmadan önce onun pages/<key>.md dosyasını oku.
 
 Yeri dar olan bir asistana hepsini değil, tek bir sayfayı ver: `pages/date-picker.md`.
 
+### MCP sunucusu
+
+[Model Context Protocol](https://modelcontextprotocol.io) konuşan bir asistan dosya okumaz, gerekeni sorar: toast hangi
+bileşen, parametreleri neler, derlenen bir örneği nasıl. Sunucu `ai/mcp` klasöründe kendi başına bir pakettir, protokolün
+Swift SDK'sıyla yazılmıştır ve bir uygulama onu hiç bağlamaz. Bir kez derle; ilk seferi birkaç dakika sürer:
+
+```bash
+swift build -c release --package-path .build/checkouts/pantrix-ui-ios/ai/mcp
+```
+
+Sonra asistana yerini söyle. Claude Code için:
+
+```bash
+claude mcp add pantrix-ui-ios -- "$PWD/.build/checkouts/pantrix-ui-ios/ai/mcp/.build/release/pantrix-mcp"
+```
+
+Ötekilerin çoğu, içinde yolun tamamı yazan şu biçimde bir dosya okur:
+
+```json
+{
+  "mcpServers": {
+    "pantrix-ui-ios": {
+      "command": "<checkout>/ai/mcp/.build/release/pantrix-mcp"
+    }
+  }
+}
+```
+
+| Araç | Neyi cevaplar |
+| :--- | :--- |
+| `search_components` | Bir ihtiyacın hangi bileşeni istediğini, İngilizce ya da Türkçe, SwiftUI'daki adıyla da |
+| `get_component`, `get_component_metadata` | Bir bileşenin örnekleriyle sayfasını; parametrelerini veri olarak |
+| `search_api`, `get_api` | Herhangi bir bildirimi bir sözüyle; birinin tamamını |
+| `search_icons` | İkonları gösterdikleri şeyle |
+| `search_documentation`, `get_documentation_page` | Sayfaları, rehberleri ve becerinin başvurularını |
+| `list_examples`, `get_example` | Bir bileşenin örneklerini; birinin kodunu import'larıyla |
+| `get_rules`, `get_changelog` | Beceriyi; bir sürümde neyin değiştiğini |
+
+Üç de istemi vardır: bileşen bulmak, ekran kurmak ve test yazmak için. Belgeleri kaynak olarak da verir,
+`pantrix://documents/date-picker`.
+
+Sunucu, içinde derlendiği kopyayı okur; uygulama yeni bir sürüme geçince yeniden derle. `--library <checkout>` ona başka
+bir kopyayı okutur. Mac'inde, standart girdi ve çıktı üzerinden çalışır, hiçbir yere bir şey göndermez.
+
 ## 5. Asistana kalan iş
 
 - **Derlemek.** Belgeler her parametrenin adını söyler, son söz derleyicinindir. Asistandan her ekrandan sonra
@@ -121,4 +165,5 @@ Yani bir belgedeki yanlış, belgede değil, yazıldığı yerde düzeltilir.
 - **Beceri ve rehberler kütüphaneye karşı okunur;** bunu `./pantrix docs` yapar: kodlarında `Pantrix` ile başlayan her
   ad, her üye ve bir çağrının her argümanı, sırasıyla, kütüphanede olmalıdır. Bir rehberin iki dilinde aynı başlıklar,
   tablolar, listeler ve kod vardır.
+- **Sunucu aynı belgelerden cevap verir.** `ai/mcp/Tests` klasöründeki `ServerTests` ona bir asistan gibi sorar.
 - **Örnekler derlenir;** çünkü demonun kendi örnekleridir.

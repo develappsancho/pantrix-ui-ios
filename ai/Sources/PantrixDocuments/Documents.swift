@@ -5,6 +5,10 @@ import Foundation
 public struct Documents: Sendable {
     /// The documents by their paths in the folder they are written to.
     public let files: [String: String]
+    /// The library as data, in each language.
+    public let library: [DocumentLanguage: LibraryDocument]
+    /// The guides for apps, in each language.
+    public let guides: [DocumentLanguage: [Guide]]
 
     /// - Parameters:
     ///   - folder: The library's repository, or the checkout of it an app has.
@@ -16,13 +20,15 @@ public struct Documents: Sendable {
         async let turkish = reader.document(in: .turkish)
         let base = address.isEmpty || address.hasSuffix("/") ? address : address + "/"
         var files: [String: String] = [:]
+        library = [.english: try await english, .turkish: try await turkish]
+        guides = [.english: try Guide.all(in: folder, .english), .turkish: try Guide.all(in: folder, .turkish)]
         for (document, language) in [(try await english, DocumentLanguage.english), (try await turkish, .turkish)] {
             let writer = PageMarkdown(document, in: language)
             for page in document.pages { files[page.path] = writer.page(page) }
             for module in document.library.modules {
                 files["\(language.folder)api/\(module.name).md"] = writer.api(of: module)
             }
-            for guide in try Guide.all(in: folder, language) {
+            for guide in guides[language] ?? [] {
                 files["\(language.folder)guides/\(guide.key).md"] = guide.text
             }
             files["\(language.folder)pantrix-ui-ios.json"] = String(decoding: try document.json(), as: UTF8.self) + "\n"
@@ -32,7 +38,7 @@ public struct Documents: Sendable {
         files["pantrix-ui-ios.schema.json"] = try folder.text("ai/schema/pantrix-ui-ios.schema.json")
         let index = Index(
             try await english,
-            guides: try Guide.all(in: folder, .english),
+            guides: guides[.english] ?? [],
             skill: try Self.skill(in: folder)
         )
         files["llms.txt"] = index.short(base)
@@ -40,6 +46,16 @@ public struct Documents: Sendable {
         for (path, text) in Self.skillFiles(index.skill, try await english) { files["skills/\(path)"] = text }
         files["files.txt"] = (files.keys + ["files.txt"]).sorted().joined(separator: "\n") + "\n"
         self.files = files
+    }
+
+    /// A declaration of the library in full, as the documents write it.
+    public func text(of declaration: LibraryDocument.Declaration, in language: DocumentLanguage) -> String {
+        library[language].map { PageMarkdown($0, in: language).declaration(declaration, level: 2) } ?? ""
+    }
+
+    /// An example with its description and its code, as the documents write it.
+    public func text(of example: LibraryDocument.Example, in language: DocumentLanguage) -> String {
+        library[language].map { PageMarkdown($0, in: language).example(example, level: 1) } ?? ""
     }
 
     /// The skill alone, by its paths in the folder an assistant reads its skills from.
@@ -71,7 +87,7 @@ public struct Documents: Sendable {
 
     // MARK: The skill
 
-    static let skillName = "pantrix-ui-ios"
+    public static let skillName = "pantrix-ui-ios"
 
     /// The skill as it is written by hand: `SKILL.md` and its references.
     private static func skill(in folder: LibraryFolder) throws -> [String: String] {

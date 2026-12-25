@@ -57,8 +57,8 @@ Bir uygulamanın bir bölümünün kütüphaneyle nasıl yapıldığı, sorundan
 ## Kodlama asistanları
 
 Paket kendini kodlama asistanları için, aldığınız sürümün kaynağından yazar: bir dizin, her bileşen için derlenen
-örnekleriyle bir sayfa, API, rehberler ve kütüphanenin kurallarını tutan bir beceri. Bir asistana nasıl verildiklerini
-[rehberi](./docs/guides/ai.tr.md) anlatır.
+örnekleriyle bir sayfa, API, rehberler ve kütüphanenin kurallarını tutan bir beceri. Bir MCP sunucusu asistanın
+sorularını aynı belgelerden cevaplar. Bir asistana nasıl verildiklerini [rehberi](./docs/guides/ai.tr.md) anlatır.
 
 ```bash
 swift run --package-path .build/checkouts/pantrix-ui-ios/ai pantrix-documents skill .claude/skills
@@ -86,7 +86,7 @@ Xcode 27.3 ya da üstü. Bir değişikliğin geçmesi gereken her şeyi tek bir 
 | Compose Multiplatform kütüphanesiyle eşitlik | `./pantrix parity` |
 | Rehberler ve kökteki dosyalar: iki dilleri, bağlantıları, içlerindeki kütüphane adları | `./pantrix docs` |
 | Kodlama asistanları için kütüphane, `ai/generated`'a | `./pantrix ai` |
-| Araçların ve asistan belgelerinin kendi testleri | `swift test --package-path Tools`, `swift test --package-path ai` |
+| Araçların, asistan belgelerinin ve sunucusunun kendi testleri | `swift test --package-path Tools`, `swift test --package-path ai`, `swift test --package-path ai/mcp` |
 
 Testler bir iPhone 18 Pro Max simülatöründe koşar; `--device "iPhone 17"` bir başkasını alır.
 

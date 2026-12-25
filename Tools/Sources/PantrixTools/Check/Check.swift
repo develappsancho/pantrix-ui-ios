@@ -44,6 +44,7 @@ public struct Check {
         }
         passed = report("Tests", tested) && passed
         passed = try report("Documents for assistants", assistantDocuments(["swift", "test"])) && passed
+        passed = try report("Server for assistants", assistantDocuments(["swift", "test"], of: "ai/mcp")) && passed
         guard built.succeeded else { return false }
         if tested.succeeded { passed = try reportMeasures(of: xcode) && passed }
 
@@ -55,17 +56,18 @@ public struct Check {
         return passed
     }
 
-    /// Runs a command of the package in `ai/`, which writes the library for coding assistants, and says what went
-    /// wrong.
+    /// Runs a command of a package in `ai/`, which writes the library for coding assistants, and says what went wrong.
     ///
-    /// - Parameter command: The command, without the package it is for.
-    public func assistantDocuments(_ command: [String]) throws -> [Finding] {
-        let run = command.prefix(2) + ["--package-path", "ai"] + command.dropFirst(2)
+    /// - Parameters:
+    ///   - command: The command, without the package it is for.
+    ///   - package: The package: the documents, or the server that answers out of them.
+    public func assistantDocuments(_ command: [String], of package: String = "ai") throws -> [Finding] {
+        let run = command.prefix(2) + ["--package-path", package] + command.dropFirst(2)
         let result = try Shell.result(Array(run), in: repository.root)
         guard result.status != 0 else { return [] }
         let said = result.text.split(separator: "\n").filter { $0.contains("✘") || $0.contains("error:") }
         return (said.isEmpty ? result.text.split(separator: "\n").suffix(3) : said).map {
-            Finding(file: "ai", rule: "Documents", message: String($0))
+            Finding(file: package, rule: "Documents", message: String($0))
         }
     }
 

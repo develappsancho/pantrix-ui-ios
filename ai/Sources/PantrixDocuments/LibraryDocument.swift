@@ -133,7 +133,7 @@ public enum DocumentLanguage: String, CaseIterable, Sendable {
     case turkish = "tr"
 
     /// The folder of its documents among the others.
-    var folder: String { self == .english ? "" : "tr/" }
+    public var folder: String { self == .english ? "" : "tr/" }
 
     /// How its files end beside the English ones: `clipboard.tr.md`.
     var ending: String { self == .english ? ".md" : ".tr.md" }

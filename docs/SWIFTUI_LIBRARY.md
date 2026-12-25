@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. 13.7'nin rehberleri ve asistan belgeleri aynı gün bitti; MCP sunucusunun biçimi sahibinin cevabını bekliyor. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. 13.7, rehberler, asistan belgeleri ve MCP sunucusu, aynı gün bitti. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -394,7 +394,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Genel API:** sembol grafiğinden yazılan bir döküm depoda durur; istenmeyen bir değişiklik `check`'i düşürür.
 *   **Kapsama ve boyut:** `./pantrix measure`: testlerin geçtiği satırlar ve her modülün sürüm derlemesinin boyutu. Xcode'un kendi raporu, testlere bağlanan bir paketi saymıyor; sayı derleyicinin profilinden okunur. Alt sınır ve bütçe sahibinin kararıyla.
 *   **Belgeler:** Swift'in belge yorumları Xcode'da okunur. Rehberler Türkçe ve İngilizce, bugünkü düzenle. Ayrı bir DocC sitesi kurulmaz.
-*   **Kodlama asistanları:** projenin kendi `pantrix-ui-ios.json`'u, `llms.txt`'i ve becerisi. MCP sunucusunun biçimi 13.7'de sorulur, Android'de olduğu gibi.
+*   **Kodlama asistanları:** projenin kendi `pantrix-ui-ios.json`'u, `llms.txt`'i ve becerisi. MCP sunucusu `ai/mcp`'de, protokolün resmî Swift SDK'sıyla (sahibinin kararı, 2026-12-25).
 *   **Web sitesi:** en son, sahibinin kararıyla: kurulumun SwiftUI sekmesi ve yol haritası.
 
 ## 12. Dağıtım
@@ -436,7 +436,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 13.4 | Bileşenler | Altı aşama, aşağıda | Her aşamada: API eşit, testler, açık ve koyu görüntüler, önizlemeler, simülatörde deneme | Çok büyük |
 | 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Tamamlandı (2026-12-24): simülatörde ölçülen hızlar, iPad mini'de ve iPhone Duo'da bir tur; telefondaki tur sahibiyle | Orta |
 | 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Tamamlandı (2026-12-25): 127 sayfa ve API'leri iki dilde çizilir, 127 sayfanın akışı geçti | Büyük |
-| 13.7 | Belgeler | Rehberler, `ai/`, MCP | Rehberler ve asistan belgeleri tamamlandı (2026-12-25): 25 rehber iki dilde, belgeler kaynaktan; MCP kaldı | Orta |
+| 13.7 | Belgeler | Rehberler, `ai/`, MCP | Tamamlandı (2026-12-25): 25 rehber iki dilde, belgeler kaynaktan, MCP sunucusu resmî Swift SDK'sıyla | Orta |
 | 13.8 | Yayın | İzlenen commit 1.0.0'a, sürümün etiketi, yayın betiği; sonra site | Boş bir uygulama paketi adresinden alır ve çalışır | Orta |
 
 **13.2'de yazılanlar (2026-12-22):**
@@ -700,14 +700,23 @@ API sekmesinin Türkçesinin sonucu:
     görmemiş bir asistan yalnız belgelerden iki ekran ve testlerini yazdı (713 satır). Hepsi ilk seferde derlendi, 11 testin 10'u
     geçti; düşen, beceride metnin forma ulaşmasını beklemeyen bir örnekten kopyalanmıştı ve örnek düzeltildi.
 
+13.7'nin MCP sunucusu (2026-12-25):
+
+*   **Sahibinin kararı:** resmî Swift SDK'sı, `modelcontextprotocol/swift-sdk` 1.0.0; ölçünün sunucusu da Kotlin'in resmî SDK'sıyla
+    yazılmış. SDK yalnız `ai/mcp`'nin bağımlılığıdır: kendi paketidir, ne bir uygulama ne de `ai/`'nin belgeleri onu görür.
+*   **Ne sunar:** ölçünün on iki aracı aynı adlarla, üç istemi ve belgelerin kendisi kaynak olarak. Cevaplar `Documents`'ın
+    yazdığı metinlerdir; ikinci bir metin yoktur. Arama iki dili birden okur, SwiftUI'daki adları ve yanlış yazılan bir adı da bilir.
+*   **Ayrı düşen:** yalnız standart girdi ve çıktı üzerinden çalışır. Ölçüdeki HTTP sunucusu bir site içindir; site gelince
+    bakılır. Araçların çıktı şeması ilan edilmez, veri yine de cevabın yanında gelir.
+*   **Nasıl tutulur:** `ServerTests` ona, SDK'nın kendi istemcisiyle, bir asistan gibi sorar; `./pantrix check` de koşar.
+
 Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
 
-*   **Kapananlar:** 2026-12-25'te açık duran maddelerden beşi dışında hepsi; her birinin neyle kapandığı ve hangi testin tuttuğu
+*   **Kapananlar:** 2026-12-25'te açık duran maddelerden üçü dışında hepsi; her birinin neyle kapandığı ve hangi testin tuttuğu
     `docs/OPEN_ITEMS.md`'de. Düzeltilenlerin çoğu bir klavyesi olan iPad ve VoiceOver için: katmanların kısayolları ve kapanınca
     okuyucunun döndüğü yer, oklarla gezilen çubuklar ve satırlar, üste açılan panelin tuşları, tuşlarla kayan tablo, kod ve
     karşılaştırma. Bir kısmı "olduğu gibi kalır" diye, nedeniyle kapandı: iOS'un kendi davranışı ya da SwiftUI'ın sınırı.
-*   **Açık kalanlar:** sahibinin telefonunda bir tur; Elastic seçicinin dar bir telefonda kesilen aralığı ve tablonun VoiceOver'a
-    satırını söylemesi, ikisi de sahibinin kararı; yakından bakılan grafta yumuşayan yazı, SwiftUI'da temiz bir yolu bulunamadı;
+*   **Açık kalanlar:** sahibinin telefonunda bir tur; yakından bakılan grafta yumuşayan yazı, SwiftUI'da temiz bir yolu bulunamadı;
     GitHub'ın özel açık bildirimi, depo açılınca.
 *   **Genel API'ye eklenenler:** `PantrixTheme(breakpoints:)`, `PantrixTextStyle.font(for:)`, `PantrixDataTableStyle.fillsHeight` ve
     `PantrixStrings.Words`'ün `expand` ile `collapse`'ı.
@@ -735,8 +744,7 @@ Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
 *   **5. aşama (`data`), 1.0.0'ın getirdikleriyle:** grafın iki parmakla kaydırılması ve kartlarının yakınlaştırma düğmelerinin üstünde kalmaması; iki ağaçta `trailing` ve `rowAction`'ın `style`'dan önceki yeri; kopyalama düğmelerinin ipucu ve ikinci kopyanın söylenmesi; listeye dönen tablonun sıralama adlarının altındaki kaydırma çubuğu ve kaydın bütün değerlerinin okunması; kod renklerinde `annotation`; editörde imlecin satırının bütünüyle görünmesi; hızlı basılan ok tuşları.
 *   **6. aşama (`chart`), 1.0.0'ın adlarıyla:** `stacking`, `orientation`, `sizes` (`BubbleSizes`), `SankeyAlign.Start` ve `End`, `RadialGrid`, `ChartColorScale`, `ChartColorBand`, `ChartDecimationAlgorithm`; her grafikte tek parametre sırası; `ChartDataLabels`'ın `priority`'si; ok tuşlarının gittiği yerin söylenmesi; on binlerce noktanın hızı; değer etiketlerinin, ipucunun ve adların çakışma kuralları.
 *   **13.5:** yukarıdaki ölçüyle bütün bileşenler bir kez daha gezilir; uygulamalar için lint, `onSelect` verilip `tagKey` verilmeyen grafiği de bildirir.
-*   **13.7:** rehberler ve MCP 1.0.0'ın belgelerini ölçü alır. Rehberler ve asistan belgeleri tamamlandı (2026-12-25), sonucu
-    aşağıda; MCP sunucusu sahibinin cevabını bekliyor.
+*   **13.7:** rehberler ve MCP 1.0.0'ın belgelerini ölçü alır. Tamamlandı (2026-12-25), sonucu aşağıda.
 *   **13.8:** bu kütüphanenin 1.0.0'ı öteki 1.0.0'ı izler. 1.1.0'ın getirdikleri sonraki sürümle gelir. Yayın sahibinin açık sözüyle yapılır.
 *   Android'de bileşenler Kotlin'den Kotlin'e yazılmıştı; burada dil, yerleşim ve test araçları da değişiyor. Bu yüzden her adım Android'deki karşılığından büyüktür.
 *   3. aşama en geniş ve en belirsiz olandı: açılan pencerelerin çözümüyle başladı.

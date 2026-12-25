@@ -17,6 +17,9 @@ An app takes the package `https://github.com/develappsancho/pantrix-ui-ios` and 
 
 Every name, parameter and example of the library is in its documents; nothing about it needs to be guessed.
 
+- **By the MCP server,** where the assistant has `pantrix-ui-ios` among its servers: `search_components` finds a component
+  by what it is for, `get_component` gives its page, `get_component_metadata` its parameters in their order, `get_api` any
+  declaration, and `get_documentation_page` a guide or a reference.
 - **As documents.** The package writes them out of its own sources, for the version the app has:
 
   ```bash

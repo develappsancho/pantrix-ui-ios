@@ -1,7 +1,7 @@
 import Foundation
 
 /// The library's documentation as Markdown.
-enum Markdown {
+public enum Markdown {
     /// Paragraphs, lists and code, each with a blank line before the next but the items of one list.
     static func text(_ blocks: [DocBlock]) -> String {
         var text = ""
@@ -23,7 +23,7 @@ enum Markdown {
     static func said(_ blocks: [DocBlock]) -> String? { blocks.isEmpty ? nil : text(blocks) }
 
     /// The first sentence of a text: what an index has room for.
-    static func firstSentence(_ text: String) -> String {
+    public static func firstSentence(_ text: String) -> String {
         let paragraph = text.components(separatedBy: "\n\n").first ?? text
         guard let end = paragraph.firstMatch(of: #/[.!?:](?=\s|$)/#) else { return paragraph }
         return paragraph[..<end.range.lowerBound] + "."

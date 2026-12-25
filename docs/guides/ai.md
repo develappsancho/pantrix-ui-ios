@@ -94,6 +94,52 @@ then pages/<key>.md of each component before you call it.
 
 Give an assistant with little room one page, `pages/date-picker.md`, instead of everything.
 
+### The MCP server
+
+An assistant that speaks the [Model Context Protocol](https://modelcontextprotocol.io) asks for what it needs instead of
+reading files: which component is a toast, what its parameters are, an example that compiles. The server is a package of
+its own in `ai/mcp`, on the protocol's Swift SDK, and an app never links it. Build it once, which takes some minutes the
+first time:
+
+```bash
+swift build -c release --package-path .build/checkouts/pantrix-ui-ios/ai/mcp
+```
+
+Then tell the assistant where it is. For Claude Code:
+
+```bash
+claude mcp add pantrix-ui-ios -- "$PWD/.build/checkouts/pantrix-ui-ios/ai/mcp/.build/release/pantrix-mcp"
+```
+
+Most of the others read a file of this form, with the whole path in it:
+
+```json
+{
+  "mcpServers": {
+    "pantrix-ui-ios": {
+      "command": "<checkout>/ai/mcp/.build/release/pantrix-mcp"
+    }
+  }
+}
+```
+
+| Tool | What it answers |
+| :--- | :--- |
+| `search_components` | Which component a use case takes, in English or Turkish, by SwiftUI's name of it too |
+| `get_component`, `get_component_metadata` | A component's page with its examples; its parameters as data |
+| `search_api`, `get_api` | Any declaration by a word of it; one in full |
+| `search_icons` | The icons by what they show |
+| `search_documentation`, `get_documentation_page` | The pages, the guides and the skill's references |
+| `list_examples`, `get_example` | The examples of a component; one's code with its imports |
+| `get_rules`, `get_changelog` | The skill; what changed in a version |
+
+It has three prompts too, for finding a component, building a screen and writing a test, and the documents as resources,
+`pantrix://documents/date-picker`.
+
+The server reads the checkout it was built in, so build it again when the app moves to a new version.
+`--library <checkout>` has it read another one. It runs on your Mac, over standard input and output, and sends nothing
+anywhere.
+
 ## 5. What the assistant still has to do
 
 - **Build.** The documents name every parameter, and the compiler has the last word. Ask the assistant to build after
@@ -123,4 +169,5 @@ So a mistake in a document is put right where it is written, not in the document
 - **The skill and the guides are read against the library** by `./pantrix docs`: every name that starts with `Pantrix`,
   every member and every argument of a call in their code has to be the library's, in its order. The two languages of a
   guide have the same headings, tables, lists and code.
+- **The server answers out of the same documents.** `ServerTests`, in `ai/mcp/Tests`, asks it as an assistant does.
 - **The examples compile,** for they are the demo's own.

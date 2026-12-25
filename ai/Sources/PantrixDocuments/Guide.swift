@@ -2,13 +2,13 @@ import Foundation
 
 /// A guide for apps, as the documents have it: in one language, without the line that leads to the other, and with
 /// links that lead to where things stand among the documents.
-struct Guide {
-    let key: String
-    let title: String
+public struct Guide: Sendable {
+    public let key: String
+    public let title: String
     /// Its first paragraph: what it is about.
-    let summary: String
+    public let summary: String
     /// What it says, as Markdown.
-    let text: String
+    public let text: String
 
     /// The guides in a language, by their keys: `docs/guides/date-time.tr.md` is `date-time`.
     static func all(in folder: LibraryFolder, _ language: DocumentLanguage) throws -> [Guide] {
@@ -20,7 +20,7 @@ struct Guide {
             }
     }
 
-    init(key: String, text: String) {
+    public init(key: String, text: String) {
         self.key = key
         var lines = text.components(separatedBy: "\n")
         title = String(lines.first?.drop { $0 == "#" || $0 == " " } ?? "")
