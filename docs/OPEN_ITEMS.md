@@ -271,6 +271,12 @@ yarım kalan ya da doğrulanamayan bir şey.
     kuralını `WalkLogicTests` tutar; tuşlar elle denenmedi.
 *   [x] **İçinde tek bir alan olan sheet'te VoiceOver alanın yerini yanlış biliyor (2026-12-25).** Kapandı (2026-12-25): sürükleme alanı artık yalnız parmak için; öğe ekran okuyucuda çizildiği yerde. `OverlayTests`
     tutar.
+*   [ ] **Tema canlandırmayla değişince grafikler renklerini birden değiştiriyor (2026-12-25).**
+    *   Nerede: `Sources/PantrixCharts`, grafiklerin çizildiği tuval.
+    *   Ne: `darkTheme` `withAnimation` içinde değişince ekranın bütün renkleri yavaşça geçiyor; grafiğin çizgileri ve ızgarası
+        ilk karede yeni temanın rengini alıyor. Yarım saniye, açık zeminde koyu temanın ızgarası görünüyor. Tanıtım filmi
+        çekilirken görüldü (iPhone Duo simülatörü). Demo temayı canlandırmadan değiştirir; onda görülmez.
+    *   Öneri: çizimin renkleri de değerler gibi canlandırılır, ya da grafik tema değişince eski çizimden yenisine erir.
 
 ## 2. Eşitlik
 
