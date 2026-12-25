@@ -8,9 +8,10 @@ import SwiftUI
 /// PantrixRadarSeries(key: "ada", name: "Ada", data: skills, x: { $0.skill }, y: { $0.ada })
 /// ```
 ///
-/// `x` says which spoke a row stands on: anything that is equal to itself; the chart writes it with its axis' `label`,
-/// and as it writes itself where that is left out. `y` is the row's value there, and nil where it has none: the web
-/// goes from the value before it straight to the one after. A value that is no number, or has no end, is taken as none.
+/// `x` says which spoke a row stands on: a name, or anything else that is equal to itself; the chart writes it with its
+/// axis' `label`, and as it writes itself where that is left out. `y` is the row's value there, and nil where it has
+/// none: the web goes from the value before it straight to the one after. A value that is no number, or has no end, is
+/// taken as none.
 public struct PantrixRadarSeries {
     /// What tells the series from the others of its chart, and stays the same while its values change: what the legend
     /// keeps a hidden series by, what a selection names, and what an event reports. Written as a test tag's key is, in
@@ -117,8 +118,8 @@ public struct PantrixRadarSeries {
 /// A pointer over the chart points at the spoke nearest it; a finger does by a tap, and a tap on the spoke it points at
 /// lets go of it. With the keyboard the chart is one stop: the arrows go from spoke to spoke round the chart, and past
 /// the last to the first again, Home and End to the first and the last, and Escape lets go. Where the tooltip tells the
-/// series apart, the arrows up and down go from one series' value to the next. A press, Enter or Space on a spoke calls
-/// `onSelect`.
+/// series apart, the arrows up and down go from one series' value to the next. A press, Return or the space bar on a
+/// spoke calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each spoke with the values the series have there; the
 /// legend's entries are switches.

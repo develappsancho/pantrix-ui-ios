@@ -35,7 +35,8 @@ public struct PantrixMultiSelect<Value: Hashable, Footer: View, Empty: View>: Vi
     ///   - error: Whether the choice is wrong: the edge, the label and the supporting text turn to the danger role.
     ///   - valueText: What the box shows while something is chosen, in place of the chosen labels.
     ///   - searchable: Whether the list has a field to search its options by.
-    ///   - searchPlaceholder: What that field shows while it is empty: the theme's word for a search unless given.
+    ///   - searchPlaceholder: What the search field shows while it is empty: the theme's word for a search unless
+    ///     given.
     ///   - style: This control's own changes to the theme's `PantrixSelectStyle`, which its list is drawn with.
     ///   - fieldStyle: Its own changes to the theme's `PantrixTextFieldStyle`, which its box is drawn with.
     ///   - colors: The list's own colours, in place of the theme's. The check boxes are the theme's.
@@ -99,8 +100,8 @@ public struct PantrixMultiSelect<Value: Hashable, Footer: View, Empty: View>: Vi
         self.empty = empty
     }
 
-    /// Makes one that is a form's field: its choices, its error and its key are the field's. The rules run as a choice
-    /// is made or taken back.
+    /// Makes a multi-select that is a form's field: its choices, its error and its key are the field's. The rules run
+    /// as a choice is made or taken back.
     ///
     /// - Parameters:
     ///   - field: The form's field: a set of the options' values.
@@ -110,7 +111,7 @@ public struct PantrixMultiSelect<Value: Hashable, Footer: View, Empty: View>: Vi
     ///   - supportingText: Help under the box, while the field has no error to show there.
     ///   - valueText: What the box shows while something is chosen, in place of the chosen labels.
     ///   - searchable: Whether the list has a field to search its options by.
-    ///   - searchPlaceholder: What that field shows while it is empty.
+    ///   - searchPlaceholder: What the search field shows while it is empty.
     ///   - style: This control's own changes to the theme's `PantrixSelectStyle`, which its list is drawn with.
     ///   - fieldStyle: Its own changes to the theme's `PantrixTextFieldStyle`, which its box is drawn with.
     ///   - colors: The list's own colours, in place of the theme's.

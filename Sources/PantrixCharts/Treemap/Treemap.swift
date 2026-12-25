@@ -30,7 +30,7 @@ import SwiftUI
 ///
 /// A pointer over a tile points at it; a finger does by a tap, and a tap on the tile it points at lets go of it. With
 /// the keyboard the chart is one stop: an arrow goes to the nearest tile the way it points, Home and End to the largest
-/// tile and the last, and Escape lets go. The tile is ringed. A press, Enter or Space on it calls `onSelect`.
+/// tile and the last, and Escape lets go. The tile is ringed. A press, Return or the space bar on it calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each tile with its group, its name, its value and its
 /// share of the whole, the largest block first. A chart of more than two hundred tiles is told by its label alone.

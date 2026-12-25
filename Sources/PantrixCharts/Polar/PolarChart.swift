@@ -105,8 +105,8 @@ public struct PantrixPolarSeries {
 /// A pointer over a sector points at it; a finger does by a tap, and a tap on the sector it points at lets go of it.
 /// With the keyboard the chart is one stop: the arrows go from sector to sector round the chart, and past the last to
 /// the first again, Home and End to the first and the last, and Escape lets go. Where the tooltip tells the series
-/// apart, the arrows up and down go from one series' bar to the next. A press, Enter or Space on a sector calls
-/// `onSelect`.
+/// apart, the arrows up and down go from one series' bar to the next. A press, Return or the space bar on a sector
+/// calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each sector with the values the series have there;
 /// the legend's entries are switches.

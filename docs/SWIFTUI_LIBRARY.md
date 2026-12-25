@@ -2,7 +2,7 @@
 
 Bu belge, Pantrix UI'ın yalnızca iOS için, Swift ve SwiftUI ile yazılacak yerel sürümünün kurgusudur: ne için olduğu, sahibinin kararları, ölçülenler, projenin düzeni, kodun yazılışı, eşitlik denetimi ve adımlar. Adımların numaraları (13.1–13.8) Pantrix UI'ın yol haritasındandır. Örneği, Android'e özgü kütüphanenin kurgusudur.
 
-**Durum (2026-12-24):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. Sırada 13.6 var, demo. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
+**Durum (2026-12-25):** sahibi kurgunun on bir sorusunu cevapladı (2. bölüm) ve başlattı. 13.2, iskelet, ve 13.3, temel, 2026-12-22'de; 13.4'ün ilk dört aşaması, `elements`, `inputs`, `container` ile `navigation` ve `overlay`, ve `date`, 2026-12-23'te, 5. ve 6. aşaması, `data` ve ayrı bir ürün olarak `chart` (`PantrixCharts`), 2026-12-24'te tamamlandı: 108 bileşenin hepsi yazıldı. 13.5, bütünün turu, aynı gün bitti. 13.6, demo, 2026-12-25'te tamamlandı: 127 sayfa, 986 örnek, iki dilde, analitik örneğiyle. Sırada 13.7 var, belgeler. Güncel olan bu belgedir: Compose Multiplatform kütüphanesindeki kopya 4. aşamanın sonunda kaldı.
 
 ## 1. Ne İçin
 
@@ -435,7 +435,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 13.3 | Temel | `PantrixFoundation`'ın tamamı ve `PantrixTesting` | Tamamlandı (2026-12-22): temelin API'si eşit, token ve sözcük testleri geçiyor; iPhone, iPad ve katlanan iPhone simülatörlerinde bakıldı | Büyük |
 | 13.4 | Bileşenler | Altı aşama, aşağıda | Her aşamada: API eşit, testler, açık ve koyu görüntüler, önizlemeler, simülatörde deneme | Çok büyük |
 | 13.5 | Bütünün turu | iPad ve katlanan iPhone, uzun liste ve grafiklerin hızı, XCUITest'ler, uygulamalar için lint | Tamamlandı (2026-12-24): simülatörde ölçülen hızlar, iPad mini'de ve iPhone Duo'da bir tur; telefondaki tur sahibiyle | Orta |
-| 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Her sayfa iki dilde çizilir, akışlar geçer | Büyük |
+| 13.6 | Demo | Sayfalar, kabuk, analitik örneği, Maestro akışları | Tamamlandı (2026-12-25): 127 sayfa ve API'leri iki dilde çizilir, 127 sayfanın akışı geçti | Büyük |
 | 13.7 | Belgeler | Rehberler, `ai/`, MCP | İki dilin denetimi, belge testleri | Orta |
 | 13.8 | Yayın | İzlenen commit 1.0.0'a, sürümün etiketi, yayın betiği; sonra site | Boş bir uygulama paketi adresinden alır ve çalışır | Orta |
 
@@ -606,7 +606,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 
 *   **Kenardan kaydırıp geri dönmek:** `NavigationStack`'in içinde `onBack` verilen bir `PantrixPageScaffold` kendiliğinden yapar. Kaydırma yığınındır, `onBack`'e sormaz; kaydedilmemiş bir form gibi önce soran sayfa `swipeBackDisabled(_:)` ile kapatır (SwiftUI'ın sheet'ler için olan `interactiveDismissDisabled(_:)`'ının karşılığı). Geri düğmesi olmayan sayfa kaydırılmaz.
 *   **Demo'nun simgesi:** iOS simgesinin çerçevesi içinde Pantrix'in P'si; açık, koyu ve renklendirilmiş hâlleriyle.
-*   **API sekmesinin Türkçesi** altı parça bittikten sonra, ayrı bir iş.
+*   **API sekmesinin Türkçesi** altı parça bittikten sonra, ayrı bir iş: tamamlandı, 2026-12-25.
 
 3\. parçanın sonucu:
 
@@ -667,6 +667,14 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 21 sayfanın hepsi, onu Türkçe, on biri İngilizce, açık temada. 21 akış iPhone 17e, iPad mini ve iPhone 18 Pro Max arasında paylaşıldı. iPhone Duo'da yarı açıkken pencere sınıfları, masa düzeni ve kat yerindeki popover, kapalıyken 4. parçadan kalan üst çubuklar elle denendi.
 *   **Denenmedi:** sayfaların koyu teması ve sağdan sola düzeni; Duo masaya konmuşken (kat yeri yatay); klavyeyle ve imleçle gezilmesi; örnek uygulama iPad'de.
 *   **Testler:** değişen bileşenlerin yedi sınıfı (96 test), örnek uygulamanın 28, araçların 74 testi; bütün denetim koşturulmadı.
+
+API sekmesinin Türkçesinin sonucu:
+
+*   **5.092 metin:** sayfaların listelediği 612 bildirimin söylediği her şey, kütüphanenin kaynağından okunan İngilizcesiyle birlikte. Türkçesi `tr.lproj/api.<Sayfa>.md`'de durur: `> ` ile başlayan satırda İngilizcesi, altında Türkçesi. Bir metin birden çok yerde söyleniyorsa bir kez yazılır.
+*   **Denetim:** `ApiTurkishTests`, Türkçesi olmayan ya da artık söylenmeyen bir metin kalınca düşer; kütüphanenin bir belge yorumunu değiştiren, Türkçesini de değiştirir.
+*   **Demo'da:** API sekmesi `name` ve `body` adlı üyeleri hiç göstermiyordu; bir dilimin adı ve yazı ölçeğinin gövde metni artık görünüyor.
+*   **Kütüphanenin belgesinde:** çevirirken yanlış ya da belirsiz çıkan 40 kadar cümle düzeldi: iki panelli iskeletin kaç panel gösterdiği, grafın geri oku, bir düğmenin bildirdiği eylemin adı (`click`), reddedilen değerler.
+*   **Bakılan:** iPhone 17e'de "Button" sayfasının API'si, iki dilde. Öteki sayfaların metinleri ekranda tek tek okunmadı.
 
 13.4'ün aşamaları:
 

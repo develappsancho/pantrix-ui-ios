@@ -8,7 +8,8 @@ public struct PantrixCardStyle: PantrixStyleKey {
     public var shape: PantrixShapeSpec?
     /// The shadow under an elevated card: none, as iOS sets a card apart by its fill.
     public var elevation: CGFloat?
-    /// A shadow drawn as a page draws one, under an elevated card and under an outlined one, in place of `elevation`.
+    /// A shadow drawn as a web page draws one, under an elevated card and under an outlined one, in place of
+    /// `elevation`.
     public var shadow: PantrixShadowSpec?
     /// Whether an elevated card has the hairline an outlined one has.
     public var hairline: Bool?

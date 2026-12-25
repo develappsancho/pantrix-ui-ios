@@ -29,8 +29,8 @@ public struct PantrixSurface<Content: View>: View {
     ///   - shape: The surface's outline, which its content is clipped to: the theme's `md` unless given.
     ///   - border: The colour of a line of one point round the surface, or nil for none.
     ///   - elevation: How far the surface stands off what is under it, which its shadow shows.
-    ///   - shadow: A shadow drawn as a page draws one, offset, blurred and coloured. It goes with `elevation` or in its
-    ///     place, as the design writes its shadows.
+    ///   - shadow: A shadow drawn as a web page draws one, offset, blurred and coloured. It goes with `elevation` or
+    ///     in its place, as the design writes its shadows.
     ///   - content: What the surface holds.
     public init(
         color: Color? = nil,

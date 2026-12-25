@@ -12,8 +12,8 @@ import SwiftUI
 /// nodes whose labels hold it, with the letters marked, and the branches they stand in.
 ///
 /// An attached keyboard walks the tree as one stop: the arrows go from row to row and open and close branches, a letter
-/// goes to the next row that starts with it, `*` opens every branch beside the row, return presses it and `⇧↩` runs its
-/// action.
+/// goes to the next row that starts with it, `*` opens every branch beside the row, Home and End go to the first row
+/// and the last, Return or the space bar presses the row and `⇧↩` runs its action.
 ///
 /// The tree is as tall as its open rows and stands in a page that scrolls. One of many thousands of open rows is a
 /// `PantrixLazyTreeView`.

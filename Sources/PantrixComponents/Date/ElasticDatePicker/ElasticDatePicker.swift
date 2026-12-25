@@ -84,8 +84,8 @@ public struct PantrixElasticDatePicker<Menu: View>: View {
     ///     unless given.
     ///   - disabledText: What a picker that takes no choice shows in place of its range, or nil for the range.
     ///   - tagKey: The picker's automation key: it is `ElasticDatePicker_<tagKey>`, its parts are named inside it,
-    ///     `.Button_quick_menu`, `.Button_name`, `.Button_start` and `.Button_end`, and the button beside the field is
-    ///     `Button_<tagKey>_update`.
+    ///     `.Button_quick_menu`, `.Button_name`, `.Button_start`, `.Button_end` and `.Button_auto_refresh`, and the
+    ///     button beside the field is `Button_<tagKey>_update`.
     ///   - quickMenu: The quick menu's parts in an order of the app's own, some left out or panels of its own put in
     ///     among them: Elastic UI's order unless given.
     public init(

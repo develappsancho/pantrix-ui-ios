@@ -61,8 +61,8 @@ public struct PantrixShape: InsettableShape, Hashable, Sendable {
         )
     }
 
-    /// The outline in a rectangle. Its corners are arcs of a circle, as they are in the other two libraries, and not
-    /// iOS's continuous ones.
+    /// The outline in a rectangle. Its corners are arcs of a circle, as they are in the Compose Multiplatform library,
+    /// and not iOS's continuous ones.
     ///
     /// - Parameter rect: The rectangle to draw in.
     public func path(in rect: CGRect) -> Path {

@@ -61,7 +61,7 @@ public struct PantrixTagSizeStyle: PantrixStyle {
         )
     }
 
-    /// The height and the room are air. The icon, the dot and the type are not.
+    /// The height and the room follow the density. The icon, the dot and the type do not.
     public func scaled(by scale: CGFloat) -> PantrixTagSizeStyle {
         var style = self
         style.height = height.scaled(by: scale)

@@ -34,7 +34,7 @@ import SwiftUI
 /// go of it. Where points lie on one another, the smallest under the pointer is the one pointed at. With the keyboard
 /// the chart is one stop: the arrows along the chart go from point to point of a series, as they stand along the chart,
 /// the arrows up and down go to the series before and after, Home and End to the series' first point and its last, and
-/// Escape lets go. A press, Enter or Space on a point calls `onSelect`.
+/// Escape lets go. A press, Return or the space bar on a point calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each point with what it is called and its values,
 /// series by series; the legend's entries are switches. A chart of more than two hundred points is told by its label

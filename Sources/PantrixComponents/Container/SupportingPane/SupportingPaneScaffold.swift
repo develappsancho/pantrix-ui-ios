@@ -59,7 +59,8 @@ public struct PantrixSupportingPaneScaffold<Main: View, Supporting: View>: View 
     /// - Parameters:
     ///   - state: Whether the supporting pane is shown, and its width.
     ///   - mainTitle: What a screen reader calls the main content.
-    ///   - supportingTitle: What it calls the supporting pane, which is the title of the sheet it is shown in as well.
+    ///   - supportingTitle: What a screen reader calls the supporting pane, which is the title of the sheet it is
+    ///     shown in as well.
     ///   - presentation: How the supporting pane is shown where there is no room beside the main content.
     ///   - resizable: Whether a handle between the two makes the supporting pane wider and narrower.
     ///   - style: This scaffold's own changes to the theme's `PantrixSupportingPaneScaffoldStyle`.

@@ -29,26 +29,72 @@ nonisolated struct ApiEntry: Identifiable, Sendable {
     let members: [Member]
 
     var id: String { name }
+
+    /// The same declaration, with other words for each text of its documentation.
+    func saying(_ words: (String) -> String) -> ApiEntry {
+        ApiEntry(
+            name: name,
+            kind: kind,
+            isView: isView,
+            signature: signature,
+            text: text.saying(words),
+            calls: calls.map {
+                Call(id: $0.id, signature: $0.signature, text: $0.text.saying(words), parameters: $0.parameters)
+            },
+            members: members.map { Member(id: $0.id, name: $0.name, type: $0.type, text: $0.text.saying(words)) }
+        )
+    }
 }
 
 /// The library's own source, which the app carries: the API of a page is read from what the page is built with, and so
 /// says what is true of it.
 actor LibrarySource {
-    static let shared = LibrarySource()
+    /// The source the app carries, and the Turkish of what it says.
+    static let shared = LibrarySource(
+        Bundle.main.url(forResource: "Sources", withExtension: nil),
+        turkish: (Bundle.main.urls(forResourcesWithExtension: "md", subdirectory: nil, localization: "tr") ?? [])
+            .filter { $0.lastPathComponent.hasPrefix("api.") }
+    )
 
+    private let folder: URL?
+    private let translations: [URL]
     private var entries: [String: ApiEntry] = [:]
 
+    /// - Parameters:
+    ///   - folder: The folder the source is in.
+    ///   - turkish: The files that say in Turkish what the documentation in it says: see `turkish`.
+    init(_ folder: URL?, turkish: [URL] = []) {
+        self.folder = folder
+        translations = turkish
+    }
+
     private lazy var files: [Data] = {
-        guard let folder = Bundle.main.url(forResource: "Sources", withExtension: nil),
-            let found = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)
-        else { return [] }
+        guard let folder, let found = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil) else {
+            return []
+        }
         return found.compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }
             .sorted { $0.path < $1.path }
             .compactMap { try? Data(contentsOf: $0, options: .mappedIfSafe) }
     }()
 
+    /// The Turkish of each text of the documentation, by the English: a paragraph, an item of a list, or what is said
+    /// of a parameter. In its file the English stands on a line after `> `, and the Turkish on the line under it.
+    private lazy var turkish: [String: String] = translations.reduce(into: [:]) { known, file in
+        let lines = (try? String(contentsOf: file, encoding: .utf8))?.components(separatedBy: "\n") ?? []
+        for (line, next) in zip(lines, lines.dropFirst()) where line.hasPrefix("> ") {
+            known[String(line.dropFirst(2))] = next
+        }
+    }
+
     /// The declarations of these names, in their order, without one that is not there.
-    func entries(_ names: [String]) -> [ApiEntry] { names.compactMap(entry) }
+    ///
+    /// - Parameter isTurkish: Whether what is said of them is in Turkish. A text without its Turkish stays in English.
+    func entries(_ names: [String], inTurkish isTurkish: Bool = false) -> [ApiEntry] {
+        let found = names.compactMap(entry)
+        guard isTurkish else { return found }
+        let words = turkish
+        return found.map { entry in entry.saying { words[$0] ?? $0 } }
+    }
 
     private func entry(_ name: String) -> ApiEntry? {
         if let known = entries[name] { return known }
@@ -94,7 +140,13 @@ actor LibrarySource {
         let calls = inside.filter { $0.kind == .initializer }
         let others = inside.filter { member in
             guard member.kind != .initializer, member.kind != .enumCase, !member.docs.isEmpty else { return false }
-            return !["body", "id", "hash", "==", "preset", "name"].contains(member.name)
+            // What a view draws, and the name a style goes by among a theme's own, are not a caller's to know. The type
+            // of a body text is, and so is the name of a slice.
+            if member.name == "body", member.type.contains("View") || member.signature.contains("some ") {
+                return false
+            }
+            if member.name == "name", member.signature.contains("static ") { return false }
+            return !["id", "hash", "==", "preset"].contains(member.name)
         }
         return ApiEntry(
             name: name,

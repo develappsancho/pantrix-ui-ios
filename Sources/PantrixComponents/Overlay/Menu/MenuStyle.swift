@@ -28,7 +28,7 @@ public struct PantrixMenuStyle: PantrixStyleKey {
     public var iconSize: PantrixIconSizeSpec?
     /// The room between a row's icon and its label, and between its label and its shortcut.
     public var iconGap: CGFloat?
-    /// The panel's shadow, drawn as a page draws one, in place of `elevation`.
+    /// The panel's shadow, drawn as a web page draws one, in place of `elevation`.
     public var shadow: PantrixShadowSpec?
     /// The room at the panel's sides, between its edge and its rows: none unless given. A design whose rows are rounded
     /// sets it with `itemShape`.

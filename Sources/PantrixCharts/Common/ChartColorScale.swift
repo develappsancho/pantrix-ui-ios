@@ -18,7 +18,7 @@ import SwiftUI
 public struct PantrixChartColorScale: Hashable, Sendable {
     /// The value the lightest shade stands for. Left out, it is the least of the chart's values.
     public let min: Double?
-    /// The value the full colour stands for. Left out, it is the most of them.
+    /// The value the full colour stands for. Left out, it is the largest of the chart's values.
     public let max: Double?
     /// How many shades the scale has: with five, the scale is cut into five even ranges and every value of a range has
     /// that range's shade. Nought, every value has a shade of its own.
@@ -29,12 +29,12 @@ public struct PantrixChartColorScale: Hashable, Sendable {
     public let low: Color?
     /// Ranges of a colour and a name each, in place of the shades: on target, watch, breach. A value has the colour of
     /// the last band whose `from` it reaches, and of the first where it reaches none, and the legend writes each band's
-    /// name by its colour. Given bands, the five above say nothing.
+    /// name by its colour. Given bands, the scale's other five values say nothing.
     public let bands: [PantrixChartColorBand]
 
     /// - Parameters:
     ///   - min: The value the lightest shade stands for, or nil for the least of the chart's values.
-    ///   - max: The value the full colour stands for, or nil for the most of them.
+    ///   - max: The value the full colour stands for, or nil for the largest of the chart's values.
     ///   - steps: How many shades the scale has, or nought for a shade of its own for every value.
     ///   - color: The colour of the most, or nil for the theme's first.
     ///   - low: The colour of the least, or nil for a little of `color`.

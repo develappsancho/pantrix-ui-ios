@@ -38,7 +38,7 @@ import SwiftUI
 /// A pointer over a stage's row points at it; a finger does by a tap, and a tap on the stage it points at lets go of
 /// it. With the keyboard the chart is one stop: the arrows go from stage to stage, up and down, or right and left in a
 /// horizontal funnel; Home and End go to the first and the last, and Escape lets go. The stage is ringed. A press,
-/// Enter or Space on it calls `onSelect`.
+/// Return or the space bar on it calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each stage with its name, its value and its shares,
 /// in their order. The chart fills the room it is given, and in a page that scrolls is as tall as the chart's style

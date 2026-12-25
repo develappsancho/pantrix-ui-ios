@@ -34,8 +34,8 @@ import SwiftUI
 /// A pointer over the chart points at the place nearest it; a finger does by a tap, or drawn along the chart, and a tap
 /// on the place it points at lets go of it. With the keyboard the chart is one stop: the arrows along the chart go from
 /// place to place, Home and End to the first and the last, and Escape lets go. Where the tooltip tells the series
-/// apart, the arrows up and down go from one series' value to the next. A press, Enter or Space on a place calls
-/// `onSelect`.
+/// apart, the arrows up and down go from one series' value to the next. A press, Return or the space bar on a place
+/// calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each place with the values the series have there; the
 /// legend's entries are switches. A chart of more than two hundred places is told by its label alone.

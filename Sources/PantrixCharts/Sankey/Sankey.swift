@@ -37,9 +37,9 @@ import SwiftUI
 /// A pointer over a node points at it; a finger does by a tap, and a tap on the node it points at lets go of it. With
 /// the keyboard the chart is one stop: an arrow goes to the nearest node the way it points, Home and End to the first
 /// node and the last, and Escape lets go. The node is ringed, its flows are drawn stronger and the others fainter. A
-/// press, Enter or Space on it calls `onSelect`. A pointer or a finger on a flow, off the nodes, points at the flow,
-/// and the tooltip names its two nodes, the way it flows, with how much flows. The keys leave the flows to the nodes'
-/// tooltips.
+/// press, Return or the space bar on it calls `onSelect`. A pointer or a finger on a flow, off the nodes, points at the
+/// flow, and the tooltip names its two nodes, the way it flows, with how much flows. The keys leave the flows to the
+/// nodes' tooltips.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each node with what it counts for and, after it, each
 /// of its flows: where it comes from or goes to, and how much.

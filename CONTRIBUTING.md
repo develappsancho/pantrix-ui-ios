@@ -82,6 +82,9 @@ It comes in the same change with:
   it shows. Where a checkout of that library stands beside this one they are laid over its pictures of iOS too;
 - a page in the demo, with its Maestro flow.
 
+What the documentation of a public declaration says is read in Turkish in the demo's API tab: a comment that changes has its
+Turkish changed with it, in `Demo/PantrixDemo/tr.lproj/api.<Page>.md`. `ApiTurkishTests` names what is missing.
+
 ## Before you open a pull request
 
 - **Everything:** `./pantrix check`. Say in the pull request what was verified, on which devices, and what was not.

@@ -18,7 +18,8 @@ public struct PantrixSelectOption<Value> {
     /// A line under the label, smaller and quieter: what the option gives.
     public let supportingText: String?
     /// The option's automation key, the same in every language: inside a select with a key the option is
-    /// `Select_<the select's key>.SelectOption_<tagKey>`, or its place in the list without one.
+    /// `Select_<key>.SelectOption_<tagKey>`, or its place in the list without one. In a multi-select it is a
+    /// `MultiSelectOption`.
     public let tagKey: String?
     let leading: (@MainActor () -> AnyView)?
 
@@ -103,7 +104,8 @@ public struct PantrixSelect<Value: Equatable, Trailing: View, Footer: View, Empt
     ///   - supportingText: Help under the box, or the message while there is an error.
     ///   - error: Whether the choice is wrong: the edge, the label and the supporting text turn to the danger role.
     ///   - searchable: Whether the list has a field to search its options by.
-    ///   - searchPlaceholder: What that field shows while it is empty: the theme's word for a search unless given.
+    ///   - searchPlaceholder: What the search field shows while it is empty: the theme's word for a search unless
+    ///     given.
     ///   - style: This select's own changes to the theme's `PantrixSelectStyle`, which its list is drawn with.
     ///   - fieldStyle: Its own changes to the theme's `PantrixTextFieldStyle`, which its box is drawn with.
     ///   - colors: The list's own colours, in place of the theme's.
@@ -178,7 +180,7 @@ public struct PantrixSelect<Value: Equatable, Trailing: View, Footer: View, Empt
     ///   - supportingText: Help under the box, or the message while there is an error.
     ///   - error: Whether the choice is wrong: the edge, the label and the supporting text turn to the danger role.
     ///   - searchable: Whether the list has a field to search its options by.
-    ///   - searchPlaceholder: What that field shows while it is empty.
+    ///   - searchPlaceholder: What the search field shows while it is empty.
     ///   - style: This select's own changes to the theme's `PantrixSelectStyle`, which its list is drawn with.
     ///   - fieldStyle: Its own changes to the theme's `PantrixTextFieldStyle`, which its box is drawn with.
     ///   - colors: The list's own colours, in place of the theme's.
@@ -250,7 +252,7 @@ public struct PantrixSelect<Value: Equatable, Trailing: View, Footer: View, Empt
     ///   - placeholder: What the box shows while nothing is chosen.
     ///   - supportingText: Help under the box, while the field has no error to show there.
     ///   - searchable: Whether the list has a field to search its options by.
-    ///   - searchPlaceholder: What that field shows while it is empty.
+    ///   - searchPlaceholder: What the search field shows while it is empty.
     ///   - style: This select's own changes to the theme's `PantrixSelectStyle`, which its list is drawn with.
     ///   - fieldStyle: Its own changes to the theme's `PantrixTextFieldStyle`, which its box is drawn with.
     ///   - colors: The list's own colours, in place of the theme's.

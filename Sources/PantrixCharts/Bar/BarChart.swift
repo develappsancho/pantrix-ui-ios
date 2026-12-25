@@ -18,8 +18,8 @@ import SwiftUI
 /// )
 /// ```
 ///
-/// Its axis of values takes nought in: a bar's length is read as an amount. It is a `PantrixChart` of bars, and is
-/// pointed at, read and looked at closer as that is.
+/// Its axis of values takes nought in unless the axis says otherwise: a bar's length is read as an amount. It is a
+/// `PantrixChart` of bars, and is pointed at, read and looked at closer as that is.
 public struct PantrixBarChart: View {
     private let chart: PantrixChart
 

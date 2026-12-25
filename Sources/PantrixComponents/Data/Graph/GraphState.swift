@@ -88,8 +88,8 @@ public final class PantrixGraphState {
 
     /// Brings a card into view, with the room around the cards, by the shorter way and no further than it has to go.
     ///
-    /// A card larger than the view shows its start. Nothing happens for a node that is not shown. Asked before the
-    /// graph is laid out, or with a card that is opened to in the same moment, it is done once the graph shows it.
+    /// A card larger than the view shows its start. Where the graph does not show the node yet, because it is not laid
+    /// out or a branch above the node is closed, it is done once it does.
     ///
     /// - Parameter key: The node's key.
     public func bringIntoView(_ key: String) {

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Moves a `PantrixJsonView`, for a screen that brings the line of a value into view: the one a text's caret stands in,
-/// beside the view.
+/// Moves a `PantrixJsonView`, for a screen that brings the line of a value into view: the value the caret stands in,
+/// say, in a text beside the view.
 ///
 /// ```swift
 /// @State private var view = PantrixJsonViewState()

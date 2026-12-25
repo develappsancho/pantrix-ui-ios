@@ -55,7 +55,7 @@ public struct PantrixLocale: Hashable, Sendable {
     package var locale: Locale { Locale(identifier: languageTag) }
 
     /// A text without the difference between its capitals and its small letters, as this language pairs them: `I` is
-    /// `ı` in Turkish and `i` everywhere else.
+    /// `ı` in Turkish and in Azerbaijani, and `i` everywhere else.
     ///
     /// - Parameter text: The text to fold.
     public func fold(_ text: String) -> String {

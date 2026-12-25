@@ -18,9 +18,10 @@ import SwiftUI
 /// closer, and its `state` does the same for a screen's own buttons.
 ///
 /// With a keyboard the graph is one stop: the arrow that points the way the graph goes goes on to a card's first child,
-/// opening a closed one first, the one that points back goes to its parent, and the two across go to the cards beside
-/// it. Plus and minus look closer and further off, and nought fits the graph to its view. To a screen reader each card
-/// is its node's label, whether it is chosen, open or closed, its place among its siblings and its level.
+/// opening a closed one first, the one that points back closes an open one that can be closed and otherwise goes to its
+/// parent, and the two across go to the cards beside it. Plus and minus look closer and further off, and nought fits
+/// the graph to its view. To a screen reader each card is its node's label, whether it is chosen, open or closed, its
+/// place among its siblings and its level.
 public struct PantrixGraph<Content: View>: View {
     private let nodes: [PantrixGraphNode]
     private let links: [PantrixGraphLink]

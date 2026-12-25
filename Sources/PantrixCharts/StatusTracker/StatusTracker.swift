@@ -48,7 +48,7 @@ public struct PantrixStatusBlock: Hashable, Sendable {
 ///
 /// A pointer over a block points at it; a finger does by a tap, and a tap on the block it points at lets go of it. With
 /// the keyboard the row is one stop: the arrows go from block to block, Home and End to the first and the last, and
-/// Escape lets go. A press, Enter or Space on a block calls `onSelect`.
+/// Escape lets go. A press, Return or the space bar on a block calls `onSelect`.
 ///
 /// To a screen reader the row is its `accessibilityLabel`, then each block by its name, in the blocks' order. A row of
 /// more than two hundred blocks is told by its label alone. In a language read from the right the first block stands at

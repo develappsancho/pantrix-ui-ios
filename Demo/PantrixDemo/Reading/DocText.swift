@@ -50,6 +50,22 @@ nonisolated struct DocText: Sendable {
         }
     }
 
+    /// The same text with other words for each paragraph, each item, and what is said of each parameter. Code stays as
+    /// it is.
+    func saying(_ words: (String) -> String) -> DocText {
+        var said = self
+        said.blocks = blocks.map { block in
+            switch block {
+            case .text(let text): .text(words(text))
+            case .bullet(let text): .bullet(words(text))
+            case .code: block
+            }
+        }
+        said.parameters = parameters.mapValues(words)
+        said.returns = returns.isEmpty ? "" : words(returns)
+        return said
+    }
+
     // MARK: Reading
 
     /// What the line before was a part of.

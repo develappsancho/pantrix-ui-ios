@@ -21,8 +21,9 @@ public struct PantrixListDetailScope {
 /// A list and the detail of the item that is opened in it: side by side where the room has space for both, the detail
 /// in the list's place where it has not, and an extra pane beside the detail, or over it in a side sheet.
 ///
-/// The scaffold counts its own room, not the window's: one pane in one as narrow as a phone, two in an expanded one,
-/// and three from a large one on. A fold that parts it from top to bottom makes them two.
+/// The scaffold counts its own room, not the window's: one pane in a compact or a medium one, two in an expanded one,
+/// and three from a large one on where there is an extra pane. A fold that parts it from top to bottom makes them two
+/// at the least.
 ///
 /// ```swift
 /// PantrixListDetailScaffold(state: inbox, tagKey: "inbox") { _ in
@@ -52,8 +53,9 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
     /// - Parameters:
     ///   - state: What is open.
     ///   - listTitle: What a screen reader calls the list: "Inbox".
-    ///   - detailTitle: What it calls the detail of an item, given the item's key.
-    ///   - extraTitle: What it calls the extra pane, which is the title of the side sheet it is shown in as well.
+    ///   - detailTitle: What a screen reader calls the detail of an item, given the item's key.
+    ///   - extraTitle: What a screen reader calls the extra pane, which is the title of the side sheet it is shown in
+    ///     as well.
     ///   - resizable: Whether a handle between the list and the detail makes the list wider and narrower.
     ///   - style: This scaffold's own changes to the theme's `PantrixListDetailScaffoldStyle`.
     ///   - handleColors: The colours of the handle's bar, each one left out the theme's.

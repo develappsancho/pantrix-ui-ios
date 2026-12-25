@@ -21,8 +21,8 @@ public final class PantrixDataTableState {
     }
 
     /// The widths columns were given after the table laid them out, by their keys: by a drag at the end of a resizable
-    /// column's header, by a keyboard or a screen reader there, or by the screen, which may write them. An empty one
-    /// gives every column back the width the table makes it.
+    /// column's header, by a keyboard or a screen reader there, or by the screen, which may write them. Set to no
+    /// widths, every column goes back to the width the table makes it.
     public var columnWidths: [String: CGFloat] = [:]
     /// How far the columns are scrolled, which the header and every row are placed by.
     let scroll = SidewaysScroll()

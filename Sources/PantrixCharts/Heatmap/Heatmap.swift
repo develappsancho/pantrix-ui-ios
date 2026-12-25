@@ -29,7 +29,7 @@ import SwiftUI
 ///
 /// A pointer over a cell points at it; a finger does by a tap, and a tap on the cell it points at lets go of it. With
 /// the keyboard the chart is one stop: the arrows go from cell to cell, past the cells that nothing fills, Home and End
-/// to the first cell and the last, and Escape lets go. The cell is ringed. A press, Enter or Space on it calls
+/// to the first cell and the last, and Escape lets go. The cell is ringed. A press, Return or the space bar on it calls
 /// `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, then each cell with its column, its row and its value, row

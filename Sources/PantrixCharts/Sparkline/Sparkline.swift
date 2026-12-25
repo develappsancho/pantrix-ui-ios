@@ -50,7 +50,7 @@ public struct PantrixSparkline: View {
     ///   - kind: Whether the values are a line, an area or bars.
     ///   - curve: How a line or an area goes from one value to the next. Bars have none.
     ///   - min: The value at the sparkline's foot, or nil for the least of its values: less than `max`.
-    ///   - max: The value at its top, or nil for the most of them.
+    ///   - max: The value at its top, or nil for the largest of its values.
     ///   - reference: A value a dashed line is drawn across the sparkline at, behind its values, in the colour charts
     ///     write in: a target, or where the run began. Nil draws none.
     ///   - markLast: Whether the last value is marked: a dot on a line or an area, as large as the style's

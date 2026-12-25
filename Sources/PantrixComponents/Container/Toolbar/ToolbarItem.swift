@@ -36,7 +36,8 @@ public struct PantrixToolbarItem {
     ///   - label: What the button does.
     ///   - icon: What stands before the words, and for the button where they have no room. A button without one goes
     ///     into the menu then.
-    ///   - variant: How the button is drawn in the bar. A destructive one has the menu's destructive colour there.
+    ///   - variant: How the button is drawn in the bar. In the menu a destructive one has the menu's destructive
+    ///     colour.
     ///   - enabled: Whether the button can be pressed now.
     ///   - priority: How long the item stays in the bar as the room runs short.
     ///   - accessibilityLabel: What a screen reader calls the button, where its words alone do not say what it does.

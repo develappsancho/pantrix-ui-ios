@@ -16,8 +16,8 @@ public enum PantrixNavigationIndicator: CaseIterable, Hashable, Sendable {
 public struct PantrixNavigationColors: Hashable, Sendable {
     /// The bar's fill: the theme's `surface`.
     public var container: Color?
-    /// The label of the current destination over a pill: the theme's `textPrimary`. Given, the other destinations are
-    /// drawn in it too.
+    /// The label of the current destination, under its pill: the theme's `textPrimary`. Given, the other destinations
+    /// are drawn in it too.
     public var content: Color?
     /// The pill behind the current destination's icon: the primary role's `container`.
     public var selectedContainer: Color?

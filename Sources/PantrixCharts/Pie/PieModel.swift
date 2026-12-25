@@ -66,8 +66,8 @@ public enum PantrixPieSort: Hashable, Sendable, CaseIterable {
 /// PantrixPieOthers(share: 0.05)
 /// ```
 ///
-/// The gathered slice's key is `others`: a pie that gathers keeps that key for it, and takes no slice of its own with
-/// it. Its legend's entry takes the gathered slices out together.
+/// The gathered slice's key is `others`: a pie that gathers keeps that key for it, and refuses a slice of its own that
+/// has it. Its legend's entry takes the gathered slices out together.
 public struct PantrixPieOthers: Hashable, Sendable {
     /// How much of the whole a slice is at the least to stand on its own, from nought, where none is gathered, to one.
     public let share: Double

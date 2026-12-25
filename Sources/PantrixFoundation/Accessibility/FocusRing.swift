@@ -9,7 +9,7 @@ extension View {
     ///   - isFocused: Whether the view has the focus, as SwiftUI's `isFocused` or a `@FocusState` tells it.
     ///   - shape: The view's own shape, which the ring follows.
     ///   - color: The ring's colour, `theme.colors.focusRing`.
-    ///   - width: How thick the ring is, `theme.platform.focusRingWidth`. None draws none.
+    ///   - width: How thick the ring is, `theme.platform.focusRingWidth`. Nought draws none.
     ///   - inset: Whether the ring stands inside the view's edge, for a view that is clipped where it ends, such as a
     ///     row.
     public func focusRing(

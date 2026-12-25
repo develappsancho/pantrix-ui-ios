@@ -194,8 +194,9 @@ public struct PantrixWindow: Hashable, Sendable {
         return posture.isTabletop ? tabletop ?? flat : flat
     }
 
-    /// How many panes stand side by side in the window: one in a narrow or a medium one, two in an expanded, three from
-    /// large on. A fold that parts the screen from top to bottom makes them two at the least.
+    /// How many panes stand side by side in the window: one in a narrow or a medium one, two in an expanded one and,
+    /// for a layout of three, three from a large one on. A fold that parts the screen from top to bottom makes them two
+    /// at the least.
     ///
     /// - Parameter maxPanes: The most the layout has.
     public func paneCount(maxPanes: Int = 2) -> Int {

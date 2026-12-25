@@ -14,8 +14,8 @@ public struct PantrixTabItem {
     public let badge: PantrixItemBadge?
     /// Whether the tab's document has changes that are not saved: a dot at the tab's end.
     public let unsaved: Bool
-    /// The tab's automation key, the same in every language: it is `Tab_<tagKey>`, or `Tab_<its place>` without one,
-    /// inside the tag of a row that has a key.
+    /// The tab's automation key, the same in every language: it is `Tab_<tagKey>`, or `Tab_<index>` without one, inside
+    /// the tag of a row that has a key.
     public let tagKey: String?
     /// Closes the tab, as a document's: a cross at its end. Nil for a tab that is not closed.
     public let onClose: (@MainActor () -> Void)?

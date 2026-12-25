@@ -30,7 +30,7 @@ public struct PantrixGanttTask: Hashable, Sendable {
     /// by a colour is set apart by a texture too.
     public var pattern: PantrixChartPattern?
     /// The keys of the tasks this one follows: each is drawn with an arrow from where it ends to where this one starts.
-    /// Tasks do not follow one another round.
+    /// Tasks that follow one another round are refused.
     public var after: [String]
     /// The name of the group the task lies in. The tasks that name the same group stand together under a row of the
     /// group's own, in the place of the first of them, with a bar from the start of the earliest of them to the end of

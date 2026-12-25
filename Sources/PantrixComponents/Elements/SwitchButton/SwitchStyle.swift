@@ -16,12 +16,12 @@ public struct PantrixSwitchStyle: PantrixStyleKey {
     public var thumbSizeOn: CGFloat?
     /// The thumb's width and height while it is pressed or dragged.
     public var thumbSizePressed: CGFloat?
-    /// How thick the edge of a track that is off is. None draws none.
+    /// How thick the edge of a track that is off is. Nought draws none.
     public var strokeWidth: CGFloat?
     /// Whether the thumb is white whatever the theme and the state, as iOS has it, and not in the colour paired with
     /// its track.
     public var thumbAlwaysLight: Bool?
-    /// How far the thumb stands above the track, which its shadow shows. None draws none.
+    /// How far the thumb stands above the track, which its shadow shows. Nought draws none.
     public var thumbShadow: CGFloat?
 
     /// A style that sets what it is given of `trackWidth`, `trackHeight`, `thumbSizeOff`, `thumbSizeOn`,

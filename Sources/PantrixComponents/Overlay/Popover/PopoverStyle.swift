@@ -43,7 +43,7 @@ public struct PantrixPopoverStyle: PantrixStyleKey {
     /// The room inside the popover's edge: the theme's `lg` unless given. A popover that holds a list of its own takes
     /// less.
     public var padding: CGFloat?
-    /// The popover's shadow, drawn as a page draws one, in place of `elevation`.
+    /// The popover's shadow, drawn as a web page draws one, in place of `elevation`.
     public var shadow: PantrixShadowSpec?
 
     /// A style that sets what it is given of `shape`, `minWidth`, `maxWidth`, `maxHeight`, `elevation`, `gap`,

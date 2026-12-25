@@ -32,7 +32,10 @@ struct ApiReference: View {
                     .frame(maxWidth: .infinity)
             }
         }
-        .task(id: names) { entries = await LibrarySource.shared.entries(names) }
+        .task(id: DemoSpeech.shared.language) {
+            let isTurkish = DemoSpeech.shared.language == .turkish
+            entries = await LibrarySource.shared.entries(names, inTurkish: isTurkish)
+        }
     }
 }
 

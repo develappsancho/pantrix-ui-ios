@@ -30,7 +30,8 @@ public struct PantrixTimePicker: View {
     ///   - selected: The chosen time, or nil while none is. Its seconds are kept in every time a press makes of it.
     ///   - minTime: The first time that can be chosen, or nil for none so early.
     ///   - maxTime: The last time that can be chosen, or nil for none so late. Where it comes before `minTime` the
-    ///     times run past midnight, a night's, and the column of the hours starts at `minTime`'s: 22, 23, 00.
+    ///     times run past midnight, a night's, and by a clock of 24 hours the column of the hours starts at
+    ///     `minTime`'s: 22, 23, 00.
     ///   - minuteStep: How far apart the minutes in their column are, 1 to 60. A chosen minute between them is shown
     ///     all the same.
     ///   - is24Hour: Whether the hours are counted by twenty-four, in two columns, or by twelve, with a third column of

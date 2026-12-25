@@ -5,7 +5,7 @@
 public struct PantrixUIEvent: Hashable, Sendable {
     /// The component, by its name: `Button`.
     public var component: String
-    /// What was done with it: `press`.
+    /// What was done with it: `click`.
     public var action: String
     /// The component's automation tag, which tells one button from another in every language.
     public var testTag: String?

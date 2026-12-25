@@ -40,7 +40,7 @@ public struct PantrixSheetStyle: PantrixStyleKey {
     public var handleHeight: CGFloat?
     /// The room above and below the handle.
     public var handlePadding: CGFloat?
-    /// The sheet's shadow, drawn as a page draws one, in place of `elevation`.
+    /// The sheet's shadow, drawn as a web page draws one, in place of `elevation`.
     public var shadow: PantrixShadowSpec?
 
     /// A style that sets what it is given of `shape`, `maxWidth`, `sideWidth`, `margin`, `elevation`, `handleWidth`,

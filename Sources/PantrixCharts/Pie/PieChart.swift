@@ -31,7 +31,7 @@ import SwiftUI
 /// A pointer over a slice points at it; a finger does by a tap, and a tap on the slice it points at lets go of it. With
 /// the keyboard the pie is one stop: the arrows go from slice to slice round the pie, and past the last to the first
 /// again, Home and End to the first and the last, and Escape lets go. The slice stands out past the pie's rim. A press,
-/// Enter or Space on it calls `onSelect`.
+/// Return or the space bar on it calls `onSelect`.
 ///
 /// To a screen reader the pie is its `accessibilityLabel`, then each slice with its value and its share, in the slices'
 /// order; the legend's entries are switches.

@@ -38,8 +38,8 @@ import SwiftUI
 ///
 /// A pointer over a task's row points at it, its name's part of the row too; a finger does by a tap, and a tap on the
 /// task it points at lets go of it. With the keyboard the chart is one stop: the arrows up and down go from task to
-/// task, Home and End to the first and the last, and Escape lets go. The task's bar is ringed. A press, Enter or Space
-/// on it calls `onSelect`.
+/// task, Home and End to the first and the last, and Escape lets go. The task's bar is ringed. A press, Return or the
+/// space bar on it calls `onSelect`.
 ///
 /// To a screen reader the chart is its `accessibilityLabel`, and where the line at `today` is drawn, the word for today
 /// and its day; then each task with its group and its row where it has them, its name, when it starts and ends, and how

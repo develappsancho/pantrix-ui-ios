@@ -17,8 +17,8 @@ import SwiftUI
 /// )
 /// ```
 ///
-/// Its axis of values takes nought in: the height of a filled area is read as an amount. It is a `PantrixChart` of
-/// filled lines, and is pointed at, read and looked at closer as that is.
+/// Its axis of values takes nought in unless the axis says otherwise: the height of a filled area is read as an amount.
+/// It is a `PantrixChart` of filled lines, and is pointed at, read and looked at closer as that is.
 public struct PantrixAreaChart: View {
     private let chart: PantrixChart
 

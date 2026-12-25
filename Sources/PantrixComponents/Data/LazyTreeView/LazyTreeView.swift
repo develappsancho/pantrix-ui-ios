@@ -89,7 +89,8 @@ public struct PantrixLazyTreeView<Trailing: View>: View {
     ///   - source: What the tree takes its nodes from. One that is not equal to the last is a tree laid out afresh.
     ///   - expanded: The keys of the branches that are open.
     ///   - state: Brings a row into view, for a screen that does.
-    ///   - selection: How rows are chosen: not at all, or one at a time.
+    ///   - selection: How rows are chosen: not at all, or one at a time. Checkboxes would read every node, and are
+    ///     refused.
     ///   - selected: The keys of the chosen rows.
     ///   - loading: The keys of the branches whose children are being loaded.
     ///   - guides: Whether a faint line runs down from each open branch's twisty along what it holds.

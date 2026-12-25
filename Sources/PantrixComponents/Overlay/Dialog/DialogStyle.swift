@@ -18,7 +18,7 @@ public struct PantrixDialogStyle: PantrixStyleKey {
     public var elevation: CGFloat?
     /// The size of the icon above the title.
     public var iconSize: PantrixIconSizeSpec?
-    /// The dialog's shadow, drawn as a page draws one, in place of `elevation`.
+    /// The dialog's shadow, drawn as a web page draws one, in place of `elevation`.
     public var shadow: PantrixShadowSpec?
     /// How large the tile is that the icon stands in the middle of: none unless given.
     public var iconContainerSize: CGFloat?

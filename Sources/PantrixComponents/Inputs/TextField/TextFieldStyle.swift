@@ -19,8 +19,8 @@ public enum PantrixFieldLabelPlacement: CaseIterable, Hashable, Sendable {
 
 /// The geometry and the type of `PantrixTextField` and of every field that is drawn as it is.
 ///
-/// The height is the box's alone. It is the least it is tall: a field of several lines, or a larger type, makes it
-/// taller and never cuts the text.
+/// The height is the box's alone. It is a minimum: a field of several lines, or a larger type, makes it taller and
+/// never cuts the text.
 public struct PantrixTextFieldStyle: PantrixStyleKey {
     /// The box's shape. A fully round one is a pill while the field holds one line: a field of several takes `.large`,
     /// since a pill's curve runs into the first line of its text.
