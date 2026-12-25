@@ -9,8 +9,6 @@ import SwiftSyntax
 /// example has a description, every name of the page's API is a public one, and a flow for Maestro tries the page.
 public enum DemoCheck {
     private static let demo = "Demo/PantrixDemo"
-    /// The pages the demo had before; they go one by one, and have their Turkish in the string catalogue.
-    private static let earlier = "\(demo)/Earlier/"
 
     /// Everything that is missing or left over in the demo.
     ///
@@ -23,7 +21,7 @@ public enum DemoCheck {
         let flows = try repository.files()
             .filter { repository.relative($0).hasPrefix("Demo/Maestro/flows/") }
             .map { try String(contentsOf: $0, encoding: .utf8) }.joined(separator: "\n")
-        let files = try repository.swiftFiles(under: demo).filter { !repository.relative($0).hasPrefix(earlier) }
+        let files = try repository.swiftFiles(under: demo)
         return try Lint.read(files) { url in
             let file = LintFile(path: repository.relative(url), source: try String(contentsOf: url, encoding: .utf8))
             let name = String(file.name.dropLast(".swift".count))
@@ -137,7 +135,7 @@ public enum DemoCheck {
             let texts = try JSONDecoder().decode(Texts.self, from: Data(contentsOf: file))
             let path = repository.relative(URL(filePath: texts.source))
             let name = file.deletingPathExtension().lastPathComponent
-            guard path.hasPrefix("\(demo)/"), !path.hasPrefix(earlier),
+            guard path.hasPrefix("\(demo)/"),
                 let known = turkish(name, "strings", in: repository).map({ Set(entries(in: $0.text).map(unescaped)) })
             else { return [] }
             return texts.tables.values.joined().filter { !known.contains($0.key) }.map { text in

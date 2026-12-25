@@ -99,6 +99,16 @@ final class HostedView {
         await settle()
     }
 
+    /// Does what a tap on the button of a name does: what is left to find one by where the tags are kept out of the
+    /// tree.
+    ///
+    /// - Parameter label: What a screen reader calls the button.
+    func activate(button label: String) async throws {
+        let button = elements.first { $0.label == label && $0.traits.contains(.button) }
+        guard button?.object.accessibilityActivate() == true else { throw Missing.element(label) }
+        await settle()
+    }
+
     /// Does one of the things an element offers besides being pressed, as a screen reader does it.
     ///
     /// - Parameters:

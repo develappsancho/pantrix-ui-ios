@@ -98,6 +98,9 @@ görmediği `Demo/Config/Local.xcconfig`'e yazın:
 DEVELOPMENT_TEAM = <takımınızın kimliği>
 ```
 
+[`Samples/PantrixAnalytics`](./Samples/PantrixAnalytics), kendi projesi olan küçük bir uygulama: kütüphanenin olaylarını bir
+analitik ürününe bağlıyor ve bunun gerektirdiği her kararı sınıyor.
+
 ## Sürümler
 
 Kütüphanenin kendi numaraları vardır. Her sürüm, Compose Multiplatform kütüphanesinin hangi sürümünün API'sini izlediğini

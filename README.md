@@ -99,6 +99,9 @@ Open `Demo/PantrixDemo.xcodeproj` and run the `PantrixDemo` scheme on a simulato
 DEVELOPMENT_TEAM = <your team's identifier>
 ```
 
+[`Samples/PantrixAnalytics`](./Samples/PantrixAnalytics) is a small app of its own, with its own project: it connects the
+library's events to an analytics product, and tests each decision that takes.
+
 ## Versions
 
 The library has numbers of its own. Each release says which release of the Compose Multiplatform library it follows the API

@@ -242,6 +242,20 @@ struct ContainerTests {
         #expect(done.value == "four")
     }
 
+    @Test func `an item of a status bar that is pressed in too little is found by its own name`() async throws {
+        let stage = try await Stage {
+            PantrixStatusBar(
+                start: [
+                    .button(key: "zoom", "8%", tagKey: "zoom") {}, .button(key: "line", "1", tagKey: "line") {}
+                ],
+                style: PantrixStatusBarStyle(gap: 4),
+                tagKey: "editor"
+            )
+        }
+        let found = await stage.findings.settled().filter { $0.check == .smallTouchTarget }
+        #expect(!found.isEmpty && found.allSatisfy { $0.testTag?.contains("Item_") == true }, "\(found)")
+    }
+
     @Test func `a status bar has its texts and buttons`() async throws {
         let count = Box(0)
         let stage = try await Stage {

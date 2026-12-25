@@ -1,0 +1,48 @@
+# Overlays on a fold: every example's card and its code, and a dialog opens and is turned away. A tag keeps 32 letters,
+# so the keys of the longest names are cut to 27.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-fold-overlays"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivefoldoverlaysdialog"
+# A dialog in the half it was opened from
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_fold_dialog_start"
+- tapOn:
+    id: "Button_fold_dialog_start"
+- assertVisible:
+    id: "Dialog_fold_dialog"
+- tapOn:
+    id: "Button_fold_dialog_cancel"
+- assertNotVisible:
+    id: "Dialog_fold_dialog"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivefoldoverlaysanchore"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivefoldoverlayssheets"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivefoldoverlayspalette"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivefoldoverlaysown"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivefoldoverlayskeepcle"

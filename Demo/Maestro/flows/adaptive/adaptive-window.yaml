@@ -1,0 +1,84 @@
+# Window classes: every example's card and its code, and the window's classes are read.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-window"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowclasses"
+# Width class and height class
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Text_width_class"
+- assertVisible:
+    id: "Text_width_class"
+- assertVisible:
+    id: "Text_height_class"
+# A tag keeps 32 letters: of a longer key the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindownarrowandshor"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowcolumns"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowbarheight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowresponsive"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowmeasures"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowgrid"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowspans"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowcontentwidth"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowownthreshold"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowsize"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowposture"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowverticalbar"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowlayoutchoice"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowbreakpoints"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivewindowownlayouts"

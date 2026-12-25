@@ -1,0 +1,35 @@
+# Haptics: every example's card and its code, and the controls that tap the device as they change are turned.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "haptics"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "hapticsofcomponents"
+# The components' haptics
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Checkbox_haptic_agree"
+- tapOn:
+    id: "Checkbox_haptic_agree"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "Checkbox_haptic_agree"
+- tapOn:
+    id: "Checkbox_haptic_agree"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "Checkbox_haptic_agree"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "hapticsoftheapp"

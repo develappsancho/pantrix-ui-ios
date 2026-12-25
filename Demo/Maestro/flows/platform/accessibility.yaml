@@ -1,0 +1,14 @@
+# Accessibility: the card of the example and its code.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "accessibility"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "accessibilityowncontrol"

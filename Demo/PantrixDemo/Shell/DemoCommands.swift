@@ -51,7 +51,7 @@ private struct DemoCommands: ViewModifier {
     }
 
     private var pages: [PantrixCommand] {
-        DemoPage.written.map { PantrixCommand(key: $0.key, label: $0.title, group: $0.category.title) }
+        DemoPage.allCases.map { PantrixCommand(key: $0.key, label: $0.title, group: $0.category.title) }
     }
 
     private func run(_ key: String) {

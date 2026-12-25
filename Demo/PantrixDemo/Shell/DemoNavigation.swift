@@ -55,7 +55,6 @@ private struct DemoSidebar: View {
     private var category: String? {
         switch navigator.route {
         case .page(let page): page.category.key
-        case .earlier: EarlierPage.key
         case .overview, .components, .settings: nil
         }
     }
@@ -77,15 +76,9 @@ private struct DemoSidebar: View {
                 children: category.pages.map { PantrixSidebarItem(key: $0.key, label: $0.title) }
             )
         }
-        let earlier = PantrixSidebarItem(
-            key: EarlierPage.key,
-            label: EarlierPage.title,
-            icon: .history,
-            children: EarlierPage.allCases.map { PantrixSidebarItem(key: $0.key, label: $0.title) }
-        )
         return [
             PantrixSidebarGroup(item(.overview), item(.components)),
-            PantrixSidebarGroup(items: sections + [earlier])
+            PantrixSidebarGroup(items: sections)
         ]
     }
 

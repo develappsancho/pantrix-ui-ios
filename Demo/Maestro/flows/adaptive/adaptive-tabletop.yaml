@@ -1,0 +1,38 @@
+# Tabletop: every example's card and its code, and a call's controls are there to be pressed.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-tabletop"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetabletopplayer"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetabletopoverlay"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetabletopcall"
+# A video call
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_call_mute"
+- assertVisible:
+    id: "Button_call_end"
+- tapOn:
+    id: "Button_call_mute"
+- assertVisible:
+    id: "Button_call_mute"
+    text: "(Unmute|Sesi aç)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetabletopmeasured"

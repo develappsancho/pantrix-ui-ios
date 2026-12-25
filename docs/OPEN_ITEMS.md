@@ -232,6 +232,35 @@ yarım kalan ya da doğrulanamayan bir şey.
         alanı Return'den sonra odağını bırakıyor. Slaytta düğmeler, imleç gittikten sonra da duruyor ve klavye için hiç
         çıkmıyor; bir noktaya tıklamak o slayta değil bir sonrakine götürüyor. Compose Multiplatform kütüphanesinde hepsi var.
     *   Öneri: yukarıdaki maddeyle birlikte.
+*   [x] **Uyarlanabilir sayfaların bulduğu dört eksik (2026-12-25).** Kapandı (2026-12-25, 13.6): analitik olaylarının değerleri küçük harfle
+    başlıyordu (`solid`), öteki kütüphanede büyük (`Solid`); destek panelinin yanındaki içeriğin en dar yeri 320 yazılmıştı, ölçüde
+    360; durum çubuğunda dar basılan düğmeyi tanılama çubuğun adıyla bildiriyordu; `minTouchTarget` belgesi yapmadığı bir
+    denetimi vaat ediyordu. `ButtonTests` ve `ContainerTests` ilk ile üçüncüyü tutar.
+*   [ ] **İki panelli iskeletlerde klavye ve VoiceOver (2026-12-25).** Hepsi kodu okunarak bulundu.
+    *   Nerede: `Sources/PantrixComponents/Container/Common/PaneRoom.swift`, `PaneHandle.swift`.
+    *   Ne: Escape ne üste açılan paneli ne sheet'i kapatıyor; VoiceOver'ın kaçış hareketi ile kenardan kaydırma sheet'i kapatmıyor. Klavyenin
+        odağı açılan panele ya da sheet'e geçmiyor, orada da tutulmuyor. Bir sheet'in içi `pantrixWindow`'da kendi yerini
+        değil dıştaki pencereyi okuyor. İki panelin arasındaki tutamacın 44 puntoluk şeridi, panellerin kenarına yapılan
+        dokunuşu ve kaydırmayı da alıyor. Compose Multiplatform kütüphanesinde hepsi var.
+    *   Öneri: 1.0.0'dan önce.
+*   [ ] **Açılan pencere, klavyeyle basılan düğmenin yarısını bilmiyor (2026-12-25).**
+    *   Nerede: `Sources/PantrixFoundation/Adaptive/PantrixOverlayWindow.swift`, `openedFrom()`.
+    *   Ne: yarı açık bir iPhone'da Return ile açılan dialog, son dokunulan yarıda açılıyor. Compose Multiplatform kütüphanesi o sırada odakta
+        olanın yerine de bakar.
+    *   Öneri: klavye maddeleriyle birlikte.
+*   [ ] **Bir uygulama en dıştaki temaya kendi pencere sınırlarını veremiyor (2026-12-25).**
+    *   Nerede: `Sources/PantrixFoundation/Theme/PantrixTheme.swift`, `Adaptive/PantrixWindowRoot.swift`.
+    *   Ne: `PantrixTheme(window:)` bütün pencereyi değiştiriyor; pencere hep standart sınırlarla okunuyor. İçteki bir temanın sınırları
+        da üstte açılanlara (menü, popover, sheet) ulaşmıyor. Compose Multiplatform kütüphanesinde
+        `rememberPantrixWindow(breakpoints =)` var.
+    *   Öneri: `PantrixTheme`'e `breakpoints`; genel API'ye ek olduğu için sahibinin kararı.
+*   [ ] **`PantrixPlatform.showFocusRingOnlyForKeyboard` hiçbir şey yapmıyor (2026-12-25).**
+    *   Ne: değer genel API'de, onu okuyan yok: halka hep yalnız klavyeyle gelince görünüyor. Compose Multiplatform kütüphanesinde `false`, halkayı
+        dokunulunca da gösterir. Yoğunluk da `theme.platform`'u ölçekliyor; okuyup geri veren bir uygulamada iki kez ölçeklenir.
+    *   Öneri: ikisi birlikte düzeltilsin.
+*   [ ] **`PantrixTopBar`'da boş bir gezinme düğmesi yer kaplıyor (2026-12-25).**
+    *   Ne: `navigationIcon`'a yazılan bir `if` hiçbir şey vermeyince de başlık, yanında düğme varmış gibi duruyor.
+    *   Öneri: düğmenin genişliği ölçülsün.
 *   [ ] **Bir dalı açan eylemin adı bir durum sözü (2026-12-25).**
     *   Nerede: `Data/Common/TreeRow.swift`, `Data/JsonView/JsonRow.swift`, `Data/Graph/GraphCard.swift`.
     *   Ne: VoiceOver'ın eylemler listesinde "Genişlet" ve "Daralt" yerine "Genişletildi" ve "Daraltıldı" yazıyor; kütüphanenin

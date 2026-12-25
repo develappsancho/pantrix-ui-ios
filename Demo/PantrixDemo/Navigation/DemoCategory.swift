@@ -14,7 +14,7 @@ enum DemoCategory: String, CaseIterable, Identifiable {
     var key: String { "category-\(rawValue)" }
 
     /// The section's pages, in the order they stand in `DemoPage`.
-    var pages: [DemoPage] { DemoPage.written.filter { $0.category == self } }
+    var pages: [DemoPage] { DemoPage.allCases.filter { $0.category == self } }
 
     var title: String {
         switch self {

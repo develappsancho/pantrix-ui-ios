@@ -130,3 +130,20 @@ yazılır.
         örneğinde görünüyor; burada aynı ölçüyle çizilince ekranda görüldü, orada kodu okunarak bulundu.
     *   Öneri: dikeyde satırların arasından fazla taşmasın.
     *   Durum: açık, karar sahibinin. Burada düzeltildi (2026-12-25).
+*   [ ] **Demo'nun platform ve uyarlanabilir sayfalarında metniyle uyuşmayan yerler (2026-12-25, 1.0.0'da).** Kodu okunarak bulundu.
+    *   "Clipboard" sayfası, kopyalanamayınca bloğun bunu söylediğini yazıyor; düğme hiçbir şey göstermiyor, yalnız `onCopy(false)`
+        söylüyor. `AdaptiveTwoPane`, `paneCount()`'un `Large`'dan itibaren üç verdiğini yazıyor; `maxPanes` 2 olduğu için iki
+        verir. `AnalyticsConnectorOffline` "ağı kapat" diyor, örnek ağ kapalı açılıyor. `LanguageDateAndList`'in İngilizcesinde
+        sözcük paketinin yazdığı virgül eksik.
+    *   Kod: `AdaptiveTwoPane`'deki `FoldAwareToolbar` düğmeleri mutlak yerlere koyuyor; sağdan sola bir dilde sıraları ters kalır.
+    *   Öneri: metinler koda uydurulsun; sıra yazı yönüyle dönsün.
+    *   Durum: açık, karar sahibinin. Buradaki sayfalarda hepsi doğru.
+*   [ ] **Analitik örneğinde dört eksik (2026-12-25, 1.0.0'da).** Kodu okunarak bulundu, çalıştırılarak denenmedi.
+    *   Nerede: `samples/pantrix-analytics/shared`.
+    *   Ne: izin, bir gönderim yoldayken geri alınıp yeniden verilirse ve gönderim başarısız olursa, izin alınmadan önceki olaylar yeniden
+        kuyruğa giriyor. Bir gönderimin ardından giden olaylar sayacını durdurmuyor, sonraki olay erken gidebiliyor.
+        `flush()`, bir gönderim yoldayken hemen dönüyor; arka plana geçen uygulama onu beklemiyor. Siparişin durumu pencere
+        sınıfına bakan bir `if`'in içinde hatırlanıyor, sınıf değişince siliniyor. `PANTRIX_VALUES`'da `lines` yok:
+        `DiffView`'ün bildirdiği sayı genel olaydan düşüyor.
+    *   Öneri: buradaki `Samples/PantrixAnalytics` beşini de ele alıyor, testleriyle.
+    *   Durum: açık, karar sahibinin.

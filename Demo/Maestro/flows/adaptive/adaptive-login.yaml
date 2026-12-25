@@ -1,0 +1,18 @@
+# Sign-in screen: every example's card and its code.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-login"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptiveloginscreen"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivelogincallsites"

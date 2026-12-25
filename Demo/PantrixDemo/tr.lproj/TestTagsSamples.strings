@@ -1,0 +1,9 @@
+"Pay" = "Öde";
+"Tag: %@ · section: %@ · policy: %@" = "Etiket: %1$@ · bölüm: %2$@ · politika: %3$@";
+"Total" = "Toplam";
+"TRY 1,240" = "1.240 TL";
+"Edit" = "Düzenle";
+"Row: %@ · the button's key: %@" = "Satır: %1$@ · düğmenin anahtarı: %2$@";
+"The events' tag: %@ · in the tree: none" = "Olayların etiketi: %@ · ağaçta: yok";
+"Save draft" = "Taslağı kaydet";
+"Looked for: %@ · carried: %@" = "Aranan: %1$@ · taşınan: %2$@";

@@ -1,0 +1,46 @@
+# List and detail: every example's card and its code, and in a phone's single pane a mail opens in the list's place and
+# its back button returns to the list.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-list-detail"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivelistdetailinbox"
+# Inbox
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ListItem_mail_2"
+- tapOn:
+    id: "ListItem_mail_2"
+- assertVisible:
+    id: "Text_mail_body"
+- assertNotVisible:
+    id: "ListItem_mail_1"
+- tapOn:
+    id: "IconButton_mail_back"
+- assertVisible:
+    id: "ListItem_mail_1"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivelistdetailsettings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivelistdetailcontacts"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivelistdetailfiles"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivelistdetailfold"

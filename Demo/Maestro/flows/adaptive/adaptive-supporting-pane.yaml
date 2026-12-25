@@ -1,0 +1,51 @@
+# Supporting pane: every example's card and its code, and in a phone's narrow room the supporting pane is shown in a
+# sheet when it is asked for, and closed by its button.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-supporting-pane"
+# A tag keeps the first 27 letters of an example's key.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivesupportingpanedocum"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivesupportingpanechart"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivesupportingpanemap"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivesupportingpanetoggl"
+# Hiding and showing it: over the main content, as there is no room beside it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_notes_show"
+- assertNotVisible:
+    id: "Text_notes_title"
+- tapOn:
+    id: "Button_notes_show"
+- assertVisible:
+    id: "Text_notes_title"
+- tapOn:
+    id: "SupportingPaneClose_notes"
+- assertNotVisible:
+    id: "Text_notes_title"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivesupportingpanefold"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivesupportingpaneatsta"

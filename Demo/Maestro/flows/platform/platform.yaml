@@ -1,0 +1,45 @@
+# Platform and system: every example's card and its code, and a larger touch target is chosen for a part of the screen.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "platform"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "platformthisdevice"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "platformsystemsettings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "platformotherrules"
+# Other conventions
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_platform.Segment_large"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_platform.Segment_ios"
+- tapOn:
+    id: "SegmentButton_platform.Segment_large"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_platform.Segment_large"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_platform_save"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "platformresizepointer"

@@ -1,0 +1,37 @@
+# Language and words: every example's card and its code, and a control in a language pack of the app's own is there.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "language"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "languagepacks"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "languageownpack"
+# A language Pantrix does not know
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "PageSize_german_size"
+- assertVisible:
+    id: "PageSize_german_size"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "languagetimewords"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "languagedateandlist"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "languagesearch"

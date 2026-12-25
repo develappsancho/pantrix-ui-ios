@@ -63,10 +63,10 @@ private struct Numbers: View {
     @Environment(\.pantrixTheme) private var theme
 
     private var numbers: [(String, String)] {
-        let examples = DemoPage.written.reduce(0) { $0 + $1.examples.count }
+        let examples = DemoPage.allCases.reduce(0) { $0 + $1.examples.count }
         return [
             ("108", String(localized: "components")),
-            ("\(DemoPage.written.count)", String(localized: "pages")),
+            ("\(DemoPage.allCases.count)", String(localized: "pages")),
             ("\(examples)", String(localized: "live examples")),
             ("\(DemoCategory.allCases.filter { !$0.pages.isEmpty }.count)", String(localized: "sections"))
         ]

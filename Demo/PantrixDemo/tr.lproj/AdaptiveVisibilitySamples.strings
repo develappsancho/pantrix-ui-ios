@@ -1,0 +1,16 @@
+"Only in a narrow window: the \"Add to cart\" bar at the bottom of the page" = "Yalnızca dar pencerede: sayfanın altındaki \"Sepete ekle\" bar'ı";
+"In a window that is not narrow: the action is the button in the header" = "Dar olmayan pencerede: eylem başlıktaki düğmedir";
+"From expanded on: the detail pane beside the list" = "expanded'dan itibaren: listenin yanındaki detay paneli";
+"Only in medium and expanded: the labelled rail" = "Yalnızca medium ve expanded'da: etiketli ray";
+"Only in a short window: the smaller top bar" = "Yalnızca kısa pencerede: küçültülmüş üst bar";
+"Continue" = "Devam et";
+"From two places (narrow)" = "İki yerden (dar)";
+"From two places (wide)" = "İki yerden (geniş)";
+"From one place (narrow)" = "Tek yerden (dar)";
+"From one place (wide)" = "Tek yerden (geniş)";
+"Moved A" = "Taşınan A";
+"Moved B" = "Taşınan B";
+"The window the example sees: %@" = "Örneğin gördüğü pencere: %@";
+"narrow layout" = "dar düzen";
+"wide layout" = "geniş düzen";
+"A part given %@ points: %@, %@" = "%1$@ punto verilen parça: %2$@, %3$@";

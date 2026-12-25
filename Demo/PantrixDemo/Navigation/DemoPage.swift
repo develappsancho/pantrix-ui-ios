@@ -43,9 +43,6 @@ enum DemoPage: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
-    /// The pages that have their samples.
-    static let written = allCases.filter { $0.samples != nil }
-
     /// The page's key in every language, which its link and its row in the side menu have: `autoResizeTextField` is
     /// `auto-resize-text-field`.
     var key: String { words.joined(separator: "-").lowercased() }

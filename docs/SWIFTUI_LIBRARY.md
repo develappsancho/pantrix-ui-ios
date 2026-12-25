@@ -580,7 +580,7 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 | 3 (tamamlandı, 2026-12-24) | Form, Tarih ve Saat | 23 |
 | 4 (tamamlandı, 2026-12-25) | Kapsayıcılar, Gezinme, Katmanlar | 25 |
 | 5 (tamamlandı, 2026-12-25) | Veri, Grafikler | 32 |
-| 6 | Platform ve servisler, Uyarlanabilir; analitik örneği | 21 |
+| 6 (tamamlandı, 2026-12-25) | Platform ve servisler, Uyarlanabilir; analitik örneği | 21 |
 
 1\. parçanın sonucu:
 
@@ -630,9 +630,9 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
     *   Bir snackbar'ı üstünde duran parmak da tutuyor; bir dialog'daki ipucunu Escape dialog'dan önce kapatıyor.
     *   Bir sayfanın içindeki üst çubuk, katlanan iPhone'un kapağında düğmelerini sistemin sütununa vermiyor.
     *   Durum çubuğunun "…" düğmesi 44 puntoda basılıyor; "99+" yazan bir rozetin sayısı iki kez okunmuyor.
-*   **Demo'da:** bir örneğin pencere boyu değişince içine yazılan yerinde kalıyor. Xcode'un binden fazla boş metin yazdığı katalog düz bir tabloya çevrildi.
+*   **Demo'da:** bir örneğin pencere boyu değişince içine yazılan yerinde kalıyor (gerçek pencereye geçince örnek baştan başlar). Xcode'un binden fazla boş metin yazdığı katalog düz bir tabloya çevrildi.
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 25 sayfanın hepsi, on üçü Türkçe, on ikisi İngilizce, açık temada. 25 akış iPhone 17e, iPad mini ve iPhone Duo'nun kapağı arasında paylaşıldı. Yarı açık sheet'i açan parmak, tuşlar ve VoiceOver iPad mini'de altı testle denendi.
-*   **Denenmedi:** bir sayfanın içindeki üst çubuğun, iPhone Duo'nun kapağındaki düzeltilmiş hâli; demo'nun bu sayfaları koyu temada ve sağdan sola.
+*   **Denenmedi:** demo'nun bu sayfaları koyu temada ve sağdan sola. Bir sayfanın içindeki üst çubuğun iPhone Duo'nun kapağındaki düzeltilmiş hâline 6. parçada bakıldı, düğmeler yerinde.
 *   **Testler:** değişen bileşenlerin dokuz sınıfı (113 test) ve sekiz bileşenin resimleri; bütün denetim koşturulmadı.
 
 5\. parçanın sonucu:
@@ -652,6 +652,21 @@ Android'de iki kütüphanenin ABI dökümü doğrudan karşılaştırılıyordu;
 *   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 32 sayfanın hepsi, on altısı Türkçe, on altısı İngilizce, açık temada. 32 akış iPhone 17e, iPad mini ve iPhone 18 Pro Max arasında paylaşıldı.
 *   **Denenmedi:** sayfaların koyu teması ve sağdan sola düzeni; imleç ve klavyeyle gezilmesi; grafta tuşla tekerlek (kuralını bir test tutar).
 *   **Testler:** değişen bileşenlerin altı sınıfı ve resimleri; bütün denetim koşturulmadı.
+
+6\. parçanın sonucu:
+
+*   **Platform ve servisler, Uyarlanabilir:** 21 sayfa, 103 örnek, iki dilde. Eski sayfaların sonuncuları da kalktı: demo'nun 127 sayfası da kendi örnekleriyle.
+*   **Gelmeyen örnekler:** web'e, masaüstüne, Android'e ve Compose'a özgü olanlar: tarayıcıdan alınan kısayol, başka sistemlerin tuşları, sayfanın platforma ve girişe göre değişmesi, kendi `Portal`'ı, kaydırma çubukları.
+*   **Analitik örneği:** `Samples/PantrixAnalytics`, kendi Xcode projesiyle: Pantrix'in olaylarını bir analitik ürününe bağlayan tek ekranlık bir uygulama. Hangi olayın hangi adla, ne zaman ve hangi izinle gideceği tek sınıfta; 28 testi var. Bağımlılığı yalnız bu kütüphane.
+*   **Kütüphanede düzelenler:**
+    *   Olayların değerleri öteki kütüphaneninkiyle aynı yazılıyor (`Solid`, `Danger`, `Indeterminate`); iki uygulamayı birden dinleyen bir ürün aynı şeyi iki adla görmüyor.
+    *   Destek panelinin ana içeriğe bıraktığı en dar yer 360 punto (320 yazılmıştı).
+    *   Durum çubuğunda dar basılan bir düğme, tanılamada çubuğun değil kendi adıyla bildiriliyor.
+    *   `minTouchTarget` belgesinde yapmadığı bir denetimi vaat etmiyor.
+*   **Denetim:** uygulamaların uyduğu lint kuralları örnek uygulamaya da uygulanıyor.
+*   **Gezildi (iOS 27.3 simülatörleri):** iPhone 17e'de 21 sayfanın hepsi, onu Türkçe, on biri İngilizce, açık temada. 21 akış iPhone 17e, iPad mini ve iPhone 18 Pro Max arasında paylaşıldı. iPhone Duo'da yarı açıkken pencere sınıfları, masa düzeni ve kat yerindeki popover, kapalıyken 4. parçadan kalan üst çubuklar elle denendi.
+*   **Denenmedi:** sayfaların koyu teması ve sağdan sola düzeni; Duo masaya konmuşken (kat yeri yatay); klavyeyle ve imleçle gezilmesi; örnek uygulama iPad'de.
+*   **Testler:** değişen bileşenlerin yedi sınıfı (96 test), örnek uygulamanın 28, araçların 74 testi; bütün denetim koşturulmadı.
 
 13.4'ün aşamaları:
 

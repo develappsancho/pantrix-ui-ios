@@ -94,7 +94,7 @@ struct SnackbarBar: View {
             props: [
                 "action": "\(snackbar.actionLabel != nil)",
                 "duration": "\(snackbar.duration)",
-                "tone": "\(snackbar.tone)"
+                "tone": eventWord(snackbar.tone)
             ]
         )
         announce(snackbar.message, isUrgent: snackbar.tone == .danger, waits: true)

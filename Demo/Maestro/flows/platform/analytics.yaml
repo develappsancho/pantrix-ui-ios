@@ -1,0 +1,41 @@
+# Analytics: every example's card and its code, a press and a switch are reported with their tags, and an event of the
+# app's own goes to the same place.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "analytics"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "analyticsofcomponents"
+# The components' events
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_save"
+- tapOn:
+    id: "Button_save"
+- assertVisible:
+    text: "Button · click · Button_save.*"
+- tapOn:
+    id: "SwitchButton_notify"
+- assertVisible:
+    text: "SwitchButton · .* · SwitchButton_notify.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "analyticsoftheapp"
+# The app's own event
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_share"
+- tapOn:
+    id: "Button_share"
+- assertVisible:
+    text: "ShareSheet · share · .*"

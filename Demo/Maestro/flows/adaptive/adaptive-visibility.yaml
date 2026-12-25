@@ -1,0 +1,45 @@
+# Show and hide: every example's card and its code, and what a narrow window shows is there and what an expanded one
+# shows is not.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-visibility"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivevisibilitybywindow"
+# By window: in the card's narrow window, whatever the device's own is.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_win_adaptivevisibilitybywindow.Segment_narrow"
+- tapOn:
+    id: "SegmentButton_win_adaptivevisibilitybywindow.Segment_narrow"
+- waitForAnimationToEnd:
+    timeout: 1500
+- assertVisible:
+    id: "Text_narrow_only"
+- assertNotVisible:
+    id: "Text_from_expanded"
+# A tag keeps 32 letters: of a longer key the first 27.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivevisibilitysamecompo"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivevisibilitystate"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivevisibilitymovedcont"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivevisibilityownwindow"

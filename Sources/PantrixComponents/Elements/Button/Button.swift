@@ -315,7 +315,7 @@ struct ButtonCore<Content: View>: View {
     }
 
     private func press() {
-        around.track("Button", "click", tag: tag, props: ["variant": "\(variant)"])
+        around.track("Button", "click", tag: tag, props: ["variant": eventWord(variant)])
         guard let form, !form.validateAll() else {
             action()
             return

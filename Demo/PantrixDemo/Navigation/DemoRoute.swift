@@ -36,8 +36,6 @@ enum DemoSection: String, CaseIterable {
 enum DemoRoute: Hashable, Codable {
     case overview, components, settings
     case page(DemoPage)
-    /// A page of the demo as it was before each component had its own: open until the ones it has are written.
-    case earlier(EarlierPage)
 
     var title: String {
         switch self {
@@ -45,7 +43,6 @@ enum DemoRoute: Hashable, Codable {
         case .components: DemoSection.components.title
         case .settings: DemoSection.settings.title
         case .page(let page): page.title
-        case .earlier(let page): page.title
         }
     }
 
@@ -56,14 +53,13 @@ enum DemoRoute: Hashable, Codable {
         case .components: "components"
         case .settings: "settings"
         case .page(let page): page.key
-        case .earlier(let page): page.key
         }
     }
 
     var section: DemoSection {
         switch self {
         case .overview: .overview
-        case .components, .page, .earlier: .components
+        case .components, .page: .components
         case .settings: .settings
         }
     }
@@ -72,10 +68,8 @@ enum DemoRoute: Hashable, Codable {
     init?(key: String) {
         if let section = DemoSection.allCases.first(where: { $0.route.key == key }) {
             self = section.route
-        } else if let page = DemoPage.written.first(where: { $0.key == key }) {
+        } else if let page = DemoPage.allCases.first(where: { $0.key == key }) {
             self = .page(page)
-        } else if let page = EarlierPage.allCases.first(where: { $0.key == key }) {
-            self = .earlier(page)
         } else {
             return nil
         }

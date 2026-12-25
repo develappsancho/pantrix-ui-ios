@@ -1,0 +1,43 @@
+# Test tags: every example's card and its code, a tag given inside two sections reaches the platform with both before
+# it, and a row of the app's own and the button in it are each found by their own.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "test-tags"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "testtagsinascope"
+# A button in a section
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Checkout\\.Payment\\.Button_pay"
+- assertVisible:
+    id: "Checkout\\.Payment\\.Button_pay"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "testtagsowncomponent"
+# Your own component's tag
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "PriceRow_total"
+- assertVisible:
+    id: "PriceRow_total"
+- assertVisible:
+    id: "Button_total_edit"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "testtagsoff"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "testtagslookedfor"

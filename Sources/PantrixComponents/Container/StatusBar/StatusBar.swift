@@ -252,6 +252,8 @@ private struct StatusItemView: View {
                 }
             }
             .pressReach(min: theme.platform.minTouchTarget, beyond: look.beyond)
+            // What the diagnostics find too small is this item, and not the bar.
+            .environment(\.pantrixTestTag, look.tag(item))
             .disabled(!press.isEnabled)
             .accessibilityAddTraits(press.isSelected ? .isSelected : [])
         case .own(_, let content):

@@ -45,13 +45,6 @@ struct CataloguePage: View {
                     }
                 }
             }
-            if navigator.category == nil, query.isEmpty {
-                group(title: EarlierPage.title, summary: EarlierPage.summary) {
-                    ForEach(EarlierPage.allCases) { page in
-                        PageCard(title: page.title, summary: "", key: page.key) { navigator.go(.earlier(page)) }
-                    }
-                }
-            }
         }
     }
 

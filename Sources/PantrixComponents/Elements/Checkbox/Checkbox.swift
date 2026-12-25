@@ -238,7 +238,7 @@ private struct CheckboxRow: View {
                 ? nil
                 : {
                     theme.haptics.perform(state == .on ? .toggleOff : .toggleOn)
-                    around.track("Checkbox", "toggle", tag: tag, props: ["state": "\(state)"])
+                    around.track("Checkbox", "toggle", tag: tag, props: ["state": eventWord(state)])
                     press()
                 }
         ) { press in

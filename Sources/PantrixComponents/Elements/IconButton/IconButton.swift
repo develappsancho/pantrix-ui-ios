@@ -174,7 +174,7 @@ struct IconButtonCore<Content: View>: View {
 
     var body: some View {
         Button {
-            around.track("IconButton", "click", tag: tag, props: ["variant": "\(variant)"])
+            around.track("IconButton", "click", tag: tag, props: ["variant": eventWord(variant)])
             action()
         } label: {
             content()

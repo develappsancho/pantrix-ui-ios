@@ -1,0 +1,69 @@
+# Two panes: every example's card and its code, two panes are put one above the other and side by side again, and a
+# handle is dragged.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-two-pane"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopaneinbox"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopanecount"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopanetabletop"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopanesizes"
+# Share, size of its own, orientation and reading direction
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_orientation.Segment_stacked"
+- tapOn:
+    id: "SegmentButton_orientation.Segment_stacked"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_orientation.Segment_stacked"
+- tapOn:
+    id: "SegmentButton_orientation.Segment_side_by_side"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_orientation.Segment_side_by_side"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopanehandle"
+# A handle between the text and the tree: half each at first, and a drag down makes the text taller.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "TwoPaneHandle_split"
+- assertVisible:
+    text: ".*× 172 .*"
+- swipe:
+    from:
+      id: "TwoPaneHandle_split"
+    direction: DOWN
+- assertNotVisible:
+    text: ".*× 172 .*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopanefoldsinnode"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetwopanewindowframe"

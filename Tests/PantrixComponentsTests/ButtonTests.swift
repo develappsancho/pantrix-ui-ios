@@ -21,6 +21,16 @@ struct ButtonTests {
         #expect(try stage.element("IconButton_close").traits.contains(.button))
     }
 
+    @Test func `its look is told as the other library tells it`() async throws {
+        let stage = try await Stage {
+            PantrixButton("Pay", variant: .outline, tagKey: "pay") {}
+            PantrixTriStateCheckbox(state: .indeterminate, accessibilityLabel: "All", tagKey: "all") {}
+        }
+        try await stage.activate("Button_pay")
+        try await stage.activate("Checkbox_all")
+        #expect(stage.analytics.events.map(\.props) == [["variant": "Outline"], ["state": "Indeterminate"]])
+    }
+
     @Test func `one that is loading or disabled takes no press`() async throws {
         let presses = Box(0)
         let stage = try await Stage {

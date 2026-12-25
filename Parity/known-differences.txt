@@ -32,7 +32,7 @@ com.pantrixui.foundation.adaptive/systemWindowPosture # `PantrixTheme` reads it 
 com.pantrixui.foundation.keyboard/Modifier.shortcutRoot # `onShortcut` hears a key wherever the focus is
 com.pantrixui.foundation.overlay/Modifier.pantrixTransientsRoot # A transient hears the taps of its own window
 com.pantrixui.foundation.overlay/PantrixPortal* # A presentation of SwiftUI takes the environment along
-com.pantrixui.foundation.platform/PantrixPointerIcons* # SwiftUI's own `pointerStyle(_:)`
+com.pantrixui.foundation.platform/PantrixPointerIcons* # iOS has no pointer icons of an app's own: SwiftUI's `hoverEffect(_:)` and UIKit's pointer interaction
 com.pantrixui.foundation.platform/systemDifferentiatesWithoutColor # SwiftUI's environment: `accessibilityDifferentiateWithoutColor`
 com.pantrixui.foundation.platform/systemIsInHighContrast # SwiftUI's environment: `colorSchemeContrast`
 com.pantrixui.foundation.platform/systemPantrixLocale # SwiftUI's environment: `locale`

@@ -106,7 +106,7 @@ public struct PantrixCard<Content: View, Header: View, Media: View, Footer: View
             // A card with an action it cannot run says so in the colour of what it holds.
             let ink = around.isEnabled ? paint.content : around.colors.disabledContent
             Button {
-                around.track("Card", "click", tag: tag, props: ["variant": "\(variant)"])
+                around.track("Card", "click", tag: tag, props: ["variant": eventWord(variant)])
                 action()
             } label: {
                 parts.written(in: ink, on: paint.container, around.colors)

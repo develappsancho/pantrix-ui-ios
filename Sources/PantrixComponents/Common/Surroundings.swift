@@ -71,6 +71,13 @@ package struct Surroundings: DynamicProperty {
     }
 }
 
+/// A choice as an analytics event says it: `.solid` is `Solid`, as it is in the Compose Multiplatform library, so that
+/// a product that hears an app on both has one word for it.
+package func eventWord(_ choice: some Any) -> String {
+    let word = "\(choice)"
+    return word.prefix(1).uppercased() + word.dropFirst()
+}
+
 /// What is written on the fill of a component that gives what stands in it one of the theme's own inks, as a text field
 /// given a container of its own gives the icons in its slots.
 package struct InkOnAFill: Hashable, Sendable {

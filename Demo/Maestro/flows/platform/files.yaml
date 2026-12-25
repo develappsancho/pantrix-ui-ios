@@ -1,0 +1,48 @@
+# Files: every example's card and its code, the button that picks a file is there, and a sample saver keeps a report.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "files"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filespick"
+# Having a file chosen
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_pick_pdf"
+- assertVisible:
+    id: "Button_pick_pdf"
+    enabled: true
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filesdrop"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filesgivenpicker"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filessave"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "filesgivensaver"
+# A screen with a sample saver: the saver given says the report was saved, and no window opens.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_save_report"
+- tapOn:
+    id: "Button_save_report"
+- assertVisible:
+    id: "Text_report_result"
+    text: "(Saved|Kaydedildi)"

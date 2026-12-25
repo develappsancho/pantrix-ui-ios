@@ -1,0 +1,65 @@
+# Diagnostics: every example's card and its code; what the checks find is written under the examples, and the controls
+# they find fault with are there to be found.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "diagnostics"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticslowcontrast"
+# Colours that do not read
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_send"
+- assertVisible:
+    text: "lowContrast"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsmissingname"
+# A blank name
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "IconButton_close"
+- assertVisible:
+    id: "IconButton_close"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticssmalltouchtarget"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsduplicatetag"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsnostrings"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsshadowedshortcut"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsgraphcycle"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticspressreach"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticsowncomponent"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "diagnosticslog"

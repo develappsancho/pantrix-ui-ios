@@ -1,0 +1,56 @@
+# Table: every example's card and its code, and the box an example stands in is made wider and narrower.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - adaptive
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "adaptive-table"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetableownroom"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetableboxwidths"
+# A box whose width is picked
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_box_width.Segment_700"
+- tapOn:
+    id: "SegmentButton_box_width.Segment_700"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_box_width.Segment_700"
+- tapOn:
+    id: "SegmentButton_box_width.Segment_320"
+- runFlow:
+    file: ../../subflows/assert_chosen.yaml
+    env:
+      ID: "SegmentButton_box_width.Segment_320"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetablebreakpoints"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetableheight"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetablelayoutofthebox"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetableboxaswindow"
+# A tag keeps 32 letters, so of this example's key only the first 27 are in it.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "adaptivetablecontentplaceme"

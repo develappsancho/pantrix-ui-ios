@@ -62,8 +62,8 @@ struct ExampleLog {
 }
 
 extension DemoPage {
-    /// The page's examples, or nil while they are not written.
-    var samples: (any DemoSamples.Type)? {
+    /// The page's examples and the names of its API.
+    var samples: any DemoSamples.Type {
         switch self {
         case .colors: ColorsSamples.self
         case .typography: TypographySamples.self
@@ -171,10 +171,30 @@ extension DemoPage {
         case .funnelChart: FunnelChartSamples.self
         case .sankeyChart: SankeyChartSamples.self
         case .ganttChart: GanttChartSamples.self
-        default: nil
+        case .platform: PlatformSamples.self
+        case .haptics: HapticsSamples.self
+        case .clipboard: ClipboardSamples.self
+        case .files: FilesSamples.self
+        case .shortcuts: ShortcutsSamples.self
+        case .accessibility: AccessibilitySamples.self
+        case .language: LanguageSamples.self
+        case .analytics: AnalyticsSamples.self
+        case .analyticsConnector: AnalyticsConnectorSamples.self
+        case .testTags: TestTagsSamples.self
+        case .diagnostics: DiagnosticsSamples.self
+        case .buildingBlocks: BuildingBlocksSamples.self
+        case .adaptiveWindow: AdaptiveWindowSamples.self
+        case .adaptiveVisibility: AdaptiveVisibilitySamples.self
+        case .adaptiveLogin: AdaptiveLoginSamples.self
+        case .adaptiveTable: AdaptiveTableSamples.self
+        case .adaptiveTwoPane: AdaptiveTwoPaneSamples.self
+        case .adaptiveListDetail: AdaptiveListDetailSamples.self
+        case .adaptiveSupportingPane: AdaptiveSupportingPaneSamples.self
+        case .adaptiveTabletop: AdaptiveTabletopSamples.self
+        case .adaptiveFoldOverlays: AdaptiveFoldOverlaysSamples.self
         }
     }
 
-    var examples: [DemoExample] { samples?.examples ?? [] }
-    var api: [String] { samples?.api ?? [] }
+    var examples: [DemoExample] { samples.examples }
+    var api: [String] { samples.api }
 }

@@ -1,0 +1,62 @@
+# Clipboard: every example's card and its code; a text is copied by a press and read back by another.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "clipboard"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "clipboardcopytext"
+# Copying a text
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_copy_iban"
+- tapOn:
+    id: "Button_copy_iban"
+- assertVisible:
+    id: "Text_log_clipboardcopytext"
+    text: ".*(copied|kopyalandı).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "clipboardpaste"
+# Reading what was copied: the IBAN, copied by this app, which iOS does not ask about.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_read_clipboard"
+- tapOn:
+    id: "Button_read_clipboard"
+- assertVisible:
+    id: "Text_log_clipboardpaste"
+    text: ".*TR33 0006 1005.*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "clipboardnotwritable"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "clipboardshare"
+# Where there is no share sheet the button copies the link; the system's sheet itself is not opened here.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_no_sheet"
+- tapOn:
+    id: "SwitchButton_no_sheet"
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_copy_link"
+- tapOn:
+    id: "Button_copy_link"
+- assertVisible:
+    id: "Text_log_clipboardshare"
+    text: ".*(Copied|Kopyalandı).*"

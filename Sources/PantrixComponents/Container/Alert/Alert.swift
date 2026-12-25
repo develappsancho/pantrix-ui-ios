@@ -284,7 +284,7 @@ public struct PantrixAlert<Action: View>: View {
             "Alert",
             "dismiss",
             tag: around.tag("Alert", tagKey),
-            props: ["tone": "\(tone)", "variant": "\(variant)"]
+            props: ["tone": eventWord(tone), "variant": eventWord(variant)]
         )
         onDismiss?()
     }

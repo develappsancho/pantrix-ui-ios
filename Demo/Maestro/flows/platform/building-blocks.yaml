@@ -1,0 +1,53 @@
+# Building blocks: every example's card and its code, a layer of the app's own opens over the page, its button found by
+# its tag, and closes, and a hint comes up and goes.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "building-blocks"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buildingblocksownlayer"
+# Your own layer
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_layer"
+- tapOn:
+    id: "Button_open_layer"
+- assertVisible:
+    id: "Button_close_layer"
+- tapOn:
+    id: "Button_close_layer"
+- assertNotVisible:
+    id: "Button_close_layer"
+- assertVisible:
+    id: "Text_under_modal"
+    text: ".*(no|hayır)"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buildingblockstransient"
+# A hint that comes up by itself
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_show_hint"
+- tapOn:
+    id: "Button_show_hint"
+- assertVisible:
+    id: "Text_hint"
+- tapOn:
+    id: "Button_show_hint"
+- assertNotVisible:
+    id: "Text_hint"
+# A tag keeps 32 letters, and so 27 of an example's key.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "buildingblockspressandmodif"

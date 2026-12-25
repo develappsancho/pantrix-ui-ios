@@ -62,7 +62,7 @@ public struct PantrixSupportingPaneScaffoldStyle: PantrixStyleKey {
     public static let preset = PantrixSupportingPaneScaffoldStyle(
         supportingWidth: 360,
         minSupportingWidth: 240,
-        minMainWidth: 320,
+        minMainWidth: 360,
         handleWidth: 4,
         handleHeight: 48,
         handleTarget: 44

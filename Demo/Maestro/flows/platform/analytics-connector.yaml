@@ -1,0 +1,64 @@
+# Analytics connector: every example's card and its code; the pay button is heard under the plan's name, and an event is
+# collected only while the user allows it.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "analytics-connector"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "analyticsconnectorplan"
+# Tracking plan
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Checkout\\.Button_pay"
+- tapOn:
+    id: "Checkout\\.Button_pay"
+- assertVisible:
+    text: "checkout_pay_tapped · variant=solid"
+# A tag keeps 32 letters, and so 27 of an example's key.
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "analyticsconnectorgenericev"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "analyticsconnectorconsent"
+# Consent: given, an event waits; taken back, it is dropped and the next is not collected.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SwitchButton_consent"
+- runFlow:
+    file: ../../subflows/assert_off.yaml
+    env:
+      ID: "SwitchButton_consent"
+- tapOn:
+    id: "SwitchButton_consent"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "SwitchButton_consent"
+- tapOn:
+    id: "Button_like"
+- assertVisible:
+    text: "(waiting|bekliyor) · ui_interaction"
+- tapOn:
+    id: "SwitchButton_consent"
+- tapOn:
+    id: "Button_like"
+- assertVisible:
+    text: "(not collected|toplanmadı) · Button click · .*"
+- tapOn:
+    id: "Button_send_now"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "analyticsconnectoroffline"

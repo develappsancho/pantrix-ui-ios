@@ -3,14 +3,12 @@ import SwiftUI
 extension View {
     /// Gives a control at least the room a finger needs, and has it pressed in all of it.
     ///
-    /// The control is drawn at its own size in the middle. While the theme's diagnostics are on, a control that is
-    /// given less room than it needs is reported.
+    /// The control is drawn at its own size in the middle. In a room smaller than that it lies over what is beside it:
+    /// `checkTouchTarget(min:beyond:)` is what reports a control that is pressed in too little.
     ///
     /// - Parameter min: The least room, each way: `theme.platform.minTouchTarget`.
     public func minTouchTarget(_ min: CGFloat) -> some View {
-        frame(minWidth: min, minHeight: min)
-            .contentShape(.rect)
-            .modifier(TouchTargetCheck(min: min, beyond: .zero))
+        frame(minWidth: min, minHeight: min).contentShape(.rect)
     }
 
     /// Has the theme's diagnostics report a control that is pressed in less than a finger needs, for one that takes no

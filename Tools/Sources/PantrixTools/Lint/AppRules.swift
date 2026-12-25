@@ -63,12 +63,15 @@ public struct AppLint: Sendable {
         return try Lint.read(files) { try findings(in: String(contentsOfFile: $0, encoding: .utf8), path: $0) }
     }
 
-    /// Everything that breaks a rule in the demo, which is held to them as an app is: none of them is only a warning.
+    /// Everything that breaks a rule in the demo and the sample apps, which are held to them as any app is: none of
+    /// them is only a warning.
     ///
-    /// - Parameter repository: The repository the demo is in.
+    /// - Parameter repository: The repository they are in.
     public static func findingsInDemo(of repository: Repository) throws -> [Finding] {
         let lint = AppLint()
-        return try Lint.read(repository.swiftFiles(under: "Demo")) { file in
+        let files = try ["Demo", "Samples"].flatMap(repository.swiftFiles)
+            .filter { !repository.relative($0).contains("Tests/") }
+        return try Lint.read(files) { file in
             try lint.findings(in: String(contentsOf: file, encoding: .utf8), path: repository.relative(file))
         }
         .map(\.finding)

@@ -48,7 +48,6 @@ private struct RoutePage: View {
         Group {
             switch route {
             case .page(let page): ComponentPage(page: page)
-            case .earlier(let page): PantrixTestScope(page.key) { page.view }
             case .overview: section { OverviewPage() }
             case .components: section { CataloguePage() }
             case .settings: section { SettingsPage() }

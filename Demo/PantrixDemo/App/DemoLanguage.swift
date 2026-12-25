@@ -39,10 +39,9 @@ final class DemoSpeech {
 
     private init() { bundle = language.bundle }
 
-    /// The table a file's texts stand in: its own, or the one of the files that have none.
+    /// The table a file's texts stand in: the one of its own name.
     fileprivate func table(of file: String) -> String {
-        let name = file.split(separator: "/").last.map { String($0.dropLast(".swift".count)) } ?? ""
-        return bundle?.path(forResource: name, ofType: "strings") == nil ? "Localizable" : name
+        file.split(separator: "/").last.map { String($0.dropLast(".swift".count)) } ?? ""
     }
 }
 

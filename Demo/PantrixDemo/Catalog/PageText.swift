@@ -74,7 +74,7 @@ final class PageTexts {
     func text(of page: DemoPage, in language: DemoLanguage = DemoSpeech.shared.language) -> PageText {
         let key = Key(page: page, language: language)
         if let known = texts[key] { return known }
-        guard let samples = page.samples else { return PageText([]) }
+        let samples = page.samples
         let lines =
             translation(of: samples, in: language).map { Array($0.prefix { !$0.hasPrefix("## ") }) }
             ?? Self.docs(over: "enum \(samples.file)", in: source(of: samples))
@@ -91,7 +91,7 @@ final class PageTexts {
     ) -> ExampleText {
         let key = Key(page: page, language: language)
         if let known = examples[key]?[example.key] { return known }
-        guard let samples = page.samples else { return ExampleText(title: example.title) }
+        let samples = page.samples
         let file = SwiftFile(source(of: samples))
         let translated = translation(of: samples, in: language).map(Self.sections) ?? [:]
         let read = page.examples.map { example in

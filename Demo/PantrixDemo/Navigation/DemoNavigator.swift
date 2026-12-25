@@ -29,7 +29,7 @@ final class DemoNavigator {
     /// Goes where a row of the navigation leads.
     func go(_ route: DemoRoute) {
         switch route {
-        case .page, .earlier: open(route)
+        case .page: open(route)
         case .overview, .components, .settings: select(route.section)
         }
     }

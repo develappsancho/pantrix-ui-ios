@@ -1,0 +1,354 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		661EF3A6D678DC7EACABF34B /* PantrixFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 22A679276A88EECC7DBBBF47 /* PantrixFoundation */; };
+		40E9EA1E7185695D0FE0638C /* PantrixComponents in Frameworks */ = {isa = PBXBuildFile; productRef = D6E1D30C5FFDFE81732F1570 /* PantrixComponents */; };
+		A324A8A57B2260EADCD557D0 /* PantrixFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 831DD684C4DC001A6995E3DB /* PantrixFoundation */; };
+		63DF0E42CFFF07730ADFD106 /* PantrixTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 9BE225E5886B5764E0385BA9 /* PantrixTesting */; };
+		3F6DFE0DFAB79C23B5DCC151 /* HostedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D19D2B12D0150E0F7F3D5A /* HostedView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1DE0C4B48DB392161275E4C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0AB54E09DD7780D13087E5B8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 130C08C1C00BB07716C9B351;
+			remoteInfo = PantrixAnalytics;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		6A45DD2F618F4B4EE2444969 /* Demo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Demo.xcconfig; path = ../../Demo/Config/Demo.xcconfig; sourceTree = "<group>"; };
+		00D19D2B12D0150E0F7F3D5A /* HostedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HostedView.swift; path = ../../Tests/Support/HostedView.swift; sourceTree = "<group>"; };
+		D10CEEE4B6D227F2996C59C7 /* PantrixAnalytics.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PantrixAnalytics.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CCC82B67780F959105A0B0AE /* PantrixAnalyticsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PantrixAnalyticsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D7FCCC0AFAA24E96C8CD6885 /* PantrixAnalytics */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PantrixAnalytics;
+			sourceTree = "<group>";
+		};
+		05A2EE842233610B5E07ADC0 /* PantrixAnalyticsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PantrixAnalyticsTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		97A67BBBC24721B031DC3154 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				661EF3A6D678DC7EACABF34B /* PantrixFoundation in Frameworks */,
+				40E9EA1E7185695D0FE0638C /* PantrixComponents in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E128497C56441C78303F563E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A324A8A57B2260EADCD557D0 /* PantrixFoundation in Frameworks */,
+				63DF0E42CFFF07730ADFD106 /* PantrixTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F2B4E37042F22288BAA7517B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D10CEEE4B6D227F2996C59C7 /* PantrixAnalytics.app */,
+				CCC82B67780F959105A0B0AE /* PantrixAnalyticsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AB1C6C82E3B98E8FAB86F8E6 = {
+			isa = PBXGroup;
+			children = (
+				D7FCCC0AFAA24E96C8CD6885 /* PantrixAnalytics */,
+				05A2EE842233610B5E07ADC0 /* PantrixAnalyticsTests */,
+				00D19D2B12D0150E0F7F3D5A /* HostedView.swift */,
+				6A45DD2F618F4B4EE2444969 /* Demo.xcconfig */,
+				F2B4E37042F22288BAA7517B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		130C08C1C00BB07716C9B351 /* PantrixAnalytics */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 69A1282CAA922B80217EBD6D /* Build configuration list for PBXNativeTarget "PantrixAnalytics" */;
+			buildPhases = (
+				9E347D8F2C68243591C80E49 /* Sources */,
+				97A67BBBC24721B031DC3154 /* Frameworks */,
+				58C9F0B40955EBF9D4976A69 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D7FCCC0AFAA24E96C8CD6885 /* PantrixAnalytics */,
+			);
+			name = PantrixAnalytics;
+			packageProductDependencies = (
+				22A679276A88EECC7DBBBF47 /* PantrixFoundation */,
+				D6E1D30C5FFDFE81732F1570 /* PantrixComponents */,
+			);
+			productName = PantrixAnalytics;
+			productReference = D10CEEE4B6D227F2996C59C7 /* PantrixAnalytics.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F465439DA549532022AB2A91 /* PantrixAnalyticsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BAFB8B9AF7A1952E1A00CCD /* Build configuration list for PBXNativeTarget "PantrixAnalyticsTests" */;
+			buildPhases = (
+				4ECCCD53320FB76D2750E13C /* Sources */,
+				E128497C56441C78303F563E /* Frameworks */,
+				6D0AFAB990438540CA411207 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				969FBA7EF5CB42A4B8376E4C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				05A2EE842233610B5E07ADC0 /* PantrixAnalyticsTests */,
+			);
+			name = PantrixAnalyticsTests;
+			packageProductDependencies = (
+				831DD684C4DC001A6995E3DB /* PantrixFoundation */,
+				9BE225E5886B5764E0385BA9 /* PantrixTesting */,
+			);
+			productName = PantrixAnalyticsTests;
+			productReference = CCC82B67780F959105A0B0AE /* PantrixAnalyticsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0AB54E09DD7780D13087E5B8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					F465439DA549532022AB2A91 = {
+						TestTargetID = 130C08C1C00BB07716C9B351;
+					};
+				};
+			};
+			buildConfigurationList = 326A6E53F3ADEDE4C42440FF /* Build configuration list for PBXProject "PantrixAnalytics" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AB1C6C82E3B98E8FAB86F8E6;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ADAA60CDD4B0724D47F2A038 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F2B4E37042F22288BAA7517B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				130C08C1C00BB07716C9B351 /* PantrixAnalytics */,
+				F465439DA549532022AB2A91 /* PantrixAnalyticsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		58C9F0B40955EBF9D4976A69 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D0AFAB990438540CA411207 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9E347D8F2C68243591C80E49 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECCCD53320FB76D2750E13C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F6DFE0DFAB79C23B5DCC151 /* HostedView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		969FBA7EF5CB42A4B8376E4C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 130C08C1C00BB07716C9B351 /* PantrixAnalytics */;
+			targetProxy = F1DE0C4B48DB392161275E4C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		397AC310E956889B96F8F9E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A45DD2F618F4B4EE2444969 /* Demo.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1E0AA936D620F2949B466398 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Px Analytics";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pantrixui.ios.analytics;
+			};
+			name = Debug;
+		};
+		79EE9A661650DD07AD3A0EF1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pantrixui.ios.analytics.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PantrixAnalytics.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PantrixAnalytics";
+			};
+			name = Debug;
+		};
+		9DD1E62970EF3010F5A872E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A45DD2F618F4B4EE2444969 /* Demo.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C560AA261B778E9F4E183798 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Px Analytics";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pantrixui.ios.analytics;
+			};
+			name = Release;
+		};
+		AE94F8373670AA4891476A0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pantrixui.ios.analytics.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PantrixAnalytics.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PantrixAnalytics";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		326A6E53F3ADEDE4C42440FF /* Build configuration list for PBXProject "PantrixAnalytics" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				397AC310E956889B96F8F9E7 /* Debug */,
+				9DD1E62970EF3010F5A872E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		69A1282CAA922B80217EBD6D /* Build configuration list for PBXNativeTarget "PantrixAnalytics" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E0AA936D620F2949B466398 /* Debug */,
+				C560AA261B778E9F4E183798 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5BAFB8B9AF7A1952E1A00CCD /* Build configuration list for PBXNativeTarget "PantrixAnalyticsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79EE9A661650DD07AD3A0EF1 /* Debug */,
+				AE94F8373670AA4891476A0E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		ADAA60CDD4B0724D47F2A038 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		22A679276A88EECC7DBBBF47 /* PantrixFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PantrixFoundation;
+		};
+		D6E1D30C5FFDFE81732F1570 /* PantrixComponents */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PantrixComponents;
+		};
+		831DD684C4DC001A6995E3DB /* PantrixFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PantrixFoundation;
+		};
+		9BE225E5886B5764E0385BA9 /* PantrixTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PantrixTesting;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0AB54E09DD7780D13087E5B8 /* Project object */;
+}

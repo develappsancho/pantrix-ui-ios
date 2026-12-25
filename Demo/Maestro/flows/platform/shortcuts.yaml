@@ -1,0 +1,26 @@
+# Keyboard shortcuts: the example's card and its code, and the field whose shortcut saves a note takes what is typed.
+appId: com.pantrixui.ios.demo
+tags:
+  - page
+  - platform
+---
+- runFlow:
+    file: ../../subflows/open_page.yaml
+    env:
+      PAGE: "shortcuts"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "shortcutsonascreen"
+# Last, as typing leaves the keyboard up.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "TextField_shortcut_note"
+# Typed into: ShortcutsOnAScreen.
+- tapOn:
+    id: "TextField_shortcut_note"
+- inputText: "Ada 42"
+- assertVisible:
+    id: "TextField_shortcut_note"
+    text: ".*Ada 42.*"
