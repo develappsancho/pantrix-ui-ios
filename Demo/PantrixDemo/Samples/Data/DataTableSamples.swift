@@ -99,8 +99,8 @@ import SwiftUI
 ///   cell. While there are more rows or columns than are in view, the rows are a stop of their own: the arrows scroll
 ///   them, Page Up and Page Down by what is in view, Home and End to the first row and the last.
 /// - **VoiceOver.** A header says that it is a header and how the rows are ordered by its column. Where `rowLabel` is
-///   given a row's box and its chevron are read by the row's name: "Select Ada Lovelace". A cell is read as one thing,
-///   and a row that is pressed as one button that says all its texts.
+///   given a row's box and its chevron are read by the row's name: "Select Ada Lovelace". A cell is read as one thing
+///   and then its column's name, and a row that is pressed as one button that says all its texts.
 /// - **Automation.** A table given a `tagKey` is `DataTable_<tagKey>`, and its parts are named inside it:
 ///   `Header_<column>`, `Row_<row>`, `Cell_<row>/<column>`, `Select_<row>`, `Toggle_<row>`, `Detail_<row>`. Presses are
 ///   reported as a `DataTable` event: `sort`, `select`, `selectAll`, `expand`, `collapse`, `open`.

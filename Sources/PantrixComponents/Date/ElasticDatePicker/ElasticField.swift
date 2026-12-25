@@ -13,11 +13,13 @@ struct ElasticField: View {
     var body: some View {
         let layout = model.options.layout
         let fills = layout == .full && model.fillsItsPlace
+        let window = model.options.timeWindowButtons.flatMap { $0.isEmpty || layout == .autoRefreshOnly ? nil : $0 }
         ElasticRow(
             gap: model.style.gap ?? 0,
             narrow: Self.narrow,
             widest: model.style.maxWidth ?? .infinity,
-            fills: fills
+            fills: fills,
+            canWrap: layout == .full && window != nil
         ) {
             switch layout {
             case .full: FieldBox(model: model, showsRange: true)
@@ -26,9 +28,7 @@ struct ElasticField: View {
             }
             if layout != .autoRefreshOnly {
                 if model.options.updateButton != .none { UpdateButton(model: model) }
-                if let buttons = model.options.timeWindowButtons, !buttons.isEmpty {
-                    TimeWindowButtons(model: model, buttons: buttons)
-                }
+                if let window { TimeWindowButtons(model: model, buttons: window) }
             }
         }
         .animation(theme.motion.animation(theme.motion.fast), value: model.ground)
@@ -42,39 +42,62 @@ struct ElasticField: View {
 }
 
 /// The field, and after it what stands beside it. The first of those is told whether the row is narrow by the width it
-/// is offered: none of its own, or all it asks for.
+/// is offered: none of its own, or all it asks for. The time window buttons go under the field where they would leave
+/// it and the button after it a narrow row.
 private struct ElasticRow: Layout {
     let gap: CGFloat
     let narrow: CGFloat
     let widest: CGFloat
     /// Whether the field takes the width the others leave it.
     let fills: Bool
+    /// Whether the last of them, the time window buttons, may go under the field.
+    let canWrap: Bool
+
+    private struct Rows {
+        var beside: [CGSize]
+        var under: CGSize?
+    }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let sizes = sizes(in: proposal, subviews)
-        return CGSize(
-            width: sizes.map(\.width).reduce(gap * CGFloat(max(0, sizes.count - 1)), +),
-            height: sizes.map(\.height).max() ?? 0
-        )
+        let rows = rows(in: proposal, subviews)
+        let width = rows.beside.map(\.width).reduce(gap * CGFloat(max(0, rows.beside.count - 1)), +)
+        let height = height(of: rows.beside)
+        guard let under = rows.under else { return CGSize(width: width, height: height) }
+        return CGSize(width: max(width, under.width), height: height + gap + under.height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let rows = rows(in: ProposedViewSize(bounds.size), subviews)
+        let height = height(of: rows.beside)
         var left = bounds.minX
-        for (subview, size) in zip(subviews, sizes(in: ProposedViewSize(bounds.size), subviews)) {
+        for (subview, size) in zip(subviews, rows.beside) {
             subview.place(
-                at: CGPoint(x: left, y: bounds.midY),
+                at: CGPoint(x: left, y: bounds.minY + height / 2),
                 anchor: .leading,
                 proposal: ProposedViewSize(size)
             )
             left += size.width + gap
         }
+        guard let under = rows.under else { return }
+        subviews.last?.place(
+            at: CGPoint(x: bounds.minX, y: bounds.minY + height + gap),
+            proposal: ProposedViewSize(under)
+        )
     }
 
-    private func sizes(in proposal: ProposedViewSize, _ subviews: Subviews) -> [CGSize] {
-        guard let field = subviews.first else { return [] }
+    private func height(of row: [CGSize]) -> CGFloat { row.map(\.height).max() ?? 0 }
+
+    private func rows(in proposal: ProposedViewSize, _ subviews: Subviews) -> Rows {
         let room = min(proposal.width ?? .infinity, widest)
-        let isNarrow = room < narrow
-        let others = subviews.dropFirst().map { $0.sizeThatFits(isNarrow ? .zero : .unspecified) }
+        guard canWrap, let last = subviews.last?.sizeThatFits(.unspecified), room - gap - last.width < narrow else {
+            return Rows(beside: beside(in: room, subviews[...]))
+        }
+        return Rows(beside: beside(in: room, subviews.dropLast()), under: last)
+    }
+
+    private func beside(in room: CGFloat, _ subviews: Subviews.SubSequence) -> [CGSize] {
+        guard let field = subviews.first else { return [] }
+        let others = subviews.dropFirst().map { $0.sizeThatFits(room < narrow ? .zero : .unspecified) }
         let left = max(0, room - others.map { $0.width + gap }.reduce(0, +))
         let width = left == .infinity ? nil : fills ? left : min(left, field.sizeThatFits(.unspecified).width)
         let own = field.sizeThatFits(ProposedViewSize(width: width, height: nil))

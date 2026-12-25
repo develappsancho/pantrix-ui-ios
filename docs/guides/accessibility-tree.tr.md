@@ -41,7 +41,7 @@ Bir bileşen ağaçta, neyle çizildiği değil, insan için ne olduğu olarak d
 | Bir metin alanı | Tek öğe: etiketi, sonra "Zorunlu" ya da hatasının sözü. Değeri, yazılandır |
 | Bir segment düğmesi, sekmeler, bir radyo grubu, bir gezinme çubuğu | Etiketli bir kap ve her seçenek için bir öğe. Seçilmiş olan seçilidir |
 | `PantrixListItem` | Bütün yazılarıyla tek öğe. `trailing` yuvasında duran ayrı bir öğedir |
-| `PantrixDataTable` | Bir kap ve her hücre için bir öğe. Basılan satırların her biri tek öğedir, hücreleri dışarıda kalır |
+| `PantrixDataTable` | Bir kap ve her hücre için bir öğe; ardından kolonunun adı okunur. Basılan satırların her biri tek öğedir, hücreleri dışarıda kalır |
 | `PantrixCard` | İçindekilerin kabı. `action` verilmişse tek bir düğmedir |
 | Bir grafik | Adıyla çizim alanı ve her yer için bir öğe: "Şub", değerleriyle. Lejantın ve tooltip'in kendi öğeleri vardır |
 | Bir dialog, bir sheet, bir menü | Ekranın üstünde, penceredeki kaplar. VoiceOver kapanana kadar içlerinde kalır |

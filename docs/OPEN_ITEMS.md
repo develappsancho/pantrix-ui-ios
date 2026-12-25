@@ -129,11 +129,9 @@ yarım kalan ya da doğrulanamayan bir şey.
     etiketsiz bir listenin adı var; uzun bir metinle açılan alan sayacını kimse yazmadan söylemiyor.
 *   [x] **Bir seçim kutusunun notu VoiceOver'a söylenmiyor (2026-12-24).** Kapandı (2026-12-25): notu olan
     bir kutunun adından sonra notu da okunur; seçim, her kutudaki gibi değeridir. `OverlayTests` tutar.
-*   [ ] **Dar bir telefonda Elastic seçicinin aralığı kesiliyor (2026-12-24).**
-    *   Nerede: `PantrixElasticDatePicker`, `timeWindowButtons` verilince.
-    *   Ne: 326 punto genişlikte düğmeler aralığın sözlerine 23–68 punto bırakıyor, "Son 1 saat" kesiliyor. Compose
-        Multiplatform kütüphanesinde de öyle.
-    *   Öneri: dar yerde düğmeler alanın altına insin; iki kütüphanede birlikte, sahibinin kararıyla.
+*   [x] **Dar bir telefonda Elastic seçicinin aralığı kesiliyor (2026-12-24).** Kapandı (2026-12-25, sahibinin kararıyla):
+    `timeWindowButtons`, alana ve yanındaki düğmeye 400 puntodan az yer bırakacaksa alanın altına iner. `DatePickerTests` tutar.
+    Compose Multiplatform kütüphanesinde aynı değişiklik ayrıca yapılır; `v1.0.0`'da düğmeler alanın yanındadır.
 *   [x] **Yüksekliği verilen bir `PantrixAutoResizeTextField` yazısını ona sığdırmıyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. SwiftUI verilen yüksekliği yazının boyu seçildikten sonra söyler. Sabit
     yükseklik `minLines` ve `maxLines`'la verilir; demo'da da öyle.
 *   [x] **Gösterilen bir şifre kopyalanabiliyor (2026-12-24).** Kapandı (2026-12-25): olduğu gibi kalır. iOS'un kendi uygulamalarında da gösterilen şifre kopyalanır.
@@ -209,15 +207,15 @@ yarım kalan ya da doğrulanamayan bir şey.
     eylemler listesinde onlarla adlanır; değerleri "Genişletildi" ve "Daraltıldı" olarak kalır. Ölçüde bu sözler yok, gerekçesi
     `Parity/known-differences.txt`'de. `DataTests` ("what opens a branch, a value and a card says what it does") ve
     `LanguageTests` tutar.
-*   [ ] **Tablo, VoiceOver'a hücrenin satırını ve kolonunu söylemiyor (2026-12-25).**
+*   [x] **Tablo, VoiceOver'a hücrenin satırını ve kolonunu söylemiyor (2026-12-25).** Kapandı (2026-12-25, sahibinin kararıyla):
+    hücrenin ardından kolonunun adı okunur, "3, Letters" (`accessibilityCustomContent`; `VoiceOverTests` tutar). Satırın ve
+    kolonun sırası söylenmez, basılan bir satır da eskisi gibi bütün yazılarını tek düğme olarak söyler.
     *   Ne: Compose Multiplatform kütüphanesi tablonun boyutunu ve her hücrenin yerini bildirir. SwiftUI'da bunun değiştiricisi yok.
     *   Denendi (2026-12-25, iOS 27.3, VoiceOver'la dinlenerek): SwiftUI'ın kendi erişilebilirlik öğesi iki protokolü de
         (`UIAccessibilityContainerDataTable`, `…DataTableCell`) taşıyor ama hep boş cevap veriyor (0 satır, `NSNotFound`), onu
         dolduracak açık bir yol yok; `Grid` da doldurmuyor. Hücreye `accessibilityRepresentation` ile, yerini bilen bir `UIView`
         verilince VoiceOver ne satırı ne kolonu söyledi, çünkü üstündeki öğe tablo değil; hücreler ayrı bir tablo nesnesine
         bağlanınca VoiceOver onları hiç gezmedi.
-    *   Öneri: bütün tabloyu bir `UIView`'ın içindeki ayrı bir SwiftUI ağacına koymak denenebilir, ama temayı, odağı ve ölçüyü oraya
-        taşımak gerekir. Daha küçük yol, kolonun adını hücreye sözle eklemek (`accessibilityCustomContent`); karar sahibinin.
 *   [x] **Yüksekliği verilen kısa tablo o yüksekliği doldurmuyor (2026-12-25).** Kapandı (2026-12-25):
     `PantrixDataTableStyle(fillsHeight: true)` tabloya verilen yüksekliğin tamamını kaplatır, ayağı dibe koyar. Verilmezse eskisi
     gibi satırları kadardır: SwiftUI kesin bir yükseklikle en çok olanı ayırmaz, düz bir sayfadaki üç satırlık tablo ekranı

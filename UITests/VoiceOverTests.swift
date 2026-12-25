@@ -54,6 +54,12 @@ final class VoiceOverTests: StageCase {
         XCTAssertTrue(heard[7].contains("One") && heard[7].contains("Tab"), heard[7])
     }
 
+    func testATableSaysTheColumnOfACellAfterIt() throws {
+        open("table")
+        let heard = try hear(8)
+        expect(["Ada Name", "3 Letters"], in: Array(heard.suffix(2)))
+    }
+
     func testAGraphReadsItsCardsBeforeItsButtons() throws {
         open("graph")
         try expect(["zoom 100", "order", "customer", "items", "Zoom out"], in: hear(5))

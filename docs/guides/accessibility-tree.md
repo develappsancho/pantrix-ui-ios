@@ -41,7 +41,7 @@ A component is in the tree as what it is to a person, not as what it is drawn of
 | A text field | One element: the label, then "Required" or the message of its error. The value is what was typed |
 | A segment button, tabs, a radio group, a navigation bar | A container with a tag, and one element for each option. The chosen one is selected |
 | `PantrixListItem` | One element with all its texts. What stands in its `trailing` slot is an element of its own |
-| `PantrixDataTable` | A container, and an element for each cell. Rows that are pressed are one element each, and their cells are left out |
+| `PantrixDataTable` | A container, and an element for each cell, read with its column's name after it. Rows that are pressed are one element each, and their cells are left out |
 | `PantrixCard` | A container of what it holds. With an `action` it is one button |
 | A chart | The plot by its name, and an element for each place: "Feb", with its values. The legend and the tooltip have their own |
 | A dialog, a sheet, a menu | Containers on the window, over the screen. VoiceOver stays inside until they close |

@@ -717,6 +717,32 @@ struct ElasticDatePickerTests {
         #expect(try ends() == [-0.5, 0.5])
     }
 
+    @Test func `the time window buttons go under a field they would leave no room`() async throws {
+        func parts(_ width: CGFloat, _ layout: PantrixElasticDatePickerLayout = .full) async throws -> [CGRect] {
+            let stage = try await Stage {
+                PantrixElasticDatePicker(
+                    range: .constant(PantrixTimeRange(start: .relative(-1, .hours), end: .now)),
+                    layout: layout,
+                    timeWindowButtons: PantrixElasticTimeWindowButtons(),
+                    tagKey: "logs"
+                )
+                .environment(\.pantrixClock, clock)
+                .frame(width: width)
+            }
+            return try ["\(picker).Button_quick_menu", "Button_logs_update", "\(picker).Button_window_previous"].map {
+                try stage.element($0).frame
+            }
+        }
+        let narrow = try await parts(320)
+        #expect(narrow[2].minY > narrow[0].maxY, "under the field")
+        #expect(abs(narrow[2].minX - narrow[0].minX) <= 1, "from where it starts")
+        #expect(narrow[1].minX - narrow[0].maxX > 150, "the range has the room they had")
+        let wide = try await parts(700)
+        #expect(abs(wide[2].midY - wide[0].midY) <= 1 && wide[2].minX > wide[1].maxX, "beside it")
+        let small = try await parts(320, .quickSelectOnly)
+        #expect(abs(small[2].midY - small[0].midY) <= 1, "a field without its range leaves room enough")
+    }
+
     @Test func `an app puts the quick menu in an order of its own`() async throws {
         let stage = try await Stage {
             PantrixElasticDatePicker(

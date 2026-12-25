@@ -76,7 +76,8 @@ public struct PantrixElasticDatePicker<Menu: View>: View {
     ///     part of its own, and paused where an `onRefresh` failed; nil for no such part.
     ///   - minAutoRefresh: The shortest refresh by itself the person can set.
     ///   - layout: What the field shows: the range, the quick menu's button alone, or the refresh by itself alone.
-    ///   - timeWindowButtons: Buttons beside the field that move the range by its length and zoom it, or nil for none.
+    ///   - timeWindowButtons: Buttons that move the range by its length and zoom it, beside the field or under a narrow
+    ///     one, or nil for none.
     ///   - customQuickPanels: Panels of the app's own in the quick menu, after the ranges used lately.
     ///   - timeZoneName: The time zone the moments are in, named in the ends' panels with its difference from UTC. It
     ///     names, and changes nothing. Nil for no such line.

@@ -57,7 +57,7 @@ Zaman verisi olmayan bir sayfa için yalnız otomatik yenileme (`layout: .autoRe
 Aralığın başka bir yerde gösterildiği bir sayfa için yalnız hızlı menünün düğmesi ve yanındaki düğme (`layout: .quickSelectOnly`). Seçilen aralık altta yazar.
 
 ## ElasticDatePickerTimeWindow: Zaman penceresi düğmeleri
-Alanın yanında Elastic UI'ın zaman penceresi düğmeleri: ‹ ve › aralığı kendi uzunluğu kadar kaydırır, uzaklaştırma onu uzunluğunun `zoomFactor` kadarıyla genişletir, yakınlaştırma aynı kadar daraltır; yakınlaştırma istenmedikçe yoktur. Verdikleri aralık anlardan oluşur.
+Elastic UI'ın zaman penceresi düğmeleri, alanın yanında ya da dar bir alanın altında: ‹ ve › aralığı kendi uzunluğu kadar kaydırır, uzaklaştırma onu uzunluğunun `zoomFactor` kadarıyla genişletir, yakınlaştırma aynı kadar daraltır; yakınlaştırma istenmedikçe yoktur. Verdikleri aralık anlardan oluşur.
 
 ## ElasticDatePickerQuickPanels: Hızlı menünün kendi panelleri ve sırası
 Hızlı menüde uygulamanın kendi paneli (`customQuickPanels`), varsayılan olarak son kullanılanlardan sonra. "Kendi sıram" menüyü `quickMenu` ile kurar: önce kayıtlı aralıklar, sonra hızlı seçim; adıyla sunulan aralıklar yok. Menünün parçaları `quickMenu`'ye verilen `PantrixElasticQuickMenu`'dedir; burada yazılan öteki sıra, Elastic UI'ınki, `quickMenu` verilmeyen bir seçicinin sırasıdır.

@@ -419,9 +419,9 @@ private struct ElasticDatePickerQuickSelectOnlySample: View {
     }
 }
 
-/// Elastic UI's time window buttons beside the field: ‹ and › move the range by its own length, zoom out widens it by
-/// `zoomFactor` of its length and zoom in narrows it by as much; zoom in is there only when it is asked for. The range
-/// they hand over is of moments.
+/// Elastic UI's time window buttons, beside the field or under a narrow one: ‹ and › move the range by its own length,
+/// zoom out widens it by `zoomFactor` of its length and zoom in narrows it by as much; zoom in is there only when it is
+/// asked for. The range they hand over is of moments.
 private struct ElasticDatePickerTimeWindowSample: View {
     @State private var range = PantrixTimeRange.last(1, .hours)
     @State private var zoomsIn = false

@@ -120,8 +120,8 @@ Seçicinin otomasyon anahtarı: seçici `ElasticDatePicker_<tagKey>` olur, parç
 
 ### timeWindowButtons
 
-> Buttons beside the field that move the range by its length and zoom it, or nil for none.
-Alanın yanında, aralığı uzunluğu kadar kaydıran ve onu yakınlaştırıp uzaklaştıran düğmeler; hiçbiri için nil.
+> Buttons that move the range by its length and zoom it, beside the field or under a narrow one, or nil for none.
+Aralığı uzunluğu kadar kaydıran ve onu yakınlaştırıp uzaklaştıran düğmeler, alanın yanında ya da dar bir alanın altında; hiçbiri için nil.
 
 ### timeZoneName
 

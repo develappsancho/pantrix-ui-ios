@@ -261,6 +261,15 @@ private struct TableCell<Row>: View {
             .frame(maxWidth: .infinity, alignment: column.alignment.inACell)
             .modifier(InAPressedRow(press: row.isEnabled ? press : nil, isWords: column.words != nil))
             .accessibilityElement(children: .combine)
+            // Heard after the cell's own words, "3, Letters": SwiftUI has no way to tell a cell's row and column.
+            .accessibilityCustomContent(
+                AccessibilityCustomContentKey(
+                    Text(column.header),  // lint:allow BareText: It is heard and not drawn.
+                    id: "column"
+                ),
+                column.header.isEmpty ? nil : Text(verbatim: ""),  // lint:allow BareText: The header alone is heard.
+                importance: .high
+            )
             .accessibilityAddTraits(isChosen ? .isSelected : [])
             .accessibilityHidden(isReadByTheRow)
             .pantrixTestTag(look.tag("Cell", "\(row.key)/\(column.key)"))

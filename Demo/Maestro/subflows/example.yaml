@@ -2,7 +2,8 @@
 # the example's, as its tags have it. The cards are visited in the page's order, so each is further down than the last.
 appId: com.pantrixui.ios.demo
 ---
-# The switch is pressed at its top: one that stands half under the bar at the foot is not under it there.
+# The switch is pressed at its top: one that stands half under the bar at the foot is not under it there. On the way back
+# up it may stand half under the bar at the top, and is pressed at its foot.
 # A press while the page still slides from its scroll only stops it: the switch is pressed again until it has turned.
 - retry:
     maxRetries: 2
@@ -43,6 +44,6 @@ appId: com.pantrixui.ios.demo
             ID: "SegmentButton_view_${KEY}.Segment_preview"
       - tapOn:
           id: "SegmentButton_view_${KEY}.Segment_preview"
-          point: "50%, 5%"
+          point: "50%, 95%"
       - assertNotVisible:
           id: "CodeBlock_copy_${KEY}"
