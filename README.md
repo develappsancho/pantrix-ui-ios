@@ -2,6 +2,10 @@
 
 Türkçesi: [README.tr.md](./README.tr.md)
 
+[![Version](https://img.shields.io/github/v/release/develappsancho/pantrix-ui-ios?label=version)](https://github.com/develappsancho/pantrix-ui-ios/releases/latest)
+![iOS 18+](https://img.shields.io/badge/iOS-18%2B-blue)
+![Swift 6](https://img.shields.io/badge/Swift-6-orange)
+
 Pantrix UI for iOS alone: a design system written in Swift and SwiftUI, with nothing under it but Apple's frameworks. The
 components, their parameters, the tokens, the presets, the words and the automation tags are those of Pantrix UI's
 Compose Multiplatform library; this one is written for iOS, as SwiftUI's own views are.

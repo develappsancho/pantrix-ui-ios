@@ -2,6 +2,10 @@
 
 English: [README.md](./README.md)
 
+[![Sürüm](https://img.shields.io/github/v/release/develappsancho/pantrix-ui-ios?label=s%C3%BCr%C3%BCm)](https://github.com/develappsancho/pantrix-ui-ios/releases/latest)
+![iOS 18+](https://img.shields.io/badge/iOS-18%2B-blue)
+![Swift 6](https://img.shields.io/badge/Swift-6-orange)
+
 Yalnızca iOS için Pantrix UI: Swift ve SwiftUI ile yazılan, altında Apple'ın çatılarından başka bir şey olmayan bir tasarım
 sistemi. Bileşenler, parametreleri, token'lar, preset'ler, sözcükler ve otomasyon etiketleri Pantrix UI'ın Compose
 Multiplatform kütüphanesininkilerdir; bu kütüphane iOS için, SwiftUI'ın kendi görünümleri gibi yazılır.
