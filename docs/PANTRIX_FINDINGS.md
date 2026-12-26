@@ -174,9 +174,10 @@ yazılır.
         altta kalan sayfanın altından gelir. Sonraki geçiş doğrudur.
     *   Öneri: önce demoda bir testle doğrulansın: iki sayfaya ayrı renk verip üst üste geldikleri noktanın rengine bakmak yeter,
         `PageTransitionTest` yalnız yerlerine bakıyor.
-*   [ ] **Liste ve ayrıntının kaç genişlikten sonra yan yana geleceği ayarlanamıyor (2026-12-26, 1.0.0'da).** Kodu okunarak bulundu.
+*   [ ] **Düz açılan katlanan telefonda liste ve ayrıntı yan yana gelmiyor (2026-12-26, 1.0.0'da).** Kodu okunarak bulundu.
     *   Nerede: `container/listdetail/ListDetailScaffold.kt`, `box.paneCount(most)`.
     *   Ne: iki panel iskeletin kendi yeri 840 dp olunca geliyor. Açılınca 901 dp olan bir katlanan telefonda 80 dp'lik ray çıkınca
-        821 dp kalıyor: düz açıkken tek panel. `PantrixSupportingPaneScaffold`'un stilinde bunun için `besideFrom` var, burada yok.
-    *   Öneri: aynı `besideFrom` bu iskeletin stiline de eklensin; varsayılanı bugünkü.
-    *   Durum: açık, karar sahibinin. Burada da böyle, 1.1.0'a öneriliyor.
+        821 dp kalıyor: düz açıkken tek panel.
+    *   Öneri: içinden dik bir kat yeri geçen iskelet, kat yeri düz dururken de, ikisine en az genişlikleri kalıyorsa iki panel
+        göstersin.
+    *   Durum: açık, karar sahibinin. Burada öyle yapıldı (2026-12-26).

@@ -17,7 +17,7 @@ import SwiftUI
 ///
 /// - **How many panes.** One in a `compact` or `medium` room, two from `expanded` on, three from `large` on where an
 ///   extra pane is given. Two at any width on a folding iPhone held like a book: the list and the detail meet at the
-///   fold.
+///   fold. Two as well on one opened flat, where both have their least widths.
 /// - **Back in one pane.** While the detail is open, a swipe from its leading edge, Escape and VoiceOver's escape
 ///   gesture call `back()`. The detail moves with the finger; let go too soon, it goes back to its place. The back
 ///   button is the detail's own.

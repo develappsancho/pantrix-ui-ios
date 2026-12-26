@@ -90,6 +90,18 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
         return style
     }
 
+    /// How many panes stand side by side: as many as the room's class says, and two at the least at a fold that runs
+    /// from top to bottom.
+    ///
+    /// A folding iPhone opened flat is an expanded window, of which the clock's column and a rail leave the scaffold
+    /// less than an expanded room: there the panes are two where each has its least width.
+    func paneCount(in room: PantrixWindow, folds: [PantrixWindowFold], gap: CGFloat, maxPanes: Int) -> Int {
+        let byWidth = room.paneCount(maxPanes: maxPanes)
+        let isRoomy = room.size.width - gap >= (minListWidth ?? 0) + (minDetailWidth ?? 0)
+        let isFolded = folds.contains { $0.orientation == .vertical && ($0.isSeparating || isRoomy) }
+        return isFolded ? max(byWidth, 2) : byWidth
+    }
+
     func handle(_ colors: PantrixPaneHandleColors?) -> PaneHandleLook {
         PaneHandleLook(
             width: handleWidth ?? 0,

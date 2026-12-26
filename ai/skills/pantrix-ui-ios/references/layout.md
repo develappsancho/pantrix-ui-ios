@@ -356,7 +356,7 @@ struct MailScreen: View {
 
 - **List and detail.** One pane in a `.compact` or `.medium` room, two from `.expanded` on, three from `.large` on where an
   `extra` pane is given and `showExtra()` was called; in less room the extra pane is a side sheet, whose title is
-  `extraTitle`. In one pane a swipe from the edge, Escape and VoiceOver's escape call `back()`, and close the sheet first;
+  `extraTitle`. A folding iPhone shows two held like a book, and opened flat where both have their least widths. In one pane a swipe from the edge, Escape and VoiceOver's escape call `back()`, and close the sheet first;
   the back button is the detail's.
 - **Supporting pane.** Beside the main content from `.expanded` on, at the end. In less room `show()` opens it in a sheet,
   or in the main content's place with `presentation: .pane`. A list at the start, a chat's conversations, is

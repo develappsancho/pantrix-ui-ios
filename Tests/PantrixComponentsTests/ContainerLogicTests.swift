@@ -67,6 +67,34 @@ struct ContainerLogicTests {
         #expect(PaneWidth(10, in: 100, gap: 20, least: 100, otherLeast: 200).width == 0, "there is no room for it")
     }
 
+    @Test func `a list and its detail are two panes on a folding screen opened flat`() {
+        let style = PantrixListDetailScaffoldStyle.preset
+        func panes(
+            _ width: CGFloat,
+            fold: PantrixFoldOrientation? = nil,
+            halfOpen: Bool = false,
+            most: Int = 2
+        ) -> Int {
+            let folds = fold.map {
+                PantrixWindowFold(
+                    bounds: .zero,
+                    orientation: $0,
+                    isHalfOpened: halfOpen,
+                    isSeparating: halfOpen,
+                    isOccluding: false
+                )
+            }
+            let room = PantrixWindow(size: CGSize(width: width, height: 669))
+            return style.paneCount(in: room, folds: folds.map { [$0] } ?? [], gap: 24, maxPanes: most)
+        }
+        #expect(panes(787) == 1 && panes(840) == 2, "without a fold the room's class says")
+        #expect(panes(787, fold: .vertical) == 2, "what a rail and the clock's column leave of an iPhone Duo")
+        #expect(panes(584, fold: .vertical) == 2 && panes(583, fold: .vertical) == 1, "each has its least width")
+        #expect(panes(400, fold: .vertical, halfOpen: true) == 2, "a book has two pages at any width")
+        #expect(panes(589, fold: .horizontal) == 1, "held upright the fold lies across")
+        #expect(panes(1200, fold: .vertical, most: 3) == 3)
+    }
+
     @Test func `a supporting pane stands beside, under or over the main one`() {
         let style = PantrixSupportingPaneScaffoldStyle.preset
         let rules = SupportingRules(style: style, gap: 16)

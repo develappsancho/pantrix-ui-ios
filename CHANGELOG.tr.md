@@ -13,6 +13,11 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+### Düzeltildi
+
+- `PantrixListDetailScaffold`, düz açılan katlanan bir iPhone'da da, ikisine en az genişlikleri kalıyorsa, listeyi ayrıntının
+  yanında gösterir. Ray ile saatin sütunu, iki panele geçtiği yerden biraz daha azını bırakıyordu ve tek panel gösteriyordu.
+
 ## [1.0.0] - 2026-12-25
 
 1.0.0, Pantrix UI iOS'un ilk sürümüdür: Pantrix UI'ın 108 bileşeni iOS için, Swift ve SwiftUI ile, yalnızca Apple'ın

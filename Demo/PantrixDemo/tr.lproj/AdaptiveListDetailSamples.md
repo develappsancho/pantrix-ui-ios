@@ -4,7 +4,7 @@ Bir liste ve listede açılan öğenin ayrıntısı: yer varsa yan yana, yoksa b
 
 Ne açık olduğunu `PantrixListDetailState` tutar, ekran da onu `@State`'te: cihaz döndürülünce ve pencerenin boyutu değişince kaybolmaz. Liste bir öğeyi `select(_:)` ile açar, ayrıntı `back()` ile kapanır. Bırakıldığı yerde açılacak bir uygulama anahtarı kendisi saklar ve `initialSelectedKey` ile geri verir.
 
-- **Kaç panel.** `compact` ve `medium` bir yerde bir panel, `expanded`'dan itibaren iki, `large`'dan itibaren ekstra panel verilmişse üç. Kitap gibi tutulan katlanan bir iPhone'da her genişlikte iki: liste ve ayrıntı kat yerinde buluşur.
+- **Kaç panel.** `compact` ve `medium` bir yerde bir panel, `expanded`'dan itibaren iki, `large`'dan itibaren ekstra panel verilmişse üç. Kitap gibi tutulan katlanan bir iPhone'da her genişlikte iki: liste ve ayrıntı kat yerinde buluşur. Düz açılanda da, ikisine en az genişlikleri kalıyorsa, iki.
 - **Tek panelde geri.** Ayrıntı açıkken onun baştaki kenarından kaydırmak, Escape ve VoiceOver'ın kapatma hareketi `back()`'i çağırır. Ayrıntı parmakla birlikte kayar; erken bırakılırsa yerine döner. Geri düğmesi ayrıntının kendisinindir.
 - **İki panelde geri uygulamanındır.** Liste yanda dururken scaffold geriye dokunmaz; ekranın kendi geri davranışı çalışır.
 - **Boş ayrıntı.** İki panelde açık bir öğe yokken ayrıntının yerinde `emptyDetail` durur.

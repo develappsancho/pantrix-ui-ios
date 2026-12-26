@@ -354,6 +354,37 @@ struct ContainerTests {
         #expect(wide.has("Button_one") && wide.has("Text_detail"))
     }
 
+    @Test func `a list stands beside its detail on a folding iPhone opened flat`() async throws {
+        let state = PantrixListDetailState(initialSelectedKey: "one")
+        let count = Box(0)
+        let fold = PantrixWindowFold(
+            bounds: CGRect(x: 395, y: 0, width: 0, height: 669),
+            orientation: .vertical,
+            isHalfOpened: false,
+            isSeparating: false,
+            isOccluding: false
+        )
+        let flat = PantrixWindow(
+            size: CGSize(width: 787, height: 669),
+            posture: PantrixWindowPosture(folds: [fold])
+        )
+        let stage = try await Stage(size: CGSize(width: 1000, height: 700)) {
+            PantrixWindowFrame(flat) {
+                PantrixListDetailScaffold(state: state, tagKey: "orders") { scope in
+                    PantrixText("Orders", tagKey: "list")
+                        .onChange(of: scope.paneCount, initial: true) { count.value = scope.paneCount }
+                } detail: { key, _ in
+                    PantrixText(key, tagKey: "detail")
+                }
+                .frame(width: 787, height: 669)
+            }
+        }
+        await stage.view.settle()
+        #expect(count.value == 2)
+        let (list, detail) = (try stage.element("Text_list").frame, try stage.element("Text_detail").frame)
+        #expect(detail.minX - list.minX > 360, "the list is as wide as it asks to be: the flat fold places nothing")
+    }
+
     @Test func `a supporting pane is a sheet in a narrow window`() async throws {
         let state = PantrixSupportingPaneState()
         let stage = try await Stage {

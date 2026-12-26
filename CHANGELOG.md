@@ -13,6 +13,11 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+### Fixed
+
+- `PantrixListDetailScaffold` shows the list beside the detail on a folding iPhone opened flat too, wherever both have their
+  least widths. A rail and the clock's column left it a little less than the room it takes two panes from, and it showed one.
+
 ## [1.0.0] - 2026-12-25
 
 1.0.0 is the first version of Pantrix UI iOS: the 108 components of Pantrix UI written for iOS in Swift and SwiftUI, on

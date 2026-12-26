@@ -23,7 +23,7 @@ public struct PantrixListDetailScope {
 ///
 /// The scaffold counts its own room, not the window's: one pane in a compact or a medium one, two in an expanded one,
 /// and three from a large one on where there is an extra pane. A fold that parts it from top to bottom makes them two
-/// at the least.
+/// at the least, and so does one that is opened flat, where the list and the detail both have their least widths.
 ///
 /// ```swift
 /// PantrixListDetailScaffold(state: inbox, tagKey: "inbox") { _ in
@@ -110,8 +110,8 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
                     direction: direction
                 )
                 let room = PantrixWindow(size: size, breakpoints: window.breakpoints)
-                let byWidth = room.paneCount(maxPanes: hasExtra ? 3 : 2)
-                let scope = PantrixListDetailScope(state: state, paneCount: strip == nil ? byWidth : max(byWidth, 2))
+                let count = resolved.paneCount(in: room, folds: folds, gap: gap, maxPanes: hasExtra ? 3 : 2)
+                let scope = PantrixListDetailScope(state: state, paneCount: count)
                 panes(scope, size: size, strip: strip)
                     .scaffoldSheet(
                         isOpen: isSheetOpen(scope),
@@ -155,6 +155,8 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
         around.theme.style(PantrixListDetailScaffoldStyle.self, override: style)
     }
 
+    private var gap: CGFloat { resolved.gap ?? around.theme.layout(for: window).gutter }
+
     /// The panes, the same views however many there is room for: a list keeps where it was scrolled to as the window
     /// grows.
     private func panes(_ scope: PantrixListDetailScope, size: CGSize, strip: PaneStretch?) -> some View {
@@ -162,7 +164,6 @@ public struct PantrixListDetailScaffold<List: View, Detail: View, EmptyDetail: V
         let isSingle = scope.isSinglePane
         let isOver = isSingle && state.selectedKey != nil
         let style = resolved
-        let gap = style.gap ?? around.theme.layout(for: window).gutter
         let isExtraBeside = hasExtra && !scope.isExtraInSheet && state.isExtraVisible && state.selectedKey != nil
         let extraRoom = isExtraBeside ? (style.extraWidth ?? 0) + gap : 0
         let span = PaneWidth(

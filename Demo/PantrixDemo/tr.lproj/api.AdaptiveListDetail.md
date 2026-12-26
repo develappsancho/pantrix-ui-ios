@@ -3,8 +3,8 @@
 > A list and the detail of the item that is opened in it: side by side where the room has space for both, the detail in the list's place where it has not, and an extra pane beside the detail, or over it in a side sheet.
 Bir liste ve içinde açılan öğenin ayrıntısı: ikisine de yer varsa yan yana, yoksa ayrıntı listenin yerinde; ayrıca ayrıntının yanında ya da üstünde, bir yan sheet'te ekstra bir panel.
 
-> The scaffold counts its own room, not the window's: one pane in a compact or a medium one, two in an expanded one, and three from a large one on where there is an extra pane. A fold that parts it from top to bottom makes them two at the least.
-Scaffold pencerenin değil kendi yerini sayar: dar ya da orta bir yerde bir panel, geniş bir yerde iki, ekstra panel varsa büyük bir yerden itibaren üç. Yeri yukarıdan aşağı ayıran bir kat yeri panelleri en az iki yapar.
+> The scaffold counts its own room, not the window's: one pane in a compact or a medium one, two in an expanded one, and three from a large one on where there is an extra pane. A fold that parts it from top to bottom makes them two at the least, and so does one that is opened flat, where the list and the detail both have their least widths.
+Scaffold pencerenin değil kendi yerini sayar: dar ya da orta bir yerde bir panel, geniş bir yerde iki, ekstra panel varsa büyük bir yerden itibaren üç. Yeri yukarıdan aşağı ayıran bir kat yeri panelleri en az iki yapar; düz açılmış olanı da, liste ile ayrıntının ikisine en az genişlikleri kalıyorsa.
 
 ### detail
 

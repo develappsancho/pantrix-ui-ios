@@ -53,14 +53,10 @@ public struct LibraryReader: Sendable {
 
     private func library(in language: DocumentLanguage) throws -> LibraryDocument.Library {
         let readme = try folder.text("README\(language.ending)")
+        // Over the first paragraph stand the title, the way to the other language and the badges.
+        let above = ["#", "Türkçesi:", "English:", "[![", "!["]
         let paragraphs = DocText(readme.components(separatedBy: "\n")).blocks.compactMap { block in
-            if case .text(let text) = block, !text.hasPrefix("#"), !text.hasPrefix("Türkçesi:"),
-                !text.hasPrefix("English:")
-            {
-                text
-            } else {
-                nil
-            }
+            if case .text(let text) = block, !above.contains(where: text.hasPrefix) { text } else { nil }
         }
         let rows = readme.matches(of: #/(?m)^\| `(Pantrix\w+)` \| (.+?) \|$/#)
         let modules = PublicNames.modules.compactMap { module in

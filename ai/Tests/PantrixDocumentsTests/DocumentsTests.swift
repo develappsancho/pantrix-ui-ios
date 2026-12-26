@@ -74,6 +74,7 @@ struct DocumentsTests {
         let links = index.matches(of: #/\]\(([^)]+)\)/#).map { String($0.output.1) }
         #expect(links.count > 140)
         #expect(links.filter { files[$0] == nil } == [])
+        #expect(index.contains("> Pantrix UI for iOS alone"), "the readme's first words, and not its badges")
         #expect(index.contains("PantrixTheme"))
         #expect(index.contains("tagKey"))
         #expect(index.contains("```swift\nimport "))
