@@ -277,6 +277,12 @@ yarım kalan ya da doğrulanamayan bir şey.
         ilk karede yeni temanın rengini alıyor. Yarım saniye, açık zeminde koyu temanın ızgarası görünüyor. Tanıtım filmi
         çekilirken görüldü (iPhone Duo simülatörü). Demo temayı canlandırmadan değiştirir; onda görülmez.
     *   Öneri: çizimin renkleri de değerler gibi canlandırılır, ya da grafik tema değişince eski çizimden yenisine erir.
+*   [ ] **Düz açılan iPhone Duo'da liste ve ayrıntı yan yana gelmiyor (2026-12-26).** Film kaydında ölçüldü.
+    *   Nerede: `Sources/PantrixComponents/Container/ListDetail/ListDetailScaffold.swift`, `paneCount`.
+    *   Ne: iç ekran yatayda 951 nokta; iOS sağda 84 noktayı saatine ayırıyor, ray da 80 alıyor. İskelete 787 nokta kalıyor,
+        iki panel ise 840'tan başlıyor: düz açıkken tek panel, kitap gibi tutulunca iki panel. Bir ekran bunu yalnız temanın
+        `breakpoints`'iyle değiştirebilir, o da bütün uygulamayı değiştirir.
+    *   Öneri (1.1.0): `PantrixListDetailScaffoldStyle`'a, destek panelindeki gibi bir `besideFrom`; varsayılanı bugünkü.
 
 ## 2. Eşitlik
 
