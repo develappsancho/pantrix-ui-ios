@@ -117,10 +117,10 @@ struct SystemFileSaver: PantrixFileSaver {
     let root: PantrixWindowRoot
 
     func save(_ file: PantrixFile) async -> PantrixFileSaveResult {
-        guard let presenter = root.presenter, let data = try? await file.readBytes(),
-            let copy = try? TemporaryFiles.write(data, name: file.name)
-        else { return .failed }
+        guard let copy = try? await TemporaryFiles.copy(of: file) else { return .failed }
         defer { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
+        // Asked for now: the app may have closed a sheet of its own while a large file was copied.
+        guard let presenter = root.presenter else { return .failed }
         let window = UIDocumentPickerViewController(forExporting: [copy], asCopy: true)
         return await DocumentWindow().show(window, over: presenter).isEmpty ? .cancelled : .saved
     }
@@ -201,10 +201,18 @@ enum TemporaryFiles {
         return folder.appending(path: safe)
     }
 
-    static func write(_ data: Data, name: String) throws -> URL {
-        let file = try place(for: name)
-        try data.write(to: file, options: .atomic)
-        return file
+    /// Copies a file under its own name, away from the main actor. One on the disk is copied there and is never held in
+    /// memory, however large it is.
+    @concurrent
+    static func copy(of file: PantrixFile) async throws -> URL {
+        let target = try place(for: file.name)
+        if let url = file.url {
+            // What a link leads to, and not the link.
+            try FileManager.default.copyItem(at: url.resolvingSymlinksInPath(), to: target)
+        } else {
+            try await file.readBytes().write(to: target, options: .atomic)
+        }
+        return target
     }
 
     /// Loads what some providers lend, in their order. One that cannot be loaded is left out.

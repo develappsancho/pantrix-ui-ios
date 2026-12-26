@@ -13,6 +13,13 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+### Fixed
+
+- A table, a code block or a graph that is thrown with a finger stops for good when its page is left on the way. What moved it
+  stayed in memory and ran at every frame of the screen until the app was closed.
+- `pantrixFileSaver` copies a file on the disk without reading it into memory, and away from the main thread. A file of
+  hundreds of megabytes took as much memory and held the screen still for a moment.
+
 ## [1.0.1] - 2026-12-26
 
 ### Fixed

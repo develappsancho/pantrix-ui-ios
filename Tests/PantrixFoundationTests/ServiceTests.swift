@@ -98,9 +98,30 @@ struct TemporaryFileTests {
             #expect(place.standardized == place)
             #expect(place.path.contains("com.pantrixui.files/"), "\(name)")
         }
-        let written = try TemporaryFiles.write(Data([1]), name: "a.bin")
-        defer { try? FileManager.default.removeItem(at: written.deletingLastPathComponent()) }
-        #expect(try Data(contentsOf: written) == Data([1]))
+    }
+
+    @Test func `a file is copied under its own name, from memory, from the disk and through a link`() async throws {
+        let home = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: home) }
+        let (url, link) = (home.appending(path: "1234.bin"), home.appending(path: "link.bin"))
+        try Data([1, 2]).write(to: url)
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: url)
+        let files = [
+            PantrixFile(name: "a.bin", data: Data([1, 2])), PantrixFile(url: url, name: "a.bin"),
+            PantrixFile(url: link, name: "a.bin")
+        ]
+        for file in files {
+            let copy = try await TemporaryFiles.copy(of: file)
+            defer { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
+            #expect(copy.lastPathComponent == "a.bin")
+            #expect(try copy.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true)
+            #expect(try Data(contentsOf: copy) == Data([1, 2]))
+        }
+        #expect(FileManager.default.fileExists(atPath: url.path), "the file itself stays")
+        await #expect(throws: (any Error).self) {
+            try await TemporaryFiles.copy(of: PantrixFile(url: home.appending(path: "gone.bin")))
+        }
     }
 
     @Test func `the copy of a file stands for a day, and goes with the next one that is made after it`() throws {
@@ -122,6 +143,49 @@ struct TemporaryFileTests {
         #expect(TemporaryFiles.name(nil, for: lent) == "1234.jpeg")
         #expect(TemporaryFiles.name(" ", for: lent) == "1234.jpeg")
     }
+}
+
+struct FileSaverTests {
+    /// Keeps a file with a hosted theme's own saver, has the system's window looked at and answered, and gives how it
+    /// ended.
+    private func saved(
+        _ file: PantrixFile,
+        _ answer: @MainActor (UIDocumentPickerViewController) -> Void
+    ) async throws -> PantrixFileSaveResult {
+        var given: (any PantrixFileSaver)?
+        let hosted = try await HostedView { PantrixTheme { FileSaverReader { given = $0 } } }
+        let saver = try #require(given)
+        let result = Task { await saver.save(file) }
+        var opened: UIDocumentPickerViewController?
+        // The system's window of files takes seconds to come the first time on a busy machine.
+        for _ in 0..<500 where opened == nil {
+            try await Task.sleep(for: .milliseconds(20))
+            opened = hosted.presented as? UIDocumentPickerViewController
+        }
+        answer(try #require(opened))
+        opened?.dismiss(animated: false)
+        return await result.value
+    }
+
+    @Test func `a file that is kept is saved, and one whose window is closed is not`() async throws {
+        let file = PantrixFile(name: "note.txt", data: Data("a".utf8))
+        #expect(try await saved(file) { $0.delegate?.documentPickerWasCancelled?($0) } == .cancelled)
+        let place = URL(filePath: "/kept/note.txt")
+        #expect(try await saved(file) { $0.delegate?.documentPicker?($0, didPickDocumentsAt: [place]) } == .saved)
+    }
+
+    @Test func `a file that is gone is not saved, and opens no window`() async {
+        let gone = PantrixFile(url: URL(filePath: "/gone/note.txt"))
+        #expect(await SystemFileSaver(root: PantrixWindowRoot()).save(gone) == .failed)
+    }
+}
+
+/// Hands over the file saver of the theme it stands in.
+private struct FileSaverReader: View {
+    @Environment(\.pantrixFileSaver) private var saver
+    let told: ((any PantrixFileSaver)?) -> Void
+
+    var body: some View { Color.clear.onAppear { told(saver) } }
 }
 
 struct ShareSheetTests {

@@ -105,6 +105,9 @@ final class SidewaysScroll {
 }
 
 /// Calls something at every frame the screen draws, until it says that it is done.
+///
+/// The screen holds on to it for as long as it is called, whoever started it: it stops itself once it is done, since a
+/// page that was left meanwhile has nobody to stop it.
 @MainActor
 final class Glide: NSObject {
     private var link: CADisplayLink?
@@ -135,7 +138,9 @@ final class Glide: NSObject {
         }
         let step = link.timestamp - last
         last = link.timestamp
-        if !frame(link.timestamp - start, step) { done() }
+        guard !frame(link.timestamp - start, step) else { return }
+        stop()
+        done()
     }
 }
 

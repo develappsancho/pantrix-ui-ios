@@ -13,6 +13,13 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+### Düzeltildi
+
+- Parmakla atılan bir tablo, kod bloğu ya da graf, o sırada sayfasından çıkılınca gerçekten durur. Onu yürüten parça bellekte
+  kalıyor ve uygulama kapanana dek ekranın her karesinde çalışıyordu.
+- `pantrixFileSaver`, diskteki bir dosyayı belleğe okumadan ve ana iş parçacığının dışında kopyalar. Yüzlerce megabaytlık bir
+  dosya bir o kadar bellek alıyor ve ekranı bir an durduruyordu.
+
 ## [1.0.1] - 2026-12-26
 
 ### Düzeltildi

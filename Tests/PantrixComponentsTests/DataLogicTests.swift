@@ -296,3 +296,32 @@ struct DataLogicTests {
         #expect(some.state(of: "a") == .indeterminate)
     }
 }
+
+struct GlideTests {
+    /// Starts a glide of something's own, lets that go at once, and gives the glide if it is still there two seconds
+    /// later.
+    private func left<Owner: AnyObject>(by make: () -> Owner, _ start: (Owner) -> Void) async throws -> Glide? {
+        weak var glide: Glide?
+        do {
+            let owner = make()
+            start(owner)
+            glide = Mirror(reflecting: owner).descendant("glide") as? Glide
+            #expect(glide != nil, "it is on its way")
+        }
+        for _ in 0..<100 where glide != nil { try await Task.sleep(for: .milliseconds(20)) }
+        return glide
+    }
+
+    @Test func `a page left while its table glides sideways leaves no glide behind`() async throws {
+        let glide = try await left(by: SidewaysScroll.init) { scroll in
+            scroll.limit(to: 100_000, window: 300)
+            scroll.fling(at: 5_000)
+        }
+        #expect(glide == nil)
+    }
+
+    @Test func `a page left while its graph glides leaves no glide behind`() async throws {
+        let glide = try await left(by: { PantrixGraphState() }) { $0.fling(at: CGSize(width: 5_000, height: 0)) }
+        #expect(glide == nil)
+    }
+}

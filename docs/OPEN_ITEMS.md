@@ -283,6 +283,18 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: iç ekran yatayda 951 nokta; iOS sağda 84 noktayı saatine ayırıyor, ray da 80 alıyor. İskelete 787 nokta kalıyor,
         iki panel ise 840'tan başlıyor: düz açıkken tek panel, kitap gibi tutulunca iki panel. Bir ekran bunu yalnız temanın
         `breakpoints`'iyle değiştirebilir, o da bütün uygulamayı değiştirir.
+*   [x] **Kayma sürerken ekran kapanırsa kare sayacı durmuyor (2026-12-26).** Kapandı (2026-12-26): sayaç, işi bitince kendisini
+    durdurur. `GlideTests` tutar; düzeltmeden önce tabloda da grafta da düşüyordu.
+    *   Nerede: `Sources/PantrixComponents/Data/Common/SidewaysScroll.swift`, `Glide`. Onu tablo ile kod bloğunun yana kayması
+        (`SidewaysScroll`) ve graf (`PantrixGraphState`, `GraphMotion`) kullanıyor.
+    *   Ne: `CADisplayLink` hedefini güçlü tutar. Kaymanın sahibi gidince kare işlevi "bitti" diyordu, ama sayacı yalnız sahibi
+        durduruyordu: `Glide` bellekte kalıyor ve uygulama kapanana dek her karede çağrılıyordu.
+*   [x] **Dosya kaydetmek dosyayı belleğe alıyor ve ana iş parçacığında yazıyor (2026-12-26).** Kapandı (2026-12-26): diskteki
+    dosya okunmadan, ana iş parçacığının dışında kopyalanır (`TemporaryFiles.copy`). `FileSaverTests` ile `TemporaryFileTests`
+    tutar.
+    *   Nerede: `Sources/PantrixFoundation/Files/PantrixFileServices.swift`, `SystemFileSaver.save`.
+    *   Ölçülen (iPhone 18 Pro Max simülatörü, hata ayıklama derlemesi, 419 MB'lık dosya): ana iş parçacığının en uzun duruşu
+        150 ms'den 15 ms'ye, bellek 480 MB'tan 58 MB'a indi.
 
 ## 2. Eşitlik
 
