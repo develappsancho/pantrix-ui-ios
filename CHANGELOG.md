@@ -13,6 +13,8 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
 ### Fixed
 
 - `PantrixListDetailScaffold` shows the list beside the detail on a folding iPhone opened flat too, wherever both have their

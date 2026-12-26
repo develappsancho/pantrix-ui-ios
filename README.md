@@ -30,7 +30,7 @@ An app takes the package straight from this repository, with Xcode 27.3 or newer
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.0.0")
+    .package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.0.1")
 ]
 ```
 
@@ -146,6 +146,7 @@ of.
 
 | pantrix-ui-ios | Pantrix UI (Compose Multiplatform) |
 | :--- | :--- |
+| 1.0.1 | 1.0.0 |
 | 1.0.0 | 1.0.0 |
 
 ## Contributing

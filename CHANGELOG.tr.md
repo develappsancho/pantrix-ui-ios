@@ -13,6 +13,8 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+## [1.0.1] - 2026-12-26
+
 ### Düzeltildi
 
 - `PantrixListDetailScaffold`, düz açılan katlanan bir iPhone'da da, ikisine en az genişlikleri kalıyorsa, listeyi ayrıntının
