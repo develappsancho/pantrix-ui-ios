@@ -13,6 +13,8 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-27
+
 ### Added
 
 - `PantrixNavigationRailStyle` has `indicatorHoldsLabel`, with which the pill goes round the icon and the label of the

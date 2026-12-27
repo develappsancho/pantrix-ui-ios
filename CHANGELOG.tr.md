@@ -13,6 +13,8 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+## [1.0.2] - 2026-12-27
+
 ### Eklendi
 
 - `PantrixNavigationRailStyle`'da `indicatorHoldsLabel` var: onunla hap, bulunulan hedefin ikonunu ve etiketini birlikte sarar.
