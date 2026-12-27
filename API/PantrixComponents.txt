@@ -1094,11 +1094,12 @@ PantrixFilledTextFieldStyle.height | var height: CGFloat?
 PantrixFilledTextFieldStyle.horizontalPadding | var horizontalPadding: CGFloat?
 PantrixFilledTextFieldStyle.iconPadding | var iconPadding: CGFloat?
 PantrixFilledTextFieldStyle.iconSize | var iconSize: PantrixIconSizeSpec?
-PantrixFilledTextFieldStyle.init(shape:height:minWidth:horizontalPadding:verticalPadding:iconPadding:iconSize:borderWidth:textRole:textWeight:keepsLabelRaised:) | init(shape: PantrixShapeSpec? = nil, height: CGFloat? = nil, minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, textRole: PantrixTypeRole? = nil, textWeight: Font.Weight? = nil, keepsLabelRaised: Bool? = nil)
+PantrixFilledTextFieldStyle.init(shape:height:minWidth:horizontalPadding:verticalPadding:iconPadding:iconSize:borderWidth:textRole:textWeight:placeholderWeight:keepsLabelRaised:) | init(shape: PantrixShapeSpec? = nil, height: CGFloat? = nil, minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, textRole: PantrixTypeRole? = nil, textWeight: Font.Weight? = nil, placeholderWeight: Font.Weight? = nil, keepsLabelRaised: Bool? = nil)
 PantrixFilledTextFieldStyle.keepsLabelRaised | var keepsLabelRaised: Bool?
 PantrixFilledTextFieldStyle.merged(with:) | func merged(with other: PantrixFilledTextFieldStyle?) -> PantrixFilledTextFieldStyle
 PantrixFilledTextFieldStyle.minWidth | var minWidth: CGFloat?
 PantrixFilledTextFieldStyle.name | static let name: String
+PantrixFilledTextFieldStyle.placeholderWeight | var placeholderWeight: Font.Weight?
 PantrixFilledTextFieldStyle.preset | static let preset: PantrixFilledTextFieldStyle
 PantrixFilledTextFieldStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixFilledTextFieldStyle
 PantrixFilledTextFieldStyle.shape | var shape: PantrixShapeSpec?

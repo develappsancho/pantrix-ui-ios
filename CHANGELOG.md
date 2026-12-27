@@ -17,9 +17,9 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 - `PantrixNavigationRailStyle` has `indicatorHoldsLabel`, with which the pill goes round the icon and the label of the
   destination that is shown, and `indicatorShape` for the pill's shape.
-- `PantrixFilledTextFieldStyle` has `textWeight` for the weight of the typed text, and `keepsLabelRaised`, with which the label
-  stays small over an empty field and the placeholder stands under it. `PantrixFilledTextFieldColors` has `outline`, for an
-  outline at rest.
+- `PantrixFilledTextFieldStyle` has `textWeight` and `placeholderWeight` for the weights of the typed text and of the
+  placeholder, and `keepsLabelRaised`, with which the label stays small over an empty field and the placeholder stands under
+  it. `PantrixFilledTextFieldColors` has `outline`, for an outline at rest.
 - `PantrixSheetStyle` has `horizontalPadding`, how far the title and the cross stand from the sheet's sides, and
   `closeButtonShape`, with which a side sheet's cross stands in an outlined button. `PantrixSheetColors` has `closeContainer`
   and `closeBorder` for that button.

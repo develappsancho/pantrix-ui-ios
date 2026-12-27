@@ -467,6 +467,10 @@ struct TextFieldTests {
         #expect(look(nil, nil).typed.weight == .medium)
         #expect(look(PantrixFilledTextFieldStyle(textWeight: .semibold), nil).typed.weight == .semibold)
         #expect(look(PantrixFilledTextFieldStyle(textWeight: .semibold), nil).labelStyle.weight != .semibold)
+        let light = look(PantrixFilledTextFieldStyle(textRole: .callout, placeholderWeight: .light), nil)
+        #expect(light.placeholderStyle.weight == .light)
+        #expect(light.typed.weight == .medium)
+        #expect(light.labelStyle == PantrixThemeValues().typography.callout)
     }
 
     @Test func `a label that stays small leaves an empty field to its placeholder`() async throws {

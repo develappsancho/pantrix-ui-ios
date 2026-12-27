@@ -25,12 +25,14 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
     public var textRole: PantrixTypeRole?
     /// The weight of the typed text: medium unless given. The placeholder and the label keep their role's.
     public var textWeight: Font.Weight?
+    /// The weight of the placeholder: its role's unless given.
+    public var placeholderWeight: Font.Weight?
     /// Whether the label stays small at the box's top while the field is empty, with the placeholder under it, and does
     /// not fill the box at rest.
     public var keepsLabelRaised: Bool?
 
     /// A style that sets what it is given of `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`,
-    /// `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight` and `keepsLabelRaised`.
+    /// `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight`, `placeholderWeight` and `keepsLabelRaised`.
     public init(
         shape: PantrixShapeSpec? = nil,
         height: CGFloat? = nil,
@@ -42,6 +44,7 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
         borderWidth: CGFloat? = nil,
         textRole: PantrixTypeRole? = nil,
         textWeight: Font.Weight? = nil,
+        placeholderWeight: Font.Weight? = nil,
         keepsLabelRaised: Bool? = nil
     ) {
         self.shape = shape
@@ -54,6 +57,7 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
         self.borderWidth = borderWidth
         self.textRole = textRole
         self.textWeight = textWeight
+        self.placeholderWeight = placeholderWeight
         self.keepsLabelRaised = keepsLabelRaised
     }
 
@@ -99,6 +103,7 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
             borderWidth: other?.borderWidth ?? borderWidth,
             textRole: other?.textRole ?? textRole,
             textWeight: other?.textWeight ?? textWeight,
+            placeholderWeight: other?.placeholderWeight ?? placeholderWeight,
             keepsLabelRaised: other?.keepsLabelRaised ?? keepsLabelRaised
         )
     }

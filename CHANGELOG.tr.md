@@ -17,8 +17,9 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 - `PantrixNavigationRailStyle`'da `indicatorHoldsLabel` var: onunla hap, bulunulan hedefin ikonunu ve etiketini birlikte sarar.
   `indicatorShape` da hapın şeklidir.
-- `PantrixFilledTextFieldStyle`'da yazılan metnin kalınlığı için `textWeight` ve `keepsLabelRaised` var: onunla etiket boş alanın
-  üstünde de küçük kalır, yer tutucu altında durur. `PantrixFilledTextFieldColors`'ta dinlenirken bir çerçeve için `outline` var.
+- `PantrixFilledTextFieldStyle`'da yazılan metnin ve yer tutucunun kalınlıkları için `textWeight` ve `placeholderWeight`, bir de
+  `keepsLabelRaised` var: onunla etiket boş alanın üstünde de küçük kalır, yer tutucu altında durur.
+  `PantrixFilledTextFieldColors`'ta dinlenirken bir çerçeve için `outline` var.
 - `PantrixSheetStyle`'da başlığın ve çarpının sheet'in yanlarından ne kadar içeride durduğunu söyleyen `horizontalPadding` ve
   `closeButtonShape` var: onunla yan sheet'in çarpısı çerçeveli bir düğmenin içinde durur. `PantrixSheetColors`'ta o düğme için
   `closeContainer` ve `closeBorder` var.

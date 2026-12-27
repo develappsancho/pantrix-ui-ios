@@ -261,10 +261,10 @@ extension FieldSkin {
         look.linePadding = style.verticalPadding ?? 0
         look.iconPadding = style.iconPadding ?? 0
         look.iconSize = theme.iconSize(style.iconSize ?? .extraLarge)
-        look.placeholderStyle = theme.typography[style.textRole ?? .body]
-        look.typed = look.placeholderStyle.merged(with: PantrixTextStyle(weight: style.textWeight ?? .medium))
+        look.labelStyle = theme.typography[style.textRole ?? .body]
+        look.placeholderStyle = look.labelStyle.merged(with: PantrixTextStyle(weight: style.placeholderWeight))
+        look.typed = look.labelStyle.merged(with: PantrixTextStyle(weight: style.textWeight ?? .medium))
         look.keepsLabelRaised = style.keepsLabelRaised == true
-        look.labelStyle = look.placeholderStyle
         look.supportingStyle = theme.typography.footnote
 
         let container = own.container ?? colors.neutral.container

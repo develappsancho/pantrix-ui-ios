@@ -150,8 +150,10 @@ PantrixComponents/PantrixNavigationRailStyle.indicatorHoldsLabel # Added here fi
 PantrixComponents/PantrixNavigationRailStyle(indicatorShape) # Said as on the style's own field
 PantrixComponents/PantrixNavigationRailStyle(indicatorHoldsLabel) # Said as on the style's own field
 PantrixComponents/PantrixFilledTextFieldStyle.textWeight # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixFilledTextFieldStyle.placeholderWeight # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
 PantrixComponents/PantrixFilledTextFieldStyle.keepsLabelRaised # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
 PantrixComponents/PantrixFilledTextFieldStyle(textWeight) # Said as on the style's own field
+PantrixComponents/PantrixFilledTextFieldStyle(placeholderWeight) # Said as on the style's own field
 PantrixComponents/PantrixFilledTextFieldStyle(keepsLabelRaised) # Said as on the style's own field
 PantrixComponents/PantrixFilledTextFieldColors.outline # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
 PantrixComponents/PantrixFilledTextFieldColors(outline) # Said as on the colours' own field

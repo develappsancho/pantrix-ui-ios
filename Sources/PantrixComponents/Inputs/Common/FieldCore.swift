@@ -173,7 +173,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
                     FloatingLabel(
                         text: label,
                         color: look.label,
-                        large: look.placeholderStyle,
+                        large: look.labelStyle,
                         small: footnote,
                         rest: oneLine / 2,
                         raised: top + labelLine / 2,

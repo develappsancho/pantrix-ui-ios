@@ -28,8 +28,8 @@ Alanın otomasyon anahtarı: alan `FilledTextField_<tagKey>`, onu boşaltan dü�
 > The geometry of `PantrixFilledTextField` and of every field that is drawn as it is: a filled box with the label inside.
 `PantrixFilledTextField`'ın ve onun gibi çizilen her alanın geometrisi: etiketi içinde duran dolgulu bir kutu.
 
-> A style that sets what it is given of `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight` and `keepsLabelRaised`.
-Şunlardan verilenleri belirleyen bir stil: `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight` ve `keepsLabelRaised`.
+> A style that sets what it is given of `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight`, `placeholderWeight` and `keepsLabelRaised`.
+Şunlardan verilenleri belirleyen bir stil: `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight`, `placeholderWeight` ve `keepsLabelRaised`.
 
 ### shape
 
@@ -60,6 +60,11 @@ Metnin, yer tutucunun ve dinlenen etiketin yazıldığı rol: verilmezse body ro
 
 > The weight of the typed text: medium unless given. The placeholder and the label keep their role's.
 Yazılan metnin kalınlığı: verilmezse orta. Yer tutucu ve etiket kendi rollerininkinde kalır.
+
+### placeholderWeight
+
+> The weight of the placeholder: its role's unless given.
+Yer tutucunun kalınlığı: verilmezse rolününki.
 
 ### keepsLabelRaised
 
