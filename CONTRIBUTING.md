@@ -167,7 +167,8 @@ A commit message is one line, `[TYPE][Summary]`, and nothing else: no body and n
 ## Releasing
 
 A release is a tag of this repository, `1.0.0`: Swift's package manager takes the package by it, and there is nothing to
-upload. The maintainer makes it, and nothing in the tools commits, tags or pushes.
+upload. The maintainer makes it, and nothing in the tools commits, tags or pushes. [The guide to it](./docs/RELEASING.md), in
+Turkish, goes through each step, how a version is tried in an app before it is out, and what to do where a step fails.
 
 1. `./pantrix release prepare 1.1.0` writes the version into the changelogs, the readmes, the skill and the demo. It refuses one
    that does not come after the last, that breaks a call within its major version, or that adds something in a patch. A small
@@ -191,7 +192,7 @@ upload. The maintainer makes it, and nothing in the tools commits, tags or pushe
   tables, lists and code. `./pantrix docs` reads the two against one another, and the library's names in both against the
   library.
 - **What coding assistants read,** in `ai/`, is in English. What is written from the sources is written in Turkish too.
-- **The design and the open items** in `docs/` are in Turkish.
+- **The design, the open items and the guide to a release** in `docs/` are in Turkish.
 
 ## Licence
 

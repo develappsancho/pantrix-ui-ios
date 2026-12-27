@@ -168,7 +168,8 @@ Bir commit mesajı tek satırdır, `[TYPE][Summary]`, başka hiçbir şey değil
 ## Sürüm çıkarmak
 
 Bir sürüm bu deponun bir etiketidir, `1.0.0`: Swift'in paket yöneticisi paketi onunla alır, yüklenecek bir şey yoktur. Onu proje
-sahibi çıkarır; araçlardan hiçbiri commit, etiket ya da push yapmaz.
+sahibi çıkarır; araçlardan hiçbiri commit, etiket ya da push yapmaz. [Rehberi](./docs/RELEASING.md) her adımı, bir sürümün
+çıkmadan önce bir uygulamada nasıl denendiğini ve bir adım düşerse ne yapılacağını anlatır.
 
 1. `./pantrix release prepare 1.1.0` numarayı değişiklik günlüklerine, README'lere, beceriye ve demo'ya yazar. Son sürümden sonra
    gelmeyen, ana sürümü içinde bir çağrıyı bozan ya da yama sürümünde bir şey ekleyen bir numarayı geri çevirir. Sürümü
@@ -191,7 +192,7 @@ sahibi çıkarır; araçlardan hiçbiri commit, etiket ya da push yapmaz.
   tablolar, listeler ve kod. `./pantrix docs` ikisini birbirine karşı, ikisindeki kütüphane adlarını da kütüphaneye karşı
   okur.
 - **Kodlama asistanlarının okuduğu,** `ai/`'daki, İngilizcedir. Kaynaktan yazılanlar Türkçe de yazılır.
-- **`docs/`'taki kurgu ve açık maddeler** Türkçedir.
+- **`docs/`'taki kurgu, açık maddeler ve sürüm rehberi** Türkçedir.
 
 ## Lisans
 
