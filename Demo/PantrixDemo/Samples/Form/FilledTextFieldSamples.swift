@@ -17,9 +17,9 @@ import SwiftUI
 ///   middle of the box.
 /// - **Placeholder.** `placeholder` shows while the label is out of its place: while the field is empty and has the
 ///   focus. In a field with no label it shows whenever the field is empty.
-/// - **Fill and outline.** At rest the box is filled and has no outline. With the focus and in error the fill turns to
-///   the surface's colour and the box is outlined; it takes an outline under a pointer too. A disabled field has no
-///   fill.
+/// - **Fill and outline.** At rest the box is filled and has no outline, unless the colours give one. With the focus
+///   and in error the fill turns to the surface's colour and the box is outlined; it takes an outline under a pointer
+///   too. A disabled field has no fill.
 /// - **Supporting text and error.** `supportingText` is written under the box. `error` turns the outline, the
 ///   supporting text and the caret to the `danger` role, and VoiceOver reads the message with the field's name; the
 ///   label keeps its own colour.
@@ -392,9 +392,15 @@ private struct FilledTextFieldOwnColorsSample: View {
 /// The first field's box is fully round: `PantrixFilledTextFieldStyle(shape: .full)`. The second has small corners and,
 /// with `borderWidth: 2`, a thick outline. The outline shows with the focus, in error and under a pointer; at rest the
 /// box has none.
+///
+/// The third looks the same empty as it does with a text. `keepsLabelRaised` keeps the label small at the box's top,
+/// with the placeholder under it, `textWeight` sets what is typed in semibold, and `outline` of
+/// `PantrixFilledTextFieldColors` gives the box an outline at rest too.
 private struct FilledTextFieldOwnStyleSample: View {
+    @Environment(\.pantrixTheme) private var theme
     @State private var round = ""
     @State private var outlined = ""
+    @State private var mail = ""
 
     var body: some View {
         PantrixFilledTextField(
@@ -408,6 +414,14 @@ private struct FilledTextFieldOwnStyleSample: View {
             label: String(localized: "Small corners, thick outline"),
             style: PantrixFilledTextFieldStyle(shape: .small, borderWidth: 2),
             tagKey: "small_corners"
+        )
+        PantrixFilledTextField(
+            text: $mail,
+            label: String(localized: "The label stays small"),
+            placeholder: "ada@example.com",
+            style: PantrixFilledTextFieldStyle(textWeight: .semibold, keepsLabelRaised: true),
+            colors: PantrixFilledTextFieldColors(outline: theme.colors.border),
+            tagKey: "raised_label"
         )
     }
 }

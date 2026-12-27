@@ -1081,8 +1081,9 @@ PantrixFilledTextFieldColors.focusedContainer | var focusedContainer: Color?
 PantrixFilledTextFieldColors.focusedOutline | var focusedOutline: Color?
 PantrixFilledTextFieldColors.hoveredOutline | var hoveredOutline: Color?
 PantrixFilledTextFieldColors.icon | var icon: Color?
-PantrixFilledTextFieldColors.init(container:focusedContainer:hoveredOutline:focusedOutline:error:text:label:placeholder:supportingText:icon:cursor:) | init(container: Color? = nil, focusedContainer: Color? = nil, hoveredOutline: Color? = nil, focusedOutline: Color? = nil, error: Color? = nil, text: Color? = nil, label: Color? = nil, placeholder: Color? = nil, supportingText: Color? = nil, icon: Color? = nil, cursor: Color? = nil)
+PantrixFilledTextFieldColors.init(container:focusedContainer:hoveredOutline:focusedOutline:error:text:label:placeholder:supportingText:icon:cursor:outline:) | init(container: Color? = nil, focusedContainer: Color? = nil, hoveredOutline: Color? = nil, focusedOutline: Color? = nil, error: Color? = nil, text: Color? = nil, label: Color? = nil, placeholder: Color? = nil, supportingText: Color? = nil, icon: Color? = nil, cursor: Color? = nil, outline: Color? = nil)
 PantrixFilledTextFieldColors.label | var label: Color?
+PantrixFilledTextFieldColors.outline | var outline: Color?
 PantrixFilledTextFieldColors.placeholder | var placeholder: Color?
 PantrixFilledTextFieldColors.supportingText | var supportingText: Color?
 PantrixFilledTextFieldColors.text | var text: Color?
@@ -1093,7 +1094,8 @@ PantrixFilledTextFieldStyle.height | var height: CGFloat?
 PantrixFilledTextFieldStyle.horizontalPadding | var horizontalPadding: CGFloat?
 PantrixFilledTextFieldStyle.iconPadding | var iconPadding: CGFloat?
 PantrixFilledTextFieldStyle.iconSize | var iconSize: PantrixIconSizeSpec?
-PantrixFilledTextFieldStyle.init(shape:height:minWidth:horizontalPadding:verticalPadding:iconPadding:iconSize:borderWidth:textRole:) | init(shape: PantrixShapeSpec? = nil, height: CGFloat? = nil, minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, textRole: PantrixTypeRole? = nil)
+PantrixFilledTextFieldStyle.init(shape:height:minWidth:horizontalPadding:verticalPadding:iconPadding:iconSize:borderWidth:textRole:textWeight:keepsLabelRaised:) | init(shape: PantrixShapeSpec? = nil, height: CGFloat? = nil, minWidth: CGFloat? = nil, horizontalPadding: CGFloat? = nil, verticalPadding: CGFloat? = nil, iconPadding: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, borderWidth: CGFloat? = nil, textRole: PantrixTypeRole? = nil, textWeight: Font.Weight? = nil, keepsLabelRaised: Bool? = nil)
+PantrixFilledTextFieldStyle.keepsLabelRaised | var keepsLabelRaised: Bool?
 PantrixFilledTextFieldStyle.merged(with:) | func merged(with other: PantrixFilledTextFieldStyle?) -> PantrixFilledTextFieldStyle
 PantrixFilledTextFieldStyle.minWidth | var minWidth: CGFloat?
 PantrixFilledTextFieldStyle.name | static let name: String
@@ -1101,6 +1103,7 @@ PantrixFilledTextFieldStyle.preset | static let preset: PantrixFilledTextFieldSt
 PantrixFilledTextFieldStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixFilledTextFieldStyle
 PantrixFilledTextFieldStyle.shape | var shape: PantrixShapeSpec?
 PantrixFilledTextFieldStyle.textRole | var textRole: PantrixTypeRole?
+PantrixFilledTextFieldStyle.textWeight | var textWeight: Font.Weight?
 PantrixFilledTextFieldStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixFormField | @MainActor final class PantrixFormField<Value>
 PantrixFormField.error | @MainActor var error: String? { get set }
@@ -1532,8 +1535,10 @@ PantrixNavigationRailStyle.headerGap | var headerGap: CGFloat?
 PantrixNavigationRailStyle.iconSize | var iconSize: PantrixIconSizeSpec?
 PantrixNavigationRailStyle.indicator | var indicator: PantrixNavigationIndicator?
 PantrixNavigationRailStyle.indicatorHeight | var indicatorHeight: CGFloat?
+PantrixNavigationRailStyle.indicatorHoldsLabel | var indicatorHoldsLabel: Bool?
+PantrixNavigationRailStyle.indicatorShape | var indicatorShape: PantrixShapeSpec?
 PantrixNavigationRailStyle.indicatorWidth | var indicatorWidth: CGFloat?
-PantrixNavigationRailStyle.init(width:indicatorWidth:indicatorHeight:iconSize:labelGap:itemMinHeight:itemSpacing:headerGap:verticalPadding:indicator:divider:) | init(width: CGFloat? = nil, indicatorWidth: CGFloat? = nil, indicatorHeight: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, labelGap: CGFloat? = nil, itemMinHeight: CGFloat? = nil, itemSpacing: CGFloat? = nil, headerGap: CGFloat? = nil, verticalPadding: CGFloat? = nil, indicator: PantrixNavigationIndicator? = nil, divider: Bool? = nil)
+PantrixNavigationRailStyle.init(width:indicatorWidth:indicatorHeight:iconSize:labelGap:itemMinHeight:itemSpacing:headerGap:verticalPadding:indicator:divider:indicatorShape:indicatorHoldsLabel:) | init(width: CGFloat? = nil, indicatorWidth: CGFloat? = nil, indicatorHeight: CGFloat? = nil, iconSize: PantrixIconSizeSpec? = nil, labelGap: CGFloat? = nil, itemMinHeight: CGFloat? = nil, itemSpacing: CGFloat? = nil, headerGap: CGFloat? = nil, verticalPadding: CGFloat? = nil, indicator: PantrixNavigationIndicator? = nil, divider: Bool? = nil, indicatorShape: PantrixShapeSpec? = nil, indicatorHoldsLabel: Bool? = nil)
 PantrixNavigationRailStyle.itemMinHeight | var itemMinHeight: CGFloat?
 PantrixNavigationRailStyle.itemSpacing | var itemSpacing: CGFloat?
 PantrixNavigationRailStyle.labelGap | var labelGap: CGFloat?
@@ -1834,11 +1839,13 @@ PantrixSelectStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixSelect
 PantrixSelectStyle.shape | var shape: PantrixShapeSpec?
 PantrixSelectStyle.verticalPadding | var verticalPadding: CGFloat?
 PantrixSheetColors | struct PantrixSheetColors
+PantrixSheetColors.closeBorder | var closeBorder: Color?
+PantrixSheetColors.closeContainer | var closeContainer: Color?
 PantrixSheetColors.closeIcon | var closeIcon: Color?
 PantrixSheetColors.container | var container: Color?
 PantrixSheetColors.content | var content: Color?
 PantrixSheetColors.handle | var handle: Color?
-PantrixSheetColors.init(container:title:handle:closeIcon:scrim:content:) | init(container: Color? = nil, title: Color? = nil, handle: Color? = nil, closeIcon: Color? = nil, scrim: Color? = nil, content: Color? = nil)
+PantrixSheetColors.init(container:title:handle:closeIcon:scrim:content:closeContainer:closeBorder:) | init(container: Color? = nil, title: Color? = nil, handle: Color? = nil, closeIcon: Color? = nil, scrim: Color? = nil, content: Color? = nil, closeContainer: Color? = nil, closeBorder: Color? = nil)
 PantrixSheetColors.scrim | var scrim: Color?
 PantrixSheetColors.title | var title: Color?
 PantrixSheetEdge | enum PantrixSheetEdge
@@ -1848,11 +1855,13 @@ PantrixSheetEdge.end | case end
 PantrixSheetEdge.start | case start
 PantrixSheetStyle | struct PantrixSheetStyle
 PantrixSheetStyle.brandOverride(_:) | static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixSheetStyle?
+PantrixSheetStyle.closeButtonShape | var closeButtonShape: PantrixShapeSpec?
 PantrixSheetStyle.elevation | var elevation: CGFloat?
 PantrixSheetStyle.handleHeight | var handleHeight: CGFloat?
 PantrixSheetStyle.handlePadding | var handlePadding: CGFloat?
 PantrixSheetStyle.handleWidth | var handleWidth: CGFloat?
-PantrixSheetStyle.init(shape:maxWidth:sideWidth:margin:elevation:handleWidth:handleHeight:handlePadding:shadow:) | init(shape: PantrixShapeSpec? = nil, maxWidth: CGFloat? = nil, sideWidth: CGFloat? = nil, margin: CGFloat? = nil, elevation: CGFloat? = nil, handleWidth: CGFloat? = nil, handleHeight: CGFloat? = nil, handlePadding: CGFloat? = nil, shadow: PantrixShadowSpec? = nil)
+PantrixSheetStyle.horizontalPadding | var horizontalPadding: CGFloat?
+PantrixSheetStyle.init(shape:maxWidth:sideWidth:margin:elevation:handleWidth:handleHeight:handlePadding:shadow:horizontalPadding:closeButtonShape:) | init(shape: PantrixShapeSpec? = nil, maxWidth: CGFloat? = nil, sideWidth: CGFloat? = nil, margin: CGFloat? = nil, elevation: CGFloat? = nil, handleWidth: CGFloat? = nil, handleHeight: CGFloat? = nil, handlePadding: CGFloat? = nil, shadow: PantrixShadowSpec? = nil, horizontalPadding: CGFloat? = nil, closeButtonShape: PantrixShapeSpec? = nil)
 PantrixSheetStyle.margin | var margin: CGFloat?
 PantrixSheetStyle.maxWidth | var maxWidth: CGFloat?
 PantrixSheetStyle.merged(with:) | func merged(with other: PantrixSheetStyle?) -> PantrixSheetStyle

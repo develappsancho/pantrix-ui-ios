@@ -52,6 +52,12 @@ struct ReleaseTests {
         #expect(throws: Release.Problem.self) { try check("1.3.0", broken: ["PantrixButton.init(_:action:)"]) }
         #expect(throws: Release.Problem.self) { try check("1.3.0", "") }
         try Release.check(try version("1.0.0"), after: nil, saying: "- A thing.", broken: [])
+        // A small addition comes in a patch where the maintainer says so, and a call is broken in none.
+        let added = "### Added\n- A thing."
+        try Release.check(try version("1.2.4"), after: last, saying: added, broken: [], mayAdd: true)
+        #expect(throws: Release.Problem.self) {
+            try Release.check(try version("1.2.4"), after: last, saying: added, broken: ["B"], mayAdd: true)
+        }
     }
 
     @Test func `the table says which release a version follows, the newest first and each once`() throws {

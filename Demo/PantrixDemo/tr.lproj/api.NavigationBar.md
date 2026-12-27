@@ -243,8 +243,8 @@ Bulunulan hedefin ikonunun arkasındaki hap: birincil rolün `container`'ı.
 
 ### selectedContent
 
-> The current destination's icon on the pill: the primary role's `onContainer`.
-Bulunulan hedefin hapın üstündeki ikonu: birincil rolün `onContainer`'ı.
+> The current destination's icon on the pill, and its label where a rail's pill goes round that too: the primary role's `onContainer`.
+Bulunulan hedefin hapın üstündeki ikonu, bir rayın hapı etiketi de sarıyorsa etiketi: birincil rolün `onContainer`'ı.
 
 ### selectedTint
 

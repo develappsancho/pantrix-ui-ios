@@ -51,6 +51,9 @@ public struct PantrixNavigationItem: Hashable, Sendable, Identifiable {
 /// What the destinations of a bar or a rail are drawn with.
 struct DestinationLook {
     var pillSize: CGSize
+    var pillShape = PantrixShape.capsule
+    /// Whether the pill goes round the icon and the label.
+    var pillHoldsLabel = false
     var iconSize: CGFloat
     var labelGap: CGFloat
     var minHeight: CGFloat
@@ -89,10 +92,11 @@ struct NavigationDestination: View {
             .modifier(TooltipModifier(text: item.label, side: tooltipSide, isEnabled: !labels.writes(isCurrent)))
             .checkName("NavigationItem", name: item.label)
             .checkContrast("NavigationItem") {
-                [paint, item, ground = look.paint.container, writes = labels.writes(isCurrent)] in
+                [paint, item, ground = look.paint.container, writes = labels.writes(isCurrent), look] in
                 guard item.enabled else { return [] }
+                let under = look.pillHoldsLabel ? paint.pill ?? ground : ground
                 return [.init("icon on its fill", paint.icon, on: paint.pill ?? ground, need: .mark)]
-                    + (writes ? [.init("label on container", paint.label, on: ground, need: .text)] : [])
+                    + (writes ? [.init("label on container", paint.label, on: under, need: .text)] : [])
             }
             .pantrixTestTag(tag)
     }
@@ -113,6 +117,7 @@ struct NavigationDestination: View {
             }
         }
         .animation(theme.motion.animation(theme.motion.normal), value: shown)
+        .modifier(PillRound(isDrawn: look.pillHoldsLabel, size: look.pillSize) { pill(state) })
         .frame(
             minWidth: minWidth,
             maxWidth: minWidth == nil ? .infinity : nil,
@@ -121,18 +126,24 @@ struct NavigationDestination: View {
         .contentShape(.rect)
     }
 
+    private func pill(_ state: PressState) -> some View {
+        // A round one is SwiftUI's own capsule, whose ends are a little fuller.
+        (look.pillShape.isCapsule ? AnyShape(.capsule) : AnyShape(look.pillShape))
+            .fill(paint.pill ?? .clear)
+            .overlay { PressCover(state: state, ink: paint.icon, shape: look.pillShape) }
+            .focusRing(
+                state.isFocused,
+                shape: look.pillShape,
+                color: look.paint.ring,
+                width: theme.platform.focusRingWidth
+            )
+    }
+
     private func icon(_ state: PressState) -> some View {
         ZStack {
-            Capsule()
-                .fill(paint.pill ?? .clear)
-                .frame(width: look.pillSize.width, height: look.pillSize.height)
-                .overlay { PressCover(state: state, ink: paint.icon, shape: .capsule) }
-                .focusRing(
-                    state.isFocused,
-                    shape: .capsule,
-                    color: look.paint.ring,
-                    width: theme.platform.focusRingWidth
-                )
+            if !look.pillHoldsLabel {
+                pill(state).frame(width: look.pillSize.width, height: look.pillSize.height)
+            }
             BadgedIcon(hasRoom: look.hasRoomForBadge) {
                 PantrixIcon(
                     isCurrent ? item.selectedIcon ?? item.icon : item.icon,
@@ -142,6 +153,19 @@ struct NavigationDestination: View {
                 if let badge = item.badge { ItemBadgeMark(badge: badge) }
             }
         }
+    }
+}
+
+/// The pill round a destination, at least as large as its style says.
+private struct PillRound<Pill: View>: ViewModifier {
+    let isDrawn: Bool
+    let size: CGSize
+    @ViewBuilder let pill: Pill
+
+    func body(content: Content) -> some View {
+        content
+            .frame(minWidth: isDrawn ? size.width : nil, minHeight: isDrawn ? size.height : nil)
+            .background { if isDrawn { pill } }
     }
 }
 

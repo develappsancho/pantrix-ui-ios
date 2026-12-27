@@ -13,8 +13,24 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+### Eklendi
+
+- `PantrixNavigationRailStyle`'da `indicatorHoldsLabel` var: onunla hap, bulunulan hedefin ikonunu ve etiketini birlikte sarar.
+  `indicatorShape` da hapın şeklidir.
+- `PantrixFilledTextFieldStyle`'da yazılan metnin kalınlığı için `textWeight` ve `keepsLabelRaised` var: onunla etiket boş alanın
+  üstünde de küçük kalır, yer tutucu altında durur. `PantrixFilledTextFieldColors`'ta dinlenirken bir çerçeve için `outline` var.
+- `PantrixSheetStyle`'da başlığın ve çarpının sheet'in yanlarından ne kadar içeride durduğunu söyleyen `horizontalPadding` ve
+  `closeButtonShape` var: onunla yan sheet'in çarpısı çerçeveli bir düğmenin içinde durur. `PantrixSheetColors`'ta o düğme için
+  `closeContainer` ve `closeBorder` var.
+
 ### Düzeltildi
 
+- Bir `PantrixScaffold`'a sonradan, başka bir hedef seçilince gelen `NavigationStack`, sayfaları ne olursa olsun çubuğun üstünde
+  biter. Uygulamanın kendi sayfalarını taşıyan bir yığın çubuğun arkasına uzanıyordu. Scaffold'un üstüne çizilen bir yığın
+  çubuğun yerinden pay almaz.
+- Bir `PantrixWindowFrame`'in içindeki `NavigationStack`'in sayfasına çerçevenin katları ve dikey çubuğu oldukları yerde söylenir:
+  `PantrixFoldsReader`, `PantrixVerticalBarReader` ve `keepClearOfFolds()` onları uygulamanın penceresinin köşesinden ölçülmüş
+  sayıyordu. Önizlemelerde görülür; uygulamanın kendi penceresinde doğruydu.
 - Parmakla atılan bir tablo, kod bloğu ya da graf, o sırada sayfasından çıkılınca gerçekten durur. Onu yürüten parça bellekte
   kalıyor ve uygulama kapanana dek ekranın her karesinde çalışıyordu.
 - `pantrixFileSaver`, diskteki bir dosyayı belleğe okumadan ve ana iş parçacığının dışında kopyalar. Yüzlerce megabaytlık bir

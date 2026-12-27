@@ -11,7 +11,7 @@ Açıldığı ekrana ait kısa bir iş için uygulamanın üstüne açılan pane
 - **Kapatılamayan sheet.** `dismissible: false` ile sürüklemek, scrim ve Escape onu kapatmaz; yan sheet'in kapatma düğmesi, yarım açılmayan sheet'in tutamağı da yoktur. Çıkış içerikteki bir denetimdir.
 - **Kapanırken ağaçta kalır.** Kapalı bir sheet hiçbir şey çizmez: onu taşıyan görünüm, `visible` false iken de ağaçta durur ve sheet temanın hareketiyle çıkar. O görünüm sheet açıkken ağaçtan çıkarılırsa sheet hareketsiz, bir anda gider.
 - **Klavye ve VoiceOver.** Sheet açılınca içindeki hiçbir alan odağı kendiliğinden almaz, altında yazılan alan da klavyesini kapatır. VoiceOver sheet'in içine geçer; `title` sheet'in adı ve içindekilerin başlığıdır. Yarım açılan sheet'in tutamağı VoiceOver için bir düğmedir: sheet'i tam açar ve geri getirir.
-- **Renk ve stil.** `colors` (`PantrixSheetColors`) zemini, başlığı, tutamağı, kapatma ikonunu ve scrim'i değiştirir; `style` (`PantrixSheetStyle`) uygulamaya bakan köşeleri, genişlikleri, scrim'e bırakılan payı, gölgeyi ve tutamağı. Kütüphanenin kendi sheet'inin köşeleri büyük yuvarlaktır ve gölgesi yoktur.
+- **Renk ve stil.** `colors` (`PantrixSheetColors`) zemini, başlığı, tutamağı, kapatma ikonunu ve scrim'i değiştirir; `style` (`PantrixSheetStyle`) uygulamaya bakan köşeleri, genişlikleri, scrim'e bırakılan payı, gölgeyi, tutamağı, başlığın ne kadar içeride durduğunu (`horizontalPadding`) ve çarpının içinde durduğu düğmeyi (`closeButtonShape`). Kütüphanenin kendi sheet'inin köşeleri büyük yuvarlaktır, gölgesi yoktur ve çarpısı tek başına durur.
 
 ## SheetSorting: Sıralama
 En yalın hâli: bir başlık ve içerik. Bir seçim işin tamamıdır: seçilince sheet kapanır, ayrıca bir "Tamam" düğmesi aranmaz.
@@ -63,6 +63,8 @@ Bu mor temanın hiçbir rolünde yok; bu yüzden üstünde okunan rengi de çağ
 
 ## SheetOwnStyle: Kendi stili
 `style` yalnızca bu sheet'in geometrisini değiştirir: uygulamaya bakan köşeler temanın en küçük yuvarlaklığında (`.extraSmall`), sheet en fazla 420 punto genişliğinde, tutamak 56'ya 6 punto. Pencere 420 puntodan genişse sheet alt kenarın ortasında durur. Verilmeyen alanlar temanın stilinden gelir.
+
+İkinci sheet yandan gelir. Başlığı ve çarpısı 24 punto içeride durur (`horizontalPadding`), çarpı orta boy köşeli kendi düğmesinin içindedir (`closeButtonShape`): temanın ikon düğmesi kadar büyük, çevresinde temanın `border`'ı. `PantrixSheetColors`'ın `closeContainer`'ı ve `closeBorder`'ı ona başka renkler verir. Sheet'in içindekiler kendi boşluğunu getirir, burada o da 24 punto.
 
 ## SheetInTheOtherTheme: Başka temadaki bir bölümde
 Sayfanın tersi renkte bir bölüm ve içinden açılan bir sheet. Bölüm ikinci bir temadır (`PantrixTheme(darkTheme:)`); sheet'i taşıyan görünüm o temanın içinde olduğu için sheet de onun renklerindedir: bölüm koyuysa o da koyudur.

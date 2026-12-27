@@ -96,6 +96,19 @@ final class FramePlace {
     fileprivate(set) var seen = CGRect.zero
     /// How wide the frame is by itself, before anything draws it smaller.
     fileprivate(set) var width: CGFloat = 0
+
+    /// What is drawn at a place of the window the app is in, in the frame's own points and from its corner, or nil
+    /// until the frame has been placed.
+    func own(_ drawn: CGRect) -> CGRect? {
+        guard width > 0, bounds.width > 0 else { return nil }
+        let scale = bounds.width / width
+        return CGRect(
+            x: (drawn.minX - bounds.minX) / scale,
+            y: (drawn.minY - bounds.minY) / scale,
+            width: drawn.width / scale,
+            height: drawn.height / scale
+        )
+    }
 }
 
 /// Tells where a frame is drawn.

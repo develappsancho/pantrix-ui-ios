@@ -33,10 +33,12 @@ public struct Release {
 
     /// Writes the version into the changelogs, the readmes, the skill and the demo.
     ///
-    /// - Parameter date: The day of the release.
+    /// - Parameters:
+    ///   - date: The day of the release.
+    ///   - mayAdd: Whether a patch may add something, which the maintainer says for a small addition.
     /// - Returns: What is left for the owner to do.
     /// - Throws: Where the version is out of order, or has nothing to say.
-    public func prepare(on date: Date = .now) throws -> [String] {
+    public func prepare(on date: Date = .now, mayAdd: Bool = false) throws -> [String] {
         let tags = try Shell.run(["git", "tag", "--list"], in: repository.root).split(separator: "\n").map(String.init)
         let last = tags.compactMap(Version.init).max()
         let day = date.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
@@ -45,7 +47,8 @@ public struct Release {
             let changelog = Changelog(try text(of: path))
             let entries = changelog.section(unreleased) ?? ""
             if path == "CHANGELOG.md" {
-                try Self.check(version, after: last, saying: entries, broken: last.map(broken(since:)) ?? [])
+                let broken = try last.map(broken(since:)) ?? []
+                try Self.check(version, after: last, saying: entries, broken: broken, mayAdd: mayAdd)
             }
             texts[path] = changelog.releasing(version, from: unreleased, on: day)
         }
@@ -89,7 +92,14 @@ public struct Release {
     ///   - last: The last one that was released, or nil for the first release.
     ///   - entries: What the changelog has under Unreleased.
     ///   - broken: The calls that compiled with the last one and no longer do.
-    static func check(_ version: Version, after last: Version?, saying entries: String, broken: [String]) throws {
+    ///   - mayAdd: Whether a patch may add something.
+    static func check(
+        _ version: Version,
+        after last: Version?,
+        saying entries: String,
+        broken: [String],
+        mayAdd: Bool = false
+    ) throws {
         guard entries.contains("- ") else { throw Problem(description: "CHANGELOG.md has nothing under Unreleased") }
         guard let last else { return }
         guard version > last else {
@@ -102,8 +112,11 @@ public struct Release {
                     + broken.joined(separator: "\n  ")
             )
         }
-        if version.minor == last.minor, entries.contains("### Added") {
-            throw Problem(description: "what is added comes in \(last.major).\(last.minor + 1).0 and not in \(version)")
+        if version.minor == last.minor, entries.contains("### Added"), !mayAdd {
+            throw Problem(
+                description: "what is added comes in \(last.major).\(last.minor + 1).0 and not in \(version), "
+                    + "unless it is small and --with-additions says so"
+            )
         }
     }
 

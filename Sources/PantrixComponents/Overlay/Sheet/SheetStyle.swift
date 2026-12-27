@@ -20,7 +20,8 @@ public enum PantrixSheetEdge: CaseIterable, Hashable, Sendable {
 
 /// The geometry of a sheet, which `pantrixSheet` shows.
 ///
-/// The space between the handle, the title and the content is the theme's spacing.
+/// The space between the handle, the title and the content is the theme's spacing, and so is the title's from the
+/// sheet's sides unless `horizontalPadding` is given.
 public struct PantrixSheetStyle: PantrixStyleKey {
     /// The corners that face the app: the top two of a sheet along the bottom edge. The ones at the window's edge are
     /// square.
@@ -42,9 +43,15 @@ public struct PantrixSheetStyle: PantrixStyleKey {
     public var handlePadding: CGFloat?
     /// The sheet's shadow, drawn as a web page draws one, in place of `elevation`.
     public var shadow: PantrixShadowSpec?
+    /// How far the title and the cross stand from the sheet's sides: the theme's `lg` spacing unless given. What the
+    /// sheet holds has its own.
+    public var horizontalPadding: CGFloat?
+    /// The shape of the button a side sheet's cross stands in, drawn as an outlined `PantrixIconButton` is and as large
+    /// as the theme's: none unless given, and the cross stands alone.
+    public var closeButtonShape: PantrixShapeSpec?
 
     /// A style that sets what it is given of `shape`, `maxWidth`, `sideWidth`, `margin`, `elevation`, `handleWidth`,
-    /// `handleHeight`, `handlePadding` and `shadow`.
+    /// `handleHeight`, `handlePadding`, `shadow`, `horizontalPadding` and `closeButtonShape`.
     public init(
         shape: PantrixShapeSpec? = nil,
         maxWidth: CGFloat? = nil,
@@ -54,7 +61,9 @@ public struct PantrixSheetStyle: PantrixStyleKey {
         handleWidth: CGFloat? = nil,
         handleHeight: CGFloat? = nil,
         handlePadding: CGFloat? = nil,
-        shadow: PantrixShadowSpec? = nil
+        shadow: PantrixShadowSpec? = nil,
+        horizontalPadding: CGFloat? = nil,
+        closeButtonShape: PantrixShapeSpec? = nil
     ) {
         self.shape = shape
         self.maxWidth = maxWidth
@@ -65,6 +74,8 @@ public struct PantrixSheetStyle: PantrixStyleKey {
         self.handleHeight = handleHeight
         self.handlePadding = handlePadding
         self.shadow = shadow
+        self.horizontalPadding = horizontalPadding
+        self.closeButtonShape = closeButtonShape
     }
 
     public static let name = "sheet"
@@ -104,13 +115,16 @@ public struct PantrixSheetStyle: PantrixStyleKey {
             handleWidth: other?.handleWidth ?? handleWidth,
             handleHeight: other?.handleHeight ?? handleHeight,
             handlePadding: other?.handlePadding ?? handlePadding,
-            shadow: other?.shadow ?? shadow
+            shadow: other?.shadow ?? shadow,
+            horizontalPadding: other?.horizontalPadding ?? horizontalPadding,
+            closeButtonShape: other?.closeButtonShape ?? closeButtonShape
         )
     }
 
     public func scaled(by scale: CGFloat) -> PantrixSheetStyle {
         var style = self
         style.handlePadding = handlePadding.scaled(by: scale)
+        style.horizontalPadding = horizontalPadding.scaled(by: scale)
         return style
     }
 }
@@ -136,15 +150,23 @@ public struct PantrixSheetColors: Hashable, Sendable {
     /// in it keeps the theme's default; on a fill, the colour the theme pairs with it, and the `title`'s where no role
     /// has that fill.
     public var content: Color?
+    /// The fill of the button the cross stands in, where the style has a `closeButtonShape`: none unless given.
+    public var closeContainer: Color?
+    /// The edge of that button: the theme's `border`, or the colour the theme pairs with a `container` that is one of
+    /// its role colours.
+    public var closeBorder: Color?
 
-    /// Colours that set what they are given of `container`, `title`, `handle`, `closeIcon`, `scrim` and `content`.
+    /// Colours that set what they are given of `container`, `title`, `handle`, `closeIcon`, `scrim`, `content`,
+    /// `closeContainer` and `closeBorder`.
     public init(
         container: Color? = nil,
         title: Color? = nil,
         handle: Color? = nil,
         closeIcon: Color? = nil,
         scrim: Color? = nil,
-        content: Color? = nil
+        content: Color? = nil,
+        closeContainer: Color? = nil,
+        closeBorder: Color? = nil
     ) {
         self.container = container
         self.title = title
@@ -152,6 +174,8 @@ public struct PantrixSheetColors: Hashable, Sendable {
         self.closeIcon = closeIcon
         self.scrim = scrim
         self.content = content
+        self.closeContainer = closeContainer
+        self.closeBorder = closeBorder
     }
 }
 
@@ -161,6 +185,8 @@ struct SheetPaint: Hashable {
     let title: Color
     let handle: Color
     let closeIcon: Color
+    let closeContainer: Color
+    let closeBorder: Color
     let scrim: Color
     /// What the sheet holds is written in, or nil where each thing has the theme's default.
     let content: Color?
@@ -171,6 +197,8 @@ struct SheetPaint: Hashable {
         title = own?.title ?? onGiven ?? theme.textPrimary
         handle = own?.handle ?? (onGiven ?? theme.textSecondary).opacity(0.4)
         closeIcon = own?.closeIcon ?? onGiven ?? theme.onSurface
+        closeContainer = own?.closeContainer ?? .clear
+        closeBorder = own?.closeBorder ?? onGiven ?? theme.border
         scrim = own?.scrim ?? theme.scrim
         content = own?.content ?? theme.written(on: own?.container, otherwise: title)
     }

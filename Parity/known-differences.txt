@@ -145,6 +145,24 @@ PantrixComponents/PantrixSlotBuilder* # Builds a table's slots that are told a r
 PantrixComponents/PantrixDataTableState.scrollToRow # Kotlin's `listState` does it
 PantrixComponents/PantrixDataTableStyle.fillsHeight # Compose tells a height that is meant from one that is the most; SwiftUI does not, and the style says which
 PantrixComponents/PantrixDataTableStyle(fillsHeight) # Said as on the style's own field
+PantrixComponents/PantrixNavigationRailStyle.indicatorShape # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixNavigationRailStyle.indicatorHoldsLabel # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixNavigationRailStyle(indicatorShape) # Said as on the style's own field
+PantrixComponents/PantrixNavigationRailStyle(indicatorHoldsLabel) # Said as on the style's own field
+PantrixComponents/PantrixFilledTextFieldStyle.textWeight # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixFilledTextFieldStyle.keepsLabelRaised # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixFilledTextFieldStyle(textWeight) # Said as on the style's own field
+PantrixComponents/PantrixFilledTextFieldStyle(keepsLabelRaised) # Said as on the style's own field
+PantrixComponents/PantrixFilledTextFieldColors.outline # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixFilledTextFieldColors(outline) # Said as on the colours' own field
+PantrixComponents/PantrixSheetStyle.horizontalPadding # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixSheetStyle.closeButtonShape # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixSheetStyle(horizontalPadding) # Said as on the style's own field
+PantrixComponents/PantrixSheetStyle(closeButtonShape) # Said as on the style's own field
+PantrixComponents/PantrixSheetColors.closeContainer # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixSheetColors.closeBorder # Added here first, in 1.0.2: docs/PANTRIX_FINDINGS.md
+PantrixComponents/PantrixSheetColors(closeContainer) # Said as on the colours' own field
+PantrixComponents/PantrixSheetColors(closeBorder) # Said as on the colours' own field
 PantrixComponents/EnvironmentValues.pantrixGraphCard # Kotlin's `node` is written in the card's scope
 
 # The charts.

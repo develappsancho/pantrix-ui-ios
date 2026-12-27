@@ -58,6 +58,86 @@ struct ScaffoldStackTests {
         #expect(pushed.pushed.bottom == alone.root.bottom)
     }
 
+    /// The places of an app, each with a stack of its own that comes as it is first chosen.
+    @Observable
+    final class Places {
+        var open = 0
+        /// The room each page was told is taken at its foot, time after time.
+        var told: [Int: [CGFloat]] = [:]
+        /// What stands between the scaffold and the stacks, and hides from it that one has come.
+        var isInAReader = false
+    }
+
+    private struct Shop: View {
+        let places: Places
+
+        var body: some View {
+            PantrixTheme {
+                PantrixScaffold {
+                    if places.isInAReader { GeometryReader { _ in stacks } } else { stacks }
+                } navigation: { _ in
+                    Color.red.frame(height: 60)
+                }
+            }
+        }
+
+        private var stacks: some View {
+            ZStack {
+                ForEach(0...places.open, id: \.self) { place in
+                    NavigationStack {
+                        ScrollView { Color.blue.frame(height: 2000) }
+                            .toolbar(.hidden, for: .navigationBar)
+                            .onGeometryChange(for: CGFloat.self, of: \.safeAreaInsets.bottom) {
+                                places.told[place, default: []].append($0)
+                            }
+                    }
+                    .opacity(place == places.open ? 1 : 0)
+                }
+            }
+        }
+    }
+
+    /// One that draws its own pages asks the scaffold for nothing.
+    @Test(arguments: [false, true])
+    func `a stack that comes later ends over the bar too`(isInAReader: Bool) async throws {
+        let places = Places()
+        places.isInAReader = isInAReader
+        let view = try await HostedView { Shop(places: places) }
+        await view.settle()
+        let bottom = try #require(places.told[0]?.last)
+        #expect(bottom >= 60)
+        for place in 1...2 {
+            places.open = place
+            try await view.settle { places.told[place]?.last == bottom }
+        }
+    }
+
+    /// A page that covers the whole app, its bar too: a first run, a sign-in.
+    @Test func `a stack over the scaffold has none of its bar's room`() async throws {
+        let told = Told()
+        let view = try await HostedView {
+            PantrixTheme {
+                ZStack {
+                    PantrixScaffold {
+                        NavigationStack {
+                            Color.blue.toolbar(.hidden, for: .navigationBar)
+                                .onGeometryChange(for: EdgeInsets.self, of: \.safeAreaInsets) { told.root = $0 }
+                        }
+                    } navigation: { _ in
+                        Color.red.frame(height: 60)
+                    }
+                    NavigationStack {
+                        Color.green.toolbar(.hidden, for: .navigationBar)
+                            .onGeometryChange(for: EdgeInsets.self, of: \.safeAreaInsets) { told.pushed = $0 }
+                    }
+                }
+            }
+        }
+        try await view.settle { told.root.bottom >= 60 }
+        await view.settle()
+        #expect(told.pushed.bottom == told.root.bottom - 60)
+    }
+
     /// Beside a folding iPhone's outer screen the bar's buttons stand in the system's column: those of the page that is
     /// open, and not of the one under it.
     @Test func `the column has the buttons of the page on top`() async throws {

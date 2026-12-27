@@ -155,7 +155,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
 
     /// The text of a filled box, under the label that floats over it once something is typed.
     private func labelled(_ look: FieldLook, _ endsInASlot: Bool) -> some View {
-        let isRaised = parts.label == nil || state.isFocused || !text.isEmpty
+        let isRaised = parts.label == nil || look.keepsLabelRaised || state.isFocused || !text.isEmpty
         let footnote = around.theme.typography.footnote
         let labelLine = parts.label == nil ? 0 : footnote.resolved(for: typeSize).lineHeight
         let textLine = largest(look).resolved(for: typeSize).lineHeight

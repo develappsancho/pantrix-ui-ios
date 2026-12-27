@@ -340,4 +340,61 @@ struct OverlayTests {
         try await stage.activate(clear)
         #expect(findings.all.isEmpty)
     }
+
+    @Test func `a side sheet's title and cross stand as far in as its style says, and the cross in a button`() throws {
+        func drawn(_ style: PantrixSheetStyle?, title: String?, _ colors: PantrixSheetColors) throws -> CGRect {
+            let sheet = SheetTraits(title: title, edge: .end, scrolls: false).along(.end)
+            let ink = try #require(
+                Ink {
+                    SheetPanel(
+                        sheet: sheet,
+                        style: PantrixSheetStyle.preset.merged(with: style),
+                        paint: SheetPaint(colors, in: .light),
+                        drag: SheetDrag(),
+                        onClose: {},
+                        titleTrailing: { EmptyView() },
+                        content: { EmptyView() }
+                    )
+                    .frame(width: 400, height: 200)
+                }
+            )
+            return ink.bounds
+        }
+        let words = PantrixSheetColors(container: .white, title: .black, closeIcon: .white)
+        let usual = try drawn(nil, title: "Details", words)
+        let further = try drawn(PantrixSheetStyle(horizontalPadding: 24), title: "Details", words)
+        #expect(further.minX - usual.minX == 24 - PantrixSpacing().lg)
+        // The button's edge is as far in as the title, as large as the theme's icon button.
+        let framed = PantrixSheetStyle(horizontalPadding: 24, closeButtonShape: .medium)
+        let edge = PantrixSheetColors(container: .white, closeIcon: .white, closeBorder: .black)
+        let button = try drawn(framed, title: nil, edge)
+        #expect(button.width == 40 && button.height == 40 && button.maxX == 376, "\(button)")
+        let filled = PantrixSheetColors(container: .white, closeIcon: .white, closeContainer: .black)
+        #expect(try drawn(framed, title: nil, filled).width == 40)
+        // Without a shape the cross stands alone, whatever its colours.
+        #expect(try drawn(nil, title: nil, edge).isNull)
+        #expect(SheetPaint(nil, in: .light).closeBorder == PantrixColors.light.border)
+        #expect(PantrixSheetStyle(horizontalPadding: 20).scaled(by: 0.5).horizontalPadding == 10)
+    }
+
+    @Test func `a cross in a button closes its sheet`() async throws {
+        let isOpen = Box(true)
+        let stage = try await Stage {
+            Color.clear.pantrixSheet(
+                visible: Bindable(isOpen).value,
+                title: "Details",
+                edge: .end,
+                style: PantrixSheetStyle(closeButtonShape: .medium),
+                tagKey: "details"
+            ) {
+                PantrixText("Two items", tagKey: "items")
+            }
+        }
+        try await stage.view.settle { stage.has("SheetClose_details") }
+        #expect(try stage.element("SheetClose_details").label == "Close")
+        #expect(try stage.element("SheetClose_details").frame.width >= 44)
+        try await stage.activate("SheetClose_details")
+        #expect(!isOpen.value)
+        #expect(await stage.findings.settled().isEmpty)
+    }
 }

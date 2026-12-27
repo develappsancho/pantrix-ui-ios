@@ -18,13 +18,19 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
     public var iconPadding: CGFloat?
     /// The size an icon in a slot should take. A slot does not size what is put in it.
     public var iconSize: PantrixIconSizeSpec?
-    /// How thick the outline is, under a pointer, with the focus and with an error.
+    /// How thick the outline is: under a pointer, with the focus, with an error, and at rest where the colours have an
+    /// `outline`.
     public var borderWidth: CGFloat?
     /// The role the text is typed in, and the placeholder and the label at rest set in: the body's unless given.
     public var textRole: PantrixTypeRole?
+    /// The weight of the typed text: medium unless given. The placeholder and the label keep their role's.
+    public var textWeight: Font.Weight?
+    /// Whether the label stays small at the box's top while the field is empty, with the placeholder under it, and does
+    /// not fill the box at rest.
+    public var keepsLabelRaised: Bool?
 
     /// A style that sets what it is given of `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`,
-    /// `iconPadding`, `iconSize`, `borderWidth` and `textRole`.
+    /// `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight` and `keepsLabelRaised`.
     public init(
         shape: PantrixShapeSpec? = nil,
         height: CGFloat? = nil,
@@ -34,7 +40,9 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
         iconPadding: CGFloat? = nil,
         iconSize: PantrixIconSizeSpec? = nil,
         borderWidth: CGFloat? = nil,
-        textRole: PantrixTypeRole? = nil
+        textRole: PantrixTypeRole? = nil,
+        textWeight: Font.Weight? = nil,
+        keepsLabelRaised: Bool? = nil
     ) {
         self.shape = shape
         self.height = height
@@ -45,6 +53,8 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
         self.iconSize = iconSize
         self.borderWidth = borderWidth
         self.textRole = textRole
+        self.textWeight = textWeight
+        self.keepsLabelRaised = keepsLabelRaised
     }
 
     public static let name = "filledTextField"
@@ -58,7 +68,9 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
         iconPadding: 12,
         iconSize: .extraLarge,
         borderWidth: 1,
-        textRole: .body
+        textRole: .body,
+        textWeight: .medium,
+        keepsLabelRaised: false
     )
 
     public static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixFilledTextFieldStyle? {
@@ -85,7 +97,9 @@ public struct PantrixFilledTextFieldStyle: PantrixStyleKey {
             iconPadding: other?.iconPadding ?? iconPadding,
             iconSize: other?.iconSize ?? iconSize,
             borderWidth: other?.borderWidth ?? borderWidth,
-            textRole: other?.textRole ?? textRole
+            textRole: other?.textRole ?? textRole,
+            textWeight: other?.textWeight ?? textWeight,
+            keepsLabelRaised: other?.keepsLabelRaised ?? keepsLabelRaised
         )
     }
 
@@ -128,9 +142,11 @@ public struct PantrixFilledTextFieldColors: Hashable, Sendable {
     public var icon: Color?
     /// The caret, and with it the handles and the highlight of a selection: the theme's `primary`.
     public var cursor: Color?
+    /// The outline at rest: none unless given.
+    public var outline: Color?
 
     /// Colours that set what they are given of `container`, `focusedContainer`, `hoveredOutline`, `focusedOutline`,
-    /// `error`, `text`, `label`, `placeholder`, `supportingText`, `icon` and `cursor`.
+    /// `error`, `text`, `label`, `placeholder`, `supportingText`, `icon`, `cursor` and `outline`.
     public init(
         container: Color? = nil,
         focusedContainer: Color? = nil,
@@ -142,7 +158,8 @@ public struct PantrixFilledTextFieldColors: Hashable, Sendable {
         placeholder: Color? = nil,
         supportingText: Color? = nil,
         icon: Color? = nil,
-        cursor: Color? = nil
+        cursor: Color? = nil,
+        outline: Color? = nil
     ) {
         self.container = container
         self.focusedContainer = focusedContainer
@@ -155,5 +172,6 @@ public struct PantrixFilledTextFieldColors: Hashable, Sendable {
         self.supportingText = supportingText
         self.icon = icon
         self.cursor = cursor
+        self.outline = outline
     }
 }

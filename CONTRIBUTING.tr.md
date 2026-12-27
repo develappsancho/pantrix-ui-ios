@@ -171,7 +171,8 @@ Bir sürüm bu deponun bir etiketidir, `1.0.0`: Swift'in paket yöneticisi paket
 sahibi çıkarır; araçlardan hiçbiri commit, etiket ya da push yapmaz.
 
 1. `./pantrix release prepare 1.1.0` numarayı değişiklik günlüklerine, README'lere, beceriye ve demo'ya yazar. Son sürümden sonra
-   gelmeyen, ana sürümü içinde bir çağrıyı bozan ya da yama sürümünde bir şey ekleyen bir numarayı geri çevirir.
+   gelmeyen, ana sürümü içinde bir çağrıyı bozan ya da yama sürümünde bir şey ekleyen bir numarayı geri çevirir. Sürümü
+   çıkaranın düzeltmelerle birlikte çıkmasını istediği ufak bir ekleme, `--with-additions` ile bir yamada gelir.
 2. `./pantrix check` ve onun dışında kalanlar: `./pantrix uitest`, `./pantrix maestro` ve `./pantrix speed`. Sonra commit,
    `[RELEASE][Prepare 1.1.0]`, `main`'e gider.
 3. `./pantrix release try 1.1.0 --revision <commit>` kendine ait hiçbir şeyi olmayan, paketi GitHub'dan alan bir uygulama kurar ve

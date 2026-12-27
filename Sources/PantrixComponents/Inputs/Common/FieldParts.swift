@@ -100,6 +100,8 @@ struct FieldLook {
     /// How wide the label's column is, or nil where the label stands over the box.
     var labelColumn: CGFloat?
     var isCountAtLabel = false
+    /// Whether a filled box's label is small over an empty field too.
+    var keepsLabelRaised = false
 
     var typed = PantrixTextStyle()
     var placeholderStyle = PantrixTextStyle()
@@ -260,7 +262,8 @@ extension FieldSkin {
         look.iconPadding = style.iconPadding ?? 0
         look.iconSize = theme.iconSize(style.iconSize ?? .extraLarge)
         look.placeholderStyle = theme.typography[style.textRole ?? .body]
-        look.typed = look.placeholderStyle.merged(with: PantrixTextStyle(weight: .medium))
+        look.typed = look.placeholderStyle.merged(with: PantrixTextStyle(weight: style.textWeight ?? .medium))
+        look.keepsLabelRaised = style.keepsLabelRaised == true
         look.labelStyle = look.placeholderStyle
         look.supportingStyle = theme.typography.footnote
 
@@ -276,7 +279,7 @@ extension FieldSkin {
         look.edgeWidth = style.borderWidth ?? 0
         // No fill and no outline are their own colours with nothing of them left, and not a clear black, through which
         // a fade would turn grey.
-        let noOutline = (own.hoveredOutline ?? colors.borderHover).opacity(0)
+        let noOutline = (own.outline ?? own.hoveredOutline ?? colors.borderHover).opacity(0)
         guard state.isEnabled else {
             look.fill = container.opacity(0)
             look.edge = noOutline
@@ -290,7 +293,7 @@ extension FieldSkin {
             ? look.error
             : state.isFocused
                 ? own.focusedOutline ?? colors.primary.color
-                : state.isHovered ? own.hoveredOutline ?? colors.borderHover : noOutline
+                : state.isHovered ? own.hoveredOutline ?? colors.borderHover : own.outline ?? noOutline
         (look.text, look.placeholder, look.icon, look.label) = (ink, quiet, icon, label)
         (look.supporting, look.count) = (state.isInError ? look.error : help, help)
         return look

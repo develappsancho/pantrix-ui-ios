@@ -56,13 +56,23 @@ Hedeflerin üstünde duran.
 > `PantrixNavigationRail`'s geometry, and how it marks the destination that is shown.
 `PantrixNavigationRail`'in geometrisi ve bulunulan hedefi nasıl işaretlediği.
 
-> A style that sets what it is given of `width`, `indicatorWidth`, `indicatorHeight`, `iconSize`, `labelGap`, `itemMinHeight`, `itemSpacing`, `headerGap`, `verticalPadding`, `indicator` and `divider`.
-Şunlardan verilenleri belirleyen bir stil: `width`, `indicatorWidth`, `indicatorHeight`, `iconSize`, `labelGap`, `itemMinHeight`, `itemSpacing`, `headerGap`, `verticalPadding`, `indicator` ve `divider`.
+> A style that sets what it is given of `width`, `indicatorWidth`, `indicatorHeight`, `iconSize`, `labelGap`, `itemMinHeight`, `itemSpacing`, `headerGap`, `verticalPadding`, `indicator`, `divider`, `indicatorShape` and `indicatorHoldsLabel`.
+Şunlardan verilenleri belirleyen bir stil: `width`, `indicatorWidth`, `indicatorHeight`, `iconSize`, `labelGap`, `itemMinHeight`, `itemSpacing`, `headerGap`, `verticalPadding`, `indicator`, `divider`, `indicatorShape` ve `indicatorHoldsLabel`.
 
 ### width
 
 > How wide the rail is.
 Rayın genişliği.
+
+### indicatorWidth
+
+> How wide the pill behind an icon is, and the least it is wide where it goes round the label too.
+Bir ikonun arkasındaki hapın genişliği; hap etiketi de sarıyorsa en az genişliği.
+
+### indicatorHeight
+
+> How tall the pill is, and the least it is tall where it goes round the label too.
+Hapın yüksekliği; hap etiketi de sarıyorsa en az yüksekliği.
 
 ### itemMinHeight
 
@@ -88,3 +98,13 @@ Rayın içindekilerin üstündeki ve altındaki boşluk.
 
 > Whether a hairline parts the rail from what is beside it.
 Rayı yanındakinden ince bir çizginin ayırıp ayırmadığı.
+
+### indicatorShape
+
+> The pill's shape: fully round unless given.
+Hapın şekli: verilmezse tam yuvarlak.
+
+### indicatorHoldsLabel
+
+> Whether the pill goes round the icon and the label, and not behind the icon alone. The label is then drawn in the colour of the icon on the pill.
+Hapın yalnız ikonun arkasında durmayıp ikonu ve etiketi sarıp sarmadığı. O zaman etiket, hapın üstündeki ikonun rengiyle yazılır.

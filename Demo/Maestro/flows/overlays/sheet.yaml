@@ -89,6 +89,17 @@ tags:
     file: ../../subflows/example.yaml
     env:
       KEY: "sheetownstyle"
+# A side sheet whose cross stands in a button of its own.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_open_side_filters"
+- tapOn:
+    id: "Button_open_side_filters"
+- tapOn:
+    id: "SheetClose_side_filters"
+- assertNotVisible:
+    id: "SheetClose_side_filters"
 - runFlow:
     file: ../../subflows/example.yaml
     env:

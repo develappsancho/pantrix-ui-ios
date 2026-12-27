@@ -181,3 +181,13 @@ yazılır.
     *   Öneri: içinden dik bir kat yeri geçen iskelet, kat yeri düz dururken de, ikisine en az genişlikleri kalıyorsa iki panel
         göstersin.
     *   Durum: açık, karar sahibinin. Burada öyle yapıldı (2026-12-26).
+*   [ ] **Bir uygulamanın tasarımının istediği dokuz stil ve renk alanı yok (2026-12-27, 1.0.0'da).** Bu kütüphaneyi alan bir uygulama
+    yazılırken görüldü.
+    *   Nerede: `PantrixNavigationRail`, `PantrixFilledTextField` ile onun gibi çizilen alanlar, `PantrixSheet`.
+    *   Ne: rayın hapı yalnız ikonun arkasında durabiliyor ve şekli değişmiyor. Dolgulu alanda dinlenirken çerçeve, boşken de küçük
+        duran bir etiket ve yazılanın kalınlığı istenemiyor. Yan sheet'in çarpısı bir düğmenin içine alınamıyor, başlığının
+        kenardan uzaklığı temanın `lg` boşluğuna bağlı.
+    *   Öneri: buradaki alanlar aynı adlarla eklensin: rayda `indicatorHoldsLabel` ve `indicatorShape`; dolgulu alanda `textWeight`,
+        `keepsLabelRaised` ve renklerde `outline`; sheet'te `horizontalPadding`, `closeButtonShape`, renklerde `closeContainer` ve
+        `closeBorder`.
+    *   Durum: açık, karar sahibinin. Burada eklendi (2026-12-27); verilmeyince görünüm değişmiyor.

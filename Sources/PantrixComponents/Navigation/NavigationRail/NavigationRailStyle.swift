@@ -5,9 +5,9 @@ import SwiftUI
 public struct PantrixNavigationRailStyle: PantrixStyleKey {
     /// How wide the rail is.
     public var width: CGFloat?
-    /// How wide the pill behind an icon is.
+    /// How wide the pill behind an icon is, and the least it is wide where it goes round the label too.
     public var indicatorWidth: CGFloat?
-    /// How tall the pill is.
+    /// How tall the pill is, and the least it is tall where it goes round the label too.
     public var indicatorHeight: CGFloat?
     /// The size of a destination's icon.
     public var iconSize: PantrixIconSizeSpec?
@@ -25,9 +25,15 @@ public struct PantrixNavigationRailStyle: PantrixStyleKey {
     public var indicator: PantrixNavigationIndicator?
     /// Whether a hairline parts the rail from what is beside it.
     public var divider: Bool?
+    /// The pill's shape: fully round unless given.
+    public var indicatorShape: PantrixShapeSpec?
+    /// Whether the pill goes round the icon and the label, and not behind the icon alone. The label is then drawn in
+    /// the colour of the icon on the pill.
+    public var indicatorHoldsLabel: Bool?
 
     /// A style that sets what it is given of `width`, `indicatorWidth`, `indicatorHeight`, `iconSize`, `labelGap`,
-    /// `itemMinHeight`, `itemSpacing`, `headerGap`, `verticalPadding`, `indicator` and `divider`.
+    /// `itemMinHeight`, `itemSpacing`, `headerGap`, `verticalPadding`, `indicator`, `divider`, `indicatorShape` and
+    /// `indicatorHoldsLabel`.
     public init(
         width: CGFloat? = nil,
         indicatorWidth: CGFloat? = nil,
@@ -39,7 +45,9 @@ public struct PantrixNavigationRailStyle: PantrixStyleKey {
         headerGap: CGFloat? = nil,
         verticalPadding: CGFloat? = nil,
         indicator: PantrixNavigationIndicator? = nil,
-        divider: Bool? = nil
+        divider: Bool? = nil,
+        indicatorShape: PantrixShapeSpec? = nil,
+        indicatorHoldsLabel: Bool? = nil
     ) {
         self.width = width
         self.indicatorWidth = indicatorWidth
@@ -52,6 +60,8 @@ public struct PantrixNavigationRailStyle: PantrixStyleKey {
         self.verticalPadding = verticalPadding
         self.indicator = indicator
         self.divider = divider
+        self.indicatorShape = indicatorShape
+        self.indicatorHoldsLabel = indicatorHoldsLabel
     }
 
     public static let name = "navigationRail"
@@ -67,7 +77,9 @@ public struct PantrixNavigationRailStyle: PantrixStyleKey {
         headerGap: 8,
         verticalPadding: 8,
         indicator: .pill,
-        divider: true
+        divider: true,
+        indicatorShape: .full,
+        indicatorHoldsLabel: false
     )
 
     public static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixNavigationRailStyle? {
@@ -98,7 +110,9 @@ public struct PantrixNavigationRailStyle: PantrixStyleKey {
             headerGap: other?.headerGap ?? headerGap,
             verticalPadding: other?.verticalPadding ?? verticalPadding,
             indicator: other?.indicator ?? indicator,
-            divider: other?.divider ?? divider
+            divider: other?.divider ?? divider,
+            indicatorShape: other?.indicatorShape ?? indicatorShape,
+            indicatorHoldsLabel: other?.indicatorHoldsLabel ?? indicatorHoldsLabel
         )
     }
 

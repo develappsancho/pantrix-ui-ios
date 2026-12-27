@@ -114,7 +114,12 @@ public struct PantrixNavigationRail<Header: View, Footer: View>: View {
     public var body: some View {
         let theme = around.theme
         let resolved = theme.style(PantrixNavigationRailStyle.self, override: style)
-        let paint = NavigationPaint(colors, hasPill: resolved.indicator == .pill, in: theme.colors)
+        let paint = NavigationPaint(
+            colors,
+            hasPill: resolved.indicator == .pill,
+            holdsLabel: resolved.indicatorHoldsLabel == true,
+            in: theme.colors
+        )
         let tag = around.tag("NavigationRail", tagKey)
         VStack(spacing: 0) {
             if Header.self != EmptyView.self {
@@ -160,6 +165,8 @@ public struct PantrixNavigationRail<Header: View, Footer: View>: View {
         let theme = around.theme
         let look = DestinationLook(
             pillSize: CGSize(width: style.indicatorWidth ?? 0, height: style.indicatorHeight ?? 0),
+            pillShape: theme.shape(style.indicatorShape ?? .full),
+            pillHoldsLabel: style.indicatorHoldsLabel == true,
             iconSize: theme.iconSize(style.iconSize ?? .large),
             labelGap: style.labelGap ?? 0,
             minHeight: style.itemMinHeight ?? 0,

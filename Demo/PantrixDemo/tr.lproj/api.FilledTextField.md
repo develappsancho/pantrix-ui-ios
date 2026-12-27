@@ -28,8 +28,8 @@ Alanın otomasyon anahtarı: alan `FilledTextField_<tagKey>`, onu boşaltan dü�
 > The geometry of `PantrixFilledTextField` and of every field that is drawn as it is: a filled box with the label inside.
 `PantrixFilledTextField`'ın ve onun gibi çizilen her alanın geometrisi: etiketi içinde duran dolgulu bir kutu.
 
-> A style that sets what it is given of `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth` and `textRole`.
-Şunlardan verilenleri belirleyen bir stil: `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth` ve `textRole`.
+> A style that sets what it is given of `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight` and `keepsLabelRaised`.
+Şunlardan verilenleri belirleyen bir stil: `shape`, `height`, `minWidth`, `horizontalPadding`, `verticalPadding`, `iconPadding`, `iconSize`, `borderWidth`, `textRole`, `textWeight` ve `keepsLabelRaised`.
 
 ### shape
 
@@ -48,13 +48,23 @@ Etiketin satırının üstündeki ve metnin son satırının altındaki boşluk.
 
 ### borderWidth
 
-> How thick the outline is, under a pointer, with the focus and with an error.
-İmleç üstündeyken, odakta ve hatada çerçevenin kalınlığı.
+> How thick the outline is: under a pointer, with the focus, with an error, and at rest where the colours have an `outline`.
+Çerçevenin kalınlığı: imleç üstündeyken, odakta, hatada, renklerin bir `outline`'ı varsa dinlenirken de.
 
 ### textRole
 
 > The role the text is typed in, and the placeholder and the label at rest set in: the body's unless given.
 Metnin, yer tutucunun ve dinlenen etiketin yazıldığı rol: verilmezse body rolü.
+
+### textWeight
+
+> The weight of the typed text: medium unless given. The placeholder and the label keep their role's.
+Yazılan metnin kalınlığı: verilmezse orta. Yer tutucu ve etiket kendi rollerininkinde kalır.
+
+### keepsLabelRaised
+
+> Whether the label stays small at the box's top while the field is empty, with the placeholder under it, and does not fill the box at rest.
+Alan boşken etiketin kutunun üstünde, altında yer tutucuyla küçük kalıp kalmadığı; dinlenirken kutuyu doldurmaz.
 
 ## PantrixFilledTextFieldColors
 
@@ -64,8 +74,8 @@ Temanın renklerini almayan bir `PantrixFilledTextField`'ın boyandığı renkle
 > They are the colours of a field that can be used. A disabled one has no fill and is written in the theme's disabled text.
 Kullanılabilen bir alanın renkleridir. Devre dışı bir alanın dolgusu yoktur ve temanın devre dışı yazı rengiyle yazılır.
 
-> Colours that set what they are given of `container`, `focusedContainer`, `hoveredOutline`, `focusedOutline`, `error`, `text`, `label`, `placeholder`, `supportingText`, `icon` and `cursor`.
-`container`, `focusedContainer`, `hoveredOutline`, `focusedOutline`, `error`, `text`, `label`, `placeholder`, `supportingText`, `icon` ve `cursor`'dan verilenleri belirleyen renkler.
+> Colours that set what they are given of `container`, `focusedContainer`, `hoveredOutline`, `focusedOutline`, `error`, `text`, `label`, `placeholder`, `supportingText`, `icon`, `cursor` and `outline`.
+`container`, `focusedContainer`, `hoveredOutline`, `focusedOutline`, `error`, `text`, `label`, `placeholder`, `supportingText`, `icon`, `cursor` ve `outline`'dan verilenleri belirleyen renkler.
 
 ### container
 
@@ -101,3 +111,8 @@ Etiket: temanın `textSecondary` rengi.
 
 > The placeholder: the theme's `textSecondary`.
 Yer tutucu: temanın `textSecondary` rengi.
+
+### outline
+
+> The outline at rest: none unless given.
+Dinlenirken çerçeve: verilmezse yoktur.

@@ -446,4 +446,46 @@ struct TextFieldTests {
             #expect(abs((style.height ?? 0) - (style.verticalPadding ?? 0) * 2 - 24) < 0.001)
         }
     }
+
+    @Test func `a filled field has an outline at rest and a weight of its own where it is given them`() {
+        func look(
+            _ style: PantrixFilledTextFieldStyle?,
+            _ colors: PantrixFilledTextFieldColors?,
+            _ state: FieldState = FieldState()
+        ) -> FieldLook {
+            FieldSkin.filled(style, colors)
+                .look(in: PantrixThemeValues(), around: PantrixTextFieldColors(), state: state, isOneLine: true)
+        }
+        let theme = PantrixColors.light
+        let outlined = PantrixFilledTextFieldColors(outline: .red)
+        #expect(look(nil, nil).edge == theme.borderHover.opacity(0))
+        #expect(look(nil, outlined).edge == .red)
+        #expect(look(nil, outlined, FieldState(isHovered: true)).edge == theme.borderHover)
+        #expect(look(nil, outlined, FieldState(isFocused: true)).edge == theme.primary.color)
+        #expect(look(nil, outlined, FieldState(isInError: true)).edge == theme.danger.color)
+        #expect(look(nil, outlined, FieldState(isEnabled: false)).edge == Color.red.opacity(0))
+        #expect(look(nil, nil).typed.weight == .medium)
+        #expect(look(PantrixFilledTextFieldStyle(textWeight: .semibold), nil).typed.weight == .semibold)
+        #expect(look(PantrixFilledTextFieldStyle(textWeight: .semibold), nil).labelStyle.weight != .semibold)
+    }
+
+    @Test func `a label that stays small leaves an empty field to its placeholder`() async throws {
+        let sizes = Box<[String: CGSize]>([:])
+        let stage = try await Stage {
+            ForEach([false, true], id: \.self) { keeps in
+                PantrixFilledTextField(
+                    text: .constant(""),
+                    label: "E-mail",
+                    placeholder: "ada@example.com",
+                    style: PantrixFilledTextFieldStyle(keepsLabelRaised: keeps),
+                    tagKey: "\(keeps)"
+                )
+                .sized { sizes.value["\(keeps)"] = $0 }
+            }
+        }
+        #expect(try stage.element("FilledTextField_false").value.isEmpty)
+        #expect(try stage.element("FilledTextField_true").value == "ada@example.com")
+        #expect(sizes.value["true"] == sizes.value["false"])
+        #expect(await stage.findings.settled().isEmpty)
+    }
 }

@@ -4,7 +4,7 @@ Altındaki metin alanı `PantrixTextField`'ınkidir, etrafındaki çizim başkad
 
 - **Kutunun içindeki etiket.** `label` dinlenirken yazının yerinde ve yazının boyutundadır; odakta ya da bir metin varken küçülür ve kendi satırına çıkar. Etiketi olmayan alanda metin kutunun ortasında durur.
 - **Yer tutucu.** `placeholder` etiket yerinden çıkmışken görünür: alan boş ve odaktayken. Etiketi olmayan alanda alan boş olduğu sürece görünür.
-- **Dolgu ve çerçeve.** Kutu dinlenirken dolgulu ve çerçevesizdir. Odakta ve hatada dolgu yüzey rengine döner ve kutu çerçevelenir; imleç üstündeyken de bir çerçeve alır. Devre dışı alanın dolgusu yoktur.
+- **Dolgu ve çerçeve.** Kutu dinlenirken dolguludur ve renkler bir çerçeve vermedikçe çerçevesizdir. Odakta ve hatada dolgu yüzey rengine döner ve kutu çerçevelenir; imleç üstündeyken de bir çerçeve alır. Devre dışı alanın dolgusu yoktur.
 - **Yardım metni ve hata.** `supportingText` kutunun altında yazar. `error` çerçeveyi, yardım metnini ve yazı imlecini `danger` rolüne çevirir ve VoiceOver mesajı alanın adıyla birlikte okur; etiket kendi renginde kalır.
 - **Birkaç satır.** `singleLine: false` ile kutu `minLines` kadar boyludur, `maxLines`'a kadar uzar ve oradan sonra metni içinde kaydırır.
 - **İkonlar, temizleme düğmesi, sayaç.** `leadingIcon` etiketin ve metnin önünde, `trailingIcon` arkasında durur. `showClearButton` alanı boşaltan düğmeyi gösterir; `maxLength` uzunluğu sınırlar ve sayacı yazar.
@@ -63,3 +63,5 @@ SwiftUI'ın kendi `.disabled(true)`'su alanın dolgusunu kaldırır: devre dış
 `style` bu alanın kendi stilidir: yalnızca verdiği değişir, gerisi temanın stilinden gelir.
 
 İlk alanın kutusu tam yuvarlaktır: `PantrixFilledTextFieldStyle(shape: .full)`. İkincinin köşeleri küçüktür ve `borderWidth: 2` ile çerçevesi kalındır. Çerçeve odakta, hatada ve imleç üstündeyken görünür; dinlenirken kutunun çerçevesi yoktur.
+
+Üçüncüsü boşken de içinde metin varken göründüğü gibidir. `keepsLabelRaised` etiketi kutunun üstünde küçük tutar, altında yer tutucu durur; `textWeight` yazılanı yarı kalın yazar, `PantrixFilledTextFieldColors`'ın `outline`'ı kutuya dinlenirken de bir çerçeve verir.

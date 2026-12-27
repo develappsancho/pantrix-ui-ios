@@ -37,9 +37,10 @@ let help = """
           names the calls that would no longer compile.
       ./pantrix measure [--device <name or identifier>]
           How many of each module's lines the tests run through, and what each module adds to an app.
-      ./pantrix release prepare <version>
+      ./pantrix release prepare <version> [--with-additions]
           Writes the version into the changelogs, the readmes, the skill and the demo, and says what is left to do. It
-          commits, tags and pushes nothing. A version that breaks a call within its major one is refused.
+          commits, tags and pushes nothing. A version that breaks a call within its major one is refused, and a patch
+          that adds something unless --with-additions says that it may.
       ./pantrix release try <version> [--revision <commit>] [--stay] [--device <name or identifier>]
           Makes an app with nothing of its own that takes the package from GitHub, by the version's tag or by a commit,
           and opens it on a simulator. --stay leaves it open.
@@ -130,9 +131,11 @@ do {
     case "release" where arguments.count >= 2:
         let revision = take("--revision", from: &arguments)
         let stays = has("--stay", in: &arguments)
+        let mayAdd = has("--with-additions", in: &arguments)
         let release = try Release(arguments[1], of: repository)
         switch arguments[0] {
-        case "prepare": try release.prepare().enumerated().forEach { print("\($0.offset + 1). \($0.element)") }
+        case "prepare":
+            try release.prepare(mayAdd: mayAdd).enumerated().forEach { print("\($0.offset + 1). \($0.element)") }
         case "try":
             let taken = revision.map(EmptyApp.Requirement.revision) ?? .version(arguments[1])
             let (findings, said) = try EmptyApp(repository: repository).run(taken, on: device, stays: stays)

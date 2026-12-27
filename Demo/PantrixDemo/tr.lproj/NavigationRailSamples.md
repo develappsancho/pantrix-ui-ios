@@ -11,7 +11,7 @@ Burada raylar sayfanın içinde, boyu belli ve kenarlı bir çerçevede durur. G
 - **Klavye.** Tam Klavye Erişimi'nde her hedef ayrı bir duraktır. Odak hedeften hedefe geçer ve bir şey seçmez; seçen boşluk tuşudur.
 - **Kayan hedefler.** Hedefler raydan uzunsa kendi içinde kayar; başlık ve alt yuva yerinde kalır.
 - **Boy.** Ray kendisine verilen yerin boyu kadardır ve o yerin bir sonu olmalıdır: bir scaffold'un vardır, kayan bir sayfanın içinde raya boyu belli bir çerçeve gerekir.
-- **Hap ya da yalnızca renk.** Bulunulan hedef ikonunun arkasındaki hapla işaretlenir; `PantrixNavigationRailStyle`'ın `indicator`'ı `PantrixNavigationIndicator.none` ise yalnızca rengiyle.
+- **Hap ya da yalnızca renk.** Bulunulan hedef ikonunun arkasındaki hapla işaretlenir; `PantrixNavigationRailStyle`'ın `indicator`'ı `PantrixNavigationIndicator.none` ise yalnızca rengiyle. `indicatorHoldsLabel` ile hap ikonu ve etiketi birlikte sarar.
 - **Boyut.** 80 punto genişliğinde, bitiş kenarında ince bir çizgi; hedefler 56 punto yüksekliğinde ve 4 punto arayla. Ölçüleri `style`, etiketin yazısını `labelStyle` değiştirir.
 - **Renkler.** `PantrixNavigationColors` bar'ınkiyle aynı tiptir: iki bileşeni de tek bir renk kümesi boyar.
 - **Güvenli alan.** Başlık, hedefler ve alt yuva güvenli alanın içinde kalır, dolgu onun arkasına uzanır: durum çubuğu ya da ana ekran çizgisi için raya verilecek bir şey yoktur.
@@ -46,6 +46,11 @@ Yedi hedef, 220 puntoluk bir rayda: bir rayın taşıdığı en çok hedef, heps
 `style` rayın ölçülerini, `labelStyle` etiketlerin yazı stilini değiştirir; yalnızca verilen alanlar değişir. İlk ray hazır hâlidir: 80 punto genişliğinde, hedefleri 56 punto ve 4 punto arayla. İkincisi 96 punto genişliğinde, hedefleri 64 punto ve 12 punto arayla, üstten ve alttan 16 punto içeride; etiketleri `caption` ile yazılı.
 
 İkinci rayın bitiş kenarında çizgi de yok: `divider: false`.
+
+## NavigationRailRoundLabel: Hap etiketi de sarar
+`indicatorHoldsLabel: true` hapı ikonun ve etiketin çevresine çizer, en az `indicatorWidth` ve `indicatorHeight` kadar: burada 72'ye 60 punto, temanın büyük köşeleriyle (`indicatorShape`). Daha çok yer isteyen bir etiket onu genişletir.
+
+Etiket artık hapın üstündedir, bu yüzden oradaki ikonun rengindedir: `selectedContent`, verilmezse birincil rolün `onContainer`'ı.
 
 ## NavigationRailOnARole: Bir rolün dolgusunda, başlığıyla
 `container` temanın bir rolünün rengi olduğunda üstünde neyin okunduğunu tema bilir: `content` verilmedi, hedefler rolün eşlenik rengiyle yazıldı. Basılamayan hedef o rengin bir payıyla yazılır, kenardaki çizgi de ondan çıkar.

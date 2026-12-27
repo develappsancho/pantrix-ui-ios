@@ -101,11 +101,11 @@ Telefon kadar dar bir pencerede, pencereyi dolduran bir sheet olarak alt kenar; 
 > The geometry of a sheet, which `pantrixSheet` shows.
 `pantrixSheet`'in gösterdiği sheet'in geometrisi.
 
-> The space between the handle, the title and the content is the theme's spacing.
-Tutamağın, başlığın ve içeriğin arasındaki boşluk temanın boşluk ölçeğindendir.
+> The space between the handle, the title and the content is the theme's spacing, and so is the title's from the sheet's sides unless `horizontalPadding` is given.
+Tutamağın, başlığın ve içeriğin arasındaki boşluk temanın boşluk ölçeğindendir; `horizontalPadding` verilmedikçe başlığın sheet'in yanlarına uzaklığı da öyledir.
 
-> A style that sets what it is given of `shape`, `maxWidth`, `sideWidth`, `margin`, `elevation`, `handleWidth`, `handleHeight`, `handlePadding` and `shadow`.
-Şunlardan verilenleri belirleyen bir stil: `shape`, `maxWidth`, `sideWidth`, `margin`, `elevation`, `handleWidth`, `handleHeight`, `handlePadding` ve `shadow`.
+> A style that sets what it is given of `shape`, `maxWidth`, `sideWidth`, `margin`, `elevation`, `handleWidth`, `handleHeight`, `handlePadding`, `shadow`, `horizontalPadding` and `closeButtonShape`.
+Şunlardan verilenleri belirleyen bir stil: `shape`, `maxWidth`, `sideWidth`, `margin`, `elevation`, `handleWidth`, `handleHeight`, `handlePadding`, `shadow`, `horizontalPadding` ve `closeButtonShape`.
 
 ### shape
 
@@ -152,6 +152,16 @@ Tutamağın üstündeki ve altındaki boşluk.
 > The sheet's shadow, drawn as a web page draws one, in place of `elevation`.
 Sheet'in gölgesi, bir web sayfasının çizdiği gibi çizilir; `elevation`'ın yerine geçer.
 
+### horizontalPadding
+
+> How far the title and the cross stand from the sheet's sides: the theme's `lg` spacing unless given. What the sheet holds has its own.
+Başlığın ve çarpının sheet'in yanlarından ne kadar içeride durduğu: verilmezse temanın `lg` boşluğu. Sheet'in içindekilerin kendi boşluğu vardır.
+
+### closeButtonShape
+
+> The shape of the button a side sheet's cross stands in, drawn as an outlined `PantrixIconButton` is and as large as the theme's: none unless given, and the cross stands alone.
+Yan sheet'in çarpısının içinde durduğu düğmenin şekli; çerçeveli bir `PantrixIconButton` gibi çizilir ve temanınki kadar büyüktür. Verilmezse yoktur, çarpı tek başına durur.
+
 ## PantrixSheetColors
 
 > What a sheet is painted with, for one that does not take the theme's colours: a colour that is set is used, and one that is left out stays the theme's.
@@ -160,8 +170,8 @@ Temanın renklerini almayan bir sheet'in boyandığı renkler: verilen renk kull
 > A `container` that is one of the theme's role colours brings the colour the theme pairs with it for the title, the handle and the close icon, unless those are given too.
 Temanın rol renklerinden biri olan bir `container`, ayrıca verilmedikçe başlık, tutamak ve kapatma ikonu için temanın onunla eşlediği rengi getirir.
 
-> Colours that set what they are given of `container`, `title`, `handle`, `closeIcon`, `scrim` and `content`.
-Şunlardan verilenleri belirleyen renkler: `container`, `title`, `handle`, `closeIcon`, `scrim` ve `content`.
+> Colours that set what they are given of `container`, `title`, `handle`, `closeIcon`, `scrim`, `content`, `closeContainer` and `closeBorder`.
+Şunlardan verilenleri belirleyen renkler: `container`, `title`, `handle`, `closeIcon`, `scrim`, `content`, `closeContainer` ve `closeBorder`.
 
 ### container
 
@@ -187,3 +197,13 @@ Sheet'in arkasında uygulamanın üstüne serilen karartma, kendi saydamlığıy
 
 > What the sheet holds is written in, where it gives no colour of its own. On the theme's own grounds each thing in it keeps the theme's default; on a fill, the colour the theme pairs with it, and the `title`'s where no role has that fill.
 Sheet'in içindekilerin, kendi rengini vermediği yerde yazıldığı renk. Temanın kendi zeminlerinde içindeki her şey temanın varsayılanında kalır; bir dolguda temanın onunla eşlediği renktir, o dolgu hiçbir rolde yoksa `title`'ınki.
+
+### closeContainer
+
+> The fill of the button the cross stands in, where the style has a `closeButtonShape`: none unless given.
+Çarpının içinde durduğu düğmenin dolgusu, stilin bir `closeButtonShape`'i varsa: verilmezse yoktur.
+
+### closeBorder
+
+> The edge of that button: the theme's `border`, or the colour the theme pairs with a `container` that is one of its role colours.
+O düğmenin kenarı: temanın `border`'ı ya da `container` temanın rol renklerinden biriyse temanın onunla eşlediği renk.

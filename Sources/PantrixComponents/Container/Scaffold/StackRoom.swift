@@ -8,22 +8,44 @@ import UIKit
 /// the stack's `additionalSafeAreaInsets`, and what it holds hears of that, as deep as it goes. What a page presents
 /// over the app does not, as it covers the bars too.
 @MainActor
-final class StackRoom {
+final class StackRoom: Equatable {
     private weak var host: UIViewController?
     private weak var content: UIView?
     private var insets = UIEdgeInsets.zero
 
-    /// Gives the stacks their room: as the bars change, and as a page comes that may be the first of its stack.
-    func fit() {
-        guard let host, let content, content.window != nil else { return }
-        let room = content.convert(content.bounds, to: nil).insetBy(dx: -1, dy: -1)
+    nonisolated static func == (one: StackRoom, other: StackRoom) -> Bool { one === other }
+
+    /// Gives the stacks that stand in the scaffold their room, those that have not got it.
+    ///
+    /// - Parameter isLooking: Whether it is asked over and over: then one that has come and has none yet alone is given
+    ///   it, so that two scaffolds that take one stack for their own do not change it by turns.
+    /// - Returns: Whether there was one.
+    @discardableResult
+    func fit(isLooking: Bool = false) -> Bool {
+        guard let host, content?.window != nil, !isLooking || insets != .zero else { return false }
+        var hasFitted = false
         for stack in host.children where stack is UINavigationController || stack is UISplitViewController {
-            guard let view = stack.viewIfLoaded, view.window != nil, stack.additionalSafeAreaInsets != insets else {
-                continue
-            }
-            // Another stack of the screen may stand beside the scaffold.
-            if room.contains(view.convert(view.bounds, to: nil)) { stack.additionalSafeAreaInsets = insets }
+            let own = stack.additionalSafeAreaInsets
+            guard isLooking ? own == .zero : own != insets, holds(stack) else { continue }
+            stack.additionalSafeAreaInsets = insets
+            hasFitted = true
         }
+        return hasFitted
+    }
+
+    /// Whether iOS tells a stack what is in the environment around it: 27 does, and an earlier one where it is seen to.
+    private static var tellsStacks = if #available(iOS 27, *) { true } else { false }
+
+    /// Whether a stack stands in the scaffold: another one of the screen may be beside it, over it, or in a scaffold
+    /// inside this one.
+    private func holds(_ stack: UIViewController) -> Bool {
+        if let room = stack.traitCollection.stackRoom {
+            Self.tellsStacks = true
+            return room === self
+        }
+        guard !Self.tellsStacks, let content, let view = stack.viewIfLoaded, view.window != nil else { return false }
+        let room = content.convert(content.bounds, to: nil).insetBy(dx: -1, dy: -1)
+        return room.contains(view.convert(view.bounds, to: nil))
     }
 
     fileprivate func stand(in controller: UIViewController, taking insets: UIEdgeInsets) {
@@ -34,9 +56,23 @@ final class StackRoom {
     }
 }
 
+/// The room of the scaffold around, for a stack and for a page that finds itself in one.
+private struct StackRoomKey: EnvironmentKey, UITraitDefinition, UITraitBridgedEnvironmentKey {
+    static let defaultValue: StackRoom? = nil
+
+    static func read(from traits: UITraitCollection) -> StackRoom? { traits.stackRoom }
+    static func write(to traits: inout any UIMutableTraits, value: StackRoom?) { traits[StackRoomKey.self] = value }
+}
+
+extension UITraitCollection {
+    fileprivate var stackRoom: StackRoom? { self[StackRoomKey.self] }
+}
+
 extension EnvironmentValues {
-    /// The room of the scaffold around, for a stack that a page finds itself in.
-    @Entry var stackRoom: StackRoom?
+    fileprivate var stackRoom: StackRoom? {
+        get { self[StackRoomKey.self] }
+        set { self[StackRoomKey.self] = newValue }
+    }
 }
 
 extension View {
@@ -93,12 +129,15 @@ private struct StackRoomReader: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> Controller { Controller() }
 
     func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.room = room
         controller.stand = { [room, insets] in room.stand(in: $0, taking: insets) }
         controller.stand(controller)
     }
 
     final class Controller: UIViewController {
         var stand: (UIViewController) -> Void = { _ in }
+        weak var room: StackRoom?
+        private var watch: CFRunLoopObserver?
 
         override func viewDidLoad() {
             super.viewDidLoad()
@@ -113,6 +152,34 @@ private struct StackRoomReader: UIViewControllerRepresentable {
         override func viewIsAppearing(_ animated: Bool) {
             super.viewIsAppearing(animated)
             stand(self)
+            startWatching()
+        }
+
+        override func viewDidDisappear(_ animated: Bool) {
+            super.viewDidDisappear(animated)
+            stopWatching()
+        }
+
+        /// Looks for a stack that has come each time the main thread has done its work. SwiftUI puts one beside this
+        /// controller, in the screen they are both in, and tells no one of it.
+        private func startWatching() {
+            guard watch == nil else { return }
+            // After Core Animation's own, which lays out and draws what has changed: by then the stack is there.
+            let afterDrawing = 2_000_001
+            let activity = CFRunLoopActivity.beforeWaiting.rawValue
+            watch = CFRunLoopObserverCreateWithHandler(nil, activity, true, afterDrawing) { [weak self] observer, _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return CFRunLoopObserverInvalidate(observer) }
+                    // What has changed after the drawing is drawn as the loop goes round once more.
+                    if self.room?.fit(isLooking: true) == true { CFRunLoopWakeUp(CFRunLoopGetMain()) }
+                }
+            }
+            CFRunLoopAddObserver(CFRunLoopGetMain(), watch, .commonModes)
+        }
+
+        private func stopWatching() {
+            if let watch { CFRunLoopObserverInvalidate(watch) }
+            watch = nil
         }
     }
 }

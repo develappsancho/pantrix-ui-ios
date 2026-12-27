@@ -29,7 +29,8 @@ import SwiftUI
 /// - **Height.** The rail is as tall as the room it is given, and that room has to have an end: a scaffold has one;
 ///   inside a page that scrolls the rail takes a frame of a set height.
 /// - **A pill, or colour alone.** The current destination is marked by the pill behind its icon; by its colour alone
-///   where the `indicator` of `PantrixNavigationRailStyle` is `PantrixNavigationIndicator.none`.
+///   where the `indicator` of `PantrixNavigationRailStyle` is `PantrixNavigationIndicator.none`. With
+///   `indicatorHoldsLabel` the pill goes round the icon and the label.
 /// - **Size.** 80 points wide, with a hairline along its end edge; the destinations are 56 points tall and 4 points
 ///   apart. `style` changes the sizes, `labelStyle` the label's type.
 /// - **Colours.** `PantrixNavigationColors` is the same type as the bar's: one set of colours paints both components.
@@ -51,6 +52,7 @@ enum NavigationRailSamples: DemoSamples {
         DemoExample("The destinations scroll in a short rail") { NavigationRailScrollsSample() },
         DemoExample("By colour alone") { NavigationRailTintSample() },
         DemoExample("Style: width, gaps and the label's type") { NavigationRailStylesSample() },
+        DemoExample("The pill goes round the label too") { NavigationRailRoundLabelSample() },
         DemoExample("On a role's fill, with its header") { NavigationRailOnARoleSample() },
         DemoExample("In its own colours") { NavigationRailOwnColorsSample() },
         DemoExample("Behind the status bar") { NavigationRailInsetsSample() }
@@ -348,6 +350,35 @@ private struct NavigationRailStylesSample: View {
                     divider: false
                 ),
                 tagKey: "wide"
+            )
+        }
+    }
+}
+
+/// `indicatorHoldsLabel: true` draws the pill round the icon and the label, at least as large as `indicatorWidth` and
+/// `indicatorHeight` say: here 72 by 60 points, with the theme's large corners (`indicatorShape`). A label that needs
+/// more room makes it wider.
+///
+/// The label is on the pill now, so it is in the colour of the icon there: `selectedContent`, the primary role's
+/// `onContainer` unless given.
+private struct NavigationRailRoundLabelSample: View {
+    @State private var destination = "search"
+
+    var body: some View {
+        RailFrame(height: 340) {
+            PantrixNavigationRail(
+                items: Array([PantrixNavigationItem].sevenDestinations.prefix(4)),
+                selected: $destination,
+                style: PantrixNavigationRailStyle(
+                    width: 84,
+                    indicatorWidth: 72,
+                    indicatorHeight: 60,
+                    itemMinHeight: 60,
+                    itemSpacing: 6,
+                    indicatorShape: .large,
+                    indicatorHoldsLabel: true
+                ),
+                tagKey: "round_label"
             )
         }
     }

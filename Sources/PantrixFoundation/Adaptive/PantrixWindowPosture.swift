@@ -155,15 +155,33 @@ struct FrameReader: ViewModifier {
 
     let tell: (CGRect) -> Void
     @Environment(\.isInPantrixWindowFrame) private var isFramed
+    @Environment(\.framePlace) private var frame
+    /// Where the view is drawn in the window the app is in, while the frame's own space does not reach it.
+    @State private var drawn: CGRect?
+
+    private enum Reading: Equatable {
+        case own(CGRect)
+        case drawn(CGRect)
+    }
 
     init(_ tell: @escaping (CGRect) -> Void) { self.tell = tell }
 
     func body(content: Content) -> some View {
-        content.onGeometryChange(for: CGRect.self) { [isFramed] place in
-            isFramed ? place.frame(in: .named(FrameReader.space)) : place.frame(in: .global)
-        } action: {
-            tell($0)
-        }
+        content
+            .onGeometryChange(for: Reading.self) { [isFramed] place in
+                guard isFramed else { return .own(place.frame(in: .global)) }
+                // A page of a `NavigationStack` is drawn by a screen of its own, and a name stops at its edge.
+                return place.bounds(of: .named(FrameReader.space)) == nil
+                    ? .drawn(place.frame(in: .global)) : .own(place.frame(in: .named(FrameReader.space)))
+            } action: {
+                switch $0 {
+                case .own(let place):
+                    drawn = nil
+                    tell(place)
+                case .drawn(let place): drawn = place
+                }
+            }
+            .onChange(of: drawn.flatMap { frame?.own($0) }) { if let place = $1 { tell(place) } }
     }
 }
 

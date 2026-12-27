@@ -38,7 +38,8 @@ import SwiftUI
 ///   it back.
 /// - **Colour and style.** `colors` (`PantrixSheetColors`) changes the fill, the title, the handle, the close icon and
 ///   the scrim; `style` (`PantrixSheetStyle`) the corners that face the app, the widths, the margin kept for the scrim,
-///   the shadow and the handle. The library's own sheet has large corners and no shadow.
+///   the shadow, the handle, how far in the title stands (`horizontalPadding`) and the button the cross stands in
+///   (`closeButtonShape`). The library's own sheet has large corners, no shadow and a cross that stands alone.
 enum SheetSamples: DemoSamples {
     static let api = ["View.pantrixSheet", "PantrixSheetEdge", "PantrixSheetStyle", "PantrixSheetColors"]
 
@@ -505,8 +506,14 @@ private struct SheetOwnColorsSample: View {
 /// `style` changes the geometry of this sheet alone: the corners that face the app have the theme's smallest rounding
 /// (`.extraSmall`), the sheet is 420 points wide at most, and the handle is 56 points by 6. In a window wider than 420
 /// points the sheet stays in the middle of the bottom edge. The fields that are not given come from the theme's style.
+///
+/// The second sheet comes from the side. Its title and its cross stand 24 points in (`horizontalPadding`), and the
+/// cross in a button of its own with medium corners (`closeButtonShape`): as large as the theme's icon button, with the
+/// theme's `border` round it. `closeContainer` and `closeBorder` of `PantrixSheetColors` give it other colours. What
+/// the sheet holds brings its own padding, 24 points here too.
 private struct SheetOwnStyleSample: View {
     @State private var isOpen = false
+    @State private var isFilterOpen = false
 
     private var formats: [String] {
         [String(localized: "PDF document"), String(localized: "Word document"), String(localized: "Plain text")]
@@ -524,6 +531,18 @@ private struct SheetOwnStyleSample: View {
                     SheetRow(text: format, tag: "Row_export_\(index)") { isOpen = false }
                 }
             }
+        PantrixButton(String(localized: "Filters…"), variant: .outline, tagKey: "open_side_filters") {
+            isFilterOpen = true
+        }
+        .pantrixSheet(
+            visible: $isFilterOpen,
+            title: String(localized: "Filters"),
+            edge: .end,
+            style: PantrixSheetStyle(horizontalPadding: 24, closeButtonShape: .medium),
+            tagKey: "side_filters"
+        ) {
+            PantrixText(String(localized: "Shared only")).padding(.horizontal, 24)
+        }
     }
 }
 

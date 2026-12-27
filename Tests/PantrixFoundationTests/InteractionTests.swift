@@ -125,6 +125,47 @@ struct InteractionTests {
         #expect(beside.last?.isEmpty == true)
     }
 
+    /// What a stack holds is drawn by a screen of its own, which the frame's space does not reach into.
+    @Test func `a page of a stack in a frame is told the fold in its own place`() async throws {
+        let fold = PantrixWindowFold(
+            bounds: CGRect(x: 200, y: 0, width: 0, height: 300),
+            orientation: .vertical,
+            isHalfOpened: true,
+            isSeparating: true,
+            isOccluding: false,
+            clearance: CGRect(x: 190, y: 0, width: 20, height: 300)
+        )
+        let book = PantrixWindow(size: CGSize(width: 400, height: 300), posture: .init(folds: [fold]))
+        let told = Heard<[PantrixWindowFold]>()
+        let scale = Box<CGFloat>(1)
+        let view = try await HostedView {
+            PantrixTheme {
+                PantrixWindowFrame(book) {
+                    NavigationStack {
+                        PantrixFoldsReader { folds in
+                            let _ = told.append(folds)
+                            Color.clear
+                        }
+                        .frame(width: 300, height: 100)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .toolbar(.hidden, for: .navigationBar)
+                    }
+                    .ignoresSafeArea()
+                    .frame(width: 400, height: 300)
+                }
+                .scaleEffect(scale.value, anchor: .topLeading)
+                .padding(.leading, 30)
+                .padding(.top, 200)
+            }
+        }
+        let place = CGRect(x: 200, y: 0, width: 0, height: 300)
+        try await view.settle { told.last?.first?.bounds.isNear(place) == true }
+        // Drawn smaller, it is a fold of the same page all the same.
+        scale.value = 0.5
+        await view.settle()
+        #expect(told.last?.first?.bounds.isNear(place) == true, "\(told.last.debugDescription)")
+    }
+
     @Test func `the vertical bar is told to what reaches it`() async throws {
         let bar = PantrixWindowVerticalBar(
             bounds: CGRect(x: 300, y: 0, width: 60, height: 600),

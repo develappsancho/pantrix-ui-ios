@@ -68,10 +68,7 @@ struct SheetPanel<Trailing: View, Content: View>: View {
             if sheet.name != nil || sheet.hasCloseButton {
                 HStack(spacing: 0) {
                     title
-                    if sheet.hasCloseButton {
-                        CloseButton(size: .medium, ink: paint.closeIcon, tag: sheet.closeTag, action: onClose)
-                            .padding(.trailing, spacing.lg)
-                    }
+                    if sheet.hasCloseButton { close.padding(.trailing, sides) }
                 }
                 .padding(.top, hasHandle ? spacing.sm : spacing.lg)
                 .clearOfWindowControls(.leading)
@@ -84,18 +81,50 @@ struct SheetPanel<Trailing: View, Content: View>: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// How far the header's line stands from the sheet's sides.
+    private var sides: CGFloat { style.horizontalPadding ?? theme.spacing.lg }
+
+    @ViewBuilder
+    private var close: some View {
+        if let shape = style.closeButtonShape {
+            let button = theme.style(PantrixIconButtonStyle.self)
+            let side = button[.medium].size ?? 0
+            IconButtonCore(
+                accessibilityLabel: theme.strings.close,
+                variant: .outline,
+                size: .medium,
+                shape: theme.shape(shape),
+                colors: PantrixButtonColors(
+                    container: paint.closeContainer,
+                    content: paint.closeIcon,
+                    border: paint.closeBorder
+                ),
+                tag: sheet.closeTag,
+                touchTarget: theme.platform.minTouchTarget,
+                style: button,
+                action: onClose
+            ) {
+                PantrixIcon(.close, size: theme.iconSize(button[.medium].iconSize ?? .medium))
+            }
+            // Its edge lines up with the title's, and the room a finger needs reaches past it.
+            .padding(min(0, side - theme.platform.minTouchTarget) / 2)
+        } else {
+            CloseButton(size: .medium, ink: paint.closeIcon, tag: sheet.closeTag, action: onClose)
+        }
+    }
+
     @ViewBuilder
     private var title: some View {
         let spacing = theme.spacing
         if let name = sheet.name {
             PantrixText(name, style: theme.typography.title, color: paint.title, role: .heading(level: 2))
-                .padding(.horizontal, spacing.lg)
+                .padding(.horizontal, sides)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if Trailing.self != EmptyView.self {
                 titleTrailing()
                     .environment(\.pantrixContentColor, paint.title)
                     .environment(\.pantrixTextStyle, theme.typography.title)
-                    .padding(.trailing, sheet.hasCloseButton ? spacing.sm : spacing.lg)
+                    .padding(.trailing, sheet.hasCloseButton ? spacing.sm : sides)
             }
         } else {
             Spacer(minLength: 0)

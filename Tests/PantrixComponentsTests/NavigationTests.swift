@@ -250,4 +250,48 @@ struct NavigationTests {
         #expect(inside.value.minX == outside.value.minX - 24)
         _ = (short, long)
     }
+
+    @Test func `a rail's pill goes round the name too where its style says so, and the name takes the icon's colour`() {
+        let theme = PantrixColors.light
+        let round = NavigationPaint(nil, hasPill: true, holdsLabel: true, in: theme)
+        let current = round.destination(isCurrent: true, isEnabled: true)
+        #expect(current.label == theme.primary.onContainer && current.label == current.icon)
+        #expect(round.destination(isCurrent: false, isEnabled: true).label == theme.textSecondary)
+        #expect(round.destination(isCurrent: true, isEnabled: false).label == theme.disabledContent)
+        let given = NavigationPaint(.init(selectedContent: .red), hasPill: true, holdsLabel: true, in: theme)
+        #expect(given.destination(isCurrent: true, isEnabled: true).label == .red)
+        let behind = NavigationPaint(nil, hasPill: true, in: theme)
+        #expect(behind.destination(isCurrent: true, isEnabled: true).label == theme.textPrimary)
+        // Without a pill there is nothing to go round, and the colour alone marks it.
+        let none = NavigationPaint(nil, hasPill: false, holdsLabel: true, in: theme)
+        #expect(none.destination(isCurrent: true, isEnabled: true).label == theme.primary.color)
+    }
+
+    @Test func `the pill is as large as its style says, and grows with a longer name`() throws {
+        func drawn(_ label: String, holdsLabel: Bool, size: CGSize) throws -> CGRect {
+            let colors = PantrixNavigationColors(container: .white, selectedContainer: .black, selectedContent: .black)
+            let look = DestinationLook(
+                pillSize: size,
+                pillShape: PantrixShapes().lg,
+                pillHoldsLabel: holdsLabel,
+                iconSize: 24,
+                labelGap: 4,
+                minHeight: 80,
+                paint: NavigationPaint(colors, hasPill: true, holdsLabel: holdsLabel, in: .light),
+                labelStyle: PantrixTextStyle(size: 12, lineHeight: 16)
+            )
+            let item = PantrixNavigationItem(key: "a", label: label, icon: .search)
+            let ink = try #require(
+                Ink {
+                    NavigationDestination(item: item, isCurrent: true, look: look, tag: nil) {}.frame(width: 120)
+                }
+            )
+            return ink.bounds
+        }
+        let size = CGSize(width: 72, height: 60)
+        #expect(try drawn("Cart", holdsLabel: true, size: size) == CGRect(x: 24, y: 10, width: 72, height: 60))
+        #expect(try drawn("Notifications", holdsLabel: true, size: size).width > 72)
+        let behind = try drawn("Cart", holdsLabel: false, size: CGSize(width: 56, height: 28))
+        #expect(behind.width == 56 && behind.height > 28 && behind.height < 60, "\(behind)")
+    }
 }

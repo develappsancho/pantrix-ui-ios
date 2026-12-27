@@ -76,6 +76,10 @@ tags:
 - runFlow:
     file: ../../subflows/example.yaml
     env:
+      KEY: "navigationrailroundlabel"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
       KEY: "navigationrailonarole"
 - runFlow:
     file: ../../subflows/example.yaml

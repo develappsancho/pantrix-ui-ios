@@ -170,7 +170,8 @@ A release is a tag of this repository, `1.0.0`: Swift's package manager takes th
 upload. The maintainer makes it, and nothing in the tools commits, tags or pushes.
 
 1. `./pantrix release prepare 1.1.0` writes the version into the changelogs, the readmes, the skill and the demo. It refuses one
-   that does not come after the last, that breaks a call within its major version, or that adds something in a patch.
+   that does not come after the last, that breaks a call within its major version, or that adds something in a patch. A small
+   addition, which the maintainer wants out with the fixes, comes in one with `--with-additions`.
 2. `./pantrix check`, and what it leaves out: `./pantrix uitest`, `./pantrix maestro` and `./pantrix speed`. Then the commit,
    `[RELEASE][Prepare 1.1.0]`, goes to `main`.
 3. `./pantrix release try 1.1.0 --revision <commit>` makes an app with nothing of its own that takes the package from GitHub, and

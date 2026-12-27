@@ -21,7 +21,8 @@ public struct PantrixNavigationColors: Hashable, Sendable {
     public var content: Color?
     /// The pill behind the current destination's icon: the primary role's `container`.
     public var selectedContainer: Color?
-    /// The current destination's icon on the pill: the primary role's `onContainer`.
+    /// The current destination's icon on the pill, and its label where a rail's pill goes round that too: the primary
+    /// role's `onContainer`.
     public var selectedContent: Color?
     /// The current destination where there is no pill: the primary role's `color`.
     public var selectedTint: Color?
@@ -62,6 +63,8 @@ struct NavigationPaint: Hashable {
     let pill: Color?
     let selectedIcon: Color
     let selectedLabel: Color
+    /// Whether the pill goes round the label too.
+    let holdsLabel: Bool
     let disabled: Color
     let divider: Color
     /// What stands in a rail's header is drawn in, or nil where each thing has a colour of its own.
@@ -70,7 +73,7 @@ struct NavigationPaint: Hashable {
     let disabledOnPill: Color
     let ring: Color
 
-    init(_ own: PantrixNavigationColors?, hasPill: Bool, in theme: PantrixColors) {
+    init(_ own: PantrixNavigationColors?, hasPill: Bool, holdsLabel: Bool = false, in theme: PantrixColors) {
         let primary = theme.primary
         let fill = own?.container ?? theme.surface
         let content =
@@ -93,7 +96,8 @@ struct NavigationPaint: Hashable {
         quiet = isTheThemes ? theme.textSecondary : hasPill ? content : content.opacity(PantrixOpacity.quietOnFill)
         pill = hasPill ? own?.selectedContainer ?? primary.container : nil
         selectedIcon = hasPill ? onPill : tint
-        selectedLabel = hasPill ? content : tint
+        selectedLabel = hasPill ? holdsLabel ? onPill : content : tint
+        self.holdsLabel = hasPill && holdsLabel
         disabled = isOnAGround ? theme.textDisabled : content.disabledOnAFill
         divider = own?.divider ?? (isOnAGround ? theme.divider : content.asLineOnAFill)
         slots = isTheThemes ? nil : content
@@ -106,7 +110,7 @@ struct NavigationPaint: Hashable {
         switch (isCurrent, isEnabled) {
         case (true, true): DestinationPaint(pill: pill, icon: selectedIcon, label: selectedLabel)
         case (true, false) where pill != nil:
-            DestinationPaint(pill: disabledPill, icon: disabledOnPill, label: disabled)
+            DestinationPaint(pill: disabledPill, icon: disabledOnPill, label: holdsLabel ? disabledOnPill : disabled)
         case (false, true): DestinationPaint(pill: nil, icon: quiet, label: quiet)
         default: DestinationPaint(pill: nil, icon: disabled, label: disabled)
         }
