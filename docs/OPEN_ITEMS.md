@@ -296,6 +296,25 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ölçülen (iPhone 18 Pro Max simülatörü, hata ayıklama derlemesi, 419 MB'lık dosya): ana iş parçacığının en uzun duruşu
         150 ms'den 15 ms'ye, bellek 480 MB'tan 58 MB'a indi.
 
+*   [ ] **`reset()` yarım yazılmış tarihi ve saati silmiyor (2026-12-29).** Geçici bir testle görüldü.
+    *   Nerede: `Sources/PantrixComponents/Date/Common/PickerField.swift`; dört tarih ve saat alanı, forma bağlıyken.
+    *   Ne: "10/12" yazılıp `form.reset()` çağrılınca yazı alanda kalıyor ve form gönderilemiyor. Değer önce de sonra da boş
+        olduğu için alan sıfırlandığını anlamıyor.
+    *   Öneri: formun alanı kaç kez sıfırlandığını tutsun, tarih alanı buna bakıp yazısını silsin. Compose Multiplatform
+        kütüphanesi 1.1.0'da böyle yaptı.
+*   [ ] **Devre dışı bir alan formu tutuyor (2026-12-29).** Geçici bir testle görüldü.
+    *   Nerede: `PickerField.swift`, `typedProblem`; `Sources/PantrixComponents/Inputs/Common/FieldCore.swift`, `SoftLimit`.
+    *   Ne: içinde yarım bir tarih varken devre dışı kalan tarih alanı da, sınırını aşan metniyle devre dışı bir
+        `PantrixTextArea` da formu göndertmiyor. Kullanıcı ikisini de düzeltemez.
+    *   Öneri: alan devre dışıyken kendi kuralını forma vermesin. Compose Multiplatform kütüphanesi 1.1.0'da tarih ve saat
+        alanlarında böyle yaptı; metin alanı orada da açık madde.
+*   [ ] **Metin alanlarının ekran okuyucuya söylediği, Arapçada Latin virgülüyle birleşiyor (2026-12-29).** Kodu okunarak
+    bulundu.
+    *   Nerede: `FieldCore.swift`, `spoken`.
+    *   Ne: alanın adı, ön ve son eki, zorunlu olduğu ve hatası ", " ile birleştiriliyor; öteki bileşenler dilin kendi
+        işaretini (`strings.listSeparator`, Arapçada "،") kullanıyor.
+    *   Öneri: burada da `strings.listSeparator`. Öteki dillerde bir şey değişmez.
+
 ## 2. Eşitlik
 
 *   [x] **Ekran görüntüleri kaydedilmiyor ve karşılaştırılmıyor (2026-12-22).** Kapandı (2026-12-23, 13.4 1. aşama):
