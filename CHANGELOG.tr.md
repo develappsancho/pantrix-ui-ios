@@ -13,6 +13,19 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+### Düzeltildi
+
+- `PantrixFormState.reset()`, bir tarih ya da saat alanına yazılıp değer olmayanı da siliyor. Yarım bir tarih alanda kalıyor ve
+  formun gönderilmesini engelliyordu.
+- Devre dışı bir tarih ya da saat alanı ile metin alanı (`PantrixTextArea`), yarım bir tarihle ya da `maxLength`'i aşan bir
+  metinle formun gönderilmesini engellemiyor; orada kimse bunu düzeltemez.
+- `PantrixFormState.isValid`'i okuyan bir görünüm, yarım bir tarih yazılınca ya da düzeltilince, bir metin alanının sınırı gelip
+  gidince yeniden çiziliyor. Formun doğru olmasını bekleyen bir düğme olduğu gibi kalıyordu.
+- Formdaki bir tarih ya da saat alanının altındaki hata, o an yazılanın hatası. Yarım bir tarihten alanın almadığı bir güne
+  geçilince ilk hata yazmaya devam ediyordu.
+- VoiceOver'a bir metin alanının adı, ön ve son eki ve hatası, aralarında dilin kendi işaretiyle söyleniyor. Arapçaya Latin
+  virgülü veriliyordu.
+
 ## [1.0.2] - 2026-12-27
 
 ### Eklendi

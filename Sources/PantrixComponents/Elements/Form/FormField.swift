@@ -26,14 +26,21 @@ public final class PantrixFormField<Value> {
 
     @ObservationIgnored private let initial: Value
     @ObservationIgnored private var rules: [PantrixRule<Value>]
-    /// What the component itself holds a value to: the limit of a text area that may be passed.
-    @ObservationIgnored var componentRule: PantrixRule<Value>?
-    /// What is wrong with what is typed where it makes no value: half a date, or a day out of its bounds. The value is
-    /// nil then as if nothing had been typed, and only the component knows better.
-    @ObservationIgnored var typedProblem: String? {
-        // It is shown once the field is left. What was put right is not wrong any more, however.
-        didSet { if touched, oldValue != nil, typedProblem == nil { validate() } }
+    /// What the component itself holds a value to: the limit of a text area that may be passed. Nil while the component
+    /// is off the screen or disabled, where nobody can put it right.
+    var componentRule: PantrixRule<Value>? {
+        didSet { if error != nil { validate() } }
     }
+    /// What is wrong with what is typed where it makes no value: half a date, or a day out of its bounds. The value is
+    /// nil then as if nothing had been typed, and only the component knows better. Nil too while the component is off
+    /// the screen or disabled.
+    var typedProblem: String? {
+        // It is shown once the field is left. An error that is shown is the one of what is typed now, however.
+        didSet { if error != nil { validate() } }
+    }
+    /// How many times the field was put back. What is typed and makes no value goes with it, and the value, nil before
+    /// and after, does not tell.
+    private(set) var resets = 0
     @ObservationIgnored private var isSettling = false
     /// Where the field stands on the screen, while it stands there.
     @ObservationIgnored weak var place: FormFieldPlace?
@@ -73,6 +80,8 @@ public final class PantrixFormField<Value> {
         isSettling = false
         touched = false
         error = nil
+        typedProblem = nil
+        resets += 1
     }
 
     /// Takes the rules the form was given this time, whose words may be another language's by now.
@@ -96,6 +105,7 @@ protocol AnyFormField: AnyObject {
     var touched: Bool { get set }
     var place: FormFieldPlace? { get set }
     var typedProblem: String? { get set }
+    var resets: Int { get }
     func validate() -> Bool
     func isValid() -> Bool
     func onFocusLost()

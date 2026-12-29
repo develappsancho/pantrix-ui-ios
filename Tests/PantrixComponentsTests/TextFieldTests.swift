@@ -379,6 +379,31 @@ struct TextFieldTests {
         #expect(form.isValid)
     }
 
+    @Test func `a disabled area past its limit holds no form, which nobody could put right`() async throws {
+        let form = PantrixFormState()
+        let isOff = Box(false)
+        let stage = try await Stage {
+            PantrixTextArea(field: form.field("note", "abcdef"), label: "Note", maxLength: 3).disabled(isOff.value)
+            PantrixFilledTextArea(field: form.field("more", "abcdef"), label: "More", maxLength: 3).disabled(true)
+        }
+        let (note, more) = (form.field("note", ""), form.field("more", ""))
+        #expect(!form.validateAll() && note.error != nil && more.error == nil)
+        isOff.value = true
+        await stage.view.settle()
+        #expect(form.isValid && note.error == nil)
+        isOff.value = false
+        await stage.view.settle()
+        #expect(!form.isValid)
+    }
+
+    @Test func `what a screen reader calls a field is parted by the language's own mark`() async throws {
+        let stage = try await Stage(locale: .arabic) {
+            PantrixTextField(text: .constant(""), label: "الاسم", prefix: "@", required: true, tagKey: "name")
+        }
+        let label = try stage.element("TextField_name").label
+        #expect(label == "الاسم، @، \(PantrixStrings.arabic.required)", "\(label)")
+    }
+
     @Test func `a field is as wide as its place, and as its style where it has none`() async throws {
         let sizes = Box<[String: CGSize]>([:])
         let stage = try await Stage {

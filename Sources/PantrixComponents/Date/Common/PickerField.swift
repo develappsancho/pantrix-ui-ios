@@ -137,11 +137,15 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
             }
         )
         .onChange(of: around.isEnabled) { isOpen = false }
-        .onChange(of: problemOnceLeft, initial: true) { field?.typedProblem = problemOnceLeft }
+        .onChange(of: told, initial: true) { field?.typedProblem = told.problem }
         .onChange(of: isEngaged) { if !isEngaged { field?.onFocusLost() } }
         .onDisappear { field?.typedProblem = nil }
         .onChange(of: digits, initial: true) { writeIn() }
         .onChange(of: value) { writeIn() }
+        .onChange(of: field?.resets) { [value] in
+            // What was typed and made no value goes. A value it was put back to is written in as any other is.
+            if value == nil { write("", isAfterNoon: isAfterNoon) }
+        }
         .onChange(of: typing.namedHalf) { _, half in if let half { turn(toAfterNoon: half) } }
     }
 
@@ -152,6 +156,11 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
 
     /// What is wrong with it for whoever is not typing any more, which a form asks for: half a date is no date.
     private var problemOnceLeft: String? { problem(isEngaged: false) }
+
+    /// What the form is told of what is typed: nothing while the field is disabled, where nobody can put it right.
+    private var told: ToldProblem {
+        ToldProblem(problem: around.isEnabled ? problemOnceLeft : nil, resets: field?.resets)
+    }
 
     private func problem(isEngaged: Bool) -> String? {
         let typed = kind.read(digits, isAfterNoon: isAfterNoon, beside: value)
@@ -216,6 +225,13 @@ struct PickerField<Kind: PickerKind, Leading: View>: View {
         if kind.closesOnChoice { isOpen = false }
         around.track(component, "select", tag: around.tag(component, tagKey))
     }
+}
+
+/// What is wrong with what is typed, as a form is told it. A form's field that is put back forgets it, and is told
+/// anew.
+private struct ToldProblem: Equatable {
+    let problem: String?
+    let resets: Int?
 }
 
 /// What stands at the end of a field's box: the button that opens its picker, and what the kind of field has beside

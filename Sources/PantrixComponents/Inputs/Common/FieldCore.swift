@@ -286,7 +286,7 @@ struct FieldCore<Leading: View, Trailing: View>: View {
         let wrong = state.isInError ? problem ?? (isPastTheLimit ? strings.tooLong : strings.invalidInput) : nil
         let affixes = input.isOneLine ? [parts.prefix, parts.suffix] : []
         return ([name] + affixes + [parts.needed(in: strings), wrong]).compactMap(\.self).filter { !$0.isEmpty }.joined(
-            separator: ", "
+            separator: strings.listSeparator
         )
     }
 
@@ -367,18 +367,29 @@ extension PantrixTextStyle {
     fileprivate func colored(_ color: Color) -> PantrixTextStyle { merged(with: PantrixTextStyle(color: color)) }
 }
 
-/// Holds a form's field to a limit that an edit may pass.
+/// Holds a form's field to a limit that an edit may pass, while the text can be shortened.
 private struct SoftLimit: ViewModifier {
     let field: PantrixFormField<String>?
     let limit: Int?
     let message: String
+    @Environment(\.isEnabled) private var isEnabled
+
+    private struct Held: Equatable {
+        let limit: Int
+        let message: String
+    }
+
+    private var held: Held? { isEnabled ? limit.map { Held(limit: $0, message: message) } : nil }
 
     func body(content: Content) -> some View {
-        content.onChange(of: limit, initial: true) {
-            guard let limit else { return }
-            field?.componentRule = PantrixRule { [message] in $0.count > limit ? message : nil }
+        content.onChange(of: held, initial: true) { before, held in
+            if let held {
+                field?.componentRule = PantrixRule { $0.count > held.limit ? held.message : nil }
+            } else if before != nil {
+                field?.componentRule = nil
+            }
         }
-        .onDisappear { if limit != nil { field?.componentRule = nil } }
+        .onDisappear { if held != nil { field?.componentRule = nil } }
     }
 }
 

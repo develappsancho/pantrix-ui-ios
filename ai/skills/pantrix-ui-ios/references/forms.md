@@ -153,7 +153,8 @@ All of these but the last three have an initializer that takes a `field`.
 - **Return is a new line,** always. `onSubmit`, or the `form` of a bound area, is `⌘↩` on an attached keyboard: the
   screen needs a button that sends as well.
 - **A soft limit.** `maxLength` may be passed (`overLimit: .allow`, the default): the field says how far past, is in
-  error, and a form it is bound to is not submitted. `.block` stops at it, as a text field does.
+  error, and a form it is bound to is not submitted unless the area is disabled. `.block` stops at it, as a text field
+  does.
 
 ```swift
 struct CommentBox: View {
@@ -204,7 +205,7 @@ struct CommentBox: View {
 - **Bounds.** `minDate`, `maxDate`, `isDateEnabled`; `minTime`, `maxTime`, `minuteStep`. The field itself says what is
   wrong with a day it does not take.
 - **The value is nil until it is whole.** Half typed, or a day out of its bounds, leaves nil. A form's field is wrong
-  then, also where it may stay empty and has no rule. Outside a form, with `PantrixDateTextField(state:)`, ask
+  then, also where it may stay empty and has no rule, but not while it is disabled. Outside a form, with `PantrixDateTextField(state:)`, ask
   `state.text.isEmpty || state.date != nil`.
 - **`is24Hour`** is true in every language unless told: the field does not read the device's setting.
 - **Today** for a bound comes from `PantrixToday { today in … }`, not from `PantrixDate.today()`: a test gives the

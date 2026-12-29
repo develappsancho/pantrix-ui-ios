@@ -13,6 +13,19 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+### Fixed
+
+- `PantrixFormState.reset()` takes away what is typed in a date or a time field and makes no value. Half a date stayed in the
+  field and kept the form from being sent.
+- A date or a time field and a text area that are disabled keep no form from being sent with half a date or a text past
+  `maxLength`, which nobody can put right there.
+- A view that reads `PantrixFormState.isValid` is drawn again as half a date is typed or put right, and as a text area's limit
+  comes or goes: a button that waits for a right form stayed as it was.
+- The error under a date or a time field of a form is that of what is typed now. From half a date to a day the field does not
+  take it went on saying the first.
+- VoiceOver is told a text field's name, its prefix and suffix and its error with the language's own mark between them. Arabic
+  was given a Latin comma.
+
 ## [1.0.2] - 2026-12-27
 
 ### Added

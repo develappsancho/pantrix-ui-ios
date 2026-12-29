@@ -169,8 +169,8 @@ yazılır.
         görünüyor.
     *   Öneri: tarih ve saat alanları, yazılan bir gün olmayınca kuralı versin; kalkan alan denetlenmesin.
     *   Durum: kapandı (2026-12-29), Compose Multiplatform kütüphanesinin 1.1.0'ına girdi. Kural dört tarih ve saat
-        alanında geçerli; `reset()` yarım yazılanı da siliyor, devre dışı bir alan formu tutmuyor. Bu ikisi burada
-        eksik: [OPEN_ITEMS.md](./OPEN_ITEMS.md). Tarih burada düzeltildi (2026-12-25). Ekrandan kalkan alan iki
+        alanında geçerli; `reset()` yarım yazılanı da siliyor, devre dışı bir alan formu tutmuyor. Tarih burada
+        düzeltildi (2026-12-25), bu ikisi de (2026-12-29). Ekrandan kalkan alan iki
         kütüphanede de `reset()`'e kadar denetlenir: o kütüphanede sahibinin kararıyla böyle kaldı ve belgelendi, burada
         `ai/skills`'teki `forms.md` onu anlatıyor.
 *   [x] **Elastic seçicinin dar yerdeki düğmesinin etiketi belgede yok (2026-12-25, 1.0.0'da).**

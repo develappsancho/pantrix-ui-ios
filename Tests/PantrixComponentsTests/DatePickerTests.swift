@@ -465,6 +465,82 @@ struct DateFieldTests {
         #expect(sent == 2)
     }
 
+    @Test func `a form that is reset takes away half a date and half a time`() async throws {
+        let form = PantrixFormState()
+        let stage = try await Stage {
+            PantrixDateTextField(field: form.field("due", PantrixDate?.none), form: form, label: "Due")
+            PantrixTimeFilledTextField(field: form.field("at", PantrixTime?.none), form: form, label: "At")
+        }
+        try await stage.type("1012")
+        try await stage.type("09", at: 1)
+        #expect(stage.view.inputs.map(\.typedText) == ["10/12/", "09:"])
+        #expect(!form.validateAll())
+        form.reset()
+        #expect(form.isValid, "at once, and not only as the fields are drawn again")
+        await stage.view.settle()
+        #expect(stage.view.inputs.map(\.typedText) == ["", ""])
+        #expect(form.isValid && form.field("due", PantrixDate?.none).error == nil)
+        try await stage.type("1012")
+        #expect(!form.isValid, "what is typed from then on counts")
+    }
+
+    @Test func `a form that is reset has the day it began with in place of half of another`() async throws {
+        let form = PantrixFormState()
+        let first = day(2026, 10, 1)
+        let stage = try await Stage {
+            PantrixDateTextField(field: form.field("due", PantrixDate?.some(first)), form: form, label: "Due")
+        }
+        let input = try #require(stage.view.inputs.first)
+        _ = input.becomeFirstResponder()
+        await stage.view.settle()
+        input.deleteBackward()
+        await stage.view.settle()
+        #expect(form.field("due", PantrixDate?.none).value == nil && !form.isValid)
+        form.reset()
+        await stage.view.settle()
+        #expect(stage.typed == "10/01/2026" && form.isValid)
+    }
+
+    @Test func `a disabled date field holds no form with what nobody can put right`() async throws {
+        let form = PantrixFormState()
+        let isOff = Box(false)
+        let stage = try await Stage {
+            PantrixDateTextField(field: form.field("due", PantrixDate?.none), form: form, label: "Due")
+                .disabled(isOff.value)
+            PantrixButton("Send", tagKey: "send") {}.disabled(!form.isValid)
+        }
+        try await stage.type("1012")
+        let due = form.field("due", PantrixDate?.none)
+        #expect(!form.validateAll() && due.error != nil)
+        #expect(try !stage.element("Button_send").isEnabled, "a button that asks the form is told")
+        isOff.value = true
+        await stage.view.settle()
+        #expect(form.isValid && due.error == nil)
+        #expect(try stage.element("Button_send").isEnabled)
+        isOff.value = false
+        await stage.view.settle()
+        #expect(!form.isValid)
+    }
+
+    @Test func `an error that is shown is the one of what is typed now`() async throws {
+        let form = PantrixFormState()
+        let stage = try await Stage {
+            PantrixDateTextField(
+                field: form.field("due", PantrixDate?.none),
+                form: form,
+                label: "Due",
+                maxDate: day(2026, 12, 31)
+            )
+        }
+        try await stage.type("1012")
+        form.validateAll()
+        let due = form.field("due", PantrixDate?.none)
+        let half = try #require(due.error)
+        try await stage.type("2030")
+        #expect(due.value == nil)
+        #expect(try #require(due.error) != half)
+    }
+
     @Test func `a form's date field is checked as it is left, and its calendar is no leaving it`() async throws {
         let form = PantrixFormState()
         let sent = Box(0)
