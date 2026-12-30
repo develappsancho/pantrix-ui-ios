@@ -44,7 +44,8 @@ with no `default`, which has a new value to name.
   `takesFiles` says whether a sheet does. A sheet of an app's own takes none until it says so. `PantrixTestShareSheet` keeps
   them in `sharedFiles`.
 - `PantrixShortcut(character: "?")` is a shortcut by the character that is typed, whichever key has it: `PantrixKeycaps` draws
-  it on a cap, and `onShortcut` runs it where nothing types it.
+  it on a cap, and `onShortcut` runs it where nothing takes the key: a field writes it, and a view's own `onKeyPress` that
+  handles it has it alone.
 - `keyPress` of `PantrixHapticType`, for a key of a keyboard the app draws. An app's own `switch` over the type with no
   `default` has to name it.
 - `spaceKey` of `PantrixStrings`, what the space bar is called on a keycap, and the `strings` of a shortcut's `keys` and

@@ -91,6 +91,7 @@ struct TypedScene: View {
     @State private var hasDialog = false
     @State private var hasSheet = false
     @State private var ran: [String] = []
+    @FocusState private var isTaking: Bool
     private let help = PantrixShortcut(character: "?")
 
     var body: some View {
@@ -107,9 +108,18 @@ struct TypedScene: View {
                 .sheet(isPresented: $hasSheet) {
                     PantrixButton("Leave", tagKey: "leave") { hasSheet = false }
                 }
+            PantrixButton("Take", tagKey: "take") { isTaking = true }
+            Text(verbatim: isTaking ? "Has the keys" : "Has them not").focusable().focused($isTaking).onKeyPress(
+                phases: .down
+            ) { press in
+                guard help.isPressed(by: press) else { return .ignored }
+                ran.append("taken")
+                return .handled
+            }
             if hasPart { Text(verbatim: "Part").onShortcut(help) { ran.append("part") } }
         }
         .onShortcut(help) { ran.append("page") }
+        .onShortcut(PantrixShortcut(character: "!")) { ran.append("bang") }
     }
 }
 

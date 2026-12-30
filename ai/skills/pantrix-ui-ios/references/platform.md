@@ -161,7 +161,7 @@ struct InviteActions: View {
 - **Pasting without iOS's question** is SwiftUI's `PasteButton`, or `⌘V` and the menu in a text field.
 - **Shortcuts.** `onShortcut` is heard wherever the focus is, while its view is on the screen. iOS lists it by its
   `title` while Command is held; `written()` is `⌘S`, and `PantrixKeycaps(shortcut:)` draws it. A mark that stands on
-  another key of each keyboard is `PantrixShortcut(character: "?")`, heard where nothing types it. Under an
+  another key of each keyboard is `PantrixShortcut(character: "?")`, heard where nothing takes the key. Under an
   open dialog, sheet or menu only the shortcuts bound in it are heard. A list of them is `commandShortcuts(_:onRun:)`
   with `pantrixCommandPalette`.
 - **A pointer** over a handle that is dragged: iOS offers no shapes. Use SwiftUI's `hoverEffect(_:)`.

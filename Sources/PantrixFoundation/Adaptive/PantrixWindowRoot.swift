@@ -80,6 +80,7 @@ private struct WindowProbe: UIViewRepresentable {
             super.didMoveToWindow()
             root.window = window
             root.presses.watch(window)
+            if let window { TypedCharacters.watch(window) }
             // The window may change without this view: its scene tells of that.
             sceneChanges = window?.windowScene?.observe(\.effectiveGeometry) { [weak self] _, _ in
                 Task { @MainActor in self?.setNeedsLayout() }

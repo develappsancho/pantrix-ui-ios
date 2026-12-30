@@ -43,7 +43,8 @@ Bu sürüm Pantrix UI 1.1.0'ı izler. 1.0.2 kullanan bir uygulama olduğu gibi d
   sayfanın dosya alıp almadığını söyler. Bir uygulamanın kendi sayfası, aldığını söyleyene kadar
   dosya almaz. `PantrixTestShareSheet` onları `sharedFiles`'ta tutar.
 - `PantrixShortcut(character: "?")`, hangi tuşta olursa olsun yazılan karakterle bir kısayoldur: `PantrixKeycaps` onu bir
-  kapakta çizer, `onShortcut` hiçbir şeyin yazmadığı yerde çalıştırır.
+  kapakta çizer, `onShortcut` tuşu hiçbir şeyin almadığı yerde çalıştırır: bir alan onu yazar, onu karşılayan bir görünümün
+  kendi `onKeyPress`'i tek başına alır.
 - `PantrixHapticType`'ın `keyPress`'i, uygulamanın çizdiği bir klavyenin tuşu için. Bir uygulamanın tür üzerindeki `default`'suz
   `switch`'i onu adlandırmak zorundadır.
 - `PantrixStrings`'in `spaceKey`'i, boşluk tuşunun kapakta yazılan adı, ve bir kısayolun `keys` ile `written`'ının onun için

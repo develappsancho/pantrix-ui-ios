@@ -66,8 +66,8 @@ English keyboard, and Shift and `*` on a Turkish one: `PantrixShortcut("/", shif
 .onShortcut(PantrixShortcut(character: "?")) { hasHelp.toggle() }
 ```
 
-- **Where nothing types it.** A field that has the focus writes the mark, and the shortcut does not run. A list that is
-  walked by what is typed walks.
+- **Where nothing takes it.** A field that has the focus writes the mark, and the shortcut does not run. A list that is
+  walked by what is typed walks, and a view whose own `onKeyPress` gives `.handled` has the key alone.
 - **The inner one runs**, of two views with the same character. The system's list has neither.
 
 ## 4. The shortcuts of an app

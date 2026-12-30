@@ -66,7 +66,8 @@ klavyede Shift ve `*`'dır: `PantrixShortcut("/", shift: true)` orada başka bir
 .onShortcut(PantrixShortcut(character: "?")) { hasHelp.toggle() }
 ```
 
-- **Hiçbir şeyin yazmadığı yerde.** Odaktaki bir alan işareti yazar ve kısayol çalışmaz. Yazılanla gezilen bir liste gezilir.
+- **Hiçbir şeyin almadığı yerde.** Odaktaki bir alan işareti yazar ve kısayol çalışmaz. Yazılanla gezilen bir liste gezilir;
+  kendi `onKeyPress`'i `.handled` veren bir görünüm tuşu tek başına alır.
 - **İçteki çalışır**, aynı karakteri taşıyan iki görünümden. Sistemin listesinde ikisi de yoktur.
 
 ## 4. Bir uygulamanın kısayolları

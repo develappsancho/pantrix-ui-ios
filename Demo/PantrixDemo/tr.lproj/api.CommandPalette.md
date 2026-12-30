@@ -431,8 +431,8 @@ Görünüm ekrandayken, odak nerede olursa olsun, bir kısayola basılınca bir 
 > iOS lists it to somebody who holds Command down on a keyboard. Of two views on a screen with the same shortcut the outer one runs, and the theme's diagnostics report the other.
 iOS onu, klavyede Command'ı basılı tutan birine listeler. Bir ekranda aynı kısayolu olan iki görünümden dıştaki çalışır, temanın tanılaması ötekini bildirir.
 
-> A shortcut that is a character, `PantrixShortcut(character: "?")`, runs where nothing types: a field that has the focus writes it, and a list that is walked by what is typed walks. Of two with one character the inner one runs, and the system lists neither.
-Bir karakter olan bir kısayol, `PantrixShortcut(character: "?")`, hiçbir şeyin yazmadığı yerde çalışır: odağı olan bir alan onu yazar, yazılanla gezilen bir liste gezinir. Aynı karakterli iki kısayoldan içteki çalışır; sistem ikisini de listelemez.
+> A shortcut that is a character, `PantrixShortcut(character: "?")`, runs where nothing takes the key: a field that has the focus writes it, a list that is walked by what is typed walks, and a view's own `onKeyPress` that handles it has it alone. Of two with one character the inner one runs, and the system lists neither.
+Bir karakter olan bir kısayol, `PantrixShortcut(character: "?")`, tuşu hiçbir şeyin almadığı yerde çalışır: odağı olan bir alan onu yazar, yazılanla gezilen bir liste gezinir, onu karşılayan bir görünümün kendi `onKeyPress`'i de tek başına alır. Aynı karakterli iki kısayoldan içteki çalışır; sistem ikisini de listelemez.
 
 ### enabled
 

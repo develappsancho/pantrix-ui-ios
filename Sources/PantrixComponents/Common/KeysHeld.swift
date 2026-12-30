@@ -62,7 +62,6 @@ private struct TakingKeys: ViewModifier {
                 // around it first.
                 guard isEnabled, root?.window?.typedInto == nil, walk(press) else { return .ignored }
                 keys.isShown = true
-                TakenKeys.take()
                 return .handled
             }
             .onChange(of: holds.wrappedValue) { _, isHeld in

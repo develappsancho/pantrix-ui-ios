@@ -53,14 +53,27 @@ final class KeyTests: StageCase {
         open("typed")
         key("?")
         expect("/page")
+        self["Button", "part"].tap()
+        key("?")
+        expect("/page part")
         self["TextField", "name"].tap()
         app.typeText("a?")
-        expect("a?/page")
-        self["Button", "part"].tap()
+        expect("a?/page part")
         self["Button", "dialog"].tap()
         XCTAssertTrue(self["Button", "close"].waitForExistence(timeout: 5), tree)
         key("?")
-        expect("a?/page dialog")
+        expect("a?/page part dialog")
+    }
+
+    func testAViewThatTakesACharacterHasItAlone() throws {
+        open("typed")
+        self["Button", "take"].tap()
+        let isTaking = app.staticTexts["Has the keys"].waitForExistence(timeout: 5)
+        try XCTSkipUnless(isTaking, "iOS gives the focus to text fields alone until the device has seen a keyboard")
+        key("?")
+        expect("/taken")
+        key("!")
+        expect("/taken bang")
     }
 
     func testAShortcutOpensTheCommandsAndRunsTheOneThatIsFound() {

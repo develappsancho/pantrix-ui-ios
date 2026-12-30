@@ -338,6 +338,61 @@ struct ShortcutTests {
         #expect(help != PantrixShortcut("?"))
         #expect(help == PantrixShortcut(character: "?"))
     }
+
+    /// Types a character as a keyboard does whose key nothing on the screen takes.
+    private func type(_ character: String, _ held: UIKeyModifierFlags = [], in screen: HostedView) throws {
+        let ear = try #require(TypedCharacters.on(screen.window))
+        ear.hear(character, held)
+        let given = screen.window.rootViewController?.keyCommands ?? []
+        for command in given where command.input == character || command.input == character.lowercased() {
+            UIApplication.shared.sendAction(try #require(command.action), to: screen.window, from: command, for: nil)
+        }
+    }
+
+    @Test func `the inner of two views hears a character, and each while it is there`() async throws {
+        let ran = Box([String]())
+        let parts = Box((hasInner: true, isEnabled: true))
+        let help = PantrixShortcut(character: "?")
+        let screen = try await HostedView {
+            VStack {
+                if parts.value.hasInner {
+                    Text("Part").onShortcut(help, enabled: parts.value.isEnabled) { ran.value.append("part") }
+                }
+            }
+            .onShortcut(help) { ran.value.append("page") }
+            .onShortcut(PantrixShortcut(character: "K")) { ran.value.append("capital") }
+        }
+        let commands = {
+            screen.window.rootViewController?.keyCommands?.filter { !$0.allowsAutomaticLocalization } ?? []
+        }
+        #expect(commands().contains { $0.input == "?" && $0.modifierFlags.isEmpty })
+        #expect(commands().contains { $0.input == "k" && $0.modifierFlags == .shift })
+        try type("?", in: screen)
+        #expect(ran.value == ["part"])
+        try type("?", .command, in: screen)
+        #expect(ran.value == ["part"], "Command and a character is another shortcut")
+        try type("k", in: screen)
+        #expect(ran.value == ["part"], "a letter is told from its capital")
+        try type("K", .shift, in: screen)
+        parts.value.isEnabled = false
+        try await screen.settle { commands().count == 3 }
+        try type("?", in: screen)
+        parts.value.hasInner = false
+        await screen.settle()
+        try type("?", in: screen)
+        #expect(ran.value == ["part", "capital", "page", "page"])
+    }
+
+    @Test func `a key that is held down runs its character once`() async throws {
+        let ran = Box(0)
+        let screen = try await HostedView {
+            Text("Page").onShortcut(PantrixShortcut(character: "?")) { ran.value += 1 }
+        }
+        try type("?", in: screen)
+        let command = try #require(screen.window.rootViewController?.keyCommands?.first { $0.input == "?" })
+        UIApplication.shared.sendAction(try #require(command.action), to: screen.window, from: command, for: nil)
+        #expect(ran.value == 1)
+    }
 }
 
 struct PlatformTests {

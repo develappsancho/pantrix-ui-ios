@@ -313,6 +313,8 @@ final class LayerStage: UIView {
                 discoverabilityTitle: shortcut.discoverabilityTitle
             )
             command.wantsPriorityOverSystemBehavior = shortcut.wantsPriorityOverSystemBehavior
+            command.allowsAutomaticLocalization = shortcut.allowsAutomaticLocalization
+            command.allowsAutomaticMirroring = shortcut.allowsAutomaticMirroring
             return command
         }
         guard escaping != nil else { return shortcuts }

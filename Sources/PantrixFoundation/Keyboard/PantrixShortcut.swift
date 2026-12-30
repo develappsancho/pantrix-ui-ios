@@ -57,7 +57,9 @@ public struct PantrixShortcut: Hashable, Sendable {
     /// - Parameter press: The press.
     public func isPressed(by press: KeyPress) -> Bool {
         if let character {
-            return press.characters == String(character) && press.modifiers.isDisjoint(with: [.command, .control])
+            // SwiftUI tells the key and what is held with it, `/` and Shift for `?`, and not what the two type.
+            let typed = TypedCharacters.typed ?? press.characters.first
+            return typed == character && press.modifiers.isDisjoint(with: [.command, .control])
         }
         let held = press.modifiers.intersection([.command, .shift, .option, .control])
         return press.key.character.lowercased() == key.character.lowercased() && held == modifiers
@@ -112,9 +114,9 @@ extension View {
     /// iOS lists it to somebody who holds Command down on a keyboard. Of two views on a screen with the same shortcut
     /// the outer one runs, and the theme's diagnostics report the other.
     ///
-    /// A shortcut that is a character, `PantrixShortcut(character: "?")`, runs where nothing types: a field that has
-    /// the focus writes it, and a list that is walked by what is typed walks. Of two with one character the inner one
-    /// runs, and the system lists neither.
+    /// A shortcut that is a character, `PantrixShortcut(character: "?")`, runs where nothing takes the key: a field
+    /// that has the focus writes it, a list that is walked by what is typed walks, and a view's own `onKeyPress` that
+    /// handles it has it alone. Of two with one character the inner one runs, and the system lists neither.
     ///
     /// - Parameters:
     ///   - shortcut: The key, and the ones held with it.
