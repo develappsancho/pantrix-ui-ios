@@ -7,7 +7,7 @@ import UIKit
 /// builds it only while something asks for it, so the first hosted view turns on what an automation tool turns on.
 @MainActor
 final class HostedView {
-    private let window: UIWindow
+    let window: UIWindow
 
     /// Shows a view in a window of its own.
     ///

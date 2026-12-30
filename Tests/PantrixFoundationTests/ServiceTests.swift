@@ -339,6 +339,14 @@ struct ShortcutTests {
         #expect(help == PantrixShortcut(character: "?"))
     }
 
+    /// The commands a screen's characters come with, as they are pressed.
+    private func commands(in screen: HostedView) -> [String] {
+        let given: [UIKeyCommand] = screen.window.rootViewController?.keyCommands ?? []
+        return given.filter { !$0.allowsAutomaticLocalization }
+            .map { command in (command.modifierFlags == .shift ? "shift " : "") + (command.input ?? "") }
+            .sorted()
+    }
+
     /// Types a character as a keyboard does whose key nothing on the screen takes.
     private func type(_ character: String, _ held: UIKeyModifierFlags = [], in screen: HostedView) throws {
         let ear = try #require(TypedCharacters.on(screen.window))
@@ -362,11 +370,7 @@ struct ShortcutTests {
             .onShortcut(help) { ran.value.append("page") }
             .onShortcut(PantrixShortcut(character: "K")) { ran.value.append("capital") }
         }
-        let commands = {
-            screen.window.rootViewController?.keyCommands?.filter { !$0.allowsAutomaticLocalization } ?? []
-        }
-        #expect(commands().contains { $0.input == "?" && $0.modifierFlags.isEmpty })
-        #expect(commands().contains { $0.input == "k" && $0.modifierFlags == .shift })
+        #expect(commands(in: screen) == ["?", "K", "shift k"])
         try type("?", in: screen)
         #expect(ran.value == ["part"])
         try type("?", .command, in: screen)
@@ -375,12 +379,13 @@ struct ShortcutTests {
         #expect(ran.value == ["part"], "a letter is told from its capital")
         try type("K", .shift, in: screen)
         parts.value.isEnabled = false
-        try await screen.settle { commands().count == 3 }
+        await screen.settle()
         try type("?", in: screen)
         parts.value.hasInner = false
         await screen.settle()
         try type("?", in: screen)
         #expect(ran.value == ["part", "capital", "page", "page"])
+        #expect(commands(in: screen) == ["?", "K", "shift k"])
     }
 
     @Test func `a key that is held down runs its character once`() async throws {

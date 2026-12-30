@@ -13,6 +13,8 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
 This release follows Pantrix UI 1.1.0. An app on 1.0.2 compiles with it as it is, but for a `switch` over `PantrixHapticType`
 with no `default`, which has a new value to name.
 

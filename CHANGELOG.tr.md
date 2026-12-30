@@ -13,6 +13,8 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+## [1.1.0] - 2026-12-30
+
 Bu sürüm Pantrix UI 1.1.0'ı izler. 1.0.2 kullanan bir uygulama olduğu gibi derlenir; yalnızca `PantrixHapticType` üzerinde
 `default`'u olmayan bir `switch`'in yeni bir değeri adlandırması gerekir.
 

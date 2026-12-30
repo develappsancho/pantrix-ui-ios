@@ -30,7 +30,7 @@ Bir uygulama paketi doğrudan bu depodan alır, Xcode 27.3 ya da üstüyle:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.0.2")
+    .package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.1.0")
 ]
 ```
 
@@ -146,6 +146,7 @@ söyler.
 
 | pantrix-ui-ios | Pantrix UI (Compose Multiplatform) |
 | :--- | :--- |
+| 1.1.0 | 1.1.0 |
 | 1.0.2 | 1.0.0 |
 | 1.0.1 | 1.0.0 |
 | 1.0.0 | 1.0.0 |

@@ -55,7 +55,7 @@ let package = Package(
     platforms: [.iOS(.v18)],
     products: [.library(name: "Orders", targets: ["Orders"])],
     dependencies: [
-        .package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.0.2")
+        .package(url: "https://github.com/develappsancho/pantrix-ui-ios", from: "1.1.0")
     ],
     targets: [
         .target(
