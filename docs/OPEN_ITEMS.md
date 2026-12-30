@@ -327,6 +327,13 @@ yarım kalan ya da doğrulanamayan bir şey.
     (2026-12-30): kısayolu artık UIKit'in tuş komutu çalıştırır; UIKit komutlara, tuşu hiçbir şey almadıysa gelir. İngilizce
     ve Türkçe klavye düzeninde bir testle dışarıdan basıldı. Aynı işte `isPressed(by:)`'nin "?" gibi bir karakteri hiç
     tanımadığı görüldü (SwiftUI tuşu söyler, `/`, yazılanı değil) ve düzeltildi.
+*   [ ] **Kitap gibi tutulan telefonda sayfa açılırken eski sayfanın bölmeleri bir an yer değiştiriyor (2026-12-30).** Tanıtım
+    filmi çekilirken görüldü.
+    *   Nerede: `PantrixTwoPane`, bir `NavigationStack`'in sayfasında. iPhone Duo 120 derecede, yeni bir sayfa açılırken.
+    *   Ne: sistem eski sayfayı sola kaydırır; kat yeri kayan sayfaya göre sağda kaldığı için soldaki bölme genişler, sağdaki
+        kaybolur. Üçte bir saniye sürer, sayfa durunca düzelir. Raf'ın ilk sayfasında ve hesabında kaydedildi.
+    *   Öneri: sayfa yerinden oynarken kat yeri son durduğu yerdeki haliyle tutulur.
+    *   Ne zaman: 1.2.0 (sahibi, 2026-12-30).
 
 ## 2. Eşitlik
 
