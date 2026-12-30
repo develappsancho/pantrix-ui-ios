@@ -135,6 +135,14 @@ struct DiagnosticsTests {
         #expect(found.first?.values["shortcut"] == "⌘K")
     }
 
+    @Test func `a character two views hear is no finding: the inner one runs`() async throws {
+        let help = PantrixShortcut(character: "?")
+        let found = try await findings(expecting: 0) {
+            VStack { Color.clear.onShortcut(help) {} }.onShortcut(help) {}
+        }
+        #expect(found.isEmpty)
+    }
+
     @Test func `a language with no words is found, unless the app gives its own`() async throws {
         let findings = PantrixFindings()
         let view = try await HostedView {

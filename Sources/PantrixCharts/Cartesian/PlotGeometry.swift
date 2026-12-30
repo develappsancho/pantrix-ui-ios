@@ -17,6 +17,8 @@ struct PlotMetrics {
     var barMaxWidth: CGFloat = .infinity
     var barRadius: CGFloat = 0
     var barBandShare: CGFloat = 0.7
+    /// Between two parts of a stack of bars.
+    var stackGap: CGFloat = 0
     /// How many pixels a point is: bars and lines are laid on whole pixels.
     var scale: CGFloat = 1
 
@@ -34,6 +36,7 @@ struct PlotMetrics {
         barMaxWidth = style.barMaxWidth ?? .infinity
         barRadius = style.barRadius ?? 0
         barBandShare = style.barBandShare ?? 0.7
+        stackGap = style.stackGap ?? 0
         self.scale = scale
     }
 

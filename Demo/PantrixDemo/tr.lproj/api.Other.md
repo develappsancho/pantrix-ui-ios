@@ -357,8 +357,8 @@ Kaydetmenin nasıl sonuçlandığı: başkası söylenmedikçe dosya kaydedilir.
 > How the sharing ends.
 Paylaşmanın nasıl sonuçlandığı.
 
-> How the sharing ends: the text is shared unless told.
-Paylaşmanın nasıl sonuçlandığı: başkası söylenmedikçe metin paylaşılır.
+> How the sharing ends: it is shared unless told.
+Paylaşmanın nasıl sonuçlandığı: başkası söylenmedikçe paylaşılır.
 
 > In its middle.
 Ortasında.
@@ -399,14 +399,17 @@ Bir metni saklar.
 > Keeps an event.
 Bir olayı saklar.
 
+> Keeps some files.
+Dosyaları saklar.
+
 > Keeps the files a screen saves, without a window.
 Bir ekranın kaydettiği dosyaları pencere açmadan saklar.
 
 > Keeps the haptics the components play, for a test to read.
 Bileşenlerin çaldığı dokunsalları, bir testin okuması için saklar.
 
-> Keeps the texts a screen shares, without a sheet.
-Bir ekranın paylaştığı metinleri sheet açmadan saklar.
+> Keeps the texts and the files a screen shares, without a sheet.
+Bir ekranın paylaştığı metinleri ve dosyaları sheet açmadan saklar.
 
 > Keeps what the components tell the analytics, for a test to read.
 Bileşenlerin analitiğe bildirdiklerini, bir testin okuması için saklar.
@@ -522,6 +525,18 @@ Bir kişinin aralarından seçeceği dosyalar.
 > The files a person would choose from: none unless told, as if they closed the window.
 Bir kişinin aralarından seçeceği dosyalar: başkası söylenmedikçe hiçbiri, pencereyi kapatmış gibi.
 
+> The files a screen shared at once.
+Bir ekranın bir seferde paylaştığı dosyalar.
+
+> The files that were to be shared, those of one sheet together, the first first.
+Paylaşılacak olan dosyalar; bir sheet'inkiler bir arada, ilki başta.
+
+> The files themselves.
+Dosyaların kendisi.
+
+> The files, one at the least.
+Dosyalar; en az bir tane.
+
 > The files, one where one is asked for.
 Dosyalar; tek dosya istendiğinde bir tane.
 
@@ -578,6 +593,9 @@ Katmanlar, en üstteki başta.
 
 > The layers, the topmost first. None is no shadow.
 Katmanlar, en üstteki başta. Hiç katman yoksa gölge de yoktur.
+
+> The library's own come with their packs, and write their numbers in the pack's `digits`. An app's are written as the app writes them.
+Kütüphanenin kendi sözleri paketleriyle gelir ve sayılarını paketin `digits`'iyle yazar. Bir uygulamanınkiler uygulama nasıl yazıyorsa öyle yazılır.
 
 > The line it stopped reading at.
 Okumanın durduğu satır.
@@ -654,8 +672,8 @@ Sayı.
 > The page's number.
 Sayfanın numarası.
 
-> The phrases that count time, a function for each: "Last 15 minutes", "~ 2 hours ago". `PantrixTimeWords`'s own come with the packs.
-Zamanı sayan sözler, her biri için bir işlev: "Son 15 dakika", "~ 2 saat önce". `PantrixTimeWords`'ün kendi sözleri paketlerle gelir.
+> The phrases that count time, a function for each: "Last 15 minutes", "~ 2 hours ago". The library's own come with the packs, and write their numbers in `digits`.
+Zamanı sayan sözler, her biri için bir işlev: "Son 15 dakika", "~ 2 saat önce". Kütüphanenin kendi sözleri paketlerle gelir ve sayılarını `digits` ile yazar.
 
 > The place in that line.
 O satırdaki yer.
@@ -665,6 +683,9 @@ Yer, birden sayılarak.
 
 > The quantity.
 Miktar.
+
+> The result the test gave, or failure where the sheet takes no files.
+Testin verdiği sonuç, ya da sheet dosya almıyorsa başarısızlık.
 
 > The result the test gave.
 Testin verdiği sonuç.
@@ -780,8 +801,8 @@ Bir aralığın, takvimde bir an olan ucunun sekmesi.
 > The tab of an end that is now.
 Şimdi olan bir ucun sekmesi.
 
-> The ten digits numbers are written in, from nought to nine: what `number` writes a number with, and so every number these words hold but those in the phrases of time, `timeWords`, which are written in their own. The Arabic pack has the digits Arabic is written with; give it the English pack's `digits` to write them as English does.
-Sayıların yazıldığı on rakam, sıfırdan dokuza: `number` bir sayıyı, dolayısıyla bu sözlerin taşıdığı her sayıyı bunlarla yazar; yalnızca zaman sözlerindekiler, `timeWords`, kendi rakamlarıyla yazılır. Arapça pakette Arapçanın yazıldığı rakamlar vardır; sayıları İngilizcenin yazdığı gibi yazmak için ona İngilizce paketin `digits`'ini ver.
+> The ten digits numbers are written in, from nought to nine: what `number` writes a number with, and so every number these words hold, those in the phrases of time among them. The Arabic pack has the digits Arabic is written with; give it the English pack's `digits` to write them as English does.
+Sayıların yazıldığı on rakam, sıfırdan dokuza: `number` bir sayıyı, dolayısıyla zaman sözlerindekiler de içinde bu sözlerin taşıdığı her sayıyı bunlarla yazar. Arapça pakette Arapçanın yazıldığı rakamlar vardır; sayıları İngilizcenin yazdığı gibi yazmak için ona İngilizce paketin `digits`'ini ver.
 
 > The text itself.
 Metnin kendisi.
@@ -1380,6 +1401,9 @@ Paylaşma sheet'inin onun üstünde göstereceği; hiçbir şey göstermeyecekse
 > What the sheet would show over it, or nil for nothing.
 Sheet'in onun üstünde göstereceği; hiçbir şey göstermeyecekse nil.
 
+> What the space bar is called on a keycap: it is the one key a keyboard writes no name on.
+Boşluk çubuğunun bir tuş resmindeki adı: bir klavyenin üstüne ad yazmadığı tek tuştur.
+
 > What the start of a range is called, on its button and to a screen reader.
 Bir aralığın başlangıcının adı: düğmesinde ve ekran okuyucuya.
 
@@ -1407,6 +1431,18 @@ Bir mumun kapandığı değerin adı.
 > What the value a candle of a chart opened at is called, in the candle's tooltip and to a screen reader, before the value itself.
 Bir grafiğin bir mumunun açıldığı değerin adı: mumun tooltip'inde ve ekran okuyucuya, değerin kendisinden önce.
 
+> What they are about, or nil for nothing.
+Ne hakkında oldukları, ya da hiçbir şey için nil.
+
+> What they were about, or nil for nothing.
+Ne hakkında oldukları, ya da hiçbir şey için nil.
+
+> What they were about, or nil for nothing: a mail's subject.
+Ne hakkında oldukları, ya da hiçbir şey için nil: bir postanın konusu.
+
+> What was said beside them, or nil for nothing.
+Yanlarında ne söylendiği, ya da hiçbir şey için nil.
+
 > Where a carousel is, as a screen reader reads it out, with `{position}` where the slide's number goes and `{count}` where the number of slides does. `slidePosition` fills it in.
 Bir carousel'in nerede olduğu, ekran okuyucunun okuduğu hâliyle; slaydın numarasının yerinde `{position}`, slayt sayısının yerinde `{count}` durur. Onu `slidePosition` doldurur.
 
@@ -1433,6 +1469,12 @@ Panonun onu alıp almadığı.
 
 > Whether the clock has twenty-four hours.
 Saatin 24 saatlik düzende olup olmadığı.
+
+> Whether the sheet takes files.
+Sheet'in dosya alıp almadığı.
+
+> Whether the sheet takes files. One that does not ends in failure for them, whatever `result` is.
+Sheet'in dosya alıp almadığı. Almayan, `result` ne olursa olsun, onlarda başarısızlıkla biter.
 
 > Whether the whole is written in groups of three.
 Tam kısmın üçerli gruplar hâlinde yazılıp yazılmadığı.

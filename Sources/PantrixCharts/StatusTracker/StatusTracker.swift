@@ -7,6 +7,12 @@ import SwiftUI
 /// ```swift
 /// PantrixStatusBlock("12 October: operational", color: theme.colors.success.color)
 /// ```
+///
+/// A block that is only partly what its colour says, a day half full, is filled so far from its foot:
+///
+/// ```swift
+/// PantrixStatusBlock("13 October: 12 of 24 places taken", color: theme.colors.success.color, fraction: 0.5)
+/// ```
 public struct PantrixStatusBlock: Hashable, Sendable {
     /// What the block stands for, in words: its step and what was the case at it. Written under the row when the block
     /// is pointed at, and said to a screen reader.
@@ -18,15 +24,22 @@ public struct PantrixStatusBlock: Hashable, Sendable {
     /// (`PantrixChartStyle.patterns`), the turn of its colour among the row's colours, in the order they first come: a
     /// status is one texture, as it is one colour, and the first status none.
     public var pattern: PantrixChartPattern?
+    /// How much of the block is in its colour, from its foot up, from nought to one. The rest is in the colour of a
+    /// chart's grid, as a block of which nothing is known. The name says the amount in words: nothing else tells a
+    /// screen reader of it.
+    public var fraction: Double
 
     /// - Parameters:
     ///   - name: What the block stands for, in words.
     ///   - color: The colour of the block, or nil for a step of which nothing is known.
     ///   - pattern: The texture the block is drawn with besides its colour, or nil for the tracker's way.
-    public init(_ name: String, color: Color? = nil, pattern: PantrixChartPattern? = nil) {
+    ///   - fraction: How much of the block is in its colour, from its foot up, from nought to one.
+    public init(_ name: String, color: Color? = nil, pattern: PantrixChartPattern? = nil, fraction: Double = 1) {
+        precondition((0...1).contains(fraction), "A block is filled from nought to one: \(fraction)")
         self.name = name
         self.color = color
         self.pattern = pattern
+        self.fraction = fraction
     }
 }
 
@@ -50,12 +63,16 @@ public struct PantrixStatusBlock: Hashable, Sendable {
 /// the keyboard the row is one stop: the arrows go from block to block, Home and End to the first and the last, and
 /// Escape lets go. A press, Return or the space bar on a block calls `onSelect`.
 ///
-/// To a screen reader the row is its `accessibilityLabel`, then each block by its name, in the blocks' order. A row of
-/// more than two hundred blocks is told by its label alone. In a language read from the right the first block stands at
-/// the right, and the arrows go the way they point.
+/// A line under the blocks of `highlighted` marks them as the ones that are meant, as the two weeks a page shows of the
+/// month the row stands for. It is no selection: pointing at a block leaves it where it is.
+///
+/// To a screen reader the row is its `accessibilityLabel`, then each block by its name, in the blocks' order, a
+/// highlighted one as selected. A row of more than two hundred blocks is told by its label alone. In a language read
+/// from the right the first block stands at the right, and the arrows go the way they point.
 public struct PantrixStatusTracker: View {
     private let blocks: [PantrixStatusBlock]
     private let caption: Bool
+    private let highlighted: ClosedRange<Int>?
     private let given: ChartGiven
 
     /// - Parameters:
@@ -69,6 +86,9 @@ public struct PantrixStatusTracker: View {
     ///   - accessibilityLabel: What the row shows, in a few words, for a screen reader.
     ///   - style: This tracker's own changes to the theme's `PantrixChartStyle`.
     ///   - colors: This tracker's own colours, in place of the theme's.
+    ///   - highlighted: The places of the blocks a line is drawn under, counted from nought, or nil for none: what of
+    ///     the range the row has no blocks for is left out. The line is in the first of the chart's colours, and its
+    ///     room is kept while a range is given, so that the row does not move as it changes.
     ///   - tagKey: The tracker's automation key: the tracker is `StatusTracker_<tagKey>`, and inside it are its row
     ///     `Blocks`, a block `Block_<number>` counted from one and the line under the row `Caption`.
     ///   - onSelect: Called with the place of the block that is pressed, counted from nought.
@@ -80,11 +100,13 @@ public struct PantrixStatusTracker: View {
         accessibilityLabel: String? = nil,
         style: PantrixChartStyle? = nil,
         colors: PantrixChartColors? = nil,
+        highlighted: ClosedRange<Int>? = nil,
         tagKey: String? = nil,
         onSelect: ((_ index: Int) -> Void)? = nil
     ) {
         self.blocks = blocks
         self.caption = caption
+        self.highlighted = highlighted
         given = ChartGiven(
             component: "StatusTracker",
             part: "block",
@@ -99,15 +121,19 @@ public struct PantrixStatusTracker: View {
     }
 
     public var body: some View {
-        ChartHost(given) { site in TrackerView(blocks: blocks, hasCaption: caption, site: site) }
+        ChartHost(given) { site in
+            TrackerView(blocks: blocks, highlighted: highlighted, hasCaption: caption, site: site)
+        }
     }
 }
 
 private struct TrackerView: View {
     let blocks: [PantrixStatusBlock]
+    let highlighted: ClosedRange<Int>?
     let hasCaption: Bool
     let site: ChartSite
     @State private var holder = MarksHolder()
+    @Environment(\.displayScale) private var scale
 
     var body: some View {
         let (look, style) = (site.look, site.look.style)
@@ -126,13 +152,15 @@ private struct TrackerView: View {
                 ) { size in
                     TrackerMarks(
                         blocks: blocks,
+                        highlighted: highlighted,
                         patterns: patterns,
                         look: look,
                         size: size,
+                        scale: scale,
                         isRightToLeft: site.isRightToLeft
                     )
                 }
-                .frame(height: style.trackerHeight)
+                .frame(height: (style.trackerHeight ?? 0) + (highlighted == nil ? 0 : TrackerMarks.markRoom))
                 if hasCaption {
                     TrackerCaption(blocks: blocks, patterns: patterns, look: look, state: site.state)
                 }
@@ -183,6 +211,14 @@ private struct TrackerCaption: View {
     }
 }
 
+extension ClosedRange<Int> {
+    /// What of the range is among some places, or nil where none of it is.
+    fileprivate func clamped(within places: Range<Int>) -> ClosedRange? {
+        let (first, last) = (Swift.max(lowerBound, places.lowerBound), Swift.min(upperBound, places.upperBound - 1))
+        return first <= last ? first...last : nil
+    }
+}
+
 extension [PantrixStatusBlock] {
     /// The textures of the blocks: each its own, and where it names none, the turn of its colour among the row's
     /// colours in the order they first come, where the tracker draws patterns.
@@ -196,14 +232,27 @@ extension [PantrixStatusBlock] {
     }
 }
 
-/// The blocks of a tracker as they stand in its row: each in its colour with round corners, and with one of them
-/// pointed at, the others faint.
+/// The blocks of a tracker as they stand in its row: each in its colour with round corners, as far up as it is filled,
+/// and with one of them pointed at, the others faint; and the line under those that are highlighted.
 struct TrackerMarks: Marks {
     let blocks: [PantrixStatusBlock]
+    var highlighted: ClosedRange<Int>?
     let patterns: [PantrixChartPattern]
     let look: ChartLook
     let size: CGSize
+    /// How many pixels a point is.
+    var scale: CGFloat = 1
     let isRightToLeft: Bool
+
+    /// How far under the blocks the line of the highlighted ones runs, how thick it is, and the room it takes.
+    private static let markGap: CGFloat = 3
+    private static let markThickness: CGFloat = 2
+    static let markRoom = markGap + markThickness
+
+    /// The room of the blocks, whatever is drawn under them.
+    private var row: CGSize {
+        CGSize(width: size.width, height: max(0, size.height - (highlighted == nil ? 0 : Self.markRoom)))
+    }
 
     var isEmpty: Bool { blocks.isEmpty }
     var center: CGPoint { CGPoint(x: size.width / 2, y: size.height / 2) }
@@ -213,7 +262,7 @@ struct TrackerMarks: Marks {
     }
 
     private func box(_ index: Int, gap: CGFloat = 0) -> CGRect {
-        .band(index, of: blocks.count, in: size, gap: gap, isRightToLeft)
+        .band(index, of: blocks.count, in: row, gap: gap, isRightToLeft)
     }
 
     var stops: [MarkStop] {
@@ -223,7 +272,8 @@ struct TrackerMarks: Marks {
                 id: "Block_\(index + 1)",
                 box: box(index),
                 said: block.name,
-                selection: PantrixChartSelection(x: index)
+                selection: PantrixChartSelection(x: index),
+                isSelected: highlighted?.contains(index) == true
             )
         }
     }
@@ -272,10 +322,35 @@ struct TrackerMarks: Marks {
         let pointed = index(pointed)
         let ground = look.tint(look.paint.ground)
         for (index, block) in blocks.enumerated() {
-            let tint = look.tint(block.color ?? look.paint.grid)
-            let path = CGPath.rounded(box(index, gap: look.style.barGap ?? 0), radius: look.style.barRadius ?? 0)
-            sheet.fill(path, pointed == nil || pointed == index ? tint : tint.opacity(0.45))
-            sheet.pattern(patterns[index], over: path, in: ground)
+            func shown(_ color: Color) -> Tint {
+                pointed == nil || pointed == index ? look.tint(color) : look.tint(color).opacity(0.45)
+            }
+            let box = box(index, gap: look.style.barGap ?? 0)
+            let path = CGPath.rounded(box, radius: look.style.barRadius ?? 0)
+            let color = shown(block.color ?? look.paint.grid)
+            guard block.fraction < 1 else {
+                sheet.fill(path, color)
+                sheet.pattern(patterns[index], over: path, in: ground)
+                continue
+            }
+            // Its two parts meet at a pixel's edge, and neither shows through the other.
+            let level = ((box.maxY - box.height * block.fraction) * scale).rounded() / scale
+            let (above, below) = box.divided(atDistance: level - box.minY, from: .minYEdge)
+            sheet.clipped(to: above) { sheet.fill(path, shown(look.paint.grid)) }
+            sheet.clipped(to: below) {
+                sheet.fill(path, color)
+                sheet.pattern(patterns[index], over: path, in: ground)
+            }
         }
+        mark(on: sheet)
+    }
+
+    /// The line under the blocks that are highlighted, of those the row has.
+    private func mark(on sheet: Sheet) {
+        guard let marked = highlighted?.clamped(within: blocks.indices) else { return }
+        let ends = [marked.lowerBound, marked.upperBound].map { box($0, gap: look.style.barGap ?? 0) }
+        let (left, right) = (ends.map(\.minX).min() ?? 0, ends.map(\.maxX).max() ?? 0)
+        let line = CGRect(x: left, y: row.height + Self.markGap, width: right - left, height: Self.markThickness)
+        sheet.fill(line, radius: Self.markThickness / 2, look.tint(look.paint.color(0, own: nil)))
     }
 }

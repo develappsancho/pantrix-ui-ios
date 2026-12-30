@@ -92,7 +92,7 @@ struct PageActionRow: View {
     let room: CGFloat
     let tag: String?
     private var around = Surroundings()
-    @Environment(\.standsUpright) private var isUpright
+    @Environment(\.pantrixBarUpright) private var isUpright
 
     init(parts: PageParts, form: PageActionForm, isInHeading: Bool = false, gap: CGFloat, room: CGFloat, tag: String?) {
         self.parts = parts

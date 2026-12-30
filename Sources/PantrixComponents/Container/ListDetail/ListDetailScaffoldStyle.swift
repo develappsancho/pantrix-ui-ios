@@ -20,9 +20,13 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
     public var handleHeight: CGFloat?
     /// How wide the strip is that a finger catches the handle by.
     public var handleTarget: CGFloat?
+    /// The narrowest room, by its width class, that the list and the detail stand side by side in where both have their
+    /// least widths: `.expanded` unless given. `.medium` is for a tablet held upright. The extra pane stands beside
+    /// them in a large room all the same.
+    public var besideFrom: PantrixWindowWidthClass?
 
     /// A style that sets what it is given of `listWidth`, `minListWidth`, `minDetailWidth`, `extraWidth`, `gap`,
-    /// `handleWidth`, `handleHeight` and `handleTarget`.
+    /// `handleWidth`, `handleHeight`, `handleTarget` and `besideFrom`.
     public init(
         listWidth: CGFloat? = nil,
         minListWidth: CGFloat? = nil,
@@ -31,7 +35,8 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
         gap: CGFloat? = nil,
         handleWidth: CGFloat? = nil,
         handleHeight: CGFloat? = nil,
-        handleTarget: CGFloat? = nil
+        handleTarget: CGFloat? = nil,
+        besideFrom: PantrixWindowWidthClass? = nil
     ) {
         self.listWidth = listWidth
         self.minListWidth = minListWidth
@@ -41,6 +46,7 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
         self.handleWidth = handleWidth
         self.handleHeight = handleHeight
         self.handleTarget = handleTarget
+        self.besideFrom = besideFrom
     }
 
     public static let name = "listDetailScaffold"
@@ -52,7 +58,8 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
         extraWidth: 360,
         handleWidth: 4,
         handleHeight: 48,
-        handleTarget: 44
+        handleTarget: 44,
+        besideFrom: .expanded
     )
 
     public static func brandOverride(
@@ -80,7 +87,8 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
             gap: other?.gap ?? gap,
             handleWidth: other?.handleWidth ?? handleWidth,
             handleHeight: other?.handleHeight ?? handleHeight,
-            handleTarget: other?.handleTarget ?? handleTarget
+            handleTarget: other?.handleTarget ?? handleTarget,
+            besideFrom: other?.besideFrom ?? besideFrom
         )
     }
 
@@ -90,16 +98,18 @@ public struct PantrixListDetailScaffoldStyle: PantrixStyleKey {
         return style
     }
 
-    /// How many panes stand side by side: as many as the room's class says, and two at the least at a fold that runs
-    /// from top to bottom.
+    /// How many panes stand side by side: as many as the room's class says, and two at the least at a fold that parts
+    /// it from top to bottom. Where the list and the detail have their least widths they are two at the least from
+    /// `besideFrom` on, and at a fold that lies flat.
     ///
     /// A folding iPhone opened flat is an expanded window, of which the clock's column and a rail leave the scaffold
-    /// less than an expanded room: there the panes are two where each has its least width.
+    /// less than an expanded room.
     func paneCount(in room: PantrixWindow, folds: [PantrixWindowFold], gap: CGFloat, maxPanes: Int) -> Int {
         let byWidth = room.paneCount(maxPanes: maxPanes)
         let isRoomy = room.size.width - gap >= (minListWidth ?? 0) + (minDetailWidth ?? 0)
         let isFolded = folds.contains { $0.orientation == .vertical && ($0.isSeparating || isRoomy) }
-        return isFolded ? max(byWidth, 2) : byWidth
+        let isBeside = isRoomy && room.widthClass >= besideFrom ?? .expanded
+        return isFolded || isBeside ? max(byWidth, 2) : byWidth
     }
 
     func handle(_ colors: PantrixPaneHandleColors?) -> PaneHandleLook {

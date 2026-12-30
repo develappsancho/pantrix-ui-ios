@@ -353,6 +353,9 @@ Bir komutu çalıştırır.
 > A key, and the ones held with it: `PantrixShortcut("k", command: true)` is `⌘K`.
 Bir tuş ve onunla birlikte basılı tutulanlar: `PantrixShortcut("k", command: true)`, `⌘K`'dır.
 
+> A mark that stands on another key of each keyboard is a shortcut by the character that is typed, whichever key and modifiers type it: `PantrixShortcut(character: "?")` is Shift and `/` on an English keyboard, and Shift and `*` on a Turkish one.
+Her klavyede başka bir tuşun üstünde duran bir işaret, hangi tuş ve yanındakiler yazarsa yazsın, yazılan karaktere göre bir kısayoldur: `PantrixShortcut(character: "?")` İngilizce bir klavyede Shift ile `/`, Türkçe bir klavyede Shift ile `*` olur.
+
 ### alt
 
 > Whether Option is held.
@@ -368,20 +371,18 @@ Command'ın basılı tutulup tutulmadığı.
 > The key: `"k"`, `.return`, `.upArrow`.
 Tuş: `"k"`, `.return`, `.upArrow`.
 
+> The key. For a shortcut that is a `character` it is the one that has that character by itself.
+Tuş. Bir `character` olan bir kısayolda, o karakteri kendi başına taşıyan tuştur.
+
 ### shift
 
 > Whether Shift is held.
 Shift'in basılı tutulup tutulmadığı.
 
-### key
-
-> The key.
-Tuş.
-
 ### isPressed
 
-> Whether a press of a key is this shortcut, and no other key is held with it.
-Bir tuşa basışın, onunla birlikte başka bir tuş basılı tutulmadan, bu kısayol olup olmadığı.
+> Whether a press of a key is this shortcut, and no other key is held with it: or types its character, with neither Command nor Control held.
+Bir tuşa basışın, onunla birlikte başka bir tuş basılı tutulmadan, bu kısayol olup olmadığı: ya da Command ve Control basılı değilken onun karakterini yazıp yazmadığı.
 
 ### isPressed press
 
@@ -398,6 +399,30 @@ Kısayolun yazıldığı işaretler, tuş başına bir tane ve Apple'ın sıras�
 > The shortcut as the system writes it: `⇧⌘K`.
 Kısayol, sistemin yazdığı gibi: `⇧⌘K`.
 
+### character
+
+> The character that is typed, or nil for a shortcut that is a key.
+Yazılan karakter, ya da bir tuş olan bir kısayolda nil.
+
+> A shortcut by the character that is typed, by whichever key of the keyboard has it.
+Klavyenin hangi tuşunda olursa olsun, yazılan karaktere göre bir kısayol.
+
+> It takes no modifiers: those the keyboard types it with are the keyboard's own. A letter is told from its capital.
+Yanında basılı tutulan tuş almaz: karakteri yazdıran tuşlar klavyenin kendi işidir. Bir harf büyüğünden ayrı tutulur.
+
+> The character: one that is written, and no space or line's end. Those are keys, as `.space`.
+Karakter: yazılan bir şey; boşluk ya da satır sonu değil. Onlar `.space` gibi tuşlardır.
+
+### keys strings
+
+> The words of the reader's language, `theme.strings`, for the one key a keyboard writes no name on: the space bar.
+Okuyanın dilindeki sözler, `theme.strings`; bir klavyenin üstüne ad yazmadığı tek tuş, boşluk çubuğu için.
+
+### written strings
+
+> The words of the reader's language, for the space bar.
+Boşluk çubuğu için, okuyanın dilindeki sözler.
+
 ## View.onShortcut
 
 > Runs something when a shortcut is pressed while the view is on the screen, wherever the focus is.
@@ -405,6 +430,9 @@ Görünüm ekrandayken, odak nerede olursa olsun, bir kısayola basılınca bir 
 
 > iOS lists it to somebody who holds Command down on a keyboard. Of two views on a screen with the same shortcut the outer one runs, and the theme's diagnostics report the other.
 iOS onu, klavyede Command'ı basılı tutan birine listeler. Bir ekranda aynı kısayolu olan iki görünümden dıştaki çalışır, temanın tanılaması ötekini bildirir.
+
+> A shortcut that is a character, `PantrixShortcut(character: "?")`, runs where nothing types: a field that has the focus writes it, and a list that is walked by what is typed walks. Of two with one character the inner one runs, and the system lists neither.
+Bir karakter olan bir kısayol, `PantrixShortcut(character: "?")`, hiçbir şeyin yazmadığı yerde çalışır: odağı olan bir alan onu yazar, yazılanla gezilen bir liste gezinir. Aynı karakterli iki kısayoldan içteki çalışır; sistem ikisini de listelemez.
 
 ### enabled
 

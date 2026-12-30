@@ -222,6 +222,7 @@ extension PantrixStrings {
         words.unsaved = "Kaydedilmedi"
         words.searching = "Aranıyor"
         words.optional = "İsteğe bağlı"
+        words.spaceKey = "Boşluk"
         words.cancel = "Vazgeç"
     }
 }

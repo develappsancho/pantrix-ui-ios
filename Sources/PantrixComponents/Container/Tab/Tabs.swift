@@ -190,6 +190,11 @@ struct TabRow<Trailing: View>: View {
                 row(paint).padding(.horizontal, style.edgePadding)
             }
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            // A row that gets narrower or wider, in a window that is made smaller or on a device that is folded or
+            // turned, has the tab back in its middle at once.
+            .onGeometryChange(for: CGFloat.self, of: \.size.width) { _ in
+                reader.scrollTo(selectedIndex, anchor: .center)
+            }
             // A row that turns round with the language keeps its place from the side it began at.
             .onChange(of: direction) { reader.scrollTo(selectedIndex, anchor: .center) }
             .onChange(of: selectedIndex, initial: true) {

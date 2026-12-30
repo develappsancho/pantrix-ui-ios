@@ -188,6 +188,7 @@ struct MarksPlot: View {
                     .frame(width: stop.box.width, height: stop.box.height)
                     .accessibilityElement()
                     .accessibilityLabel(stop.said)
+                    .accessibilityAddTraits(stop.isSelected ? .isSelected : [])
                     .modifier(Pressed(action: press(stop, marks)))
                     .pantrixTestTag(look.tag.map { "\($0).\(stop.id)" })
                     .offset(x: stop.box.minX, y: stop.box.minY)

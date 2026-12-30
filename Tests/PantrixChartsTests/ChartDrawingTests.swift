@@ -38,7 +38,8 @@ struct ChartDrawingTests {
         orientation: PantrixChartOrientation = .vertical,
         marks: [any PantrixChartMark] = [],
         isPercent: Bool = false,
-        hasPatterns: Bool = false
+        hasPatterns: Bool = false,
+        style: PantrixChartStyle? = nil
     ) -> ChartParts {
         let model = CartesianModel(series, isNumeric: xAxis?.numeric ?? false)
         let axes = ChartAxes(places: xAxis, values: yAxis, second: PantrixChartAxis(), orientation: orientation)
@@ -48,7 +49,7 @@ struct ChartDrawingTests {
             hidden: [],
             reading,
             axes,
-            look(hasPatterns: hasPatterns),
+            look(style, hasPatterns: hasPatterns),
             marks: marks,
             isPercent: isPercent
         )
@@ -107,6 +108,140 @@ struct ChartDrawingTests {
         let said = words(drawn(chart([bars("one", \.one), bars("other", \.other)])))
         #expect(["Jan", "Feb", "Mar"].allSatisfy(said.contains))
         #expect(said.contains("0") && said.contains("14") && said.contains("6"))
+    }
+
+    @Test func `the parts of a stack leave the ground between them, and it ends where it would`() {
+        /// The bar of a series at a place, in a chart with so much between the parts of its stack.
+        func bar(_ series: Int, _ index: Int, gap: CGFloat) -> CGRect {
+            let chart = chart(
+                [bars("one", \.one), bars("other", \.other)],
+                style: PantrixChartStyle(stackGap: gap)
+            )
+            let geometry = chart.geometry(
+                in: CGSize(width: 360, height: 240),
+                window: .whole,
+                fitsValues: true,
+                scale: 2,
+                isRightToLeft: false,
+                writing
+            )
+            let levels = chart.stand.levels[series]
+            return geometry.bar(levels, index, .one(0), of: 1, to: levels.to[index] ?? 0)
+        }
+        let (whole, parted) = (bar(1, 0, gap: 0), bar(1, 0, gap: 4))
+        #expect(parted.minY == whole.minY && parted.maxY == whole.maxY - 4, "\(whole) \(parted)")
+        #expect(bar(0, 0, gap: 4) == bar(0, 0, gap: 0), "what stands on nought keeps all of itself")
+        #expect(bar(1, 1, gap: 4) == bar(1, 1, gap: 0), "and so does one that has nothing under it")
+        #expect(bar(1, 0, gap: 900).height >= whole.height * 0.75, "a thin one gives less of itself")
+        #expect(PantrixChartStyle.preset.stackGap == 0)
+    }
+
+    // MARK: Status trackers
+
+    private func tracker(
+        _ blocks: [PantrixStatusBlock],
+        highlighted: ClosedRange<Int>? = nil,
+        isRightToLeft: Bool = false
+    ) -> TrackerMarks {
+        TrackerMarks(
+            blocks: blocks,
+            highlighted: highlighted,
+            patterns: blocks.patterns(isOn: false),
+            look: look(),
+            size: CGSize(width: 100, height: highlighted == nil ? 32 : 32 + TrackerMarks.markRoom),
+            scale: 2,
+            isRightToLeft: isRightToLeft
+        )
+    }
+
+    private func steps(_ marks: TrackerMarks) -> [Sheet.Step] {
+        let sheet = Sheet(size: marks.size)
+        marks.draw(on: sheet, MarksMoment(), pointed: nil)
+        return sheet.steps
+    }
+
+    @Test func `a block that is not full is filled from its foot, and empty over that`() throws {
+        let blocks = [1, 0.25, 0].map { PantrixStatusBlock("Day", color: .green, fraction: $0) }
+        let steps = steps(tracker(blocks))
+        #expect(steps.count == 1 + 2 + 2)
+        guard case .clip(let above, _) = steps[1], case .clip(let below, _) = steps[2] else {
+            Issue.record("the two parts of the second block are each drawn in a box of its own")
+            return
+        }
+        #expect(above.boundingBox.maxY == 24 && below.boundingBox.minY == 24 && below.boundingBox.maxY == 32)
+        guard case .clip(let whole, _) = steps[3] else { return }
+        #expect(whole.boundingBox.height == 32)
+    }
+
+    @Test func `a line runs under the blocks that are highlighted, of those there are`() throws {
+        let blocks = (0..<4).map { PantrixStatusBlock("Day \($0)", color: .green) }
+        func line(_ range: ClosedRange<Int>, isRightToLeft: Bool = false) -> CGRect? {
+            let steps = steps(tracker(blocks, highlighted: range, isRightToLeft: isRightToLeft))
+            guard steps.count == 5, case .fill(let path, _) = steps[4] else { return nil }
+            return path.boundingBox
+        }
+        let marked = try #require(line(2...9))
+        #expect(marked.minY == 35 && marked.height == 2 && marked.minX >= 50 && marked.maxX > 95)
+        #expect(try #require(line(2...9, isRightToLeft: true)).maxX <= 50)
+        #expect(line(7...9) == nil, "none of them is in the row")
+        let stops = tracker(blocks, highlighted: 1...2).stops
+        #expect(stops.map(\.isSelected) == [false, true, true, false])
+        #expect(stops.allSatisfy { $0.box.height == 32 })
+    }
+
+    // MARK: Sankeys
+
+    private func sankey(
+        _ links: [PantrixSankeyLink],
+        labels: PantrixChartDataLabels? = nil,
+        writesNames: Bool = true
+    ) -> SankeyParts {
+        SankeyParts(
+            model: SankeyModel(
+                [PantrixSankeyNode("in", "Search engines"), PantrixSankeyNode("out", "Left")],
+                links,
+                .justify,
+                .untangled
+            ),
+            look: look(),
+            strings: .english,
+            format: nil,
+            writesNames: writesNames,
+            labels: labels,
+            isRightToLeft: false
+        )
+    }
+
+    private func written(_ parts: SankeyParts, width: CGFloat = 400) -> [String] {
+        let size = CGSize(width: width, height: 200)
+        let room = TileRoom(size: size, writing: writing, gap: 2, labelGap: 8, isRightToLeft: false, scale: 2)
+        return parts.lay(in: room).words.map(\.name.text)
+    }
+
+    @Test func `a node has what it counts for after its name, which gives way to it`() throws {
+        let links = [PantrixSankeyLink(from: "in", to: "out", value: 12_500)]
+        #expect(written(sankey(links)) == ["Search engines", "Left"])
+        #expect(written(sankey(links, labels: .init())) == ["Search engines 12.5K", "Left 12.5K"])
+        let shares = PantrixChartDataLabels(format: { _ in "100%" })
+        #expect(written(sankey(links, labels: shares, writesNames: false)) == ["100%", "100%"])
+        #expect(written(sankey(links, labels: .init(format: { _ in "" }))) == ["Search engines", "Left"])
+        let narrow = written(sankey(links, labels: shares), width: 160)
+        let first = try #require(narrow.first)
+        #expect(first.hasSuffix("… 100%") && first.hasPrefix("S"), "\(narrow)")
+    }
+
+    @Test func `a flow is in its own colour, and one of several links in the first that has one`() {
+        let parts = sankey([
+            PantrixSankeyLink(from: "in", to: "out", value: 1),
+            PantrixSankeyLink(from: "in", to: "out", value: 2, color: .red),
+            PantrixSankeyLink(from: "in", to: "out", value: 3, color: .blue)
+        ])
+        #expect(parts.model.flows.count == 1 && parts.model.flows[0].amount == 6)
+        #expect(parts.point(2)?.color == .red, "the flow is counted after the two nodes")
+        #expect(parts.rows(of: 0).last?.color == .red && parts.point(0)?.color != .red)
+        let plain = sankey([PantrixSankeyLink(from: "in", to: "out", value: 1)])
+        #expect(plain.point(2)?.color == plain.point(0)?.color)
+        #expect(plain.rows(of: 0).last?.color == plain.point(1)?.color, "by the node at its other end")
     }
 
     @Test func `a stack of shares is read as shares`() {

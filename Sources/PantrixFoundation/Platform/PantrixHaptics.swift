@@ -19,6 +19,8 @@ public enum PantrixHapticType: CaseIterable, Hashable, Sendable {
     case impact
     /// A press was held long enough.
     case longPress
+    /// A key of a keyboard the app draws itself goes down under the finger: a game's letters, a code's digits.
+    case keyPress
 }
 
 /// Plays the components' haptics. A theme plays the device's own unless it is given another.
@@ -55,7 +57,7 @@ public final class PantrixSystemHaptics: PantrixHaptics {
     /// Plays the haptic of a `type`.
     public func perform(_ type: PantrixHapticType) {
         switch type {
-        case .selection, .toggleOn, .toggleOff: selection.selectionChanged()
+        case .selection, .toggleOn, .toggleOff, .keyPress: selection.selectionChanged()
         case .success: notification.notificationOccurred(.success)
         case .warning: notification.notificationOccurred(.warning)
         case .error: notification.notificationOccurred(.error)

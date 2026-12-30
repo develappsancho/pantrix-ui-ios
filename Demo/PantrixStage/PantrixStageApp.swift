@@ -31,7 +31,7 @@ struct PantrixStageApp: App {
 enum Stage: String, CaseIterable {
     case alert, back, beside, calendar, cells, chart, clock, closer, editor, fields, foot, graph, grip, keys, layerKeys,
         list
-    case marks, over, overlays, pages, panes, pointer, rail, rows, select, systemSheet, table
+    case marks, over, overlays, pages, panes, pointer, rail, rows, select, systemSheet, table, typed
     case speedChart, speedCode, speedList, speedTable, speedTree
 
     @ViewBuilder @MainActor
@@ -64,6 +64,7 @@ enum Stage: String, CaseIterable {
         case .select: SelectScene()
         case .systemSheet: SystemSheetScene()
         case .table: TableScene()
+        case .typed: TypedScene()
         case .speedChart: SpeedChartScene()
         case .speedCode: SpeedCodeScene()
         case .speedList: SpeedListScene()

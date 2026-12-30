@@ -87,8 +87,9 @@ struct SelectionRow<Control: View>: View {
                     }
                 )
         } else {
-            // It has the room of one that is pressed, so that a row does not move as it comes to be only for reading.
-            row(PressState()).padding(edge).frame(minWidth: least, minHeight: least)
+            // Nothing presses it, and it needs no finger's room: in a card that is pressed itself it stands where the
+            // card puts it.
+            row(PressState()).padding(edge)
                 .accessibilityElement(children: .combine)
         }
     }

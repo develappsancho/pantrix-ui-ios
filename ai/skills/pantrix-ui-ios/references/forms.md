@@ -190,6 +190,8 @@ struct CommentBox: View {
   numbered.
 - **A settings row** is `PantrixSwitchButton(checked:label:controlPosition: .end)`: the switch stands at the end of
   the row's width.
+  Among rows that lead on to other screens it is a `PantrixListItem(_:checked:)`, which lines up with them and is turned
+  by a press anywhere on it; `control: .checkbox` makes it one of several rows to be chosen.
 - **`PantrixTriStateCheckbox`** is a "select all" over a list that is partly selected. Its `action` only asks: the app
   works out what the press leads to.
 - **`readOnly: true`**, which the text and date fields, a checkbox, a switch and a radio button have, shows a value

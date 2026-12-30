@@ -221,7 +221,15 @@ struct ParityTests {
         try store.takePictures(from: checkout)
         try files.removeItem(at: taken.appending(path: "commit"))
         try store.takePictures(from: root.appending(path: "nowhere"))
+        #expect(!files.fileExists(atPath: taken.path), "another commit's pictures are no measure")
         #expect(throws: (any Error).self) { try store.takePictures(from: checkout) }
+    }
+
+    @Test(arguments: ["/work/pantrix-ui-ios", "/work/pantrix-ui-ios/"])
+    func `the followed library stands beside this one, however its folder's address ends`(_ root: String) {
+        let repository = Repository(root: URL(filePath: root))
+        #expect(repository.checkout(at: nil).path == "/work/pantrix-ui-cmp")
+        #expect(repository.checkout(at: "/elsewhere/cmp").path == "/elsewhere/cmp")
     }
 
     @Test func `a mark that shows nothing is written as an escape`() {

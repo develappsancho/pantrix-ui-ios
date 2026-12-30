@@ -95,6 +95,20 @@ struct ContainerLogicTests {
         #expect(panes(1200, fold: .vertical, most: 3) == 3)
     }
 
+    @Test func `a list and its detail stand side by side from the class the style names on`() {
+        let style = PantrixListDetailScaffoldStyle.preset.merged(with: .init(besideFrom: .medium))
+        func panes(_ width: CGFloat, most: Int = 2) -> Int {
+            let room = PantrixWindow(size: CGSize(width: width, height: 900))
+            return style.paneCount(in: room, folds: [], gap: 24, maxPanes: most)
+        }
+        #expect(panes(744) == 2, "a tablet held upright")
+        #expect(panes(599) == 1 && panes(600) == 2)
+        #expect(panes(744, most: 3) == 2 && panes(1200, most: 3) == 3)
+        let wide = style.merged(with: .init(minDetailWidth: 500))
+        let room = PantrixWindow(size: CGSize(width: 744, height: 900))
+        #expect(wide.paneCount(in: room, folds: [], gap: 24, maxPanes: 2) == 1, "each keeps its least width")
+    }
+
     @Test func `a supporting pane stands beside, under or over the main one`() {
         let style = PantrixSupportingPaneScaffoldStyle.preset
         let rules = SupportingRules(style: style, gap: 16)

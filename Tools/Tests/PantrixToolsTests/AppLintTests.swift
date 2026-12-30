@@ -45,6 +45,8 @@ struct AppLintTests {
         (#"PantrixListItem(name, action: open)"#, true),
         (#"PantrixListItem(name, action: nil)"#, false),
         (#"PantrixListItem(name, leading: { Icon() })"#, false),
+        (#"PantrixListItem(name, checked: $isOn)"#, true),
+        (#"PantrixListItem(name, checked: $isOn, tagKey: "wifi")"#, false),
         (#"PantrixChip(word)"#, false),
         (#"PantrixChip(word, onRemove: remove)"#, true),
         (#"PantrixChip(word, selected: $isOn)"#, true),

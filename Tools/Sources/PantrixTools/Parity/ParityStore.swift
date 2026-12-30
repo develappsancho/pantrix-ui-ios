@@ -126,10 +126,10 @@ public struct ParityStore {
     public func takePictures(from checkout: URL) throws {
         let folder = repository.build.appending(path: "compose")
         let (taken, wanted) = (folder.appending(path: "commit"), try pin().commit)
-        guard FileManager.default.fileExists(atPath: checkout.path),
-            (try? String(contentsOf: taken, encoding: .utf8)) != wanted
-        else { return }
+        guard (try? String(contentsOf: taken, encoding: .utf8)) != wanted else { return }
+        // Another commit's are no measure, with a checkout or without.
         try? FileManager.default.removeItem(at: folder)
+        guard FileManager.default.fileExists(atPath: checkout.path) else { return }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let (archive, pictures) = (
             folder.appending(path: "pictures.tar"), "ui/components/screenshots/iosSimulatorArm64"

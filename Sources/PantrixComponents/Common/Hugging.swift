@@ -53,11 +53,22 @@ struct HuggingFrame: Layout {
 
 /// A part that scrolls up and down, and is no taller than what it holds.
 struct HuggingScroll<Content: View>: View {
+    /// How far the scroll reaches past what it holds, which stands where it would without: a scroll cuts what is drawn
+    /// past its edges, and the focus ring of a control that stands at one is.
+    var reach = EdgeInsets()
     @ViewBuilder let content: Content
 
     var body: some View {
         HuggingFrame {
-            ScrollView(.vertical) { content }.scrollBounceBehavior(.basedOnSize)
+            ScrollView(.vertical) { content.padding(reach) }.scrollBounceBehavior(.basedOnSize)
         }
+        .padding(
+            EdgeInsets(top: -reach.top, leading: -reach.leading, bottom: -reach.bottom, trailing: -reach.trailing)
+        )
     }
+}
+
+extension EdgeInsets {
+    /// As much on every side.
+    init(all length: CGFloat) { self.init(top: length, leading: length, bottom: length, trailing: length) }
 }

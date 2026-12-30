@@ -72,6 +72,11 @@ Formun alanı.
 > Help under the label, while the field has no error to show there.
 Alanın orada gösterecek bir hatası yokken, etiketin altındaki yardım metni.
 
+### readOnly
+
+> Whether it only shows what was chosen: it takes no press, no focus and no finger's room, and is not drawn as disabled.
+Yalnızca seçileni gösterip göstermediği: basış ve odak almaz, parmağa yer ayırmaz, devre dışı gibi de çizilmez.
+
 ## PantrixTriStateCheckbox
 
 > A checkbox with a third state: what a "select all" shows over a list that is partly selected.

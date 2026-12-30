@@ -9,8 +9,14 @@ Bir durum izleyici: bir dizi adım, bir sıra blok olarak; her blok, o adımda o
 > A pointer over a block points at it; a finger does by a tap, and a tap on the block it points at lets go of it. With the keyboard the row is one stop: the arrows go from block to block, Home and End to the first and the last, and Escape lets go. A press, Return or the space bar on a block calls `onSelect`.
 Bir bloğun üstündeki imleç onu gösterir; parmak dokunarak gösterir, gösterdiği bloğa yeniden dokununca bırakır. Klavyede sıra tek duraktır: oklar bloktan bloğa gider, Home ve End ilk ve son bloğa gider, Escape bırakır. Bir bloğun üstünde bir basış, Return ya da boşluk `onSelect`'i çağırır.
 
-> To a screen reader the row is its `accessibilityLabel`, then each block by its name, in the blocks' order. A row of more than two hundred blocks is told by its label alone. In a language read from the right the first block stands at the right, and the arrows go the way they point.
-Ekran okuyucu için sıra `accessibilityLabel`'ıdır, ardından blokların sırasıyla, adıyla her blok. İki yüzden çok bloğu olan sıra yalnızca etiketiyle anlatılır. Sağdan sola okunan dilde ilk blok sağda durur ve oklar gösterdikleri yöne gider.
+> To a screen reader the row is its `accessibilityLabel`, then each block by its name, in the blocks' order, a highlighted one as selected. A row of more than two hundred blocks is told by its label alone. In a language read from the right the first block stands at the right, and the arrows go the way they point.
+Ekran okuyucu için sıra `accessibilityLabel`'ıdır, ardından blokların sırasıyla, adıyla her blok; vurgulanmış olan, seçili olarak. İki yüzden çok bloğu olan sıra yalnızca etiketiyle anlatılır. Sağdan sola okunan dilde ilk blok sağda durur ve oklar gösterdikleri yöne gider.
+
+> A block that is only partly what its colour says, a day half full, is filled so far from its foot:
+Renginin söylediği şey yalnızca bir ölçüde olan bir blok, yarısı dolu bir gün, altından o kadar dolar:
+
+> A line under the blocks of `highlighted` marks them as the ones that are meant, as the two weeks a page shows of the month the row stands for. It is no selection: pointing at a block leaves it where it is.
+`highlighted` bloklarının altındaki bir çizgi, kastedilenlerin onlar olduğunu gösterir; sıranın anlattığı ayın, sayfanın gösterdiği iki haftası gibi. Bu bir seçim değildir: bir bloğu göstermek çizgiyi yerinde bırakır.
 
 ### accessibilityLabel
 
@@ -57,6 +63,11 @@ Bu izleyicinin, temanın `PantrixChartStyle`'ında yaptığı değişiklikler.
 > The tracker's automation key: the tracker is `StatusTracker_<tagKey>`, and inside it are its row `Blocks`, a block `Block_<number>` counted from one and the line under the row `Caption`.
 İzleyicinin otomasyon anahtarı: izleyici `StatusTracker_<tagKey>`, içinde de sırası `Blocks`, birden sayılan bir blok `Block_<number>` ve sıranın altındaki satır `Caption` olur.
 
+### highlighted
+
+> The places of the blocks a line is drawn under, counted from nought, or nil for none: what of the range the row has no blocks for is left out. The line is in the first of the chart's colours, and its room is kept while a range is given, so that the row does not move as it changes.
+Altına çizgi çizilen blokların, sıfırdan sayılan yerleri; hiçbiri için nil. Aralığın, sırada bloğu olmayan kısmı atlanır. Çizgi grafiğin renklerinin ilkindedir ve bir aralık verildiği sürece yeri durur; böylece aralık değişirken sıra yerinden oynamaz.
+
 ## PantrixStatusBlock
 
 > One block of a status tracker: what was the case at one step of a run, as a colour and a few words.
@@ -91,3 +102,11 @@ Bloğun, renginin yanı sıra çizildiği desen. Verilmezse desen yoktur; izleyi
 
 > What the block stands for, in words: its step and what was the case at it. Written under the row when the block is pointed at, and said to a screen reader.
 Bloğun sözle karşılığı: adımı ve o adımda ne olduğu. Blok gösterilince sıranın altına yazılır, ekran okuyucuya söylenir.
+
+### fraction
+
+> How much of the block is in its colour, from its foot up, from nought to one. The rest is in the colour of a chart's grid, as a block of which nothing is known. The name says the amount in words: nothing else tells a screen reader of it.
+Bloğun ne kadarının kendi renginde olduğu: altından yukarı, sıfırdan bire. Geri kalanı bir grafiğin ızgarasının rengindedir, hakkında bir şey bilinmeyen bir blok gibi. Miktarı sözle ad söyler: ekran okuyucuya onu başka bir şey anlatmaz.
+
+> How much of the block is in its colour, from its foot up, from nought to one.
+Bloğun ne kadarının kendi renginde olduğu: altından yukarı, sıfırdan bire.

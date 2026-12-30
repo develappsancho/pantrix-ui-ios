@@ -17,6 +17,10 @@ import SwiftUI
 ///   lets go of it.
 /// - **The line under the row.** With `caption: false` the name is not written. The line's room is kept whether a block
 ///   is pointed at or not: the row does not move.
+/// - **Half full.** A `PantrixStatusBlock`'s `fraction` is how much of the block is in its colour, from its foot up;
+///   the rest is in the grid's colour. Its name says how much in words too: VoiceOver hears only that.
+/// - **A marked range.** `highlighted` draws a line under the blocks of a range, as the days a screen shows. It has
+///   nothing to do with the block that is pointed at; VoiceOver says that those blocks are selected.
 /// - **Keyboard.** To an attached keyboard the row is one stop: the arrows go from block to block and stop at the ends,
 ///   Home and End go to the first and the last block, Escape lets go, Return and the space bar press the block that is
 ///   pointed at.
@@ -37,6 +41,7 @@ enum StatusTrackerSamples: DemoSamples {
     static let examples = [
         DemoExample("The days of a service") { StatusTrackerPlainSample() },
         DemoExample("Pressing a block") { StatusTrackerPressedSample() },
+        DemoExample("Days that are half full, and the week on show") { StatusTrackerPartlyFullSample() },
         DemoExample("Your own sizes") { StatusTrackerOwnLookSample() },
         DemoExample("Export") { StatusTrackerExportedSample() }
     ]
@@ -90,6 +95,39 @@ private struct StatusTrackerPressedSample: View {
             accessibilityLabel: String(localized: "Status of the last thirty days"),
             tagKey: "pressed",
             onSelect: { log(days[$0].name) }
+        )
+    }
+}
+
+/// How full the next two weeks are: each block is green as far up as its day is taken (`fraction`), and an empty day is
+/// in the grid's colour. The line under them is the week on show (`highlighted`): change the week with the buttons, and
+/// the line goes along.
+private struct StatusTrackerPartlyFullSample: View {
+    private static let taken = [24, 24, 18, 24, 12, 6, 0, 24, 12, 12, 4, 0, 0, 0]
+
+    @Environment(\.pantrixTheme) private var theme
+    @State private var week = 0
+
+    var body: some View {
+        PantrixStatusTracker(
+            blocks: Self.taken.enumerated().map { day, places in
+                PantrixStatusBlock(
+                    String(localized: "Day \(day + 1): \(places) of 24 places taken"),
+                    color: theme.colors.success.color,
+                    fraction: Double(places) / 24
+                )
+            },
+            accessibilityLabel: String(localized: "How full the next two weeks are"),
+            highlighted: (week * 7)...(week * 7 + 6),
+            tagKey: "partly_full"
+        )
+        PantrixSegmentButton(
+            options: [
+                .init(value: 0, label: String(localized: "This week"), tagKey: "this"),
+                .init(value: 1, label: String(localized: "Next week"), tagKey: "next")
+            ],
+            selected: $week,
+            tagKey: "week"
         )
     }
 }

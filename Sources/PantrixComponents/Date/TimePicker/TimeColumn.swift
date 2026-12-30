@@ -82,7 +82,11 @@ struct TimeColumn: View {
         .focused(keysAt, equals: part)
         .focusEffectDisabled()
         // Keys that are typed fast go on from the value the last one came to, though that is not drawn yet.
-        .onKeyPress(phases: [.down, .repeat]) { takes($0, from: walked ?? stop) ? .handled : .ignored }
+        .onKeyPress(phases: [.down, .repeat]) { press in
+            guard takes(press, from: walked ?? stop) else { return .ignored }
+            TakenKeys.take()
+            return .handled
+        }
         .onChange(of: keysAt.wrappedValue == part) { _, isHeld in
             keys = KeysHeld(isShown: isHeld && !keys.isByPress)
         }

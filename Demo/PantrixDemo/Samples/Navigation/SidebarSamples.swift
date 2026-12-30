@@ -584,7 +584,11 @@ private struct SidebarOwnColorsSample: View {
 /// In the preset style the column is 248 points wide and the rows 44 points tall. A row is never lower than the 44
 /// points a finger needs, whatever a style says. The colours are not part of the style: the theme and
 /// `PantrixSidebarColors` give them.
+///
+/// The line under the header is the style's too: `headerDivider: false` takes it away, and the lines over the pinned
+/// rows and the footer stay.
 private struct SidebarStylesSample: View {
+    @Environment(\.pantrixTheme) private var theme
     @State private var page: String? = "overview"
     @State private var open: Set = ["quality"]
 
@@ -595,9 +599,19 @@ private struct SidebarStylesSample: View {
                 selected: $page,
                 expanded: $open,
                 adaptive: false,
-                style: PantrixSidebarStyle(width: 216, rowHeight: 52, childRowHeight: 48, shape: .full),
+                style: PantrixSidebarStyle(
+                    width: 216,
+                    rowHeight: 52,
+                    childRowHeight: 48,
+                    shape: .full,
+                    headerDivider: false
+                ),
                 tagKey: "styled"
-            )
+            ) { _ in
+                PantrixText("Pantrix", style: theme.typography.title)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(theme.spacing.lg)
+            }
             OpenPage(page: page, groups: .productGroups)
         }
     }

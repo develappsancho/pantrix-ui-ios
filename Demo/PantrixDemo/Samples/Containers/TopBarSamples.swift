@@ -38,7 +38,7 @@ import SwiftUI
 enum TopBarSamples: DemoSamples {
     static let api = [
         "PantrixTopBar", "PantrixBackButton", "PantrixTopBarState", "View.topBarScroll", "PantrixTopBarTitleAlignment",
-        "PantrixBackButtonIcon", "PantrixTopBarStyle", "PantrixTopBarColors"
+        "PantrixBackButtonIcon", "PantrixTopBarStyle", "PantrixTopBarColors", "EnvironmentValues.pantrixBarUpright"
     ]
 
     static let examples = [

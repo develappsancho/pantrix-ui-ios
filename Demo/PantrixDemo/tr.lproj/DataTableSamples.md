@@ -25,11 +25,12 @@ Satırlar çağıranındır. Tablo `rows` ile verilen satırları verildikleri s
 - **Sıralamanın işaretleri.** Stilin `sortMark`'ı sıralayan her başlığa, satırlar ona göre dizili değilken de iki yönlü bir işaret koyar; `sortArrowPlace` oku sona yaslanan kolonlarda da adın ardına alır. Satırların dizildiği kolonun adı `PantrixDataTableColors`'ın `sortedHeaderContent`'iyle ve `sortedHeaderTextStyle`'la yazılır.
 - **Satırın dolgusu ve oku.** `rowFill` bir satırı uygulamanın kendi rengine yatırır, yazısını tablonunki gibi bırakır. Stilin `expanderChevron`'ı satırı açan oku satır boyunca baktırır; satır açılınca ok aşağı döner.
 - **Satırın başındaki işaret.** `rowAccent` satırın başına, seçim kutusundan önce, tonun rolünün renginde ince bir çizgi koyar: bütün satırı boyamadan bir durumu işaretler. Genişliği, satırın üstünden ve altından uzaklığı ve köşeleri stilin `accentWidth`, `accentInset` ve `accentCorner`'ıdır.
+- **Satır grupları.** `rowGroup` bir satırın hangi grupta olduğunu bir `PantrixDataTableGroup` ile söyler: anahtarı, adı ve istenirse sayısı. Art arda gelen satırların üstünde grubun başlığı durur, tabloyu boydan boya geçer. Başlık bir satır değildir: seçilmez, sıralanmaz, sayılmaz; VoiceOver onu başlık olarak okur. `groupHeader` başlığın içini uygulamaya çizdirir.
 - **İçeriği kadar kolonlar.** `fitsContent: true` verilen kolon başlığı, okunun yeriyle, ve en geniş hücresi kadar geniştir; kalanı paylaşan kolonlara kalır. Tablo bunun için her satırın hücresini bir kez daha, görünmeden ölçer: bir sayfa satır içindir, binlercesi için değil.
 - **Renkler.** `PantrixDataTableColors` tablonun dolgusunu, yazısını, başlığın şeridini ve yazısını, satırların şeridini, seçili satırın dolgusunu ve çizgileri ayrı ayrı boyar; verilmeyen temanınkidir.
 - **Klavye.** Tam Klavye Erişimi'nde Tab sıralayan başlıklardan, kutulardan, oklardan, basılan satırlardan ve hücrelerin içindekilerden geçer; odak görünmeyen bir kolondakine gelince tablo oraya kayar. Basılacak bir şey tutmayan hücre durak değildir: bu, okunan ve üstünde iş yapılan bir tablodur, hücre hücre gezilen bir ızgara değil. Görünenden çok satır ya da kolon varken satırların kendisi de bir duraktır: oklar onları kaydırır, Page Up ile Page Down görünen kadar, Home ile End ilk ve son satıra.
 - **VoiceOver.** Bir başlık, başlık olduğunu ve satırların kolonuna göre nasıl sıralandığını söyler. `rowLabel` verilirse bir satırın kutusu ve oku satırın adıyla okunur: "Ada Lovelace satırını seç". Bir hücre tek parça, ardından kolonunun adıyla, basılan bir satır da bütün yazılarını söyleyen tek bir düğme olarak okunur.
-- **Otomasyon.** `tagKey` verilen tablo `DataTable_<tagKey>` olur ve parçaları onun içinde adlandırılır: `Header_<kolon>`, `Row_<satır>`, `Cell_<satır>/<kolon>`, `Select_<satır>`, `Toggle_<satır>`, `Detail_<satır>`. Basışlar `DataTable` olayı olarak bildirilir: `sort`, `select`, `selectAll`, `expand`, `collapse`, `open`.
+- **Otomasyon.** `tagKey` verilen tablo `DataTable_<tagKey>` olur ve parçaları onun içinde adlandırılır: `Header_<kolon>`, `Row_<satır>`, `Cell_<satır>/<kolon>`, `Select_<satır>`, `Toggle_<satır>`, `Detail_<satır>`, `Group_<grup>`. Basışlar `DataTable` olayı olarak bildirilir: `sort`, `select`, `selectAll`, `expand`, `collapse`, `open`.
 
 ## DataTablePlain: Satırlar ve kolonlar
 En yalın hâli: satırlar (`rows`) ve kolonlar (`columns`). Dört kolonun dördü de düz yazıdır ve `.text` ile yazılır; adet ve tutar sona yaslanır ki basamakları alt alta gelsin.
@@ -126,6 +127,16 @@ Adet ve Tutar içerikleri kadar geniştir (`fitsContent: true`): başlıkları, 
 Her siparişin durumu satırın başında ince bir çizgiyle de durur (`rowAccent`): iptal edilen kırmızı, hazırlanan turuncu, teslim edilen yeşil; yoldaki siparişin çizgisi yoktur. Çizgi satırın kenarında, seçim kutusundan önce durur ve satırın zeminini değiştirmez: `rowTone` bütün satırı boyar, `rowAccent` yalnızca başını işaretler.
 
 Çizginin genişliği, satırın üstünden ve altından uzaklığı ve kenardan uzak köşelerinin yuvarlaklığı stilden gelir (`accentWidth`, `accentInset`, `accentCorner`); verilmezse 3 punto genişliğinde, satır boyunca ve köşesi düzdür. Dar bir yerde kayıtların listesinde de her kaydın başında durur, sağdan sola dillerde sağdadır. Çizgi yalnızca çizilir: ne anlama geldiğini satırın Durum hücresi söyler.
+
+## DataTableGroups: Satır grupları
+Siparişler iki gruba ayrılır: açık olanlar ve sonuçlananlar. `rowGroup` her satırın grubunu bir `PantrixDataTableGroup` ile söyler: anahtarı (`key`), adı (`header`) ve sayısı (`count`). Tablo, art arda gelen satırların üstüne grubun başlığını kendisi yazar. Sayıyı uygulama verir: gösterilen satırlar bir sayfa olabilir.
+
+Satırları gruplarına göre dizmek uygulamanın işidir. Burada önce açık olanlar gelir ve basılan başlık her grubu kendi içinde sıralar: Tutar'a bas. Başlıktaki kutu satırları seçer, grupların başlıklarını değil. Dar bir ekranda, kayıtların listesinde de aynı başlıklar durur.
+
+## DataTableOwnGroupHeader: Kendi grup başlığın
+Başlığın içini uygulama çizer (`groupHeader`): bir günün siparişlerinin üstünde günün adı ve o günün toplamı durur. Slot grubu ve başlığın altındaki satırları alır; ne çizerse çizsin VoiceOver onu başlık olarak okur.
+
+Başlık en az bir satır kadar yüksektir; burada stilin `groupMinHeight`'ı onu alçaltır, satırlar olduğu gibi kalır. Tablonun yüksekliği söylendiği için satırları kendi içinde kayar ve başlıklar onlarla birlikte gider.
 
 ## DataTableProjects: Projeler: zengin hücreler ve kapalı satırlar
 Bir ürünün projeleri: her hücre düz yazıdan fazlasıdır. Proje kolonunda harfli bir karo, ad ve eş aralıklı paket adı; platformlar renkli noktalarla; örnekleme ve saklama birer etiketle; tarihin altında yaşı durur. Hücreye herhangi bir görünüm konur: `PantrixDataTableColumn`'un `cell`'i bir görünüm kurucusudur.

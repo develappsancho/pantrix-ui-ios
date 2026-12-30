@@ -9,6 +9,8 @@ import SwiftUI
 /// - **Lines.** The headline is the row's name; `supportingText` a line or two under it, smaller and quieter;
 ///   `overline` a short line over it; `trailingText` a short text at the end of the title's line, on its baseline: a
 ///   time, a count, a setting's value. The supporting text is cut at `supportingMaxLines` lines, two by default.
+/// - **Before the supporting text.** `supportingLeading` begins the supporting text's line: a tag, a small icon, a dot.
+///   It stands in the middle of the text's first line; where the two have no room it is the text that is cut.
 /// - **What leads and ends it.** `leading` leads the row (an icon, an avatar, a picture) and `trailing` ends it (a
 ///   badge, a tag, a switch). Both are given the row's quiet colour. `chevron` puts a chevron at the row's end, which
 ///   says it leads on to another screen; it turns round where the layout is read from the right, and is not read out.
@@ -17,6 +19,9 @@ import SwiftUI
 ///   row in the primary role's container colour and tells VoiceOver it is selected.
 /// - **One element.** VoiceOver hears the row as a whole: the overline, the title, the trailing text, the supporting
 ///   text. A switch or a button at its end stays an element of its own.
+/// - **A row that is a control.** A row given `checked` is a switch as a whole, and with `control: .checkbox` a
+///   checkbox: a press anywhere on it turns it, it is one control to VoiceOver, and it lines up with the others.
+///   `controlPosition` puts the control at the row's end or at its start.
 /// - **The line.** `divider` draws a line under the row: `.full` from one side to the other, `.inset` from where the
 ///   text starts, as iOS's lists have it.
 /// - **Height and type.** The rows are iOS's own: at least 44, 60 and 76 points tall with one, two and three lines. The
@@ -27,8 +32,8 @@ import SwiftUI
 ///   gives each step's heights (the `extraSmall`, `small`, `medium` and `large` of `PantrixListItemStyle`).
 enum ListItemSamples: DemoSamples {
     static let api = [
-        "PantrixListItem", "PantrixListItemDivider", "PantrixListItemSize", "PantrixListItemStyle",
-        "PantrixListItemSizeStyle", "PantrixListItemColors"
+        "PantrixListItem", "PantrixListItemControl", "PantrixListItemDivider", "PantrixListItemSize",
+        "PantrixListItemStyle", "PantrixListItemSizeStyle", "PantrixListItemColors"
     ]
 
     static let examples = [
@@ -36,6 +41,8 @@ enum ListItemSamples: DemoSamples {
         DemoExample("Settings") { ListItemSettingsSample() },
         DemoExample("Three lines") { ListItemThreeLinesSample() },
         DemoExample("What a search found") { ListItemFoundSample() },
+        DemoExample("A mark before the supporting text") { ListItemSupportingMarkSample() },
+        DemoExample("The row itself is a switch") { ListItemControlsSample() },
         DemoExample("Four sizes") { ListItemSizesSample() },
         DemoExample("A style and colours of its own") { ListItemOwnSample() }
     ]
@@ -191,6 +198,88 @@ private struct ListItemFoundSample: View {
         var marked = AttributedString(title)
         if let found = marked.range(of: typed) { marked[found].inlinePresentationIntent = .stronglyEmphasized }
         return marked
+    }
+}
+
+/// The supporting text has a mark of its own before it (`supportingLeading`): the state of a shared file as a tag, and
+/// that it is a favourite as a small icon, before who changed it. The mark stands in the middle of the text's line; on
+/// a narrow screen the text is cut first. The icon is only a picture: what it says the text says in words too.
+private struct ListItemSupportingMarkSample: View {
+    @Environment(\.pantrixTheme) private var theme
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PantrixListItem(
+                String(localized: "Budget 2027"),
+                supportingText: String(localized: "Elif Şahin changed it today at 12:40"),
+                chevron: true,
+                divider: .inset,
+                supportingMaxLines: 1,
+                tagKey: "file_budget",
+                action: {},
+                leading: { PantrixIcon(.file) },
+                supportingLeading: { PantrixTag(String(localized: "Draft"), tone: .warning, size: .small) }
+            )
+            PantrixListItem(
+                String(localized: "The contract"),
+                supportingText: String(localized: "Favourite · Mert Kaya changed it yesterday"),
+                chevron: true,
+                supportingMaxLines: 1,
+                tagKey: "file_contract",
+                action: {},
+                leading: { PantrixIcon(.file) },
+                supportingLeading: { PantrixIcon(.star, size: theme.iconSizes.xs) }
+            )
+        }
+    }
+}
+
+/// The row itself is a control: the first two are a switch each, and those under them a checkbox each, with the box at
+/// the start (`controlPosition`). Press anywhere on a row to turn it; its words start where those of the row on top do,
+/// which leads on to another screen. A switch that is pressed by itself goes into `trailing`.
+private struct ListItemControlsSample: View {
+    @State private var isDark = true
+    @State private var savesData = false
+    @State private var chosen: Set = ["invoice"]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PantrixListItem(
+                String(localized: "Language"),
+                trailingText: String(localized: "English"),
+                chevron: true,
+                tagKey: "language"
+            ) {}
+            PantrixListItem(
+                String(localized: "Dark theme"),
+                checked: $isDark,
+                supportingText: String(localized: "Easy on the eyes at night"),
+                tagKey: "dark_theme"
+            )
+            PantrixListItem(
+                String(localized: "Data saver"),
+                checked: $savesData,
+                divider: .full,
+                tagKey: "data_saver"
+            )
+            choice("invoice", String(localized: "The invoice"))
+            choice("contract", String(localized: "The contract"))
+        }
+    }
+
+    private func choice(_ key: String, _ name: String) -> some View {
+        let isChosen = Binding {
+            chosen.contains(key)
+        } set: { isOn in
+            if isOn { chosen.insert(key) } else { chosen.remove(key) }
+        }
+        return PantrixListItem(
+            name,
+            checked: isChosen,
+            control: .checkbox,
+            controlPosition: .start,
+            tagKey: "choose_\(key)"
+        )
     }
 }
 

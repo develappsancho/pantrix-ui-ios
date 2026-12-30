@@ -42,6 +42,25 @@ tags:
 - runFlow:
     file: ../../subflows/example.yaml
     env:
+      KEY: "listitemsupportingmark"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "listitemcontrols"
+# The row itself is a switch: a press on its words turns it.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "ListItem_choose_invoice"
+- tapOn:
+    id: "ListItem_data_saver"
+- runFlow:
+    file: ../../subflows/assert_on.yaml
+    env:
+      ID: "ListItem_data_saver"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
       KEY: "listitemsizes"
 - runFlow:
     file: ../../subflows/example.yaml

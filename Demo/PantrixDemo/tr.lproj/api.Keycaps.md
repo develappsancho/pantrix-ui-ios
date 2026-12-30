@@ -3,8 +3,8 @@
 > A keyboard shortcut drawn as the caps of its keys, in the marks Apple writes them with: `⇧` `⌘` `K`.
 Tuşlarının kapakları olarak çizilen bir klavye kısayolu, Apple'ın onları yazdığı simgelerle: `⇧` `⌘` `K`.
 
-> A screen reader hears the shortcut as one: "⇧⌘K".
-Ekran okuyucu kısayolu tek bir öğe olarak duyar: "⇧⌘K".
+> The space bar is called by its name in the theme's language, and a shortcut that is a character is a cap with that character. A screen reader hears the shortcut as one: "⇧⌘K".
+Boşluk çubuğu temanın dilindeki adıyla yazılır; bir karakter olan bir kısayol da o karakterin yazılı olduğu tek bir tuştur. Ekran okuyucu kısayolu tek bir öğe olarak duyar: "⇧⌘K".
 
 ### colors
 

@@ -18,6 +18,8 @@ struct RowPress: ViewModifier {
     /// What a screen reader is told of the row.
     let label: String
     var isSelected = false
+    /// The state of a row that is a switch or a checkbox as a whole, in words, or nil for a row that is none.
+    var state: String?
     let tag: String?
     let action: (() -> Void)?
     @Environment(\.pantrixTheme) private var theme
@@ -42,12 +44,15 @@ struct RowPress: ViewModifier {
                         }
                     )
                     .accessibilityLabel(label)
+                    .accessibilityValue(state ?? "")
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .accessibilityAddTraits(state == nil ? [] : .isToggle)
                     .pantrixTestTag(tag)
             } else {
                 (paint.fill ?? .clear).clipShape(paint.shape)
                     .accessibilityElement()
                     .accessibilityLabel(label)
+                    .accessibilityValue(state ?? "")
                     .accessibilityAddTraits(isSelected ? [.isStaticText, .isSelected] : .isStaticText)
                     .pantrixTestTag(tag)
             }

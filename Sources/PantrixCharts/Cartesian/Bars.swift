@@ -77,6 +77,23 @@ extension PlotGeometry {
         )
     }
 
+    /// The bar of a series at a place, up or down to a level.
+    ///
+    /// The part of a stack that stands on another leaves the style's gap over it, and less where it is thin: a value
+    /// shows, however small it is. It gives the gap up where it starts, so that the stack ends at what it comes to.
+    func bar(_ levels: RunLevels, _ index: Int, _ slot: BarSlots.Slot, of count: Int, to: Double) -> CGRect {
+        let from = levels.from[index]
+        let bar = bar(index, slot, of: count, from: from, to: to)
+        guard levels.run.pile != nil, from != 0 else { return bar }
+        let gap = metrics.wholeBefore(min(metrics.stackGap, bar.height * 0.25))
+        return CGRect(
+            left: bar.minX,
+            top: to >= from ? bar.minY : bar.minY + gap,
+            right: bar.maxX,
+            bottom: to >= from ? bar.maxY - gap : bar.maxY
+        )
+    }
+
     /// Whether two places of this plot may be drawn in the same column of pixels.
     var isCrowded: Bool { band * metrics.scale < 1.5 }
 }
@@ -102,7 +119,7 @@ private struct StandingBar {
         guard let to = levels.to[index], to != from || floats else { return nil }
         self.index = index
         goesUp = to > from
-        var bar = geometry.bar(index, slot, of: count, from: from, to: to)
+        var bar = geometry.bar(levels, index, slot, of: count, to: to)
         // A value that is not nought shows, however small it is beside the others: a bar is a pixel long at the least.
         let pixel = geometry.metrics.pixel
         if bar.height < pixel {

@@ -10,6 +10,11 @@ PantrixRecordingHaptics.clear() | @MainActor func clear()
 PantrixRecordingHaptics.init() | nonisolated init()
 PantrixRecordingHaptics.perform(_:) | @MainActor func perform(_ type: PantrixHapticType)
 PantrixRecordingHaptics.played | @MainActor var played: [PantrixHapticType] { get }
+PantrixSharedFiles | struct PantrixSharedFiles
+PantrixSharedFiles.files | var files: [PantrixFile]
+PantrixSharedFiles.init(files:text:title:) | init(files: [PantrixFile], text: String? = nil, title: String? = nil)
+PantrixSharedFiles.text | var text: String?
+PantrixSharedFiles.title | var title: String?
 PantrixSharedText | struct PantrixSharedText
 PantrixSharedText.init(_:title:) | init(_ text: String, title: String? = nil)
 PantrixSharedText.text | var text: String
@@ -40,10 +45,13 @@ PantrixTestFileSaver.init(result:) | nonisolated init(result: PantrixFileSaveRes
 PantrixTestFileSaver.result | @MainActor var result: PantrixFileSaveResult
 PantrixTestFileSaver.save(_:) | @MainActor func save(_ file: PantrixFile) async -> PantrixFileSaveResult
 PantrixTestShareSheet | @MainActor final class PantrixTestShareSheet
-PantrixTestShareSheet.init(result:) | nonisolated init(result: PantrixShareResult = .shared)
+PantrixTestShareSheet.init(result:takesFiles:) | nonisolated init(result: PantrixShareResult = .shared, takesFiles: Bool = true)
 PantrixTestShareSheet.result | @MainActor var result: PantrixShareResult
 PantrixTestShareSheet.share(_:title:) | @MainActor func share(_ text: String, title: String?) async -> PantrixShareResult
+PantrixTestShareSheet.share(files:text:title:) | @MainActor func share(files: [PantrixFile], text: String?, title: String?) async -> PantrixShareResult
 PantrixTestShareSheet.shared | @MainActor var shared: [PantrixSharedText] { get }
+PantrixTestShareSheet.sharedFiles | @MainActor var sharedFiles: [PantrixSharedFiles] { get }
+PantrixTestShareSheet.takesFiles | @MainActor let takesFiles: Bool
 PantrixTestTheme | @MainActor struct PantrixTestTheme<Content> where Content : View
 PantrixTestTheme.body | @MainActor var body: some View { get }
 PantrixTestTheme.init(dark:locale:density:dynamicTypeSize:window:findings:analytics:haptics:clipboard:filePicker:fileSaver:shareSheet:clock:content:) | @MainActor init(dark: Bool = false, locale: PantrixLocale = .english, density: PantrixDensity = .comfortable, dynamicTypeSize: DynamicTypeSize = .large, window: PantrixWindow? = nil, findings: PantrixFindings? = nil, analytics: any PantrixAnalytics = .noOp, haptics: any PantrixHaptics = .noOp, clipboard: PantrixTestClipboard? = nil, filePicker: (any PantrixFilePicker)? = nil, fileSaver: (any PantrixFileSaver)? = nil, shareSheet: (any PantrixShareSheet)? = nil, clock: PantrixTestClock? = nil, @ViewBuilder content: () -> Content)

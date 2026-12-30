@@ -10,9 +10,8 @@ extension Scene {
             Scene("PantrixPagination") { PaginationScene() },
             Scene("PantrixPageSize", hasFields: true) { PageSizeScene() },
             Scene("PantrixPageJump", hasFields: true) { PageJumpScene() },
-            Scene("PantrixCarousel", differs: "Its picture there is cut, its last slide missing.", hasFields: true) {
-                CarouselScene()
-            },
+            Scene("PantrixCarousel", hasFields: true) { CarouselScene() },
+            Scene("PantrixCarouselTurning", hasFields: true) { CarouselTurningScene() },
             Scene("PantrixTreeView") { TreeViewScene() },
             Scene("PantrixLazyTreeView", hasFields: true) { LazyTreeViewScene() },
             // iOS breaks a long line at other places.
@@ -20,9 +19,11 @@ extension Scene {
             Scene("PantrixJsonView", hasFields: true, gaps: 20) { JsonViewScene() },
             Scene("PantrixDiffView", hasFields: true) { DiffViewScene() },
             Scene("PantrixCodeEditor", hasFields: true) { CodeEditorScene() },
-            // There a marked line keeps the colours of its tokens, which its own documentation takes away.
-            Scene("PantrixCodeEditorWrapped", hasFields: true, allowance: 0.02) { CodeEditorWrappedScene() },
+            Scene("PantrixCodeEditorWrapped", hasFields: true) { CodeEditorWrappedScene() },
             Scene("PantrixDataTable", hasFields: true) { DataTableScene() },
+            Scene("PantrixDataTableGroups", differs: "there is no picture of it there", hasFields: true) {
+                DataTableGroupsScene()
+            },
             Scene("PantrixGraph", hasFields: true) { GraphScene() }
         ]
     }
@@ -86,6 +87,20 @@ private struct ListItemScene: View {
                     divider: .full,
                     action: {},
                     leading: { PantrixIcon(.download) }
+                )
+                PantrixListItem(
+                    "Dark mode",
+                    checked: .constant(true),
+                    supportingText: "Easier on the eyes at night",
+                    divider: .full,
+                    leading: { PantrixIcon(.moon) }
+                )
+                PantrixListItem(
+                    "Invoice",
+                    checked: .constant(true),
+                    control: .checkbox,
+                    controlPosition: .start,
+                    divider: .full
                 )
                 PantrixListItem(
                     "Order 1042",
@@ -226,6 +241,14 @@ private struct CarouselScene: View {
             ) {
                 Slide(index: $0)
             }
+        }
+    }
+}
+
+/// The carousels that turn by themselves, drawn where the theme moves, which a scene's theme does not.
+private struct CarouselTurningScene: View {
+    var body: some View {
+        PagesFrame { theme in
             PantrixTheme(colors: theme.colors, motion: PantrixMotion(reduceMotion: false)) {
                 VStack(spacing: theme.spacing.md) {
                     PantrixCarousel(
@@ -724,6 +747,55 @@ private struct DataTableScene: View {
         var style = style
         style.letterSpacing = 0.8
         return style
+    }
+}
+
+/// The headings over groups of rows, in a table and in the list a narrow one becomes, and a row with a mark before its
+/// supporting text over them.
+private struct DataTableGroupsScene: View {
+    private let columns: [PantrixDataTableColumn<TableGuest>] = [
+        .text(key: "name", header: "Name", minWidth: 60) { $0.name },
+        .text(key: "total", header: "Total", minWidth: 60, alignment: .trailing) { "\($0.total)" }
+    ]
+    private let guests = TableGuest.all.sorted { $0.city < $1.city }
+
+    var body: some View {
+        PagesFrame { theme in
+            PantrixListItem(
+                "Budget 2027",
+                supportingText: "Elif changed it today at 12:40, and Mert before her",
+                divider: .full,
+                supportingMaxLines: 1,
+                leading: { PantrixIcon(.file) },
+                supportingLeading: { PantrixTag("Draft", tone: .warning, size: .small) }
+            )
+            PantrixDataTable(
+                rows: guests,
+                columns: columns,
+                rowKey: { $0.name },
+                selected: .constant([]),
+                variant: .bordered,
+                layout: .table,
+                rowGroup: { guest in
+                    .init(key: guest.city, header: guest.city, count: guests.count { $0.city == guest.city })
+                }
+            )
+            PantrixDataTable(
+                rows: guests,
+                columns: columns,
+                rowKey: { $0.name },
+                layout: .list,
+                style: PantrixDataTableStyle(groupMinHeight: 32),
+                rowGroup: { .init(key: $0.city, header: $0.city) },
+                groupHeader: { city, rows in
+                    HStack {
+                        PantrixText(city.header, style: theme.typography.label)
+                        Spacer()
+                        PantrixText("\(rows.map(\.total).reduce(0, +))", style: theme.typography.code)
+                    }
+                }
+            )
+        }
     }
 }
 

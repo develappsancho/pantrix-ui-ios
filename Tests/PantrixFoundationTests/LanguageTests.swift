@@ -215,6 +215,21 @@ struct LanguageTests {
     }
 }
 
+/// An app's own phrases, as short as they come.
+private struct ShortTimeWords: PantrixTimeWords {
+    let now = "0"
+    func unit(_ unit: PantrixTimeUnit, count: Int) -> String { "" }
+    func unitAgo(_ unit: PantrixTimeUnit, count: Int) -> String { "" }
+    func unitFromNow(_ unit: PantrixTimeUnit, count: Int) -> String { "" }
+    func last(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "-\(amount)" }
+    func next(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "\(amount)" }
+    func ago(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String { "-\(amount)" }
+    func fromNow(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String { "\(amount)" }
+    func roundTo(_ unit: PantrixTimeUnit) -> String { "" }
+    func rounded(_ phrase: String, to unit: PantrixTimeUnit) -> String { phrase }
+    func range(_ start: String, _ end: String) -> String { "\(start) \(end)" }
+}
+
 struct TimeWordsTests {
     private let english = PantrixStrings.english.timeWords
     private let turkish = PantrixStrings.turkish.timeWords
@@ -261,6 +276,21 @@ struct TimeWordsTests {
         #expect(arabic.unitAgo(.seconds, count: 3) == "ثوانٍ قبل الآن")
         #expect(arabic.unitFromNow(.hours, count: 1) == "ساعة من الآن")
         #expect(arabic.range("قبل ساعتين", arabic.now) == "من قبل ساعتين إلى الآن")
+    }
+
+    @Test func `the library's phrases write their numbers in the digits of their pack`() {
+        let western = PantrixStrings.arabic.copy { $0.digits = PantrixStrings.english.digits }
+        #expect(western.timeWords.ago(15, .days, approximate: false) == "قبل 15 يومًا")
+        #expect(western.timeWords.next(5, .days) == "الـ5 أيام القادمة")
+        #expect(western.timeWords.last(2, .hours) == "آخر ساعتين", "two of something takes no number")
+        let eastern = PantrixStrings.english.copy { $0.digits = PantrixStrings.arabic.digits }
+        #expect(eastern.timeWords.fromNow(15, .minutes, approximate: true) == "~ in ١٥ minutes")
+        #expect(eastern == PantrixStrings.english.copy { $0.digits = PantrixStrings.arabic.digits })
+    }
+
+    @Test func `an app's own phrases are written as it writes them`() {
+        let own = PantrixStrings.arabic.copy { $0.timeWords = ShortTimeWords() }
+        #expect(own.timeWords.ago(15, .days, approximate: false) == "-15")
     }
 
     @Test func `every unit has words of its own`() {

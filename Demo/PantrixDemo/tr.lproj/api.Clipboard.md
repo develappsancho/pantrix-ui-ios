@@ -88,8 +88,8 @@ Metni alır.
 
 ## PantrixShareSheet
 
-> Hands a text to another app.
-Bir metni başka bir uygulamaya verir.
+> Hands a text to another app, or files with a text beside them.
+Başka bir uygulamaya bir metin verir, ya da yanında bir metinle dosyalar.
 
 ### share
 
@@ -105,6 +105,32 @@ Paylaşılan.
 
 > What it is about: a mail's subject. Nil for none.
 Neyle ilgili olduğu: bir e-postanın konusu. Hiçbiri için nil.
+
+### takesFiles
+
+> Whether the sheet hands files over: the system's does. Where it does not, a screen offers to keep the file instead, with `pantrixFileSaver`.
+Sheet'in dosya verip vermediği: sisteminki verir. Vermeyende bir ekran bunun yerine, `pantrixFileSaver` ile dosyayı saklamayı önerir.
+
+### share files
+
+> Shows the sheet with files, those the app made itself among them, and gives how it ended: failed too where the sheet takes none.
+Sheet'i, uygulamanın kendi yaptıkları da olabilen dosyalarla gösterir ve nasıl bittiğini verir: dosya almayan bir sheet'te de başarısız.
+
+> Each app takes the files, the text or both, as it is made to.
+Her uygulama nasıl yapıldıysa öyle alır: dosyaları, metni ya da ikisini.
+
+> What is shared, one at the least.
+Paylaşılan; en az bir tane.
+
+### share files text
+
+> What is said beside them, or nil for nothing.
+Yanlarında ne söylendiği, ya da hiçbir şey için nil.
+
+### share files title
+
+> What they are about: a mail's subject. Nil for none.
+Ne hakkında oldukları: bir postanın konusu. Hiçbiri için nil.
 
 ## EnvironmentValues.pantrixShareSheet
 

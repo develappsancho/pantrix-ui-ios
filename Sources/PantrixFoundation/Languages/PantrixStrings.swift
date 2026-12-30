@@ -101,12 +101,7 @@ extension PantrixStrings {
     /// A whole number in this language's digits, in one run.
     ///
     /// - Parameter value: The number.
-    public func number(_ value: Int) -> String {
-        let written = String(value)
-        guard self.digits != Self.westernDigits else { return written }
-        let own = Array(self.digits)
-        return String(written.map { sign in sign.wholeNumberValue.map { own[$0] } ?? sign })
-    }
+    public func number(_ value: Int) -> String { String(value).written(in: self.digits) }
 
     static let westernDigits = "0123456789"
 

@@ -43,12 +43,20 @@ struct TableColumns<Row>: View {
             } else {
                 RowsScroll(isLong: table.isLong, keys: table.keys, state: state, look: look, columns: state.scroll) {
                     ForEach(table.rows.indices, id: \.self) { index in
-                        TableBodyRow(
-                            table: table,
-                            row: table.at(index, options),
-                            frame: TableFrame(look, geometry, state.scroll, spans: table.spans(of: table.rows[index])),
-                            acts: acts
-                        )
+                        VStack(spacing: 0) {
+                            table.heading(over: index, look, edge: look.edge)
+                            TableBodyRow(
+                                table: table,
+                                row: table.at(index, options),
+                                frame: TableFrame(
+                                    look,
+                                    geometry,
+                                    state.scroll,
+                                    spans: table.spans(of: table.rows[index])
+                                ),
+                                acts: acts
+                            )
+                        }
                         .id(table.keys[index])
                     }
                 }
@@ -229,7 +237,7 @@ private struct TableBodyRow<Row>: View {
         }
         .clipped()
         .animation(look.theme.motion.animation(look.theme.motion.normal), value: row.isOpen)
-        .overlay(alignment: .top) { if row.index > 0 { look.rowLine } }
+        .overlay(alignment: .top) { if row.isLined { look.rowLine } }
     }
 
     private var press: (() -> Void)? { acts.open.map { open in { open(row.index) } } }

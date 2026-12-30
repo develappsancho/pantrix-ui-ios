@@ -187,9 +187,11 @@ struct PopoverSurface<Content: View>: View {
                         )
                         .padding(.bottom, theme.spacing.sm)
                     }
-                    HuggingScroll { PopoverContent(content: content) }
-                        .written(in: paint.content, on: paint.container, theme.colors)
-                        .layoutPriority(-1)
+                    HuggingScroll(reach: EdgeInsets(all: theme.platform.focusRingReach)) {
+                        PopoverContent(content: content)
+                    }
+                    .written(in: paint.content, on: paint.container, theme.colors)
+                    .layoutPriority(-1)
                 }
                 .padding(padding)
             }

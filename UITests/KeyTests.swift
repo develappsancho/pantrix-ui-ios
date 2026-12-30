@@ -48,6 +48,21 @@ final class KeyTests: StageCase {
         expect("two/one/three")
     }
 
+    /// Which key a question mark stands on is the keyboard's own: a key of it types the mark with Shift.
+    func testACharacterIsAShortcutWhereNothingTypesIt() {
+        open("typed")
+        key("?")
+        expect("/page")
+        self["TextField", "name"].tap()
+        app.typeText("a?")
+        expect("a?/page")
+        self["Button", "part"].tap()
+        self["Button", "dialog"].tap()
+        XCTAssertTrue(self["Button", "close"].waitForExistence(timeout: 5), tree)
+        key("?")
+        expect("a?/page dialog")
+    }
+
     func testAShortcutOpensTheCommandsAndRunsTheOneThatIsFound() {
         open("overlays")
         key("k", .command)

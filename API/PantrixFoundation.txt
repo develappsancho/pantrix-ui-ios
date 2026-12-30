@@ -243,6 +243,7 @@ PantrixFontFamily.typeface(_:) | case typeface(PantrixTypeface)
 PantrixHapticType | enum PantrixHapticType
 PantrixHapticType.error | case error
 PantrixHapticType.impact | case impact
+PantrixHapticType.keyPress | case keyPress
 PantrixHapticType.longPress | case longPress
 PantrixHapticType.selection | case selection
 PantrixHapticType.success | case success
@@ -451,15 +452,22 @@ PantrixShareResult.failed | case failed
 PantrixShareResult.shared | case shared
 PantrixShareSheet | @MainActor protocol PantrixShareSheet : Sendable
 PantrixShareSheet.share(_:title:) | @MainActor func share(_ text: String, title: String?) async -> PantrixShareResult
+PantrixShareSheet.share(files:text:) | @MainActor func share(files: [PantrixFile], text: String? = nil) async -> PantrixShareResult
+PantrixShareSheet.share(files:text:title:) | @MainActor func share(files: [PantrixFile], text: String?, title: String?) async -> PantrixShareResult
+PantrixShareSheet.share(files:text:title:) | @MainActor func share(files: [PantrixFile], text: String?, title: String?) async -> PantrixShareResult
+PantrixShareSheet.takesFiles | @MainActor var takesFiles: Bool { get }
+PantrixShareSheet.takesFiles | @MainActor var takesFiles: Bool { get }
 PantrixShortcut | struct PantrixShortcut
 PantrixShortcut.alt | var alt: Bool
+PantrixShortcut.character | var character: Character? { get }
 PantrixShortcut.command | var command: Bool
 PantrixShortcut.init(_:command:shift:alt:) | init(_ key: KeyEquivalent, command: Bool = false, shift: Bool = false, alt: Bool = false)
+PantrixShortcut.init(character:) | init(character: Character)
 PantrixShortcut.isPressed(by:) | func isPressed(by press: KeyPress) -> Bool
 PantrixShortcut.key | var key: KeyEquivalent
-PantrixShortcut.keys() | func keys() -> [String]
+PantrixShortcut.keys(strings:) | func keys(strings: PantrixStrings = .english) -> [String]
 PantrixShortcut.shift | var shift: Bool
-PantrixShortcut.written() | func written() -> String
+PantrixShortcut.written(strings:) | func written(strings: PantrixStrings = .english) -> String
 PantrixSpacing | struct PantrixSpacing
 PantrixSpacing.init(none:xs:sm:md:lg:xl:xxl:) | init(none: CGFloat = 0, xs: CGFloat = 4, sm: CGFloat = 8, md: CGFloat = 12, lg: CGFloat = 16, xl: CGFloat = 24, xxl: CGFloat = 32)
 PantrixSpacing.lg | var lg: CGFloat
@@ -668,6 +676,7 @@ PantrixStrings.Words.slidePositionTemplate | var slidePositionTemplate: String
 PantrixStrings.Words.sortOrderTemplate | var sortOrderTemplate: String
 PantrixStrings.Words.sortedAscending | var sortedAscending: String
 PantrixStrings.Words.sortedDescending | var sortedDescending: String
+PantrixStrings.Words.spaceKey | var spaceKey: String
 PantrixStrings.Words.startDate | var startDate: String
 PantrixStrings.Words.statusBar | var statusBar: String
 PantrixStrings.Words.supportingPaneWidth | var supportingPaneWidth: String

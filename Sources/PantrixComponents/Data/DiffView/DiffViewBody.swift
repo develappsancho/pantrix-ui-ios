@@ -102,7 +102,11 @@ struct DiffViewBody: View {
         .clipShape(shape)
         .edge(paint.code.border, width: edge, in: shape)
         // The rows are the stop, and hand on what does not scroll them.
-        .onKeyPress(phases: [.down, .repeat]) { pressed($0, tag) ? .handled : .ignored }
+        .onKeyPress(phases: [.down, .repeat]) { press in
+            guard pressed(press, tag) else { return .ignored }
+            TakenKeys.take()
+            return .handled
+        }
         .accessibilityElement(children: .contain)
         .checkContrast("DiffView") { paint.pairs }
         .pantrixTestTag(tag)

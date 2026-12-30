@@ -38,6 +38,27 @@ struct OverlayTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `what an overlay holds stands as it would, with room for a focus ring round it`() async throws {
+        let frames = Box<[CGFloat: (whole: CGRect, inner: CGRect)]>([:])
+        for reach: CGFloat in [0, 4] {
+            let stage = try await Stage {
+                HuggingScroll(reach: EdgeInsets(all: reach)) {
+                    Color.green.frame(width: 200, height: 80).placed {
+                        frames.value[reach, default: (.zero, .zero)].inner = $0
+                    }
+                }
+                .placed { frames.value[reach, default: (.zero, .zero)].whole = $0 }
+            }
+            await stage.view.settle()
+            let scroll = try #require(stage.view.scrolls.first)
+            let place = scroll.convert(scroll.bounds, to: nil)
+            let inner = try #require(frames.value[reach]).inner
+            #expect(inner.minY - place.minY == reach && place.maxY - inner.maxY == reach, "\(place) \(inner)")
+            #expect(inner.minX - place.minX >= reach)
+        }
+        #expect(frames.value[0]?.whole == frames.value[4]?.whole && frames.value[0]?.inner == frames.value[4]?.inner)
+    }
+
     @Test func `a field is typed into again once a dialog goes, and not once a select does`() async throws {
         let isOpen = Box(false)
         let plan = Box<Int?>(nil)

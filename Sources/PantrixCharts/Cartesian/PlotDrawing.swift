@@ -238,7 +238,7 @@ extension Sheet {
             // Every bar of a place that is pointed at stands in its shaded band; one that is pointed at by itself is
             // told from its neighbours by a ring.
             guard pointed.series != nil else { continue }
-            let bar = own.bar(index, slot, of: stand.slots.count, from: levels.from[index], to: to)
+            let bar = own.bar(levels, index, slot, of: stand.slots.count, to: to)
             var kept = bar.insetBy(dx: -mark / 2, dy: -mark / 2)
             let around = kept
             // A bar that stands on nought stands on the axis: its ring stops there, and the places' names under it stay

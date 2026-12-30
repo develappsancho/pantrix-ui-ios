@@ -22,8 +22,9 @@ public struct PantrixListDetailScope {
 /// in the list's place where it has not, and an extra pane beside the detail, or over it in a side sheet.
 ///
 /// The scaffold counts its own room, not the window's: one pane in a compact or a medium one, two in an expanded one,
-/// and three from a large one on where there is an extra pane. A fold that parts it from top to bottom makes them two
-/// at the least, and so does one that is opened flat, where the list and the detail both have their least widths.
+/// and three from a large one on where there is an extra pane. The style's `besideFrom` starts the two in a narrower
+/// room, where the list and the detail both have their least widths. A fold that parts it from top to bottom makes them
+/// two at the least, and so does one that is opened flat, where both have those.
 ///
 /// ```swift
 /// PantrixListDetailScaffold(state: inbox, tagKey: "inbox") { _ in

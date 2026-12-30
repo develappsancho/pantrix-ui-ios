@@ -7,6 +7,9 @@ import SwiftUI
 ///
 /// - **As Apple writes it.** `⌥` `⇧` `⌘` `F`: the held keys by their signs, and the key last. The order and the names
 ///   are those of `keys()`.
+/// - **A character.** `PantrixShortcut(character: "?")` is a character and no key: it is written on its cap itself.
+/// - **The space bar.** The names are those on the keys in every language; the space bar, which has none on it, is
+///   called what the theme's language calls it: "Space", "Boşluk".
 /// - **VoiceOver.** The shortcut is read once, as it is written (`written()`): "⌘K". The caps are not pressed, and Full
 ///   Keyboard Access does not stop at them.
 /// - **Two sizes.** `.medium` for a list of shortcuts, in the `footnote` style; `.small` for the end of a menu's row or
@@ -57,6 +60,13 @@ private struct KeycapsCommandsSample: View {
                 shortcut: PantrixShortcut("f", command: true, shift: true, alt: true),
                 tagKey: "format"
             )
+            CommandRow(
+                name: String(localized: "Send"),
+                shortcut: PantrixShortcut(.return, command: true),
+                tagKey: "send"
+            )
+            CommandRow(name: String(localized: "Pause"), shortcut: PantrixShortcut(.space), tagKey: "pause")
+            CommandRow(name: String(localized: "Help"), shortcut: PantrixShortcut(character: "?"), tagKey: "help")
         }
     }
 }

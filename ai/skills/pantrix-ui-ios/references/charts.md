@@ -74,6 +74,8 @@ struct SalesChart: View {
 - **A `key`** is the same in every language: the legend's tag and the events carry it. The `name` is what is read.
 - **No value** is nil, not nought. `missing` says what a line does there: `.gap`, `.connect`, `.zero`.
 - **Stacked.** `stacking: .normal` stands the values of a bar or an area chart on one another, `.percent` as shares.
+- **A share beside a node.** `PantrixSankeyChart(labels: PantrixChartDataLabels(format:))` writes what each node counts
+  for after its name, and the `color` of a `PantrixSankeyLink` sets one flow apart from the others of its node.
 - **Charts with no axes** take values of their own: `PantrixPieSlice("search", name, 420)`, `PantrixMeterItem`,
   `PantrixTreemapItem` with `children`, `PantrixFunnelStage`, `PantrixGanttTask`, `PantrixSankeyNode` and
   `PantrixSankeyLink`. Map the rows to them in the `body`.

@@ -69,6 +69,16 @@ struct TestingTests {
         #expect(sheet.shared == [PantrixSharedText("shared", title: "Title")])
     }
 
+    @Test func `a sheet of the test's own keeps the files it is given, unless it takes none`() async {
+        let card = PantrixFile(name: "result.png", data: Data([1]))
+        let sheet = PantrixTestShareSheet(result: .cancelled)
+        #expect(await sheet.share(files: [card], text: "Solved") == .cancelled)
+        #expect(sheet.sharedFiles == [PantrixSharedFiles(files: [card], text: "Solved")] && sheet.shared.isEmpty)
+        let texts = PantrixTestShareSheet(takesFiles: false)
+        #expect(await texts.share(files: [card]) == .failed && texts.sharedFiles.isEmpty)
+        #expect(await texts.share("a link", title: nil) == .shared)
+    }
+
     @Test func `the test theme is the same on every run`() async throws {
         let seen = Heard<PantrixThemeValues>()
         let size = Heard<DynamicTypeSize>()

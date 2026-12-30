@@ -98,6 +98,19 @@ struct ReleaseTests {
         #expect(PublicAPI.broken(from: old, to: PublicAPI.symbols(in: new, of: "A")) == ["B"])
     }
 
+    @Test func `a closure that need not be given breaks no call, and one that has to be does`() {
+        let old = "A.init(_:icon:) | init(_ text: String, @ViewBuilder icon: () -> Icon = { EmptyView() })\n"
+        func broken(_ added: String) -> [String] {
+            let now = "init<Icon, Badge>(_ text: String, @ViewBuilder icon: () -> Icon = { EmptyView() }, \(added))"
+            let new = "A.init(_:icon:badge:) | \(now)\n"
+            return PublicAPI.broken(from: old, to: PublicAPI.symbols(in: new, of: "A"))
+        }
+        #expect(broken("@ViewBuilder badge: @escaping () -> Badge = { EmptyView() }").isEmpty)
+        #expect(broken("badge: @escaping (_ row: [String: Int], _ place: Int) -> Badge? = noSlot").isEmpty)
+        #expect(broken("@ViewBuilder badge: () -> Badge") == ["A.init(_:icon:)"])
+        #expect(broken("badge: Range<Int, Int>") == ["A.init(_:icon:)"])
+    }
+
     @Test func `an empty app takes the package from its address, by a version or a commit`() throws {
         for (requirement, kind) in [
             (EmptyApp.Requirement.version("1.0.0"), "exactVersion"), (.revision("7d83bec"), "revision")

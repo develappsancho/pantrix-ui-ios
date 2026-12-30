@@ -52,6 +52,7 @@ public struct PantrixSankeyChart: View {
     private let align: PantrixSankeyAlign
     private let order: PantrixSankeyOrder
     private let names: Bool
+    private let labels: PantrixChartDataLabels?
     private let given: ChartGiven
 
     /// - Parameters:
@@ -72,6 +73,10 @@ public struct PantrixSankeyChart: View {
     ///   - style: This chart's own changes to the theme's `PantrixChartStyle`. A node is `nodeWidth` wide, two nodes of
     ///     a column are a `nodeGap` apart, and a node's corners are as round as `barRadius` says.
     ///   - colors: This chart's own colours, in place of the theme's.
+    ///   - labels: What each node counts for, written after its name, as its `format` says or short in the theme's
+    ///     language: a `format` that divides by the whole writes each node's share of it. Where the two have no room
+    ///     together the name is cut short and the value kept; without `names` the value stands alone. Nil writes no
+    ///     value beside the nodes, and the tooltip and a screen reader have it either way.
     ///   - tagKey: The chart's automation key: the chart is `Sankey_<tagKey>`, and inside it are its nodes and flows
     ///     together `Plot`, a node `Node_<number>`, counted from one, column by column and in each from the top down,
     ///     and the tooltip `Tooltip`.
@@ -92,6 +97,7 @@ public struct PantrixSankeyChart: View {
         accessibilityLabel: String? = nil,
         style: PantrixChartStyle? = nil,
         colors: PantrixChartColors? = nil,
+        labels: PantrixChartDataLabels? = nil,
         tagKey: String? = nil,
         onSelect: ((PantrixChartPoint) -> Void)? = nil,
         @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }
@@ -101,6 +107,7 @@ public struct PantrixSankeyChart: View {
         self.align = align
         self.order = order
         self.names = names
+        self.labels = labels
         given = ChartGiven(
             component: "Sankey",
             part: "node",
@@ -124,6 +131,7 @@ public struct PantrixSankeyChart: View {
                 strings: site.strings,
                 format: given.tooltip?.format,
                 writesNames: names,
+                labels: labels,
                 isRightToLeft: site.isRightToLeft
             )
             site.tiles(

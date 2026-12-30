@@ -13,8 +13,64 @@ What changed in Pantrix UI iOS, for someone who uses the library.
 
 ## [Unreleased]
 
+This release follows Pantrix UI 1.1.0. An app on 1.0.2 compiles with it as it is, but for a `switch` over `PantrixHapticType`
+with no `default`, which has a new value to name.
+
+### Added
+
+- `PantrixListItem` takes `checked`: a row that is a switch or a checkbox as a whole (`PantrixListItemControl`), turned by a
+  press anywhere on it, one control to VoiceOver and in line with the rows that lead on. `controlPosition` puts the control at
+  the row's end or at its start.
+- `PantrixListItem` takes `supportingLeading`: a tag, a small icon or a dot before its supporting text, in the middle of the
+  text's first line. Where the two have no room the text is cut.
+- `PantrixDataTable` takes `rowGroup`, the `PantrixDataTableGroup` a row is in: a heading with the group's name and its count
+  stands over each run of its rows, across the columns, in the table and in the list a narrow one becomes. `groupHeader` draws
+  what the heading holds in place of the two, and `groupMinHeight` of `PantrixDataTableStyle` makes it lower or taller than a
+  row.
+- `PantrixSankeyChart` takes `labels`: what each node counts for, after its name, as the `format` of its
+  `PantrixChartDataLabels` writes it, such as a share of the whole. Where the two have no room the name is cut short and the
+  value kept.
+- `color` of a `PantrixSankeyLink`, a flow's own colour, for its band and its row in a tooltip, in place of that of the node
+  it leaves.
+- `fraction` of a `PantrixStatusBlock` fills a block of a `PantrixStatusTracker` in part, and the tracker's `highlighted` draws
+  a line under a range of its blocks.
+- `stackGap` of `PantrixChartStyle` parts the parts of a stack of bars.
+- `besideFrom` of `PantrixListDetailScaffoldStyle` is the width class the list and the detail stand side by side from:
+  `.medium` for a tablet held upright.
+- `headerDivider` of `PantrixSidebarStyle` leaves out the line under a `PantrixSidebar`'s header.
+- `EnvironmentValues.pantrixBarUpright` tells what is given to a `PantrixTopBar` as its navigation icon and its actions that it
+  stands in the system's vertical bar, the iPhone Duo's narrow column, where a button's words are cut.
+- `PantrixShareSheet` hands files over, a picture among them, with a text beside them (`share(files:text:title:)`), and
+  `takesFiles` says whether a sheet does. A sheet of an app's own takes none until it says so. `PantrixTestShareSheet` keeps
+  them in `sharedFiles`.
+- `PantrixShortcut(character: "?")` is a shortcut by the character that is typed, whichever key has it: `PantrixKeycaps` draws
+  it on a cap, and `onShortcut` runs it where nothing types it.
+- `keyPress` of `PantrixHapticType`, for a key of a keyboard the app draws. An app's own `switch` over the type with no
+  `default` has to name it.
+- `spaceKey` of `PantrixStrings`, what the space bar is called on a keycap, and the `strings` of a shortcut's `keys` and
+  `written` for it: a Turkish page says "Boşluk".
+
+### Changed
+
+- A `PantrixCheckbox`, a `PantrixRadioButton` and a `PantrixSwitchButton` that are `readOnly` keep no room for a finger: one in
+  a card that is pressed itself stands where the card puts it. One that is disabled keeps its room.
+- `pantrix-lint`'s `UntaggedControl` reports a `PantrixListItem` that is given `checked` and no `tagKey`.
+
 ### Fixed
 
+- A `scrollable` row of `PantrixTabs` that gets narrower, in a window made smaller or on a device that is folded or turned,
+  keeps its selected tab in sight. It was left past the row's edge.
+- A `PantrixDataTable` column with `fitsContent` has room for its header whether the rows are in its order or not, for its
+  subtitle, and for its place in an order of several columns. A header was cut short where its `sortedHeaderTextStyle` is the
+  narrower, or where a number came beside its arrow.
+- The phrases of `timeWords` count in the `digits` of their pack. An Arabic pack given the digits 0 to 9 wrote "15 days ago"
+  with Arabic's own.
+- In the iPhone Duo's column the line around a `PantrixTopBar`'s buttons is behind them. It crossed the badge on a button's
+  corner.
+- The body of a `pantrixDialog`, a `pantrixSheet` and a `PantrixPopover` shows the whole focus ring of its first control and its
+  last. The scroll cut the ring at its edge.
+- A `PantrixCarousel` that starts on another slide than its first, in a place narrower than the window, stands on that slide and
+  is as tall as it. It could come to rest between two.
 - `PantrixFormState.reset()` takes away what is typed in a date or a time field and makes no value. Half a date stayed in the
   field and kept the form from being sent.
 - A date or a time field and a text area that are disabled keep no form from being sent with half a date or a text past

@@ -11,7 +11,8 @@ public enum PantrixKeycapsSize: CaseIterable, Hashable, Sendable {
 
 /// A keyboard shortcut drawn as the caps of its keys, in the marks Apple writes them with: `⇧` `⌘` `K`.
 ///
-/// A screen reader hears the shortcut as one: "⇧⌘K".
+/// The space bar is called by its name in the theme's language, and a shortcut that is a character is a cap with that
+/// character. A screen reader hears the shortcut as one: "⇧⌘K".
 public struct PantrixKeycaps: View {
     private var around = Surroundings()
     private let shortcut: PantrixShortcut
@@ -44,7 +45,7 @@ public struct PantrixKeycaps: View {
         let container = colors?.container ?? around.colors.background
         let content = colors?.content ?? around.colors.textSecondary
         KeycapRow(
-            keys: shortcut.keys(),
+            keys: shortcut.keys(strings: around.theme.strings),
             size: size,
             style: style,
             container: container,
@@ -52,7 +53,7 @@ public struct PantrixKeycaps: View {
             content: content
         )
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(shortcut.written())
+        .accessibilityLabel(shortcut.written(strings: around.theme.strings))
         .checkContrast("Keycaps") { [.init("content on container", content, on: container, need: .text)] }
         .pantrixTestTag(around.tag("Keycaps", tagKey))
     }

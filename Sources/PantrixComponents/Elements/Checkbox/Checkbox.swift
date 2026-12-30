@@ -17,8 +17,8 @@ public struct PantrixCheckbox: View {
 
     /// - Parameters:
     ///   - checked: Whether the box is checked.
-    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
-    ///     disabled.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press, no focus and no finger's room, and
+    ///     is not drawn as disabled.
     ///   - label: The text beside the box: part of the target, and the checkbox's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the value is wrong: the box and the supporting text turn to the danger role.
@@ -133,8 +133,8 @@ public struct PantrixTriStateCheckbox: View {
 
     /// - Parameters:
     ///   - state: Checked, not checked, or some of both.
-    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
-    ///     disabled.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press, no focus and no finger's room, and
+    ///     is not drawn as disabled.
     ///   - label: The text beside the box: part of the target, and the checkbox's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the value is wrong: the box and the supporting text turn to the danger role.

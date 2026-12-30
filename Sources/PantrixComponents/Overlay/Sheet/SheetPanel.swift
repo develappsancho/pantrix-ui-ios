@@ -138,7 +138,11 @@ struct SheetPanel<Trailing: View, Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .written(in: paint.content, on: paint.container, theme.colors)
         if sheet.scrolls {
-            HuggingScroll { column.padding(.bottom, spacing.lg) }.padding(.top, spacing.sm)
+            // Its sides are the content's own to keep, and its foot has room.
+            HuggingScroll(reach: EdgeInsets(top: theme.platform.focusRingReach, leading: 0, bottom: 0, trailing: 0)) {
+                column.padding(.bottom, spacing.lg)
+            }
+            .padding(.top, spacing.sm)
         } else {
             column.frame(maxHeight: sheet.fillsTheHeight ? .infinity : nil, alignment: .top)
                 // A pane has its own room at its edges.

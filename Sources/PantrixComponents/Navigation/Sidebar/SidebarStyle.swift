@@ -29,10 +29,13 @@ public struct PantrixSidebarStyle: PantrixStyleKey {
     public var markerSize: CGFloat?
     /// Whether the column marks the current row with that bar as the rail does.
     public var columnMarker: Bool?
+    /// Whether a line parts the header from the rows under it, on the column and on the rail: it does unless this says
+    /// no. The lines over the pinned rows and the footer are not told by it.
+    public var headerDivider: Bool?
 
     /// A style that sets what it is given of `width`, `collapsedWidth`, `rowHeight`, `childRowHeight`, `shape`,
-    /// `horizontalPadding`, `iconSize`, `collapsedIconSize`, `iconGap`, `childIndent`, `guideWidth`, `markerSize` and
-    /// `columnMarker`.
+    /// `horizontalPadding`, `iconSize`, `collapsedIconSize`, `iconGap`, `childIndent`, `guideWidth`, `markerSize`,
+    /// `columnMarker` and `headerDivider`.
     public init(
         width: CGFloat? = nil,
         collapsedWidth: CGFloat? = nil,
@@ -46,7 +49,8 @@ public struct PantrixSidebarStyle: PantrixStyleKey {
         childIndent: CGFloat? = nil,
         guideWidth: CGFloat? = nil,
         markerSize: CGFloat? = nil,
-        columnMarker: Bool? = nil
+        columnMarker: Bool? = nil,
+        headerDivider: Bool? = nil
     ) {
         self.width = width
         self.collapsedWidth = collapsedWidth
@@ -61,6 +65,7 @@ public struct PantrixSidebarStyle: PantrixStyleKey {
         self.guideWidth = guideWidth
         self.markerSize = markerSize
         self.columnMarker = columnMarker
+        self.headerDivider = headerDivider
     }
 
     public static let name = "sidebar"
@@ -95,7 +100,8 @@ public struct PantrixSidebarStyle: PantrixStyleKey {
             childIndent: overrides.dimension("sidebar.childIndent"),
             guideWidth: overrides.dimension("sidebar.guideWidth"),
             markerSize: overrides.dimension("sidebar.markerSize"),
-            columnMarker: overrides.flag("sidebar.columnMarker")
+            columnMarker: overrides.flag("sidebar.columnMarker"),
+            headerDivider: overrides.flag("sidebar.headerDivider")
         )
     }
 
@@ -113,7 +119,8 @@ public struct PantrixSidebarStyle: PantrixStyleKey {
             childIndent: other?.childIndent ?? childIndent,
             guideWidth: other?.guideWidth ?? guideWidth,
             markerSize: other?.markerSize ?? markerSize,
-            columnMarker: other?.columnMarker ?? columnMarker
+            columnMarker: other?.columnMarker ?? columnMarker,
+            headerDivider: other?.headerDivider ?? headerDivider
         )
     }
 

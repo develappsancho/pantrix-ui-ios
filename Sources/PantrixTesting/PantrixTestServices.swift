@@ -124,15 +124,44 @@ public struct PantrixSharedText: Hashable, Sendable {
     }
 }
 
-/// Keeps the texts a screen shares, without a sheet.
+/// The files a screen shared at once.
+public struct PantrixSharedFiles: Hashable, Sendable {
+    /// The files themselves.
+    public var files: [PantrixFile]
+    /// What was said beside them, or nil for nothing.
+    public var text: String?
+    /// What they were about, or nil for nothing: a mail's subject.
+    public var title: String?
+
+    /// - Parameters:
+    ///   - files: The files themselves.
+    ///   - text: What was said beside them, or nil for nothing.
+    ///   - title: What they were about, or nil for nothing.
+    public init(files: [PantrixFile], text: String? = nil, title: String? = nil) {
+        self.files = files
+        self.text = text
+        self.title = title
+    }
+}
+
+/// Keeps the texts and the files a screen shares, without a sheet.
 public final class PantrixTestShareSheet: PantrixShareSheet {
     /// How the sharing ends.
     public var result: PantrixShareResult
+    /// Whether the sheet takes files. One that does not ends in failure for them, whatever `result` is.
+    public let takesFiles: Bool
     /// Every text that was to be shared, the first first.
     public private(set) var shared: [PantrixSharedText] = []
+    /// The files that were to be shared, those of one sheet together, the first first.
+    public private(set) var sharedFiles: [PantrixSharedFiles] = []
 
-    /// - Parameter result: How the sharing ends: the text is shared unless told.
-    nonisolated public init(result: PantrixShareResult = .shared) { self.result = result }
+    /// - Parameters:
+    ///   - result: How the sharing ends: it is shared unless told.
+    ///   - takesFiles: Whether the sheet takes files.
+    nonisolated public init(result: PantrixShareResult = .shared, takesFiles: Bool = true) {
+        self.result = result
+        self.takesFiles = takesFiles
+    }
 
     /// Keeps a text.
     ///
@@ -142,6 +171,20 @@ public final class PantrixTestShareSheet: PantrixShareSheet {
     /// - Returns: The result the test gave.
     public func share(_ text: String, title: String?) async -> PantrixShareResult {
         shared.append(PantrixSharedText(text, title: title))
+        return result
+    }
+
+    /// Keeps some files.
+    ///
+    /// - Parameters:
+    ///   - files: The files, one at the least.
+    ///   - text: What is said beside them, or nil for nothing.
+    ///   - title: What they are about, or nil for nothing.
+    /// - Returns: The result the test gave, or failure where the sheet takes no files.
+    public func share(files: [PantrixFile], text: String?, title: String?) async -> PantrixShareResult {
+        files.checkThereIsOne()
+        guard takesFiles else { return .failed }
+        sharedFiles.append(PantrixSharedFiles(files: files, text: text, title: title))
         return result
     }
 }

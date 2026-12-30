@@ -26,8 +26,8 @@ public struct PantrixSwitchButton: View {
 
     /// - Parameters:
     ///   - checked: Whether the switch is on.
-    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
-    ///     disabled.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press, no focus and no finger's room, and
+    ///     is not drawn as disabled.
     ///   - label: The text beside the track: part of the target, and the switch's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the value is wrong: the supporting text turns to the danger role.
@@ -154,6 +154,28 @@ public struct PantrixSwitchButton: View {
         around.theme.haptics.perform(isOn ? .toggleOn : .toggleOff)
         around.track("SwitchButton", "toggle", tag: tag, props: ["checked": "\(isOn)"])
         checked.wrappedValue = isOn
+    }
+}
+
+/// A switch's track by itself, in the theme's colours, for a row of a list that is the switch as a whole: the row takes
+/// the press and says what it is.
+struct SwitchMark: View {
+    private var around = Surroundings()
+    private let isOn: Bool
+
+    init(isOn: Bool) { self.isOn = isOn }
+
+    var body: some View {
+        let theme = around.theme
+        let style = theme.style(PantrixSwitchStyle.self)
+        let isLight = style.thumbAlwaysLight == true
+        SwitchTrack(
+            isOn: isOn,
+            isReadOnly: true,
+            paint: SwitchPaint(nil, in: theme.colors, isLight: isLight, isEnabled: around.isEnabled),
+            style: style,
+            state: PressState()
+        ) { _ in }
     }
 }
 

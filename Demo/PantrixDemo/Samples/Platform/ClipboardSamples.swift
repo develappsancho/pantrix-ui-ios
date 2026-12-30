@@ -20,6 +20,8 @@ import SwiftUI
 ///   Where it is `nil` the screen offers to copy instead. `share(_:title:)` says what came of it as a
 ///   `PantrixShareResult`; the title is what the sheet shows over the apps, and a mail's subject.
 ///   `.environment(\.pantrixShareSheet, …)` gives a test or a preview another sheet, or none.
+/// - **Sending a file.** `share(files:text:title:)` hands pictures and files (`PantrixFile`) over with a text beside
+///   them. `takesFiles` says whether the sheet does: the system's does.
 enum ClipboardSamples: DemoSamples {
     static let api = [
         "PantrixClipboard", "EnvironmentValues.pantrixClipboard", "PantrixSystemClipboard", "PantrixClipboardTraits",
@@ -30,7 +32,8 @@ enum ClipboardSamples: DemoSamples {
         DemoExample("Copying a text") { ClipboardCopyTextSample() },
         DemoExample("Pasting from the clipboard") { ClipboardPasteSample() },
         DemoExample("A clipboard that cannot be written") { ClipboardNotWritableSample() },
-        DemoExample("Sending to another app") { ClipboardShareSample() }
+        DemoExample("Sending to another app") { ClipboardShareSample() },
+        DemoExample("Sending a file") { ClipboardShareFileSample() }
     ]
 }
 
@@ -150,6 +153,38 @@ private struct ClipboardShareSample: View {
             tagKey: "no_sheet"
         )
         ShareOrCopy().environment(\.pantrixShareSheet, hasNoSheet ? nil : sheet)
+    }
+}
+
+/// Sending a file with a text beside it: a small table the app makes itself, as a `PantrixFile`. Where there is no
+/// share sheet, or it takes no files (`takesFiles`), the button keeps the file (`pantrixFileSaver`).
+private struct ClipboardShareFileSample: View {
+    private static let file = PantrixFile(
+        name: "order-4821.csv",
+        data: Data("Product,Count\nNotebook,3\nPen,12\n".utf8)
+    )
+
+    @Environment(\.pantrixShareSheet) private var sheet
+    @Environment(\.pantrixFileSaver) private var saver
+    @Environment(\.exampleLog) private var log
+
+    var body: some View {
+        if let sheet, sheet.takesFiles {
+            PantrixButton(String(localized: "Send the order"), tagKey: "send_file") {
+                Task {
+                    let result = await sheet.share(
+                        files: [Self.file],
+                        text: String(localized: "Order 4821 is attached."),
+                        title: String(localized: "Order 4821")
+                    )
+                    log(String(localized: "File: \("\(result)")"))
+                }
+            }
+        } else {
+            PantrixButton(String(localized: "Keep the order"), variant: .outline, tagKey: "save_file") {
+                Task { if let result = await saver?.save(Self.file) { log(String(localized: "File: \("\(result)")")) } }
+            }
+        }
     }
 }
 

@@ -2,7 +2,7 @@ Bir kez verilen satırlardan bir çubuk grafiği: satırların adını verdiği 
 
 Serilerinin hepsi çubuk olan ve hepsi aynı satırlardan okunan bir `PantrixChart`'ın kısa yazılışıdır. Eksenler, lejant, tooltip, durum, klavye ve VoiceOver "Chart" sayfasında anlatıldığı gibidir.
 
-- **Yan yana ya da yığılı.** Bir yerin çubukları yan yana durur; `stacking` verilince üst üste biner, `values`'ın sırasıyla. Yan yana, her yerde karşılaştırılan birkaç değere uyar; yığılı, bir bütünün parçalarına: bütün de okunur. Yığının tooltip'i değerlerin ardından toplamı yazar.
+- **Yan yana ya da yığılı.** Bir yerin çubukları yan yana durur; `stacking` verilince üst üste biner, `values`'ın sırasıyla. Yan yana, her yerde karşılaştırılan birkaç değere uyar; yığılı, bir bütünün parçalarına: bütün de okunur. Yığının tooltip'i değerlerin ardından toplamı yazar. `PantrixChartStyle(stackGap:)` parçaların arasına boşluk koyar: renkleri ayırt edemeyen bir göz de onları ayırır.
 - **Paylar.** `stacking: .percent` her yığını yüzde yüz sayar: bütün değil, parçaların payı okunur. Eksen yüzde yazar, tooltip her değerin yanına payını ekler, etiket payı yazar.
 - **Sıfır.** Çubuk grafiğinin değer ekseni sıfırdan başlar: bir çubuğun boyu miktar olarak okunur. Sıfırın altındaki değer sıfırdan aşağı iner; yığında, aşağı inen ötekilerin altına.
 - **Bant.** Her yerin, grafiğin genişliğinden bir bandı vardır ve çubukları o bandın ortasında durur. Bir çubuk, ne kadar yeri olursa olsun belli bir genişliği aşmaz (`PantrixChartStyle(barMaxWidth:)`); dar yerde çubuklar incelir.
@@ -19,7 +19,7 @@ En yalın hâli: satırlar, satırın yerini veren `x` ve tek bir değer. Tek se
 İmleci bir ayın üstüne getir ya da aya dokun: ayın bandı gölgelenir ve tooltip o ayın satışını yazar.
 
 ## BarChartStacked: Yan yana ya da yığılı
-Üç satış kanalı, her ay yan yana: her ayda hangisinin önde olduğu okunur. Anahtarı çevir: çubuklar üst üste biner (`stacking`) ve her ayın toplamı da okunur; kanalların payı renklerden görülür.
+Üç satış kanalı, her ay yan yana: her ayda hangisinin önde olduğu okunur. Anahtarı çevir: çubuklar üst üste biner (`stacking`) ve her ayın toplamı da okunur; kanalların payı renklerden görülür. Parçaların arasında 2 punto boşluk var (`PantrixChartStyle`'ın `stackGap`'i): verilmezse birbirine değerler.
 
 Lejanttaki bir ada bas: kanal çıkar, kalan çubuklar genişler ya da yığın alçalır.
 

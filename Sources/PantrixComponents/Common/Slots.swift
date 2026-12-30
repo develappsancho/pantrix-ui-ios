@@ -25,6 +25,10 @@ package func emptySlot<First, Second>(_ first: First, _ second: Second) -> Empty
 @usableFromInline
 package func noSlot<Value>(_ value: Value) -> AnyView? { nil }
 
+/// The same for a slot that is told two values.
+@usableFromInline
+package func noSlot<First, Second>(_ first: First, _ second: Second) -> AnyView? { nil }
+
 /// Builds what stands in a slot that is told a value of the caller's own type, such as a table's row: views as
 /// `ViewBuilder` takes them, and one type whatever they are, so that the slot can be left out.
 @resultBuilder

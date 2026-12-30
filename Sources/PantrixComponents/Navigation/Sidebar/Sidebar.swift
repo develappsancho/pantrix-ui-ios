@@ -70,7 +70,7 @@ public struct PantrixSidebar<Header: View, Footer: View>: View {
     ///   - tagKey: The sidebar's automation key: it is `Sidebar_<tagKey>`, its destinations `Item_<key>` inside it and
     ///     its sections `Section_<key>`.
     ///   - header: What stands over the rows, given whether the sidebar is a rail: the app's name, a picker of the
-    ///     workspace.
+    ///     workspace. A line sets it off, unless the style's `headerDivider` says no.
     ///   - footer: What stands under them, given the same: who is signed in.
     public init(
         groups: [PantrixSidebarGroup],
@@ -151,7 +151,7 @@ public struct PantrixSidebar<Header: View, Footer: View>: View {
         VStack(spacing: 0) {
             if Header.self != EmptyView.self {
                 header(isRail).environment(\.pantrixContentColor, look.paint.slots)
-                PantrixDivider(color: look.paint.divider)
+                if look.style.headerDivider != false { PantrixDivider(color: look.paint.divider) }
             }
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 0) { rows(look, isRail) }

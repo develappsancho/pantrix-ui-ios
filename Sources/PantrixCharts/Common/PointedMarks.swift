@@ -65,6 +65,8 @@ struct MarkStop: Identifiable {
     let box: CGRect
     let said: String
     let selection: PantrixChartSelection
+    /// Whether a screen reader is told that it is one of those that are meant.
+    var isSelected = false
 }
 
 /// What a tooltip shows of a part of a chart.

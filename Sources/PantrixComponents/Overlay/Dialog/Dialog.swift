@@ -230,7 +230,7 @@ struct DialogCard<Actions: View, Content: View>: View {
     }
 
     private var text: some View {
-        HuggingScroll {
+        HuggingScroll(reach: EdgeInsets(all: theme.platform.focusRingReach)) {
             VStack(alignment: .leading, spacing: theme.spacing.lg) {
                 if let message = head.message {
                     PantrixText(message, style: theme.typography.body, color: paint.message)

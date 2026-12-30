@@ -40,6 +40,9 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
     public var accentInset: CGFloat?
     /// How round the mark's two corners away from the edge are.
     public var accentCorner: CGFloat?
+    /// The least height of a group's heading, where the table's `rowGroup` gives its rows one: the `rowMinHeight`
+    /// unless set. A table whose rows are tall gives a lower one, so that a heading does not weigh as much as a row.
+    public var groupMinHeight: CGFloat?
     /// Whether the table takes all of the height it is given where its rows need less of it: the room is left under the
     /// last row, and the footer stands at the table's foot. Unless set, the table is as tall as its rows.
     public var fillsHeight: Bool?
@@ -47,7 +50,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
     /// A style that sets what it is given of `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`,
     /// `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`,
     /// `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`,
-    /// `accentCorner` and `fillsHeight`.
+    /// `accentCorner`, `groupMinHeight` and `fillsHeight`.
     public init(
         shape: PantrixShapeSpec? = nil,
         headerMinHeight: CGFloat? = nil,
@@ -67,6 +70,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
         accentWidth: CGFloat? = nil,
         accentInset: CGFloat? = nil,
         accentCorner: CGFloat? = nil,
+        groupMinHeight: CGFloat? = nil,
         fillsHeight: Bool? = nil
     ) {
         self.shape = shape
@@ -87,6 +91,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
         self.accentWidth = accentWidth
         self.accentInset = accentInset
         self.accentCorner = accentCorner
+        self.groupMinHeight = groupMinHeight
         self.fillsHeight = fillsHeight
     }
 
@@ -128,6 +133,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
             accentWidth: overrides.dimension("dataTable.accentWidth"),
             accentInset: overrides.dimension("dataTable.accentInset"),
             accentCorner: overrides.dimension("dataTable.accentCorner"),
+            groupMinHeight: overrides.dimension("dataTable.groupMinHeight"),
             fillsHeight: overrides.flag("dataTable.fillsHeight")
         )
     }
@@ -152,6 +158,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
             accentWidth: other?.accentWidth ?? accentWidth,
             accentInset: other?.accentInset ?? accentInset,
             accentCorner: other?.accentCorner ?? accentCorner,
+            groupMinHeight: other?.groupMinHeight ?? groupMinHeight,
             fillsHeight: other?.fillsHeight ?? fillsHeight
         )
     }
@@ -166,6 +173,7 @@ public struct PantrixDataTableStyle: PantrixStyleKey {
         style.cellVerticalPadding = cellVerticalPadding.scaled(by: scale)
         style.columnMinWidth = columnMinWidth.scaled(by: scale)
         style.edgePadding = edgePadding.scaled(by: scale)
+        style.groupMinHeight = groupMinHeight.scaled(by: scale)
         return style
     }
 }
@@ -264,9 +272,14 @@ struct DataTablePaint: Hashable {
         cellFrame = isOnAGround ? theme.primary.color : content
     }
 
-    var pairs: [PantrixContrastPair] {
+    /// - Parameter isGrouped: Whether the table has the headings of groups, which are written on the stripe.
+    func pairs(isGrouped: Bool) -> [PantrixContrastPair] {
         let ground = container ?? .clear
-        return [
+        // A stripe is a tint, which is measured over what the theme is drawn on.
+        let headings =
+            isGrouped && container == nil
+            ? [PantrixContrastPair("quiet text on stripe", quiet, on: stripe, need: .text)] : []
+        return headings + [
             .init("content on container", ink, on: ground, need: .text),
             .init("quiet text on container", quiet, on: ground, need: .text),
             .init("headerContent on headerContainer", headerInk, on: header ?? ground, need: .text),

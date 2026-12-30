@@ -6,3 +6,7 @@
 "%@: No problems" = "%@: Sorunsuz";
 "Status of the last two weeks" = "Son iki haftanın durumu";
 "last-thirty-days" = "son-otuz-gun";
+"Day %lld: %lld of 24 places taken" = "%1$lld. gün: 24 yerin %2$lld'i dolu";
+"How full the next two weeks are" = "Gelecek iki haftanın doluluğu";
+"This week" = "Bu hafta";
+"Next week" = "Gelecek hafta";

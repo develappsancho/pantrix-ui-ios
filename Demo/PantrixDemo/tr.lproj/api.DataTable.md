@@ -12,6 +12,9 @@ Kolonlar en dar hâlleriyle sığmıyorsa tablo yana kayar, bir kenara sabitlene
 > With a keyboard attached the rows are a stop of their own while there is something to scroll: the arrows scroll them by a row and the columns by a step, Page Up and Page Down by what is in view, and Home and End go to the first row and to the last. A cell the focus comes to out of sight is scrolled to.
 Bağlı bir klavyede, kaydırılacak bir şey varken satırların kendisi bir duraktır: oklar satırları birer satır, kolonları birer adım kaydırır, Page Up ile Page Down görünen kadar, Home ile End ilk ve son satıra gider. Odağın geldiği görünmeyen bir hücreye tablo kayar.
 
+> Rows that fall into groups, by a state, a day or a level, have a heading over each: `rowGroup` says which `PantrixDataTableGroup` a row is in, and the heading stands over the first of the rows that follow one another in it, across the columns. The rows are the caller's to put in order, their groups together first. A heading is no row: it is not chosen, pressed or counted.
+Bir duruma, bir güne ya da bir düzeye göre gruplara ayrılan satırların her grubunun üstünde bir başlık vardır: bir satırın hangi `PantrixDataTableGroup`'ta olduğunu `rowGroup` söyler; başlık o grupta art arda gelen satırların ilkinin üstünde, sütunlar boyunca durur. Satırları sıralamak çağırana düşer: önce grupları bir araya gelecek biçimde. Başlık bir satır değildir: seçilmez, basılmaz, sayılmaz.
+
 ### colors
 
 > The table's own colours, in place of the theme's.
@@ -164,8 +167,8 @@ Bu tablonun, temanın `PantrixDataTableStyle`'ında yaptığı değişiklikler.
 
 ### tagKey
 
-> The table's automation key: it is `DataTable_<tagKey>`, and in it a header is `Header_<column>`, a row `Row_<row>`, a cell `Cell_<row>/<column>`, a row's box `Select_<row>`, its chevron `Toggle_<row>` and what it opens `Detail_<row>`.
-Tablonun otomasyon anahtarı: tablo `DataTable_<tagKey>` olur; içinde bir başlık `Header_<column>`, bir satır `Row_<row>`, bir hücre `Cell_<row>/<column>`, bir satırın kutusu `Select_<row>`, oku `Toggle_<row>` ve açtığı şey `Detail_<row>` olur.
+> The table's automation key: it is `DataTable_<tagKey>`, and in it a header is `Header_<column>`, a row `Row_<row>`, a cell `Cell_<row>/<column>`, a row's box `Select_<row>`, its chevron `Toggle_<row>`, what it opens `Detail_<row>` and a group's heading `Group_<group>`.
+Tablonun otomasyon anahtarı: tablo `DataTable_<tagKey>` olur; içinde bir başlık `Header_<column>`, bir satır `Row_<row>`, bir hücre `Cell_<row>/<column>`, bir satırın kutusu `Select_<row>`, oku `Toggle_<row>`, açtığı şey `Detail_<row>` ve bir grubun başlığı `Group_<group>` olur.
 
 ### toolbar
 
@@ -176,6 +179,16 @@ Tablonun kenarının içinde, başlığın üstünde duran şey: bir başlık, b
 
 > How much is drawn around the rows.
 Satırların çevresine ne kadar çizildiği.
+
+### rowGroup
+
+> The group a row is in, or nil for a row in none: each run of rows in one group has the group's heading over it. Rows in no group stand under no heading of their own, and go first, or they are read as the last group's.
+Bir satırın içinde olduğu grup, hiçbirinde değilse nil: aynı grupta art arda gelen satırların üstünde grubun başlığı durur. Grupsuz satırların kendi başlığı yoktur; en başa konur, yoksa son grubun satırları gibi okunurlar.
+
+### groupHeader
+
+> What a group's heading shows, in place of its name and count: it is given the group and the rows under the heading, and is read as a heading as they are.
+Bir grubun başlığının, adı ve sayısı yerine gösterdiği: ona grup ve başlığın altındaki satırlar verilir, onlar gibi bir başlık olarak okunur.
 
 ## PantrixDataTableColumn
 
@@ -609,8 +622,8 @@ Satırın, tablonun `rowKey`'inin verdiği biçimde anahtarı.
 > `PantrixDataTable`'s geometry: the height of its header and rows, the room in its cells, the lines and the edge.
 `PantrixDataTable`'ın geometrisi: başlığının ve satırlarının yüksekliği, hücrelerindeki boşluk, çizgiler ve kenar.
 
-> A style that sets what it is given of `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`, `accentCorner` and `fillsHeight`.
-Şunlardan verilenleri belirleyen bir stil: `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`, `accentCorner` ve `fillsHeight`.
+> A style that sets what it is given of `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`, `accentCorner`, `groupMinHeight` and `fillsHeight`.
+Şunlardan verilenleri belirleyen bir stil: `shape`, `headerMinHeight`, `rowMinHeight`, `cellPadding`, `cellVerticalPadding`, `columnMinWidth`, `sortIconSize`, `borderWidth`, `compactWidth`, `expander`, `edgePadding`, `rowDash`, `sortMark`, `sortArrowPlace`, `expanderChevron`, `accentWidth`, `accentInset`, `accentCorner`, `groupMinHeight` ve `fillsHeight`.
 
 ### shape
 
@@ -697,6 +710,11 @@ Satırlarına daha azı yetse de tablonun verilen yüksekliğin tamamını kapla
 > The rooms, the heights of the rows and the least width of a column follow the density. The arrow, the lines, the mark and the width a list begins at do not.
 Boşluklar, satırların yükseklikleri ve bir kolonun en az genişliği yoğunluğa uyar. Ok, çizgiler, işaret ve listenin başladığı genişlik uymaz.
 
+### groupMinHeight
+
+> The least height of a group's heading, where the table's `rowGroup` gives its rows one: the `rowMinHeight` unless set. A table whose rows are tall gives a lower one, so that a heading does not weigh as much as a row.
+Tablonun `rowGroup`'u satırlarına bir grup veriyorsa, bir grubun başlığının en az yüksekliği: verilmezse `rowMinHeight`. Satırları yüksek bir tablo daha alçağını verir; böylece bir başlık bir satır kadar ağır durmaz.
+
 ## PantrixDataTableColors
 
 > What a `PantrixDataTable` is painted with, for a table that does not take the theme's colours: a colour that is set is used, and one that is left out stays the theme's.
@@ -764,3 +782,29 @@ Satırın, tablonun `rowKey`'inin verdiği biçimde anahtarı.
 
 > The table's columns.
 Tablonun kolonları.
+
+## PantrixDataTableGroup
+
+> A group of rows of a `PantrixDataTable`, as its `rowGroup` names it for each of them: what the heading over them says.
+Bir `PantrixDataTable`'ın satırlarının bir grubu, `rowGroup`'un her satır için söylediği gibi: üstlerindeki başlığın ne dediği.
+
+### key
+
+> What tells the group from the others, the same in every language: rows that follow one another with one key stand under one heading, and the heading's automation key is `Group_<key>`.
+Grubu ötekilerden ayıran, her dilde aynı olan: anahtarı aynı, art arda gelen satırlar tek bir başlığın altında durur ve başlığın otomasyon anahtarı `Group_<key>` olur.
+
+> What tells the group from the others, the same in every language.
+Grubu ötekilerden ayıran, her dilde aynı olan.
+
+### header
+
+> The group's name, as the heading writes it.
+Grubun, başlığın yazdığı adı.
+
+### count
+
+> How many there are in the group, written after its name in the theme's digits, or nil for none. It is the caller's to say: the rows a table is given may be one page of them.
+Grupta kaç tane olduğu; adından sonra temanın rakamlarıyla yazılır, hiç yazılmaması için nil. Bunu çağıran söyler: tabloya verilen satırlar onların tek bir sayfası olabilir.
+
+> How many there are in the group, or nil to write none.
+Grupta kaç tane olduğu, ya da yazılmaması için nil.

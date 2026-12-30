@@ -28,6 +28,11 @@ import SwiftUI
 /// `PantrixDataTableLayout.auto` narrower than the style's `compactWidth` is a list of records: each row a block, a
 /// column's name before each of its values, and the names of the columns that sort in a strip over them.
 ///
+/// Rows that fall into groups, by a state, a day or a level, have a heading over each: `rowGroup` says which
+/// `PantrixDataTableGroup` a row is in, and the heading stands over the first of the rows that follow one another in
+/// it, across the columns. The rows are the caller's to put in order, their groups together first. A heading is no row:
+/// it is not chosen, pressed or counted.
+///
 /// With a keyboard attached the rows are a stop of their own while there is something to scroll: the arrows scroll them
 /// by a row and the columns by a step, Page Up and Page Down by what is in view, and Home and End go to the first row
 /// and to the last. A cell the focus comes to out of sight is scrolled to.
@@ -76,15 +81,20 @@ public struct PantrixDataTable<Row>: View {
     ///     `headerTextStyle`.
     ///   - rowAccent: What the mark at a row's start edge means, or nil for a row without one. A screen reader is told
     ///     nothing of it: what it means stands in the row as words too.
+    ///   - rowGroup: The group a row is in, or nil for a row in none: each run of rows in one group has the group's
+    ///     heading over it. Rows in no group stand under no heading of their own, and go first, or they are read as the
+    ///     last group's.
     ///   - tagKey: The table's automation key: it is `DataTable_<tagKey>`, and in it a header is `Header_<column>`, a
-    ///     row `Row_<row>`, a cell `Cell_<row>/<column>`, a row's box `Select_<row>`, its chevron `Toggle_<row>` and
-    ///     what it opens `Detail_<row>`.
+    ///     row `Row_<row>`, a cell `Cell_<row>/<column>`, a row's box `Select_<row>`, its chevron `Toggle_<row>`,
+    ///     what it opens `Detail_<row>` and a group's heading `Group_<group>`.
     ///   - onRowClick: Runs with a row that was pressed. It makes every row a button.
     ///   - rowDetail: What an open row shows under itself, as wide as the table.
     ///   - empty: What a table without rows shows in their place: the theme's words for it unless given.
     ///   - toolbar: What stands over the header inside the table's edge: a title, a search field.
     ///   - footer: What stands under the rows inside the table's edge: a `PantrixPagination`, a count.
     ///   - listContent: What a record of the list shows, in place of its columns' names and values.
+    ///   - groupHeader: What a group's heading shows, in place of its name and count: it is given the group and the
+    ///     rows under the heading, and is read as a heading as they are.
     public init<Empty: View, Toolbar: View, Footer: View>(
         rows: [Row],
         columns: [PantrixDataTableColumn<Row>],
@@ -112,19 +122,22 @@ public struct PantrixDataTable<Row>: View {
         rowFill: ((Row) -> Color?)? = nil,
         sortedHeaderTextStyle: PantrixTextStyle? = nil,
         rowAccent: ((Row) -> PantrixDataTableTone?)? = nil,
+        rowGroup: ((Row) -> PantrixDataTableGroup?)? = nil,
         tagKey: String? = nil,
         onRowClick: ((Row) -> Void)? = nil,
         @PantrixSlotBuilder rowDetail: @escaping (Row) -> AnyView? = noSlot,
         @ViewBuilder empty: @escaping () -> Empty = { EmptyView() },
         @ViewBuilder toolbar: @escaping () -> Toolbar = { EmptyView() },
         @ViewBuilder footer: @escaping () -> Footer = { EmptyView() },
-        @PantrixSlotBuilder listContent: @escaping (Row) -> AnyView? = noSlot
+        @PantrixSlotBuilder listContent: @escaping (Row) -> AnyView? = noSlot,
+        @PantrixSlotBuilder groupHeader: @escaping (_ group: PantrixDataTableGroup, _ rows: [Row]) -> AnyView? = noSlot
     ) {
         precondition(Set(columns.map(\.key)).count == columns.count, "No two columns of a table have one key.")
         precondition(
             rowKey != nil || selected == nil && expanded == nil,
             "Rows that are chosen or opened are told apart by their keys: give the table a rowKey."
         )
+        let groups = GroupRun.runs(of: rows, in: rowGroup)
         table = TableContent(
             rows: rows,
             keys: rowKey.map { rows.map($0) } ?? rows.indices.map(String.init),
@@ -137,7 +150,9 @@ public struct PantrixDataTable<Row>: View {
             accent: rowAccent,
             press: onRowClick,
             detail: rows.first.flatMap(rowDetail) == nil ? nil : rowDetail,
-            record: rows.first.flatMap(listContent) == nil ? nil : listContent
+            record: rows.first.flatMap(listContent) == nil ? nil : listContent,
+            groups: groups,
+            groupHeader: groups.values.first.flatMap { groupHeader($0.group, $0.rows) } == nil ? nil : groupHeader
         )
         options = TableOptions(
             sort: sort,
@@ -196,7 +211,7 @@ public struct PantrixDataTable<Row>: View {
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
         .accessibilityElement(children: .contain)
-        .checkContrast("DataTable") { look.paint.pairs }
+        .checkContrast("DataTable") { [isGrouped = !table.groups.isEmpty] in look.paint.pairs(isGrouped: isGrouped) }
         .pantrixTestTag(look.tag)
     }
 
@@ -249,9 +264,7 @@ public struct PantrixDataTable<Row>: View {
     /// How wide what a column that fits its content holds is: worked out at once where that is plain text, and measured
     /// where the cells are the caller's own.
     private func fits(_ column: PantrixDataTableColumn<Row>, _ look: TableLook) -> CGFloat {
-        let header = CodeType(look.sortedHeaderType, for: typeSize).width(of: column.header)
-        let arrow = column.sorts ? look.sortIconSize + 4 : 0
-        var widest = header + arrow
+        var widest = headerWidth(column, look)
         if let words = column.words {
             let type = CodeType(look.theme.typography.label, for: typeSize)
             for row in table.rows where (column.span?(row) ?? 1) <= 1 {
@@ -261,6 +274,23 @@ public struct PantrixDataTable<Row>: View {
             widest = max(widest, fitted[column.key] ?? 0)
         }
         return widest + (look.style.cellPadding ?? 0) * 2
+    }
+
+    /// How wide a column's header is, whether the rows are in its order or not: in either of its types, the wider of
+    /// which is not the same in every design, with the arrow, and after that the last place in the order where several
+    /// columns can make it. So a column keeps its width as the order changes, and its name is never cut.
+    private func headerWidth(_ column: PantrixDataTableColumn<Row>, _ look: TableLook) -> CGFloat {
+        let types = look.theme.typography
+        let names = [look.headerType, look.sortedHeaderType].map {
+            CodeType($0, for: typeSize).width(of: column.header)
+        }
+        let subtitle = column.subtitle.map { CodeType(types.caption, for: typeSize).width(of: $0) } ?? 0
+        let name = max(names.max() ?? 0, subtitle)
+        guard column.sorts else { return name }
+        let isAmongSeveral = options.multiSort || (options.sort?.wrappedValue.count ?? 0) > 1
+        let last = look.theme.strings.number(table.columns.count(where: \.sorts))
+        let place = isAmongSeveral ? CodeType(types.footnote, for: typeSize).width(of: last) : 0
+        return name + arrowGap + look.sortIconSize + place
     }
 
     /// What stands over the header or under the rows, inside the table's edge, with a cell's room at its sides.
@@ -345,6 +375,9 @@ struct TableContent<Row> {
     let press: ((Row) -> Void)?
     let detail: ((Row) -> AnyView?)?
     let record: ((Row) -> AnyView?)?
+    /// The runs of rows in one group, each by the place of its first row: where a heading stands.
+    let groups: [Int: GroupRun<Row>]
+    let groupHeader: ((PantrixDataTableGroup, [Row]) -> AnyView?)?
 
     /// Whether there are too many rows to build at once.
     var isLong: Bool { rows.count > 100 }
@@ -364,7 +397,8 @@ struct TableContent<Row> {
             tone: tone?(row),
             fill: fill?(row),
             accent: accent?(row),
-            chosen: options.selectedCell?.row == key ? options.selectedCell?.column : nil
+            chosen: options.selectedCell?.row == key ? options.selectedCell?.column : nil,
+            isLined: index > 0 || groups[index] != nil
         )
     }
 
@@ -429,6 +463,9 @@ struct RowAt {
     let accent: PantrixDataTableTone?
     /// The key of the column whose cell in the row is the chosen one.
     let chosen: String?
+    /// Whether a line parts the row from what stands over it: every row but the first, and the first one too under the
+    /// heading of its group.
+    let isLined: Bool
 }
 
 /// Measures the cells of the columns that fit what the caller draws in them: each is made once more, out of sight.

@@ -39,6 +39,20 @@ tags:
 - runFlow:
     file: ../../subflows/example.yaml
     env:
+      KEY: "statustrackerpartlyfull"
+# The line goes to the next week with a press.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "SegmentButton_week.Segment_next"
+- tapOn:
+    id: "SegmentButton_week.Segment_next"
+- assertVisible:
+    id: "StatusTracker_partly_full.Block_8"
+    selected: true
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
       KEY: "statustrackerownlook"
 - runFlow:
     file: ../../subflows/example.yaml

@@ -1650,8 +1650,8 @@ Bir grafiğin geometrisi: hiçbir şey söylemediğinde ne kadar yüksek olduğu
 > The rooms between the parts follow the density, the gaps between bars and between slices among them. The height, the widths of the lines, the sizes of the marks and the tooltip's corners and shadow do not: a chart's lines are as thick in a dense layout as in a roomy one.
 Parçaların arasındaki boşluklar yoğunluğu izler, çubukların ve dilimlerin arasındakiler de. Yükseklik, çizgilerin kalınlıkları, işaretlerin boyutları ve tooltip'in köşeleriyle gölgesi izlemez: bir grafiğin çizgileri sıkışık bir düzende de ferah bir düzende de aynı kalınlıktadır.
 
-> A style that sets what it is given of `height`, `lineWidth`, `markerSize`, `selectedMarkerSize`, `gridWidth`, `labelGap`, `tickSpacing`, `legendGap`, `legendItemGap`, `swatchSize`, `swatchGap`, `tooltipShape`, `tooltipHorizontalPadding`, `tooltipVerticalPadding`, `tooltipGap`, `tooltipElevation`, `barGap`, `barMaxWidth`, `barRadius`, `sliceGap`, `selectedSliceOffset`, `gaugeWidth`, `meterHeight`, `trackerHeight`, `bubbleMinSize`, `bubbleMaxSize`, `navigatorHeight`, `barBandShare`, `markLineWidth`, `markBandOpacity`, `patterns`, `nodeWidth`, `nodeGap`, `gridDash` and `areaOpacity`.
-Şunlardan verilenleri belirleyen bir stil: `height`, `lineWidth`, `markerSize`, `selectedMarkerSize`, `gridWidth`, `labelGap`, `tickSpacing`, `legendGap`, `legendItemGap`, `swatchSize`, `swatchGap`, `tooltipShape`, `tooltipHorizontalPadding`, `tooltipVerticalPadding`, `tooltipGap`, `tooltipElevation`, `barGap`, `barMaxWidth`, `barRadius`, `sliceGap`, `selectedSliceOffset`, `gaugeWidth`, `meterHeight`, `trackerHeight`, `bubbleMinSize`, `bubbleMaxSize`, `navigatorHeight`, `barBandShare`, `markLineWidth`, `markBandOpacity`, `patterns`, `nodeWidth`, `nodeGap`, `gridDash` ve `areaOpacity`.
+> A style that sets what it is given of `height`, `lineWidth`, `markerSize`, `selectedMarkerSize`, `gridWidth`, `labelGap`, `tickSpacing`, `legendGap`, `legendItemGap`, `swatchSize`, `swatchGap`, `tooltipShape`, `tooltipHorizontalPadding`, `tooltipVerticalPadding`, `tooltipGap`, `tooltipElevation`, `barGap`, `barMaxWidth`, `barRadius`, `sliceGap`, `selectedSliceOffset`, `gaugeWidth`, `meterHeight`, `trackerHeight`, `bubbleMinSize`, `bubbleMaxSize`, `navigatorHeight`, `barBandShare`, `markLineWidth`, `markBandOpacity`, `patterns`, `nodeWidth`, `nodeGap`, `gridDash`, `areaOpacity` and `stackGap`.
+Şunlardan verilenleri belirleyen bir stil: `height`, `lineWidth`, `markerSize`, `selectedMarkerSize`, `gridWidth`, `labelGap`, `tickSpacing`, `legendGap`, `legendItemGap`, `swatchSize`, `swatchGap`, `tooltipShape`, `tooltipHorizontalPadding`, `tooltipVerticalPadding`, `tooltipGap`, `tooltipElevation`, `barGap`, `barMaxWidth`, `barRadius`, `sliceGap`, `selectedSliceOffset`, `gaugeWidth`, `meterHeight`, `trackerHeight`, `bubbleMinSize`, `bubbleMaxSize`, `navigatorHeight`, `barBandShare`, `markLineWidth`, `markBandOpacity`, `patterns`, `nodeWidth`, `nodeGap`, `gridDash`, `areaOpacity` ve `stackGap`.
 
 ### height
 
@@ -1832,6 +1832,11 @@ Geçişli bir dolgunun, en güçlü olduğu yerde, çizgisinde serinin renginden
 
 > The rooms follow the density. The lines, the marks and the corners do not.
 Boşluklar yoğunluğu izler. Çizgiler, işaretler ve köşeler izlemez.
+
+### stackGap
+
+> Between two parts of a stack of bars, which lets the ground part two fills for a reader who cannot tell their colours apart: nought unless set, where the parts touch. It is taken from the part further from nought, a thin one gives less of itself, and the stack ends where it would.
+Üst üste binmiş çubukların iki parçası arasındaki boşluk; renklerini ayıramayan bir okuyucu için iki dolguyu zeminle ayırır. Verilmezse sıfırdır, parçalar birbirine değer. Boşluk sıfırdan uzak olan parçadan alınır, ince bir parça kendinden daha az verir ve yığın yine biteceği yerde biter.
 
 ## PantrixChartColors
 

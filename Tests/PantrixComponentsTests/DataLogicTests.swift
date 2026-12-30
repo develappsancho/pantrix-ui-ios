@@ -114,6 +114,18 @@ struct DataLogicTests {
         #expect(spanned.map(\.width) == [50, 130])
     }
 
+    @Test func `rows that follow one another in a group are one run`() {
+        let groups = ["a", "a", nil, "b", "a", nil]
+        let runs = GroupRun<Int>.runs(of: Array(groups.indices)) { place in
+            groups[place].map { PantrixDataTableGroup(key: $0, header: "\($0) \(place)") }
+        }
+        #expect(runs.keys.sorted() == [0, 3, 4])
+        #expect(runs[0]?.rows == [0, 1] && runs[0]?.group.header == "a 0", "as the first of them names it")
+        #expect(runs[3]?.rows == [3] && runs[4]?.rows == [4])
+        #expect(GroupRun<Int>.runs(of: [1, 2], in: nil).isEmpty)
+        #expect(GroupRun<Int>.runs(of: []) { _ in PantrixDataTableGroup(key: "a", header: "A") }.isEmpty)
+    }
+
     @Test func `a press on a header goes round its column's orders`() {
         let (up, down) = (PantrixDataTableSort("a"), PantrixDataTableSort("a", descending: true))
         let other = PantrixDataTableSort("b")

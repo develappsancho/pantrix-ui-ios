@@ -323,6 +323,12 @@ yarım kalan ya da doğrulanamayan bir şey.
     *   Ne: devre dışı alanla aynı durum: kullanıcı metni kısaltamaz, form gönderilmez. Compose Multiplatform kütüphanesinde
         de böyle.
     *   Öneri: iki kütüphanede birlikte karar verilsin; burada `readOnly` da sayılırsa yeter.
+*   [ ] **Karakterle kısayol, uygulamanın kendi `onKeyPress`'inin aldığı karakterde de çalışıyor (2026-12-30).** Yazılırken görüldü.
+    *   Nerede: `Sources/PantrixFoundation/Keyboard/TypedCharacters.swift`.
+    *   Ne: `PantrixShortcut(character: "?")` pencerenin tuşlarını dinler. Odaktaki bir görünüm aynı karakteri SwiftUI'ın
+        `onKeyPress`'iyle alırsa ikisi de çalışır: SwiftUI bir tuşun alındığını dışarıya söylemez. Metin alanlarında ve
+        kütüphanenin yazılanla gezilen bileşenlerinde olmaz.
+    *   Öneri: gören olursa bileşenlerin kullandığı haber verme (`TakenKeys`) uygulamalara da açılır.
 
 ## 2. Eşitlik
 

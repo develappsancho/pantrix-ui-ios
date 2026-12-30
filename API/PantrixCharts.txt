@@ -273,7 +273,7 @@ PantrixChartStyle.gaugeWidth | var gaugeWidth: CGFloat?
 PantrixChartStyle.gridDash | var gridDash: PantrixDividerDash?
 PantrixChartStyle.gridWidth | var gridWidth: CGFloat?
 PantrixChartStyle.height | var height: CGFloat?
-PantrixChartStyle.init(height:lineWidth:markerSize:selectedMarkerSize:gridWidth:labelGap:tickSpacing:legendGap:legendItemGap:swatchSize:swatchGap:tooltipShape:tooltipHorizontalPadding:tooltipVerticalPadding:tooltipGap:tooltipElevation:barGap:barMaxWidth:barRadius:sliceGap:selectedSliceOffset:gaugeWidth:meterHeight:trackerHeight:bubbleMinSize:bubbleMaxSize:navigatorHeight:barBandShare:markLineWidth:markBandOpacity:patterns:nodeWidth:nodeGap:gridDash:areaOpacity:) | init(height: CGFloat? = nil, lineWidth: CGFloat? = nil, markerSize: CGFloat? = nil, selectedMarkerSize: CGFloat? = nil, gridWidth: CGFloat? = nil, labelGap: CGFloat? = nil, tickSpacing: CGFloat? = nil, legendGap: CGFloat? = nil, legendItemGap: CGFloat? = nil, swatchSize: CGFloat? = nil, swatchGap: CGFloat? = nil, tooltipShape: PantrixShapeSpec? = nil, tooltipHorizontalPadding: CGFloat? = nil, tooltipVerticalPadding: CGFloat? = nil, tooltipGap: CGFloat? = nil, tooltipElevation: CGFloat? = nil, barGap: CGFloat? = nil, barMaxWidth: CGFloat? = nil, barRadius: CGFloat? = nil, sliceGap: CGFloat? = nil, selectedSliceOffset: CGFloat? = nil, gaugeWidth: CGFloat? = nil, meterHeight: CGFloat? = nil, trackerHeight: CGFloat? = nil, bubbleMinSize: CGFloat? = nil, bubbleMaxSize: CGFloat? = nil, navigatorHeight: CGFloat? = nil, barBandShare: CGFloat? = nil, markLineWidth: CGFloat? = nil, markBandOpacity: CGFloat? = nil, patterns: Bool? = nil, nodeWidth: CGFloat? = nil, nodeGap: CGFloat? = nil, gridDash: PantrixDividerDash? = nil, areaOpacity: CGFloat? = nil)
+PantrixChartStyle.init(height:lineWidth:markerSize:selectedMarkerSize:gridWidth:labelGap:tickSpacing:legendGap:legendItemGap:swatchSize:swatchGap:tooltipShape:tooltipHorizontalPadding:tooltipVerticalPadding:tooltipGap:tooltipElevation:barGap:barMaxWidth:barRadius:sliceGap:selectedSliceOffset:gaugeWidth:meterHeight:trackerHeight:bubbleMinSize:bubbleMaxSize:navigatorHeight:barBandShare:markLineWidth:markBandOpacity:patterns:nodeWidth:nodeGap:gridDash:areaOpacity:stackGap:) | init(height: CGFloat? = nil, lineWidth: CGFloat? = nil, markerSize: CGFloat? = nil, selectedMarkerSize: CGFloat? = nil, gridWidth: CGFloat? = nil, labelGap: CGFloat? = nil, tickSpacing: CGFloat? = nil, legendGap: CGFloat? = nil, legendItemGap: CGFloat? = nil, swatchSize: CGFloat? = nil, swatchGap: CGFloat? = nil, tooltipShape: PantrixShapeSpec? = nil, tooltipHorizontalPadding: CGFloat? = nil, tooltipVerticalPadding: CGFloat? = nil, tooltipGap: CGFloat? = nil, tooltipElevation: CGFloat? = nil, barGap: CGFloat? = nil, barMaxWidth: CGFloat? = nil, barRadius: CGFloat? = nil, sliceGap: CGFloat? = nil, selectedSliceOffset: CGFloat? = nil, gaugeWidth: CGFloat? = nil, meterHeight: CGFloat? = nil, trackerHeight: CGFloat? = nil, bubbleMinSize: CGFloat? = nil, bubbleMaxSize: CGFloat? = nil, navigatorHeight: CGFloat? = nil, barBandShare: CGFloat? = nil, markLineWidth: CGFloat? = nil, markBandOpacity: CGFloat? = nil, patterns: Bool? = nil, nodeWidth: CGFloat? = nil, nodeGap: CGFloat? = nil, gridDash: PantrixDividerDash? = nil, areaOpacity: CGFloat? = nil, stackGap: CGFloat? = nil)
 PantrixChartStyle.labelGap | var labelGap: CGFloat?
 PantrixChartStyle.legendGap | var legendGap: CGFloat?
 PantrixChartStyle.legendItemGap | var legendItemGap: CGFloat?
@@ -293,6 +293,7 @@ PantrixChartStyle.scaled(by:) | func scaled(by scale: CGFloat) -> PantrixChartSt
 PantrixChartStyle.selectedMarkerSize | var selectedMarkerSize: CGFloat?
 PantrixChartStyle.selectedSliceOffset | var selectedSliceOffset: CGFloat?
 PantrixChartStyle.sliceGap | var sliceGap: CGFloat?
+PantrixChartStyle.stackGap | var stackGap: CGFloat?
 PantrixChartStyle.swatchGap | var swatchGap: CGFloat?
 PantrixChartStyle.swatchSize | var swatchSize: CGFloat?
 PantrixChartStyle.tickSpacing | var tickSpacing: CGFloat?
@@ -502,10 +503,11 @@ PantrixSankeyAlign.justify | case justify
 PantrixSankeyAlign.start | case start
 PantrixSankeyChart | @MainActor struct PantrixSankeyChart
 PantrixSankeyChart.body | @MainActor var body: some View { get }
-PantrixSankeyChart.init(nodes:links:align:order:names:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(nodes: [PantrixSankeyNode], links: [PantrixSankeyLink], align: PantrixSankeyAlign = .justify, order: PantrixSankeyOrder = .untangled, names: Bool = true, tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
+PantrixSankeyChart.init(nodes:links:align:order:names:tooltip:export:state:accessibilityLabel:style:colors:labels:tagKey:onSelect:empty:) | @MainActor init<Empty>(nodes: [PantrixSankeyNode], links: [PantrixSankeyLink], align: PantrixSankeyAlign = .justify, order: PantrixSankeyOrder = .untangled, names: Bool = true, tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, labels: PantrixChartDataLabels? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View
 PantrixSankeyLink | struct PantrixSankeyLink
+PantrixSankeyLink.color | var color: Color?
 PantrixSankeyLink.from | var from: String
-PantrixSankeyLink.init(from:to:value:) | init(from: String, to: String, value: Double)
+PantrixSankeyLink.init(from:to:value:color:) | init(from: String, to: String, value: Double, color: Color? = nil)
 PantrixSankeyLink.to | var to: String
 PantrixSankeyLink.value | var value: Double
 PantrixSankeyNode | struct PantrixSankeyNode
@@ -536,12 +538,13 @@ PantrixSparklineKind.bar | case bar
 PantrixSparklineKind.line | case line
 PantrixStatusBlock | struct PantrixStatusBlock
 PantrixStatusBlock.color | var color: Color?
-PantrixStatusBlock.init(_:color:pattern:) | init(_ name: String, color: Color? = nil, pattern: PantrixChartPattern? = nil)
+PantrixStatusBlock.fraction | var fraction: Double
+PantrixStatusBlock.init(_:color:pattern:fraction:) | init(_ name: String, color: Color? = nil, pattern: PantrixChartPattern? = nil, fraction: Double = 1)
 PantrixStatusBlock.name | var name: String
 PantrixStatusBlock.pattern | var pattern: PantrixChartPattern?
 PantrixStatusTracker | @MainActor struct PantrixStatusTracker
 PantrixStatusTracker.body | @MainActor var body: some View { get }
-PantrixStatusTracker.init(blocks:caption:export:state:accessibilityLabel:style:colors:tagKey:onSelect:) | @MainActor init(blocks: [PantrixStatusBlock], caption: Bool = true, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((_ index: Int) -> Void)? = nil)
+PantrixStatusTracker.init(blocks:caption:export:state:accessibilityLabel:style:colors:highlighted:tagKey:onSelect:) | @MainActor init(blocks: [PantrixStatusBlock], caption: Bool = true, export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, highlighted: ClosedRange<Int>? = nil, tagKey: String? = nil, onSelect: ((_ index: Int) -> Void)? = nil)
 PantrixTreemap | @MainActor struct PantrixTreemap
 PantrixTreemap.body | @MainActor var body: some View { get }
 PantrixTreemap.init(items:scale:labels:legend:tooltip:export:state:accessibilityLabel:style:colors:tagKey:onSelect:empty:) | @MainActor init<Empty>(items: [PantrixTreemapItem], scale: PantrixChartColorScale? = nil, labels: PantrixChartDataLabels? = PantrixChartDataLabels(), legend: PantrixChartLegend? = PantrixChartLegend(), tooltip: PantrixChartTooltip? = PantrixChartTooltip(), export: PantrixChartExport? = nil, state: PantrixChartState? = nil, accessibilityLabel: String? = nil, style: PantrixChartStyle? = nil, colors: PantrixChartColors? = nil, tagKey: String? = nil, onSelect: ((PantrixChartPoint) -> Void)? = nil, @ViewBuilder empty: @escaping () -> Empty = { EmptyView() }) where Empty : View

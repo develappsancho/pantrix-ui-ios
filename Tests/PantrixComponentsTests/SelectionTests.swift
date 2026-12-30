@@ -90,15 +90,27 @@ struct SelectionTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
-    @Test func `a read-only row is as tall as one that is pressed`() async throws {
-        let heights = Box<[Bool: CGFloat]>([:])
+    @Test func `a control that is only read keeps no room for a finger, and one that is disabled does`() async throws {
+        let heights = Box<[String: CGFloat]>([:])
         let stage = try await Stage {
             ForEach([false, true], id: \.self) { readOnly in
-                PantrixCheckbox(checked: .constant(true), readOnly: readOnly, label: "Terms", tagKey: "\(readOnly)")
-                    .sized { heights.value[readOnly] = $0.height }
+                PantrixCheckbox(checked: .constant(true), readOnly: readOnly).sized {
+                    heights.value["checkbox \(readOnly)"] = $0.height
+                }
+                PantrixRadioButton(selected: true, readOnly: readOnly) {}.sized {
+                    heights.value["radio \(readOnly)"] = $0.height
+                }
+                PantrixSwitchButton(checked: .constant(true), readOnly: readOnly).sized {
+                    heights.value["switch \(readOnly)"] = $0.height
+                }
             }
+            PantrixCheckbox(checked: .constant(true)).disabled(true).sized { heights.value["disabled"] = $0.height }
         }
-        #expect(heights.value[true] == heights.value[false] && heights.value[true] != nil)
+        for control in ["checkbox", "radio", "switch"] {
+            #expect(heights.value["\(control) false"] ?? 0 >= 44)
+            #expect((1..<44).contains(heights.value["\(control) true"] ?? 0), "\(control) \(heights.value)")
+        }
+        #expect(heights.value["disabled"] ?? 0 >= 44)
         _ = stage
     }
 

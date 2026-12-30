@@ -13,8 +13,63 @@ Pantrix UI iOS'ta nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 ## [Yayınlanmamış]
 
+Bu sürüm Pantrix UI 1.1.0'ı izler. 1.0.2 kullanan bir uygulama olduğu gibi derlenir; yalnızca `PantrixHapticType` üzerinde
+`default`'u olmayan bir `switch`'in yeni bir değeri adlandırması gerekir.
+
+### Eklendi
+
+- `PantrixListItem` `checked` alır: bütünüyle bir anahtar ya da onay kutusu olan bir satır (`PantrixListItemControl`).
+  Neresine basılsa çevrilir, VoiceOver'a tek bir denetimdir ve başka bir ekrana götüren satırlarla aynı hizada durur.
+  `controlPosition` denetimi satırın sonuna ya da başına koyar.
+- `PantrixListItem` `supportingLeading` alır: açıklamasının önünde bir etiket, küçük bir ikon ya da bir nokta, açıklamanın ilk
+  satırıyla ortalı. İkisine yer yetmezse açıklama kesilir.
+- `PantrixDataTable` `rowGroup` alır, bir satırın içinde olduğu `PantrixDataTableGroup`'u: grubun adı ve sayısıyla bir başlık,
+  art arda gelen satırlarının üstünde kolonları boydan boya geçer; tabloda da, dar bir tablonun dönüştüğü listede de.
+  `groupHeader` başlığın içini bu ikisinin yerine çizer, `PantrixDataTableStyle`'ın `groupMinHeight`'ı onu bir satırdan alçak ya
+  da yüksek yapar.
+- `PantrixSankeyChart` `labels` alır: her düğümün saydığı miktar, adından sonra, `PantrixChartDataLabels`'ın `format`'ının
+  yazdığı gibi; örneğin bütünün payı. İkisine yer yetmezse ad kısalır, değer kalır.
+- `PantrixSankeyLink`'in `color`'ı bir akışın kendi rengidir: bandı ve tooltip'teki satırı, çıktığı düğümün rengi yerine bu
+  renktedir.
+- `PantrixStatusBlock`'un `fraction`'ı `PantrixStatusTracker`'ın bir bloğunu kısmen doldurur, tracker'ın `highlighted`'ı bir
+  aralığın bloklarının altına çizgi çizer.
+- `PantrixChartStyle`'ın `stackGap`'i yığılı çubukların parçalarını ayırır.
+- `PantrixListDetailScaffoldStyle`'ın `besideFrom`'u liste ile ayrıntının yan yana durmaya başladığı genişlik sınıfıdır: dik
+  tutulan bir tablet için `.medium`.
+- `PantrixSidebarStyle`'ın `headerDivider`'ı `PantrixSidebar`'ın başlığının altındaki çizgiyi kaldırır.
+- `EnvironmentValues.pantrixBarUpright`, bir `PantrixTopBar`'a gezinme ikonu ve eylem olarak verilenlere sistemin dikey
+  çubuğunda, iPhone Duo'nun dar sütununda durduklarını söyler: orada bir düğmenin sözleri kesilir.
+- `PantrixShareSheet` dosyaları, bir resmi de, yanlarında bir metinle verir (`share(files:text:title:)`); `takesFiles` bir
+  sayfanın dosya alıp almadığını söyler. Bir uygulamanın kendi sayfası, aldığını söyleyene kadar
+  dosya almaz. `PantrixTestShareSheet` onları `sharedFiles`'ta tutar.
+- `PantrixShortcut(character: "?")`, hangi tuşta olursa olsun yazılan karakterle bir kısayoldur: `PantrixKeycaps` onu bir
+  kapakta çizer, `onShortcut` hiçbir şeyin yazmadığı yerde çalıştırır.
+- `PantrixHapticType`'ın `keyPress`'i, uygulamanın çizdiği bir klavyenin tuşu için. Bir uygulamanın tür üzerindeki `default`'suz
+  `switch`'i onu adlandırmak zorundadır.
+- `PantrixStrings`'in `spaceKey`'i, boşluk tuşunun kapakta yazılan adı, ve bir kısayolun `keys` ile `written`'ının onun için
+  aldığı `strings`: Türkçe bir sayfa "Boşluk" yazar.
+
+### Değişti
+
+- `readOnly` olan bir `PantrixCheckbox`, `PantrixRadioButton` ve `PantrixSwitchButton` parmak için yer ayırmaz: kendisi basılan
+  bir kartın içindeki, kartın koyduğu yerde durur. Kapalı olan yerini korur.
+- `pantrix-lint`'in `UntaggedControl`'ü `checked` verilen ve `tagKey`'i olmayan bir `PantrixListItem`'ı bildirir.
+
 ### Düzeltildi
 
+- `scrollable` bir `PantrixTabs` satırı daralınca, küçülen bir pencerede ya da katlanan veya çevrilen bir cihazda, seçili
+  sekmesini görünür yerde tutar. Satırın kenarının dışında kalıyordu.
+- `PantrixDataTable`'ın `fitsContent` kolonunda, satırlar ona göre dizili olsun olmasın başlığına, alt başlığına ve birkaç
+  kolonun sırasındaki yerine yer vardır. `sortedHeaderTextStyle` daha dar olduğunda ya da okun yanına bir sayı geldiğinde başlık
+  kısalıyordu.
+- `timeWords`'ün sözleri sayılarını paketlerinin `digits`'iyle yazar. 0'dan 9'a rakamlar verilen Arapça paket "15 gün önce"yi
+  Arapçanın kendi rakamlarıyla yazıyordu.
+- iPhone Duo'nun sütununda `PantrixTopBar`'ın düğmelerini çevreleyen çizgi onların arkasındadır. Bir düğmenin köşesindeki rozetin
+  üstünden geçiyordu.
+- `pantrixDialog`, `pantrixSheet` ve `PantrixPopover`'ın gövdesi, ilk ve son denetiminin odak halkasını bütün gösterir. Kaydırma
+  alanı halkayı kenarından kesiyordu.
+- Pencereden dar bir yerde ilk sayfasından başlamayan bir `PantrixCarousel`, verilen sayfada durur ve onun boyundadır. İki
+  sayfanın arasında kalabiliyordu.
 - `PantrixFormState.reset()`, bir tarih ya da saat alanına yazılıp değer olmayanı da siliyor. Yarım bir tarih alanda kalıyor ve
   formun gönderilmesini engelliyordu.
 - Devre dışı bir tarih ya da saat alanı ile metin alanı (`PantrixTextArea`), yarım bir tarihle ya da `maxLength`'i aşan bir

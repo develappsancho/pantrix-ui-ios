@@ -208,7 +208,7 @@ struct UntaggedControl: AppRule {
         ]
         let others = [
             "PantrixCard": ["action"], "PantrixChip": ["action", "onRemove", "selected"],
-            "PantrixListItem": ["action"], "PantrixTag": ["action"]
+            "PantrixListItem": ["action", "checked"], "PantrixTag": ["action"]
         ]
         return others.merging(charts.map { ($0, ["onSelect"]) }) { $1 }
     }()

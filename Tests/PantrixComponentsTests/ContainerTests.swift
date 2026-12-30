@@ -234,6 +234,26 @@ struct ContainerTests {
     }
 
     @Test(arguments: [PantrixLocale.english, .arabic])
+    func `the chosen tab stays in view as its row gets narrower`(_ locale: PantrixLocale) async throws {
+        let stage = try await Stage(locale: locale, size: CGSize(width: 1000, height: 600)) {
+            PantrixTabs(
+                tabs: (0..<9).map { .init(label: "Category \($0)", tagKey: "\($0)") },
+                selectedIndex: .constant(5),
+                scrollable: true,
+                tagKey: "many"
+            )
+        }
+        await stage.view.settle()
+        await stage.view.resize(to: CGSize(width: 320, height: 600))
+        try await stage.view.settle {
+            guard let frame = try? stage.element("Tabs_many.Tab_5").frame else { return false }
+            return frame.minX >= 0 && frame.maxX <= 320
+        }
+        let frame = try stage.element("Tabs_many.Tab_5").frame
+        #expect(frame.minX >= 0 && frame.maxX <= 320, "\(frame)")
+    }
+
+    @Test(arguments: [PantrixLocale.english, .arabic])
     func `the chosen tab is in view, whichever way the text reads`(_ locale: PantrixLocale) async throws {
         for index in [0, 4, 8] {
             let frame = try await placeOfTheChosen(index, locale)

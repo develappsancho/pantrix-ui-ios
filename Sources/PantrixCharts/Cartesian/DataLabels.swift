@@ -191,7 +191,7 @@ struct LabelPen {
             if levels.run.bases != nil { return [isUpper ? spots[0] : spots[1]] }
             return own.offTheLine(levels, index, spots.map(\.room)).map { spots[$0] }
         }
-        let bar = own.bar(index, slot, of: slots.count, from: from, to: to)
+        let bar = own.bar(levels, index, slot, of: slots.count, to: to)
         let fill = look.tint(look.paint.color(of: levels, at: index))
         let isCut = look.pattern(of: levels, at: index) != .none
         let isStacked = series.stack != nil

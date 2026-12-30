@@ -5,6 +5,10 @@ import SwiftUI
 ///
 /// Its fill runs behind the status bar. Given a `state` its title collapses as the content under it scrolls.
 ///
+/// On the outer screen of an iPhone Duo a scaffold's bar hands its buttons over to the narrow column the system keeps
+/// for bars. The column has no room for a button's words: `EnvironmentValues.pantrixBarUpright` tells the buttons that
+/// they stand in it.
+///
 /// ```swift
 /// PantrixTopBar(String(localized: "Order 1042"), scrolled: isScrolled, tagKey: "order") {
 ///     PantrixBackButton { dismiss() }
@@ -156,9 +160,10 @@ public struct PantrixTopBar<Title: View, NavigationIcon: View, Actions: View>: V
             // None for a slot that gives nothing now.
             Group(subviews: slot) { parts in
                 if !parts.isEmpty {
+                    // The line is behind what the capsule holds: a badge stands out over its button's corner.
                     content.padding(spacing.xs)
+                        .background { Color.clear.edge(paint.divider, width: hairline, in: .capsule) }
                         .background(paint.container, in: .capsule)
-                        .edge(paint.divider, width: hairline, in: .capsule)
                 }
             }
         }
@@ -166,9 +171,10 @@ public struct PantrixTopBar<Title: View, NavigationIcon: View, Actions: View>: V
             VStack(spacing: spacing.sm) {
                 if hasIcon { capsule(navigationIcon, holding: icon) }
                 if hasActions {
-                    capsule(actions, holding: VStack(spacing: 0) { actions }.environment(\.standsUpright, true))
+                    capsule(actions, holding: VStack(spacing: 0) { actions })
                 }
             }
+            .environment(\.pantrixBarUpright, true)
             .environment(\.pantrixContentColor, paint.slots)
         )
     }
@@ -373,8 +379,9 @@ extension EnvironmentValues {
     /// among what a page or a dialog holds does not.
     @Entry var handsBarButtonsOver = false
 
-    /// Whether a bar's actions stand in that column, one above another.
-    @Entry var standsUpright = false
+    /// Whether a bar's navigation icon and actions stand one above another in the narrow column an iPhone Duo keeps for
+    /// bars on its outer screen: there is no room for a button's words there, and it shows its icon alone.
+    @Entry public var pantrixBarUpright = false
 }
 
 /// The buttons a top bar hands over to the column the system keeps for bars.

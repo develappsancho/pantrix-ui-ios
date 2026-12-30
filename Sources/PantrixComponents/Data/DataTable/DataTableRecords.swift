@@ -19,8 +19,11 @@ struct TableRecords<Row>: View {
             } else {
                 RowsScroll(isLong: table.isLong, keys: table.keys, state: state, look: look, columns: nil) {
                     ForEach(table.rows.indices, id: \.self) { index in
-                        TableRecord(table: table, row: table.at(index, options), look: look, acts: acts)
-                            .id(table.keys[index])
+                        VStack(spacing: 0) {
+                            table.heading(over: index, look, edge: 0)
+                            TableRecord(table: table, row: table.at(index, options), look: look, acts: acts)
+                        }
+                        .id(table.keys[index])
                     }
                 }
             }
@@ -183,7 +186,7 @@ private struct TableRecord<Row>: View {
         }
         .clipped()
         .animation(look.theme.motion.animation(look.theme.motion.normal), value: row.isOpen)
-        .overlay(alignment: .top) { if row.index > 0 { look.rowLine } }
+        .overlay(alignment: .top) { if row.isLined { look.rowLine } }
     }
 
     private var press: (() -> Void)? { acts.open.map { open in { open(row.index) } } }

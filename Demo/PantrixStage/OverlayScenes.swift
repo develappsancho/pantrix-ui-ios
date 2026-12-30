@@ -83,6 +83,36 @@ struct LayerKeysScene: View {
     }
 }
 
+/// A shortcut that is a character: on a page with a field, in a part of it with one of its own, in a dialog, and under
+/// a sheet of the system's.
+struct TypedScene: View {
+    @State private var text = ""
+    @State private var hasPart = false
+    @State private var hasDialog = false
+    @State private var hasSheet = false
+    @State private var ran: [String] = []
+    private let help = PantrixShortcut(character: "?")
+
+    var body: some View {
+        SceneFrame("\(text)/\(ran.joined(separator: " "))") {
+            PantrixTextField(text: $text, label: "Name", tagKey: "name")
+            PantrixButton("Part", tagKey: "part") { hasPart = true }
+            PantrixButton("Dialog", tagKey: "dialog") { hasDialog = true }
+                .pantrixDialog(visible: $hasDialog, title: "A note", tagKey: "note") {
+                    PantrixButton("Close", tagKey: "close") { hasDialog = false }
+                } content: {
+                    Text(verbatim: "Words").onShortcut(help) { ran.append("dialog") }
+                }
+            PantrixButton("Sheet", tagKey: "sheet") { hasSheet = true }
+                .sheet(isPresented: $hasSheet) {
+                    PantrixButton("Leave", tagKey: "leave") { hasSheet = false }
+                }
+            if hasPart { Text(verbatim: "Part").onShortcut(help) { ran.append("part") } }
+        }
+        .onShortcut(help) { ran.append("page") }
+    }
+}
+
 /// A dialog opened out of a sheet of SwiftUI's own.
 struct SystemSheetScene: View {
     @State private var hasSheet = false

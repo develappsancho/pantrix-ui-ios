@@ -75,6 +75,14 @@ final class HostedView {
         return window.rootViewController.map(stacks) ?? []
     }
 
+    /// What scrolls on the screen.
+    var scrolls: [UIScrollView] {
+        func scrolls(under view: UIView) -> [UIScrollView] {
+            ([view as? UIScrollView]).compactMap(\.self) + view.subviews.flatMap { scrolls(under: $0) }
+        }
+        return scrolls(under: window)
+    }
+
     /// The text fields under SwiftUI's own, in the order they stand.
     var fields: [UITextField] {
         func fields(under view: UIView) -> [UITextField] {

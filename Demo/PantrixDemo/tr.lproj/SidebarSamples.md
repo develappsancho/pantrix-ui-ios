@@ -74,6 +74,8 @@ Uygulamanın kendi rengiyle dolu bir sidebar. Tema bu rengi tanımaz ve üstünd
 
 Hazır stilde sütun 248 punto genişliğinde, satırlar 44 punto yüksekliğindedir. Bir satır, stil ne derse desin, bir parmağa gereken 44 puntodan alçak olmaz. Renkler stilin parçası değildir: onları tema ve `PantrixSidebarColors` verir.
 
+Başlığın altındaki çizgi de stilindir: `headerDivider: false` onu kaldırır, sabitlenen satırların ve alttaki alanın çizgileri kalır.
+
 ## SidebarOwnText: Kendi yazısıyla
 Satırlar temanın `body` yazısıyla, yarı kalın (`textStyle`), grup başlıkları `footnote` ile, çok kalın (`titleTextStyle`). Bulunulan hedef verilen yazıdan bir kademe kalın yazılır; yazıların rengi satırındır.
 

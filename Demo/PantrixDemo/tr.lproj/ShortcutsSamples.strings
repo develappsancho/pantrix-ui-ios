@@ -1,5 +1,8 @@
-"To save, %@" = "Kaydetmek için %@";
 "Note" = "Not";
 "Saved: 1 time" = "Kaydedildi: 1 kez";
 "Saved: %lld times" = "Kaydedildi: %lld kez";
 "Save the note" = "Notu kaydet";
+"Save" = "Kaydet";
+"Help" = "Yardım";
+"The help is open" = "Yardım açık";
+"The help is closed" = "Yardım kapalı";

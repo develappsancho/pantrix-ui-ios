@@ -58,6 +58,11 @@ Bir şey yerine oturdu: bir sheet, duracağı yere.
 > A press was held long enough.
 Bir basış yeterince uzun tutuldu.
 
+### keyPress
+
+> A key of a keyboard the app draws itself goes down under the finger: a game's letters, a code's digits.
+Uygulamanın kendi çizdiği bir klavyenin tuşu parmağın altında iner: bir oyunun harfleri, bir kodun rakamları.
+
 ## PantrixSystemHaptics
 
 > Plays the device's own haptics.

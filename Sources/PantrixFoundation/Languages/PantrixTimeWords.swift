@@ -2,6 +2,9 @@
 ///
 /// A language counts by its own grammar, so a phrase is a function and not a template: English has one form for one and
 /// another for more, Turkish one for every count, Arabic six.
+///
+/// The library's own come with their packs, and write their numbers in the pack's `digits`. An app's are written as the
+/// app writes them.
 public protocol PantrixTimeWords: Hashable, Sendable {
     /// This moment.
     var now: String { get }
@@ -77,8 +80,29 @@ public protocol PantrixTimeWords: Hashable, Sendable {
     func range(_ start: String, _ end: String) -> String
 }
 
+/// The library's own phrases, whose numbers are written in the digits of the pack that holds them. An app's phrases
+/// have digits of their own.
+protocol TimeWordsInDigits: PantrixTimeWords {
+    /// The ten digits, from nought to nine.
+    var digits: String { get set }
+}
+
+extension TimeWordsInDigits {
+    fileprivate func number(_ amount: Int) -> String { String(amount).written(in: digits) }
+}
+
+extension PantrixTimeWords {
+    /// These phrases with their numbers in a pack's digits, where the phrases are the library's own.
+    func written(in digits: String) -> any PantrixTimeWords {
+        guard var own = self as? any TimeWordsInDigits else { return self }
+        own.digits = digits
+        return own
+    }
+}
+
 /// English's phrases.
-struct EnglishTimeWords: PantrixTimeWords {
+struct EnglishTimeWords: TimeWordsInDigits {
+    var digits = PantrixStrings.westernDigits
     let now = "now"
 
     func unit(_ unit: PantrixTimeUnit, count: Int) -> String { noun(unit, count) }
@@ -105,7 +129,7 @@ struct EnglishTimeWords: PantrixTimeWords {
 
     func range(_ start: String, _ end: String) -> String { "\(start) to \(end)" }
 
-    private func counted(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "\(amount) \(noun(unit, amount))" }
+    private func counted(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "\(number(amount)) \(noun(unit, amount))" }
 
     private func noun(_ unit: PantrixTimeUnit, _ count: Int) -> String { singular(unit) + (count == 1 ? "" : "s") }
 
@@ -123,7 +147,8 @@ struct EnglishTimeWords: PantrixTimeWords {
 }
 
 /// Turkish's phrases: a noun after a number is not in the plural.
-struct TurkishTimeWords: PantrixTimeWords {
+struct TurkishTimeWords: TimeWordsInDigits {
+    var digits = PantrixStrings.westernDigits
     let now = "şimdi"
 
     func unit(_ unit: PantrixTimeUnit, count: Int) -> String { noun(unit).bare }
@@ -132,16 +157,16 @@ struct TurkishTimeWords: PantrixTimeWords {
 
     func unitFromNow(_ unit: PantrixTimeUnit, count: Int) -> String { "\(noun(unit).bare) sonra" }
 
-    func last(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "Son \(amount) \(noun(unit).bare)" }
+    func last(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "Son \(number(amount)) \(noun(unit).bare)" }
 
-    func next(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "Önümüzdeki \(amount) \(noun(unit).bare)" }
+    func next(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "Önümüzdeki \(number(amount)) \(noun(unit).bare)" }
 
     func ago(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String {
-        "\(tilde(approximate))\(amount) \(noun(unit).bare) önce"
+        "\(tilde(approximate))\(number(amount)) \(noun(unit).bare) önce"
     }
 
     func fromNow(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String {
-        "\(tilde(approximate))\(amount) \(noun(unit).bare) sonra"
+        "\(tilde(approximate))\(number(amount)) \(noun(unit).bare) sonra"
     }
 
     func roundTo(_ unit: PantrixTimeUnit) -> String {
@@ -168,7 +193,8 @@ struct TurkishTimeWords: PantrixTimeWords {
 }
 
 /// Arabic's phrases: a noun's form goes by its count, and two of a thing is a form of its own, with no number.
-struct ArabicTimeWords: PantrixTimeWords {
+struct ArabicTimeWords: TimeWordsInDigits {
+    var digits = "٠١٢٣٤٥٦٧٨٩"
     let now = "الآن"
 
     func unit(_ unit: PantrixTimeUnit, count: Int) -> String { noun(unit).alone(count) }
@@ -177,16 +203,16 @@ struct ArabicTimeWords: PantrixTimeWords {
 
     func unitFromNow(_ unit: PantrixTimeUnit, count: Int) -> String { "\(noun(unit).alone(count)) من الآن" }
 
-    func last(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "آخر \(noun(unit).counted(amount))" }
+    func last(_ amount: Int, _ unit: PantrixTimeUnit) -> String { "آخر \(noun(unit).counted(amount, number(amount)))" }
 
-    func next(_ amount: Int, _ unit: PantrixTimeUnit) -> String { noun(unit).next(amount) }
+    func next(_ amount: Int, _ unit: PantrixTimeUnit) -> String { noun(unit).next(amount, number(amount)) }
 
     func ago(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String {
-        "قبل \(about(approximate))\(noun(unit).counted(amount))"
+        "قبل \(about(approximate))\(noun(unit).counted(amount, number(amount)))"
     }
 
     func fromNow(_ amount: Int, _ unit: PantrixTimeUnit, approximate: Bool) -> String {
-        "بعد \(about(approximate))\(noun(unit).counted(amount))"
+        "بعد \(about(approximate))\(noun(unit).counted(amount, number(amount)))"
     }
 
     func roundTo(_ unit: PantrixTimeUnit) -> String { "التقريب إلى \(noun(unit).definite)" }
@@ -208,13 +234,14 @@ struct ArabicTimeWords: PantrixTimeWords {
         let definite: String
         let isFeminine: Bool
 
-        func counted(_ amount: Int) -> String {
+        /// - Parameter written: The amount in the pack's digits.
+        func counted(_ amount: Int, _ written: String) -> String {
             switch ArabicPlural(amount) {
             case .one: one
             case .two: twoAfter
-            case .few: "\(arabicDigits(amount)) \(few)"
-            case .many: "\(arabicDigits(amount)) \(many)"
-            case .zero, .other: "\(arabicDigits(amount)) \(other)"
+            case .few: "\(written) \(few)"
+            case .many: "\(written) \(many)"
+            case .zero, .other: "\(written) \(other)"
             }
         }
 
@@ -228,13 +255,13 @@ struct ArabicTimeWords: PantrixTimeWords {
             }
         }
 
-        func next(_ amount: Int) -> String {
+        func next(_ amount: Int, _ written: String) -> String {
             switch ArabicPlural(amount) {
             case .one: "\(definite) \(isFeminine ? "القادمة" : "القادم")"
             case .two: "ال\(twoAfter) \(isFeminine ? "القادمتين" : "القادمين")"
-            case .few: "الـ\(arabicDigits(amount)) \(few) القادمة"
-            case .many: "الـ\(arabicDigits(amount)) \(many) القادمة"
-            case .zero, .other: "الـ\(arabicDigits(amount)) \(other) القادمة"
+            case .few: "الـ\(written) \(few) القادمة"
+            case .many: "الـ\(written) \(many) القادمة"
+            case .zero, .other: "الـ\(written) \(other) القادمة"
             }
         }
     }
@@ -287,9 +314,15 @@ enum ArabicPlural: Hashable {
     }
 }
 
-private func arabicDigits(_ number: Int) -> String {
-    let digits = Array("٠١٢٣٤٥٦٧٨٩")
-    return String(String(number).map { sign in sign.wholeNumberValue.map { digits[$0] } ?? sign })
+extension String {
+    /// A number with each of its digits as ten others have it.
+    ///
+    /// - Parameter digits: The ten, from nought to nine.
+    func written(in digits: String) -> String {
+        guard digits != PantrixStrings.westernDigits else { return self }
+        let own = Array(digits)
+        return String(map { sign in sign.wholeNumberValue.map { own[$0] } ?? sign })
+    }
 }
 
 private func tilde(_ approximate: Bool) -> String { approximate ? "~ " : "" }

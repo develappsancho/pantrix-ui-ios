@@ -96,12 +96,38 @@ public struct PublicAPI {
         return rest.isEmpty
     }
 
-    /// Whether a parameter need not be given: `size: Size = .medium`.
+    /// Whether a parameter need not be given: `size: Size = .medium`, `@ViewBuilder icon: () -> Icon = { EmptyView()
+    /// }`.
     private static func hasDefault(_ label: String, in declaration: String) -> Bool {
-        let parameter = declaration.split(whereSeparator: { ",(".contains($0) }).first {
-            $0.drop { $0 == " " }.hasPrefix("\(label):") || $0.drop { $0 == " " }.hasPrefix("\(label) ")
+        let parameter = parameters(of: declaration).first { parameter in
+            let words = parameter.split(separator: " ").drop { $0.hasPrefix("@") }
+            return words.first.map { $0 == label || $0 == "\(label):" } ?? false
         }
         return parameter?.contains(" = ") == true
+    }
+
+    /// The parameters of a declaration, each as it is written: a comma inside a parameter's own type or value parts
+    /// none.
+    private static func parameters(of declaration: String) -> [Substring] {
+        guard let opening = declaration.firstIndex(of: "(") else { return [] }
+        var (parameters, depth, before) = ([Substring](), 0, Character(" "))
+        var start = declaration.index(after: opening)
+        for index in declaration.indices[opening...] {
+            let sign = declaration[index]
+            defer { before = sign }
+            switch sign {
+            case "(", "[", "{", "<": depth += 1
+            // The end of an arrow closes nothing.
+            case ">" where before == "-": break
+            case ")", "]", "}", ">": depth -= 1
+            case "," where depth == 1:
+                parameters.append(declaration[start..<index])
+                start = declaration.index(after: index)
+            default: break
+            }
+            if depth == 0 { return parameters + [declaration[start..<index]] }
+        }
+        return parameters
     }
 
     /// A symbol's path out of its name in a dump, whose last part may hold dots of its own: `Range...(_:_:)`.

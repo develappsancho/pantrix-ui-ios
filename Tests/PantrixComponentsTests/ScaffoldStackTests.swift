@@ -162,6 +162,39 @@ struct ScaffoldStackTests {
         #expect(try await has("IconButton_back", after: [1]))
     }
 
+    /// The column has no room for a button's words: what stands in a bar is told that it has gone there.
+    @Test func `a bar's buttons are told that they stand in the column`() async throws {
+        let told = Heard<String>()
+        let bar = PantrixWindowVerticalBar(
+            bounds: CGRect(x: 338, y: 0, width: 64, height: 600),
+            barBounds: CGRect(x: 338, y: 60, width: 64, height: 500)
+        )
+        for bar in [nil, bar] {
+            let window = PantrixWindow(size: CGSize(width: 402, height: 600), verticalBar: bar)
+            let view = try await HostedView {
+                PantrixTheme {
+                    PantrixWindowFrame(window) {
+                        PantrixScaffold {
+                            Probe { told.append("content \($0.pantrixBarUpright)") }
+                        } topBar: {
+                            PantrixTopBar("Orders") {
+                                Probe { told.append("icon \($0.pantrixBarUpright)") }.frame(width: 44, height: 44)
+                            } actions: {
+                                Probe { told.append("actions \($0.pantrixBarUpright)") }.frame(width: 44, height: 44)
+                            }
+                        }
+                        .frame(width: 402, height: 600)
+                    }
+                }
+            }
+            let isUpright = bar != nil
+            try await view.settle {
+                told.all.contains("actions \(isUpright)") && told.all.contains("icon \(isUpright)")
+            }
+        }
+        #expect(!told.all.contains("content true"))
+    }
+
     /// The swipe from the edge is the stack's own: what is asked here is whether it may begin.
     @Test func `a page with a way back is swiped back, and no other`() async throws {
         func swipes(_ path: [Page], isKept: Bool = false, item: String? = nil) async throws -> Bool {

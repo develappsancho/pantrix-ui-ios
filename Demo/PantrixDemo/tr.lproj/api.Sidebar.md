@@ -46,8 +46,8 @@ Satırlar, gruplar hâlinde.
 
 ### header
 
-> What stands over the rows, given whether the sidebar is a rail: the app's name, a picker of the workspace.
-Satırların üstünde duran; ona sidebar'ın ray olup olmadığı verilir: uygulamanın adı, bir çalışma alanı seçici.
+> What stands over the rows, given whether the sidebar is a rail: the app's name, a picker of the workspace. A line sets it off, unless the style's `headerDivider` says no.
+Satırların üstünde duran; ona sidebar'ın ray olup olmadığı verilir: uygulamanın adı, bir çalışma alanı seçici. Stilin `headerDivider`'ı hayır demedikçe onu bir çizgi ayırır.
 
 ### style
 
@@ -162,8 +162,8 @@ Rayın yanında, sayfayı iten kendi sütununda.
 > `PantrixSidebar`'s geometry: how wide it is as a column and as a rail, its rows, and the marks it draws.
 `PantrixSidebar`'ın geometrisi: sütun ve ray olarak genişliği, satırları ve çizdiği işaretler.
 
-> A style that sets what it is given of `width`, `collapsedWidth`, `rowHeight`, `childRowHeight`, `shape`, `horizontalPadding`, `iconSize`, `collapsedIconSize`, `iconGap`, `childIndent`, `guideWidth`, `markerSize` and `columnMarker`.
-Şunlardan verilenleri belirleyen bir stil: `width`, `collapsedWidth`, `rowHeight`, `childRowHeight`, `shape`, `horizontalPadding`, `iconSize`, `collapsedIconSize`, `iconGap`, `childIndent`, `guideWidth`, `markerSize` ve `columnMarker`.
+> A style that sets what it is given of `width`, `collapsedWidth`, `rowHeight`, `childRowHeight`, `shape`, `horizontalPadding`, `iconSize`, `collapsedIconSize`, `iconGap`, `childIndent`, `guideWidth`, `markerSize`, `columnMarker` and `headerDivider`.
+Şunlardan verilenleri belirleyen bir stil: `width`, `collapsedWidth`, `rowHeight`, `childRowHeight`, `shape`, `horizontalPadding`, `iconSize`, `collapsedIconSize`, `iconGap`, `childIndent`, `guideWidth`, `markerSize`, `columnMarker` ve `headerDivider`.
 
 ### width
 
@@ -224,6 +224,11 @@ Bulunulan satırı sidebar'ın kenarında işaretleyen çubuğun kalınlığı.
 
 > Whether the column marks the current row with that bar as the rail does.
 Sütunun da bulunulan satırı, ray gibi o çubukla işaretleyip işaretlemediği.
+
+### headerDivider
+
+> Whether a line parts the header from the rows under it, on the column and on the rail: it does unless this says no. The lines over the pinned rows and the footer are not told by it.
+Üstteki alanı altındaki satırlardan, sütunda da rayda da bir çizginin ayırıp ayırmadığı: bu hayır demedikçe ayırır. Sabit satırların ve alttaki alanın üstündeki çizgilere karışmaz.
 
 ## PantrixSidebarColors
 

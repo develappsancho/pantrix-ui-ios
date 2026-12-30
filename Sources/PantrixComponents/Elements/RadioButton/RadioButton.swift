@@ -24,8 +24,8 @@ public struct PantrixRadioButton: View {
 
     /// - Parameters:
     ///   - selected: Whether this is the option that is chosen.
-    ///   - readOnly: Whether it only shows what was chosen: it takes no press and no focus, and is not drawn as
-    ///     disabled.
+    ///   - readOnly: Whether it only shows what was chosen: it takes no press, no focus and no finger's room, and
+    ///     is not drawn as disabled.
     ///   - label: The text beside the ring: part of the target, and the radio button's name for a screen reader.
     ///   - supportingText: Help under the label in a smaller type, or the message while there is an error.
     ///   - error: Whether the choice is wrong or missing: the ring and the supporting text turn to the danger role.

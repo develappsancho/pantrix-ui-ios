@@ -17,6 +17,10 @@ import SwiftUI
 /// - **Size.** A node is as tall as the greater of what flows into it and what flows out of it; a band is as wide as
 ///   what flows. A node's width and the room between two nodes of a column are `PantrixChartStyle`'s `nodeWidth` and
 ///   `nodeGap`.
+/// - **Values and shares.** `labels: PantrixChartDataLabels()` writes what each node counts for after its name; its
+///   `format` can make a share of it. Where the two have no room together the name is cut short and the value stays.
+/// - **A flow's colour.** A flow is in the colour of the node it leaves; the `color` of a `PantrixSankeyLink` sets it
+///   apart from the others, its band and its row in the tooltip.
 /// - **The node pointed at.** The node that is tapped, or that an iPad's pointer is over, is ringed, its flows stand
 ///   out and the others fade. The tooltip writes the node and each of its flows, with the name of the node at its other
 ///   end; a second tap on the node lets go of it. With a keyboard attached the arrows go to the nearest node the way
@@ -40,6 +44,7 @@ enum SankeyChartSamples: DemoSamples {
     static let examples = [
         DemoExample("Where visitors come from and where they go") { SankeyChartPlainSample() },
         DemoExample("Income and spending") { SankeyChartBudgetSample() },
+        DemoExample("Shares, and those who left") { SankeyChartSharesSample() },
         DemoExample("Pressing a node") { SankeyChartPressSample() },
         DemoExample("Column alignment and order") { SankeyChartAlignSample() },
         DemoExample("Your own sizes") { SankeyChartOwnSizesSample() },
@@ -136,6 +141,32 @@ private struct SankeyChartBudgetSample: View {
             accessibilityLabel: String(localized: "A month's income and where it is spent"),
             tagKey: "budget"
         )
+    }
+}
+
+/// Each node's share is written after its name (`labels`): the `format` divides what the node counts for by the week's
+/// thousand visitors. A name that has no room is cut short, and the share stays. The flow to those who left is not in
+/// the colour of the node it leaves but in one of its own, grey (the `color` of a `PantrixSankeyLink`); tap it: its row
+/// in the tooltip is in that colour too.
+private struct SankeyChartSharesSample: View {
+    @Environment(\.pantrixTheme) private var theme
+
+    var body: some View {
+        let strings = theme.strings
+        PantrixSankeyChart(
+            nodes: VisitorFlow.nodes,
+            links: VisitorFlow.links.map { link in
+                var link = link
+                if link.to == "left" { link.color = theme.colors.textDisabled }
+                return link
+            },
+            accessibilityLabel: String(
+                localized: "The sources visitors come from, what they do on the site, and how they end up"
+            ),
+            labels: PantrixChartDataLabels(format: { strings.percent($0 / 1000) }),
+            tagKey: "shares"
+        )
+        .frame(height: 280)
     }
 }
 

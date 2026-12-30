@@ -59,6 +59,8 @@ final class TableLook {
     var rowMinHeight: CGFloat {
         max(style.rowMinHeight ?? 0, selects != nil || opens ? theme.platform.minTouchTarget : 0)
     }
+    /// The least height of the heading over a group's rows: the style's own, or as much as a row's.
+    var groupMinHeight: CGFloat { style.groupMinHeight ?? style.rowMinHeight ?? 0 }
     var headerMinHeight: CGFloat {
         max(style.headerMinHeight ?? 0, selects == .multiple ? theme.platform.minTouchTarget : 0)
     }

@@ -88,6 +88,10 @@ import SwiftUI
 /// - **The mark at a row's start.** `rowAccent` puts a thin bar in the tone's role colour at the row's start, before
 ///   the box that chooses it: it marks a state without painting the whole row. Its width, how far it stands from the
 ///   row's top and foot, and its corners are the style's `accentWidth`, `accentInset` and `accentCorner`.
+/// - **Groups of rows.** `rowGroup` says which group a row is in with a `PantrixDataTableGroup`: its key, its name and,
+///   if wanted, its count. The group's heading stands over the rows that follow one another in it, across the table. A
+///   heading is no row: it is not chosen, ordered or counted, and VoiceOver reads it as a heading. `groupHeader` has
+///   the app draw what is in it.
 /// - **Columns as wide as what they hold.** A column given `fitsContent: true` is as wide as its header, with its
 ///   arrow's place, and its widest cell; the rest is left to the columns that share. For this the table measures each
 ///   row's cell once more, unseen: it is for a page of rows, not thousands.
@@ -102,14 +106,16 @@ import SwiftUI
 ///   given a row's box and its chevron are read by the row's name: "Select Ada Lovelace". A cell is read as one thing
 ///   and then its column's name, and a row that is pressed as one button that says all its texts.
 /// - **Automation.** A table given a `tagKey` is `DataTable_<tagKey>`, and its parts are named inside it:
-///   `Header_<column>`, `Row_<row>`, `Cell_<row>/<column>`, `Select_<row>`, `Toggle_<row>`, `Detail_<row>`. Presses are
-///   reported as a `DataTable` event: `sort`, `select`, `selectAll`, `expand`, `collapse`, `open`.
+///   `Header_<column>`, `Row_<row>`, `Cell_<row>/<column>`, `Select_<row>`, `Toggle_<row>`, `Detail_<row>`,
+///   `Group_<group>`. Presses are reported as a `DataTable` event: `sort`, `select`, `selectAll`, `expand`, `collapse`,
+///   `open`.
 enum DataTableSamples: DemoSamples {
     static let api = [
         "PantrixDataTable", "PantrixDataTableColumn", "PantrixDataTableSort", "PantrixDataTablePin",
         "PantrixDataTableVariant", "PantrixDataTableLayout", "PantrixDataTableSelection", "PantrixDataTableExpansion",
         "PantrixDataTableTone", "PantrixDataTableExpander", "PantrixDataTableSortMark",
-        "PantrixDataTableSortArrowPlace", "PantrixDataTableChevron", "PantrixDataTableState", "PantrixDataTableStyle",
+        "PantrixDataTableSortArrowPlace", "PantrixDataTableChevron", "PantrixDataTableGroup", "PantrixDataTableState",
+        "PantrixDataTableStyle",
         "PantrixDataTableColors", "PantrixDataTableCell", "Array.comparator", "PantrixLocale.textOrder"
     ]
 
@@ -130,6 +136,8 @@ enum DataTableSamples: DemoSamples {
         DemoExample("Room at the sides, quiet rows and a spanning cell") { DataTableEdgeQuietSpanSample() },
         DemoExample("A report's headers and filled rows") { DataTableReportSample() },
         DemoExample("The mark at a row's start") { DataTableAccentsSample() },
+        DemoExample("Groups of rows") { DataTableGroupsSample() },
+        DemoExample("A group's heading of your own") { DataTableOwnGroupHeaderSample() },
         DemoExample("Projects: rich cells and closed rows") { DataTableProjectsSample() },
         DemoExample("Crash groups: sorting and a row's detail") { DataTableCrashGroupsSample() },
         DemoExample("Requests: a table or cards") { DataTableRequestsSample() }
@@ -164,6 +172,8 @@ private struct TableOrder {
     /// How many items it has, in words.
     var size: String { items == 1 ? String(localized: "1 item") : String(localized: "\(items) items") }
     var price: String { "\(total) ₺" }
+    /// Whether it has not come to an end yet: neither delivered nor cancelled.
+    var isOpen: Bool { status == .preparing || status == .onItsWay }
 
     static var all: [TableOrder] {
         [
@@ -889,6 +899,77 @@ private struct DataTableAccentsSample: View {
             },
             tagKey: "accents"
         )
+    }
+}
+
+/// The orders fall into two groups: those that are open and those that have come to an end. `rowGroup` says each row's
+/// group with a `PantrixDataTableGroup`: its key (`key`), its name (`header`) and its count (`count`). The table writes
+/// the group's heading over the rows that follow one another by itself. The count is the app's to say: the rows that
+/// are shown may be one page.
+///
+/// Putting the rows in the order of their groups is the app's work. Here the open ones come first, and a press on a
+/// header orders each group in itself: press Total. The box in the header chooses the rows, and not the groups'
+/// headings. On a narrow screen the same headings stand in the list of records.
+private struct DataTableGroupsSample: View {
+    @State private var sort: [PantrixDataTableSort] = []
+    @State private var chosen: Set<String> = []
+
+    var body: some View {
+        let columns = orderColumns()
+        let orders = TableOrder.first(7).sorted(by: sort.comparator(columns))
+        let open = orders.filter(\.isOpen)
+        PantrixDataTable(
+            rows: open + orders.filter { !$0.isOpen },
+            columns: columns,
+            rowKey: { $0.id },
+            rowLabel: { $0.customer },
+            sort: $sort,
+            selected: $chosen,
+            rowGroup: { order in
+                order.isOpen
+                    ? PantrixDataTableGroup(
+                        key: "open",
+                        header: String(localized: "Open orders"),
+                        count: open.count
+                    )
+                    : PantrixDataTableGroup(
+                        key: "closed",
+                        header: String(localized: "Come to an end"),
+                        count: orders.count - open.count
+                    )
+            },
+            tagKey: "groups"
+        )
+    }
+}
+
+/// The app draws what is in the heading (`groupHeader`): over the orders of a day stand the day's name and what the day
+/// came to. The slot is given the group and the rows under the heading; whatever it draws, VoiceOver reads it as a
+/// heading.
+///
+/// A heading is as tall as a row at the least; here the style's `groupMinHeight` makes it lower, and the rows stay as
+/// they are. The table is told its height, and so its rows scroll inside it, and the headings go along with them.
+private struct DataTableOwnGroupHeaderSample: View {
+    @Environment(\.pantrixTheme) private var theme
+
+    var body: some View {
+        PantrixDataTable(
+            rows: TableOrder.all,
+            columns: orderColumns(sortable: false),
+            rowKey: { $0.id },
+            variant: .bordered,
+            style: PantrixDataTableStyle(groupMinHeight: 32),
+            rowGroup: { PantrixDataTableGroup(key: $0.date, header: $0.date) },
+            tagKey: "days",
+            groupHeader: { day, orders in
+                HStack {
+                    PantrixText(day.header, style: theme.typography.label)
+                    Spacer()
+                    PantrixText("\(orders.map(\.total).reduce(0, +)) ₺", style: theme.typography.code)
+                }
+            }
+        )
+        .frame(height: 320)
     }
 }
 

@@ -26,6 +26,10 @@ tags:
 - runFlow:
     file: ../../subflows/example.yaml
     env:
+      KEY: "sankeychartshares"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
       KEY: "sankeychartpress"
 - runFlow:
     file: ../../subflows/example.yaml

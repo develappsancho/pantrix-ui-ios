@@ -29,8 +29,14 @@ public struct Repository: Sendable {
 
     /// Where a checkout of the Compose Multiplatform library stands, if there is one: beside this repository, or where
     /// `PANTRIX_CMP_DIR` says.
-    public var compose: URL {
-        URL(filePath: ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"] ?? "../pantrix-ui-cmp", relativeTo: root)
+    public var compose: URL { checkout(at: ProcessInfo.processInfo.environment["PANTRIX_CMP_DIR"]) }
+
+    /// - Parameter path: Where it stands, seen from this repository, or nil for beside it.
+    func checkout(at path: String?) -> URL {
+        // Seen from inside the folder: an address that does not end in a slash is taken for a file's, and what is
+        // relative to it for a neighbour's of that file.
+        let inside = root.appending(path: "", directoryHint: .isDirectory)
+        return URL(filePath: path ?? "../pantrix-ui-cmp", relativeTo: inside).standardizedFileURL
     }
 
     /// A path inside the repository, as a finding names it.

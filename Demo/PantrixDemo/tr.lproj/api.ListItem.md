@@ -6,8 +6,8 @@ Bir listenin satırı: bir başlık, onu başlatan ve bitiren şeyle ve altında
 > What `leading` and `trailing` hold stands beside the text, in the middle of a row of one or two lines and at the top of a row of three. A `chevron` says the row leads on.
 `leading` ile `trailing`'in tuttuğu yazının yanında durur: bir ya da iki satırlık bir satırın ortasında, üç satırlık bir satırın üstünde. Bir `chevron` satırın başka bir yere götürdüğünü söyler.
 
-> A row with an `action` is pressed as one target. A `selected` row is filled in the primary role's container and written in what is paired with it, and says so to a screen reader, which hears the row as one: the overline, the title, the trailing text and the supporting text, in that order. A control in `trailing`, a switch or a button, stays one of its own.
-`action`'ı olan satıra tek bir hedef olarak basılır. `selected` bir satır ana rolün container rengiyle dolar, onunla eşlenen renkle yazılır ve bunu ekran okuyucuya söyler. Ekran okuyucu satırı tek bir şey olarak duyar: üst satır, başlık, sondaki yazı ve açıklama, bu sırayla. `trailing`'deki bir denetim, bir anahtar ya da düğme, kendi başına bir öğe olarak kalır.
+> A row with an `action` is pressed as one target. A `selected` row is filled in the primary role's container and written in what is paired with it, and says so to a screen reader, which hears the row as one: the overline, the title, the trailing text and the supporting text, in that order. What stands in `trailing` and `supportingLeading`, a switch, a button or a tag, stays one of its own. A row that is the switch or the checkbox itself, pressed anywhere on it, is made with `checked`.
+`action`'ı olan satıra tek bir hedef olarak basılır. `selected` bir satır ana rolün container rengiyle dolar, onunla eşlenen renkle yazılır ve bunu ekran okuyucuya söyler. Ekran okuyucu satırı tek bir şey olarak duyar: üst satır, başlık, sondaki yazı ve açıklama, bu sırayla. `trailing`'de ve `supportingLeading`'de duran, bir anahtar, bir düğme ya da bir etiket, kendi başına bir öğe olarak kalır. Her yerine basılan, anahtarın ya da onay kutusunun kendisi olan bir satır `checked` ile yapılır.
 
 ### action
 
@@ -29,6 +29,9 @@ Satırın kendi altına çizdiği çizgi.
 > What the row is, in a few words: its name for a screen reader.
 Satırın ne olduğu, birkaç sözle: ekran okuyucu için adı.
 
+> What the row is, in a few words: the control's name for a screen reader.
+Satırın ne olduğu, birkaç sözle: ekran okuyucu için denetimin adı.
+
 ### headlineMaxLines
 
 > How many lines the title runs to before it is cut, or nil for as many as it needs.
@@ -48,6 +51,9 @@ Satırı başlatan: bir ikon, bir avatar, bir resim. Satırın sessiz rengini al
 
 > A short line over the title, in the theme's caption: a category, a date.
 Başlığın üstünde, temanın caption yazısıyla kısa bir satır: bir kategori, bir tarih.
+
+> A short line over the title, in the theme's caption.
+Başlığın üstünde, temanın caption yazısıyla kısa bir satır.
 
 ### selected
 
@@ -74,6 +80,9 @@ Bu satırın, temanın `PantrixListItemStyle`'ında yaptığı değişiklikler.
 > A line or two under the title, in a smaller and quieter type: what the row says more.
 Başlığın altında, daha küçük ve sessiz bir yazıyla bir iki satır: satırın fazladan söylediği.
 
+> A line or two under the title, in a smaller and quieter type: what the setting does.
+Başlığın altında, daha küçük ve sessiz bir yazıyla bir iki satır: ayarın ne yaptığı.
+
 ### supportingTextStyle
 
 > What the supporting text is set in: the style's `supportingRole` unless given.
@@ -93,6 +102,9 @@ Satırı bitiren: bir rozet, bir düğme, bir anahtar. Satırın sessiz rengini 
 
 > A short text at the end of the title's line, on its baseline: a time, a count, a setting's value.
 Başlığın satırının sonunda, onun taban çizgisinde kısa bir yazı: bir saat, bir sayı, bir ayarın değeri.
+
+> A short text at the end of the title's line, on its baseline: what the setting comes to now.
+Başlığın satırının sonunda, onun taban çizgisinde kısa bir yazı: ayarın şu an ne olduğu.
 
 ### trailingTextStyle
 
@@ -141,6 +153,40 @@ Satırı bitiren: bir rozet, bir düğme, bir anahtar.
 
 > A short text at the end of the title's line, on its baseline.
 Başlığın satırının sonunda, onun taban çizgisinde kısa bir yazı.
+
+### supportingLeading
+
+> What stands before `supportingText` on its line: a tag, a small icon, a dot. It is given the row's quiet colour and stands in the middle of the text's first line, and where the two have no room it is the text that is cut.
+`supportingText`'ten önce, onun satırında duran: bir etiket, küçük bir ikon, bir nokta. Satırın sessiz rengini alır, yazının ilk satırının ortasında durur; ikisine yer yoksa kesilen yazıdır.
+
+> What stands before `supportingText` on its line: a tag, a small icon, a dot.
+`supportingText`'ten önce, onun satırında duran: bir etiket, küçük bir ikon, bir nokta.
+
+### checked
+
+> Makes a row that is a switch or a checkbox as a whole: a setting among settings that lead on, or one of several rows to be chosen.
+Bütünüyle bir anahtar ya da onay kutusu olan bir satır yapar: başka bir yere götüren ayarların arasındaki bir ayar, ya da seçilecek birkaç satırdan biri.
+
+> It is laid out as every other row is, so that a page of settings lines up whatever each row does. A press anywhere on it turns it, and a screen reader hears one control, named by the row's words, that says whether it is on. A row with a switch in `trailing` is two things instead: a row, and a switch at its end that is pressed by itself.
+Öteki her satır gibi yerleşir; böylece her satır ne yaparsa yapsın bir ayarlar sayfası hizalı durur. Her yerine basmak onu çevirir; ekran okuyucu adı satırın sözleri olan, açık olup olmadığını söyleyen tek bir denetim duyar. `trailing`'inde bir anahtar olan satır ise iki şeydir: bir satır ve sonunda, kendi başına basılan bir anahtar.
+
+> Whether the control is on.
+Denetimin açık olup olmadığı.
+
+### control
+
+> Which control the row is: a switch, as a setting is, or a checkbox, as one of several rows is.
+Satırın hangi denetim olduğu: bir ayar gibi bir anahtar, ya da birkaç satırdan biri gibi bir onay kutusu.
+
+### controlPosition
+
+> Where the control stands: at the row's end, or before everything else in it.
+Denetimin nerede durduğu: satırın sonunda, ya da içindeki her şeyden önce.
+
+### colors
+
+> The row's own colours, in place of the theme's. The control is in the theme's.
+Temanınkiler yerine satırın kendi renkleri. Denetim temanın renklerindedir.
 
 ## PantrixListItemDivider
 
@@ -326,3 +372,18 @@ Seçili bir satırın yazıldığı renk: temanın `selectedContainer` ile eşle
 
 > The line under a row that draws one: the theme's divider on its grounds, and a share of `content` on a fill.
 Çizgi çizen bir satırın altındaki çizgi: temanın zeminlerinde temanın ayırıcısı, bir dolgunun üstünde `content`'in bir payı.
+
+## PantrixListItemControl
+
+> Which control a `PantrixListItem` that takes `checked` is as a whole.
+`checked` alan bir `PantrixListItem`'ın bütünüyle hangi denetim olduğu.
+
+### switch
+
+> A switch: a setting that is on or off and takes effect at once.
+Bir anahtar: açık ya da kapalı olan ve hemen etki eden bir ayar.
+
+### checkbox
+
+> A checkbox: one of several rows of which any may be chosen, or a choice a form is sent with.
+Bir onay kutusu: istendiği kadarı seçilebilen birkaç satırdan biri, ya da bir formla birlikte gönderilen bir seçim.

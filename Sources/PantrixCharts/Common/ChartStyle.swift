@@ -92,13 +92,17 @@ public struct PantrixChartStyle: PantrixStyleKey {
     /// How much of a series' colour a gradient fill has at its line, from nought to one, where it is strongest. Left
     /// out, it is about a third.
     public var areaOpacity: CGFloat?
+    /// Between two parts of a stack of bars, which lets the ground part two fills for a reader who cannot tell their
+    /// colours apart: nought unless set, where the parts touch. It is taken from the part further from nought, a thin
+    /// one gives less of itself, and the stack ends where it would.
+    public var stackGap: CGFloat?
 
     /// A style that sets what it is given of `height`, `lineWidth`, `markerSize`, `selectedMarkerSize`, `gridWidth`,
     /// `labelGap`, `tickSpacing`, `legendGap`, `legendItemGap`, `swatchSize`, `swatchGap`, `tooltipShape`,
     /// `tooltipHorizontalPadding`, `tooltipVerticalPadding`, `tooltipGap`, `tooltipElevation`, `barGap`, `barMaxWidth`,
     /// `barRadius`, `sliceGap`, `selectedSliceOffset`, `gaugeWidth`, `meterHeight`, `trackerHeight`, `bubbleMinSize`,
     /// `bubbleMaxSize`, `navigatorHeight`, `barBandShare`, `markLineWidth`, `markBandOpacity`, `patterns`, `nodeWidth`,
-    /// `nodeGap`, `gridDash` and `areaOpacity`.
+    /// `nodeGap`, `gridDash`, `areaOpacity` and `stackGap`.
     public init(
         height: CGFloat? = nil,
         lineWidth: CGFloat? = nil,
@@ -134,7 +138,8 @@ public struct PantrixChartStyle: PantrixStyleKey {
         nodeWidth: CGFloat? = nil,
         nodeGap: CGFloat? = nil,
         gridDash: PantrixDividerDash? = nil,
-        areaOpacity: CGFloat? = nil
+        areaOpacity: CGFloat? = nil,
+        stackGap: CGFloat? = nil
     ) {
         precondition(barBandShare.map { $0 > 0 && $0 <= 1 } ?? true, "A place's bars take a share of its band")
         precondition(
@@ -176,6 +181,7 @@ public struct PantrixChartStyle: PantrixStyleKey {
         self.nodeGap = nodeGap
         self.gridDash = gridDash
         self.areaOpacity = areaOpacity
+        self.stackGap = stackGap
     }
 
     public static let name = "chart"
@@ -212,7 +218,8 @@ public struct PantrixChartStyle: PantrixStyleKey {
         markLineWidth: 1,
         markBandOpacity: 0.12,
         nodeWidth: 12,
-        nodeGap: 8
+        nodeGap: 8,
+        stackGap: 0
     )
 
     public static func brandOverride(_ overrides: PantrixComponentTokenOverrides) -> PantrixChartStyle? {
@@ -248,7 +255,8 @@ public struct PantrixChartStyle: PantrixStyleKey {
             markLineWidth: overrides.dimension("chart.markLineWidth"),
             patterns: overrides.flag("chart.patterns"),
             nodeWidth: overrides.dimension("chart.nodeWidth"),
-            nodeGap: overrides.dimension("chart.nodeGap")
+            nodeGap: overrides.dimension("chart.nodeGap"),
+            stackGap: overrides.dimension("chart.stackGap")
         )
     }
 
@@ -288,7 +296,8 @@ public struct PantrixChartStyle: PantrixStyleKey {
             nodeWidth: other?.nodeWidth ?? nodeWidth,
             nodeGap: other?.nodeGap ?? nodeGap,
             gridDash: other?.gridDash ?? gridDash,
-            areaOpacity: other?.areaOpacity ?? areaOpacity
+            areaOpacity: other?.areaOpacity ?? areaOpacity,
+            stackGap: other?.stackGap ?? stackGap
         )
     }
 
@@ -306,6 +315,7 @@ public struct PantrixChartStyle: PantrixStyleKey {
         style.barGap = barGap.scaled(by: scale)
         style.sliceGap = sliceGap.scaled(by: scale)
         style.nodeGap = nodeGap.scaled(by: scale)
+        style.stackGap = stackGap.scaled(by: scale)
         return style
     }
 }

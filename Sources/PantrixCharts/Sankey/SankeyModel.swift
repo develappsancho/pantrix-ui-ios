@@ -45,15 +45,22 @@ public struct PantrixSankeyLink: Hashable, Sendable {
     public var to: String
     /// How much flows. One that is no number, has no end or is not over nought is no flow.
     public var value: Double
+    /// The colour the flow is drawn in, fainter than a node is, and its row in a tooltip has: what sets a flow apart
+    /// from the others of its node, as those who left from those who went on. Left out, it is the colour of the node
+    /// the flow leaves. Of several links between the same two nodes, which are one flow, the first that has a colour
+    /// gives it.
+    public var color: Color?
 
     /// - Parameters:
     ///   - from: The key of the node it leaves.
     ///   - to: The key of the node it reaches.
     ///   - value: How much flows.
-    public init(from: String, to: String, value: Double) {
+    ///   - color: The colour the flow is drawn in, or nil for that of the node it leaves.
+    public init(from: String, to: String, value: Double, color: Color? = nil) {
         self.from = from
         self.to = to
         self.value = value
+        self.color = color
     }
 }
 
@@ -84,6 +91,8 @@ struct Flow {
     let from: Int
     let to: Int
     var amount: Double
+    /// The colour it was given, or nil where it is in that of the node it leaves.
+    var color: Color?
 }
 
 /// A sankey's nodes and links as they are counted and set out, before anything is measured: what flows between which
@@ -91,7 +100,7 @@ struct Flow {
 struct SankeyModel {
     let nodes: [PantrixSankeyNode]
     /// What flows, each pair of nodes once, in the order the links first name them: two links that name the same two
-    /// nodes are one flow, of what they come to together.
+    /// nodes are one flow, of what they come to together and in the colour of the first of them that has one.
     let flows: [Flow]
     /// What each node counts for: the greater of what flows into it and what flows out of it. Nought for a node that no
     /// flow names: it has no place in the chart.
@@ -119,9 +128,10 @@ struct SankeyModel {
             guard link.value.isFinite, link.value > 0 else { continue }
             if let place = known[[from, to]] {
                 flows[place].amount += link.value
+                flows[place].color = flows[place].color ?? link.color
             } else {
                 known[[from, to]] = flows.count
-                flows.append(Flow(from: from, to: to, amount: link.value))
+                flows.append(Flow(from: from, to: to, amount: link.value, color: link.color))
             }
         }
         var (into, out) = ([Double](repeating: 0, count: nodes.count), [Double](repeating: 0, count: nodes.count))

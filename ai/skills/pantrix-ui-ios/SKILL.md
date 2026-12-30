@@ -86,7 +86,8 @@ Every name, parameter and example of the library is in its documents; nothing ab
 | `Picker` with `.segmented`, `.menu`, `.inline` | `PantrixSegmentButton`, `PantrixSelect`, `PantrixRadioGroup` |
 | `DatePicker`, `MultiDatePicker` | `PantrixDatePicker`, `PantrixTimePicker`; in a form `PantrixDateTextField`, `PantrixTimeTextField` |
 | `Form`, `Section` | A `PantrixFormState` with its fields, in `PantrixCard`s ([references/forms.md](references/forms.md)) |
-| `List`'s rows | `PantrixListItem` in a `PantrixLazyPageScaffold` or a `LazyVStack` |
+| `List`'s rows | `PantrixListItem` in a `PantrixLazyPageScaffold` or a `LazyVStack`; a setting that is a row with a `Toggle` is one with `checked` |
+| `List`'s `Section`s over a table's rows | `rowGroup` of `PantrixDataTable` |
 | `Table` | `PantrixDataTable` |
 | `OutlineGroup`, `DisclosureGroup` | `PantrixTreeView` or `PantrixLazyTreeView`, `PantrixAccordion` |
 | `GroupBox` | `PantrixCard` |

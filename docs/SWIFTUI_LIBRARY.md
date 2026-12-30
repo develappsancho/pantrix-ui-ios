@@ -756,6 +756,14 @@ Açık maddelerin kapanması (2026-12-25), 13.7'nin rehberlerinden sonra:
 *   **13.5:** yukarıdaki ölçüyle bütün bileşenler bir kez daha gezilir; uygulamalar için lint, `onSelect` verilip `tagKey` verilmeyen grafiği de bildirir.
 *   **13.7:** rehberler ve MCP 1.0.0'ın belgelerini ölçü alır. Tamamlandı (2026-12-25), sonucu aşağıda.
 *   **13.8:** bu kütüphanenin 1.0.0'ı öteki 1.0.0'ı izler. 1.1.0'ın getirdikleri sonraki sürümle gelir. Yayın sahibinin açık sözüyle yapılır.
+
+**1.1.0'a göre eşitleme (2026-12-30):** Compose Multiplatform kütüphanesinin 1.1.0'ı çıktı (`v1.1.0`, commit `af43e98b`); izlenen commit odur ve bu kütüphanenin 1.1.0'ı onu izler.
+
+*   **Eklenenler:** satırın kendisi anahtar ya da onay kutusu ve açıklamasının önünde bir işaret (`PantrixListItem`); tabloda satır grupları; Sankey'de değerler ve akışın rengi; kısmen dolu bloklar ve işaretli aralık (`PantrixStatusTracker`); yığının parçaları arasında boşluk; `besideFrom`, `headerDivider`, `pantrixBarUpright`; paylaşım sayfasına dosya; yazılan karakterle kısayol; `keyPress` ve `spaceKey`.
+*   **Karakterle kısayol iOS'ta başka duyulur:** UIKit'in tuş komutları tuşu ve tutulanları ister, bir işaretin hangi tuşta durduğu ise klavyenindir. Pencereye takılan bir hareket tanıyıcı yazılan karakteri dinler (`TypedCharacters`); odakta bir metin alanı, üstte bir katman ya da sistemin bir sayfası varsa sayfanınki çalışmaz. Bir tanıyıcı klavyenin tuşlarını ancak `allowedPressTypes`'ta istenirse duyar; bunu dışarıdan basan test buldu.
+*   **Paylaşılan dosyanın kopyası:** orada sayfa kapanınca silinir. Burada bir uygulamanın aldığı kopya bir gün kalır: iOS'ta bir uygulama onu sayfa kapandıktan sonra da okuyabilir.
+*   **Yolda bulunanlar:** ilk sayfasından başlamayan dar bir `PantrixCarousel` iki sayfa arasında duruyordu; tembel yığın çizmediği sayfaların genişliğini tahmin eder, karusel artık yerini kaydırmadan değil sayfalarından okur. Görüntü karşılaştırması, `./pantrix` öteki kütüphaneyi yanlış klasörde aradığı için eski sürümün resimleriyle yapılıyordu; yerini doğru bulur ve başka bir commit'in resimlerini hiç ölçü almaz.
+*   **Burada zaten doğru olanlar:** yarım tarih, devre dışı metin alanı, iki panelin kendi genişliği, düz açılan katlanan telefonda liste ile ayrıntı, bir grafiğin her serisinin ekran okuyucuyla basılması, işaretli kod satırının tek rengi, `PantrixMeterGroup`'un lejantı, dar takvimin okları, dilin kendi ayracı. Çoğunu bu kütüphane bulmuştu.
 *   Android'de bileşenler Kotlin'den Kotlin'e yazılmıştı; burada dil, yerleşim ve test araçları da değişiyor. Bu yüzden her adım Android'deki karşılığından büyüktür.
 *   3. aşama en geniş ve en belirsiz olandı: açılan pencerelerin çözümüyle başladı.
 

@@ -60,3 +60,14 @@ tags:
 - assertVisible:
     id: "Text_log_clipboardshare"
     text: ".*(Copied|Kopyalandı).*"
+- runFlow:
+    file: ../../subflows/example.yaml
+    env:
+      KEY: "clipboardsharefile"
+# The system's sheet is not opened here.
+- runFlow:
+    file: ../../subflows/show.yaml
+    env:
+      ID: "Button_send_file"
+- assertVisible:
+    id: "Button_send_file"

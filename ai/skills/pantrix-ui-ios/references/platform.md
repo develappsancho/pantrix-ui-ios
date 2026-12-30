@@ -111,7 +111,7 @@ outside every `PantrixTheme`.
 | Files dropped on a view | | `.fileDropTarget(onOver:onFiles:)` | `[PantrixFile]` |
 | Keeping a file the app made | `\.pantrixFileSaver` | `await saver?.save(PantrixFile(name: "report.csv", data: data))` | `.saved`, `.cancelled`, `.failed` |
 | Handing a text to another app | `\.pantrixShareSheet` | `await sheet?.share(text, title: title)` | `.shared`, `.cancelled`, `.failed` |
-| Handing a file to another app | | SwiftUI's `ShareLink(item: url)` | |
+| Handing files to another app | `\.pantrixShareSheet` | `await sheet?.share(files: [file], text: text)` | The same. `takesFiles` says whether a sheet of the app's own does |
 | A touch that is felt | `theme.haptics` | `theme.haptics.perform(.success)` | |
 | A keyboard's shortcut | | `.onShortcut(PantrixShortcut("s", command: true), title:) { … }` | |
 
@@ -154,13 +154,14 @@ struct InviteActions: View {
 ```
 
 - **Haptics** are meanings and not patterns: `selection`, `toggleOn`, `toggleOff`, `success`, `warning`, `error`,
-  `impact`, `longPress`. The components play their own. `PantrixTheme(haptics: .noOp)` turns them off.
+  `impact`, `longPress`, and `keyPress` for a key of a keyboard the app draws. The components play their own. `PantrixTheme(haptics: .noOp)` turns them off.
 - **A `PantrixFile`** has a `name`, a `size` and a `mimeType`; `readBytes()` reads it when it is asked. A chosen one
   is a copy in the temporary folder: move what has to stay. `PantrixFileDrop` is the component built on the picker and
   on dropping.
 - **Pasting without iOS's question** is SwiftUI's `PasteButton`, or `⌘V` and the menu in a text field.
 - **Shortcuts.** `onShortcut` is heard wherever the focus is, while its view is on the screen. iOS lists it by its
-  `title` while Command is held; `written()` is `⌘S`, and `PantrixKeycaps(shortcut:)` draws it. Under an
+  `title` while Command is held; `written()` is `⌘S`, and `PantrixKeycaps(shortcut:)` draws it. A mark that stands on
+  another key of each keyboard is `PantrixShortcut(character: "?")`, heard where nothing types it. Under an
   open dialog, sheet or menu only the shortcuts bound in it are heard. A list of them is `commandShortcuts(_:onRun:)`
   with `pantrixCommandPalette`.
 - **A pointer** over a handle that is dragged: iOS offers no shapes. Use SwiftUI's `hoverEffect(_:)`.

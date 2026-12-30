@@ -362,14 +362,14 @@ final class LayerStage: UIView {
 
 extension UIView {
     /// What the keys go to, where that is this view or one in it.
-    fileprivate var firstResponderInside: UIView? {
+    var firstResponderInside: UIView? {
         if isFirstResponder { return self }
         for view in subviews { if let found = view.firstResponderInside { return found } }
         return nil
     }
 
     /// The layer a view stands in, or nil for one of the window's own.
-    fileprivate var stageAround: LayerStage? {
+    var stageAround: LayerStage? {
         var view: UIView? = self
         while let current = view {
             if let stage = current as? LayerStage { return stage }

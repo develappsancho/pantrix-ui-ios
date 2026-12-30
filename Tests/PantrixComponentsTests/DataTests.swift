@@ -37,6 +37,75 @@ struct DataTests {
         #expect(await stage.findings.settled().isEmpty)
     }
 
+    @Test func `a row that is a switch or a checkbox is turned by a press anywhere on it`() async throws {
+        let (isDark, isChosen) = (Box(false), Box(true))
+        let stage = try await Stage {
+            PantrixListItem(
+                "Dark mode",
+                checked: Bindable(isDark).value,
+                supportingText: "At night",
+                tagKey: "dark"
+            ) {
+                PantrixIcon(.settings)
+            }
+            PantrixListItem(
+                "Ada",
+                checked: Bindable(isChosen).value,
+                control: .checkbox,
+                controlPosition: .start,
+                tagKey: "ada"
+            )
+            PantrixListItem("Kept", checked: .constant(true), readOnly: true, tagKey: "kept")
+            PantrixListItem("Off", checked: .constant(false), tagKey: "off").disabled(true)
+        }
+        let row = try stage.element("ListItem_dark")
+        #expect(row.label == "Dark mode, At night" && row.value == "Off" && row.traits.contains(.toggleButton))
+        try await stage.activate("ListItem_dark")
+        try await stage.activate("ListItem_ada")
+        #expect(isDark.value && !isChosen.value)
+        #expect(try stage.element("ListItem_dark").value == "On")
+        #expect(stage.haptics.played == [.toggleOn, .toggleOff])
+        #expect(stage.told == ["ListItem.toggle(ListItem_dark)", "ListItem.toggle(ListItem_ada)"])
+        #expect(stage.analytics.events.map { $0.props["checked"] } == ["true", "false"])
+        let kept = try stage.element("ListItem_kept")
+        #expect(kept.value == "On" && !kept.traits.contains(.toggleButton) && !kept.traits.contains(.button))
+        #expect(try !stage.element("ListItem_off").isEnabled)
+        #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test func `what leads a row's supporting text stands before it, and is read by itself`() async throws {
+        let (tag, rows) = (Box(CGRect.zero), Box<[String: CGFloat]>([:]))
+        let pressed = Heard<String>()
+        let long = String(repeating: "Kadıköy to Beşiktaş ", count: 20)
+        let stage = try await Stage {
+            PantrixListItem(
+                "Route",
+                supportingText: long,
+                supportingMaxLines: 1,
+                tagKey: "route",
+                action: { pressed.append("row") },
+                supportingLeading: { PantrixTag("Open", tagKey: "state").placed { tag.value = $0 } }
+            )
+            .sized { rows.value["marked"] = $0.width }
+            PantrixListItem("Route", supportingText: long, supportingMaxLines: 1).sized {
+                rows.value["plain"] = $0.width
+            }
+            PantrixListItem(
+                "Nothing now",
+                supportingText: "Words",
+                supportingLeading: { if pressed.all.count > 9 { Text("x") } }
+            )
+        }
+        let row = try stage.element("ListItem_route")
+        #expect(row.label.hasPrefix("Route, Kadıköy"))
+        #expect(stage.said.contains("Open") && !row.label.contains("Open"))
+        #expect(tag.value.minX == row.frame.minX + 16 && tag.value.maxX < row.frame.midX, "\(tag.value) \(row.frame)")
+        #expect(tag.value.minY > row.frame.midY - 4, "on the second line")
+        #expect(rows.value["marked"] == rows.value["plain"], "the text is cut, and the row is no wider")
+        try await stage.activate("ListItem_route")
+        #expect(pressed.all == ["row"])
+    }
+
     @Test func `a pagination turns the pages`() async throws {
         let page = Box(5)
         let size = Box(25)
@@ -96,6 +165,50 @@ struct DataTests {
         try await stage.view.settle { slide.value == 0 }
         slide.value = 2
         try await stage.view.settle { stage.said.contains("Slide 3") }
+    }
+
+    @Test(arguments: [PantrixLocale.english, .arabic])
+    func `a carousel starts on the slide it is given, however narrow its room`(_ locale: PantrixLocale) async throws {
+        let starts = [1, 1, 3, 6]
+        let rooms = Box([Int: CGRect]())
+        let slides = Box([Int: CGRect]())
+        let stage = try await Stage(locale: locale) {
+            VStack {
+                ForEach(starts.indices, id: \.self) { place in
+                    PantrixCarousel(pageCount: 7, currentPage: .constant(starts[place])) { index in
+                        Color.red.frame(maxWidth: .infinity, minHeight: 56).placed {
+                            if index == starts[place] { slides.value[place] = $0 }
+                        }
+                    }
+                    .placed { rooms.value[place] = $0 }
+                    .padding(CGFloat(20 * place))
+                }
+            }
+        }
+        try await stage.view.settle { rooms.value.count == 4 && slides.value.count == 4 }
+        for place in starts.indices {
+            let (slide, room) = (try #require(slides.value[place]), try #require(rooms.value[place]))
+            #expect(abs(slide.minX - room.minX) < 1 && abs(slide.maxX - room.maxX) < 1, "\(place): \(slide) in \(room)")
+        }
+    }
+
+    @Test func `a carousel is as tall as its slide each time it comes to it`() async throws {
+        let slide = Box(3)
+        let room = Box(CGRect.zero)
+        let stage = try await Stage {
+            PantrixCarousel(pageCount: 6, currentPage: Bindable(slide).value) { index in
+                PantrixText("Slide").frame(maxWidth: .infinity, minHeight: index == 4 ? 240 : 60)
+            }
+            .placed { room.value = $0 }
+            .padding(60)
+        }
+        let first = room.value.height
+        slide.value = 4
+        try? await stage.view.settle { abs(room.value.height - first - 180) < 1 }
+        #expect(abs(room.value.height - first - 180) < 1, "\(room.value.height), and \(first) at first")
+        slide.value = 3
+        try? await stage.view.settle { abs(room.value.height - first) < 1 }
+        #expect(abs(room.value.height - first) < 1, "\(room.value.height), and \(first) at first")
     }
 
     // MARK: Trees
@@ -513,6 +626,88 @@ struct DataTests {
                 }
         )
         #expect(await stage.findings.settled().isEmpty)
+    }
+
+    @Test(arguments: [PantrixDataTableLayout.table, .list])
+    func `rows in groups have a heading over each run of them`(_ layout: PantrixDataTableLayout) async throws {
+        let chosen = Box<Set<String>>([])
+        func group(_ guest: Guest) -> PantrixDataTableGroup? {
+            guest.city == "London" ? .init(key: "London", header: "In London", count: 1200) : nil
+        }
+        let stage = try await Stage {
+            PantrixDataTable(
+                rows: guests,
+                columns: columns,
+                rowKey: { $0.name },
+                selected: Bindable(chosen).value,
+                layout: layout,
+                style: PantrixDataTableStyle(groupMinHeight: 30),
+                rowGroup: { guest in group(guest) },
+                tagKey: "plain"
+            )
+            PantrixDataTable(
+                rows: guests.sorted { $0.city < $1.city },
+                columns: columns,
+                rowKey: { $0.name },
+                layout: layout,
+                rowGroup: { .init(key: $0.city, header: $0.city) },
+                tagKey: "own",
+                groupHeader: { group, rows in PantrixText("\(group.header): \(rows.map(\.total).reduce(0, +))") }
+            )
+        }
+        let headings = stage.view.elements.filter { $0.tag == "DataTable_plain.Group_London" }
+        #expect(headings.count == 2, "the group's rows are not together, and each part has one")
+        #expect(headings.first?.label == "In London, 1,200" || headings.first?.label == "In London, 1200")
+        #expect(headings.first?.traits.contains(.header) == true)
+        #expect(headings.first?.frame.height == 30 || headings.first?.frame.height ?? 0 > 30)
+        let first = try stage.element("DataTable_plain.Row_Ada").frame
+        #expect((headings.first?.frame.maxY ?? 0) <= first.minY + 1)
+        try await stage.activate("DataTable_plain.SelectAll_rows")
+        #expect(chosen.value == ["Ada", "Grace", "Alan"], "a heading is no row")
+        #expect(try stage.element("DataTable_own.Group_London").label == "London: 99")
+        #expect(try stage.element("DataTable_own.Group_New York").label == "New York: 3")
+        let found = await stage.findings.settled()
+        let isInParts = found.allSatisfy {
+            $0.check == .duplicateTestTag && $0.testTag == "DataTable_plain.Group_London"
+        }
+        #expect(
+            isInParts,
+            "a test cannot tell a group's parts apart, and nothing else is found: \(found.map(\.message))"
+        )
+    }
+
+    @Test func `a header that fits its content is as wide in the rows' order as out of it`() async throws {
+        let sort = Box<[PantrixDataTableSort]>([])
+        let widths = Box<[Int: CGFloat]>([:])
+        let light = PantrixTextStyle(weight: .light)
+        let stage = try await Stage {
+            PantrixDataTable(
+                rows: guests,
+                columns: [
+                    .text(key: "name", header: "Name", minWidth: 60, sortable: true) { $0.name },
+                    .text(key: "total", header: "Total of all orders", sortable: true, fitsContent: true) {
+                        "\($0.total)"
+                    }
+                ],
+                rowKey: { $0.name },
+                sort: Bindable(sort).value,
+                multiSort: true,
+                layout: .table,
+                sortedHeaderTextStyle: light,
+                tagKey: "fits"
+            )
+        }
+        widths.value[0] = try stage.element("DataTable_fits.Header_total").frame.width
+        sort.value = [PantrixDataTableSort("name"), PantrixDataTableSort("total")]
+        await stage.view.settle()
+        widths.value[1] = try stage.element("DataTable_fits.Header_total").frame.width
+        #expect(widths.value[0] == widths.value[1], "\(widths.value)")
+        // Its words in the heavier type, its arrow and its place in the order have room.
+        let type = CodeType(
+            PantrixTypography.standard.label.merged(with: PantrixTextStyle(weight: .semibold)),
+            for: .large
+        )
+        #expect(widths.value[0] ?? 0 >= type.width(of: "Total of all orders") + 32 + 4 + 16)
     }
 
     @Test func `a column is made wider, and brought into view`() async throws {

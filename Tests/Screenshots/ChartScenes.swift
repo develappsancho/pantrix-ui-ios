@@ -35,8 +35,11 @@ extension Scene {
             Scene("PantrixGauge", hasFields: true) { GaugeScene() },
             Scene("PantrixSparkline") { SparklineScene() },
             Scene("PantrixSparklineOptions") { SparklineOptionsScene() },
-            Scene("PantrixMeterGroup", differs: "its legend stands where its alignment says") { MeterGroupScene() },
+            Scene("PantrixMeterGroup") { MeterGroupScene() },
             Scene("PantrixStatusTracker", hasFields: true) { StatusTrackerScene() },
+            Scene("PantrixChartParts", differs: "there is no picture of it there", hasFields: true) {
+                ChartPartsScene()
+            },
             Scene("PantrixChartExportKinds", hasFields: true) { ChartExportKindsScene() },
             Scene("PantrixChartZoomKinds", hasFields: true) { ChartZoomKindsScene() }
         ]
@@ -1161,6 +1164,61 @@ private struct StatusTrackerScene: View {
                 blocks: days,
                 caption: false,
                 style: PantrixChartStyle(barGap: 6, barRadius: 0, trackerHeight: 48)
+            )
+        }
+    }
+}
+
+/// What parts of a chart may be told of by themselves: the ground between the parts of a stack, a node's share after
+/// its name with a flow in a colour of its own, and blocks that are half full with a range of them marked.
+private struct ChartPartsScene: View {
+    private struct Quarter {
+        let name: String
+        let online: Double
+        let stores: Double
+        let partners: Double
+    }
+
+    private let quarters = [
+        Quarter(name: "Q1", online: 20, stores: 12, partners: 1),
+        Quarter(name: "Q2", online: 14, stores: 16, partners: 8),
+        Quarter(name: "Q3", online: 24, stores: 9, partners: 12)
+    ]
+
+    var body: some View {
+        PageFrame { theme in
+            PantrixBarChart(
+                data: quarters,
+                x: { $0.name },
+                values: [
+                    PantrixChartValue("online", "Online") { $0.online },
+                    PantrixChartValue("stores", "Stores") { $0.stores },
+                    PantrixChartValue("partners", "Partners") { $0.partners }
+                ],
+                stacking: .normal,
+                style: PantrixChartStyle(stackGap: 2)
+            )
+            .frame(height: 200)
+            PantrixSankeyChart(
+                nodes: nodes,
+                links: visitors.map { link in
+                    var link = link
+                    if link.to == "left" { link.color = theme.colors.textDisabled }
+                    return link
+                },
+                labels: PantrixChartDataLabels(format: { theme.strings.percent($0 / 1000) })
+            )
+            .frame(height: 260)
+            PantrixStatusTracker(
+                blocks: [24, 24, 18, 24, 12, 6, 0, 24, 12, 12, 4, 0, 0, 0].enumerated().map { day, taken in
+                    PantrixStatusBlock(
+                        "Day \(day + 1): \(taken) of 24",
+                        color: theme.colors.success.color,
+                        fraction: Double(taken) / 24
+                    )
+                },
+                caption: false,
+                highlighted: 7...13
             )
         }
     }

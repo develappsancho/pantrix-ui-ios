@@ -9,6 +9,9 @@ Dolgusu durum çubuğunun arkasına uzanır. `state` verilen bar'ın başlığı
 > Makes the bar with something of the app's own in its title's place: a logo, a search that opens a command palette, a picker of the workspace.
 Bar'ı, başlığının yerinde uygulamanın kendi içeriğiyle kurar: bir logo, bir komut paletini açan arama, bir çalışma alanı seçicisi.
 
+> On the outer screen of an iPhone Duo a scaffold's bar hands its buttons over to the narrow column the system keeps for bars. The column has no room for a button's words: `EnvironmentValues.pantrixBarUpright` tells the buttons that they stand in it.
+Bir iPhone Duo'nun dış ekranında bir scaffold'un çubuğu düğmelerini, sistemin çubuklar için ayırdığı dar sütuna bırakır. Sütunda bir düğmenin sözlerine yer yoktur: düğmelere orada durduklarını `EnvironmentValues.pantrixBarUpright` söyler.
+
 ### actions
 
 > What stands after the title, side by side: icon buttons, the most used first.
@@ -215,3 +218,8 @@ Başlık, alt başlık ve kendi rengini vermeyen ikonlar: temanın `textPrimary`
 
 > The line along the bar's bottom edge while content is scrolled under it: the theme's `divider`.
 İçerik altından kaymışken bar'ın alt kenarındaki çizgi: temanın `divider`'ı.
+
+## EnvironmentValues.pantrixBarUpright
+
+> Whether a bar's navigation icon and actions stand one above another in the narrow column an iPhone Duo keeps for bars on its outer screen: there is no room for a button's words there, and it shows its icon alone.
+Bir çubuğun gezinme ikonu ile eylemlerinin, bir iPhone Duo'nun dış ekranında çubuklar için ayırdığı dar sütunda üst üste durup durmadığı: orada bir düğmenin sözlerine yer yoktur, düğme yalnızca ikonunu gösterir.

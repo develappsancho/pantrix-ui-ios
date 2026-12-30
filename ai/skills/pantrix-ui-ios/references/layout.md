@@ -360,7 +360,8 @@ struct MailScreen: View {
   the back button is the detail's.
 - **Supporting pane.** Beside the main content from `.expanded` on, at the end. In less room `show()` opens it in a sheet,
   or in the main content's place with `presentation: .pane`. A list at the start, a chat's conversations, is
-  `PantrixSupportingPaneScaffoldStyle(side: .start, besideFrom: .medium)`.
+  `PantrixSupportingPaneScaffoldStyle(side: .start, besideFrom: .medium)`. `besideFrom` of
+  `PantrixListDetailScaffoldStyle` does the same for a list and its detail.
 - **What a pane remembers.** The list, an open detail and the main content stay the same views. An extra or a supporting
   pane is made anew as it goes from beside into a sheet: a text typed in it is kept with the screen.
 - **A pane is a window.** In a pane of the list, supporting and tabletop scaffolds and of `PantrixTwoPane`

@@ -1,6 +1,8 @@
 Bir klavye kısayolunun tuşları, her biri kendi kapağında: bir menünün, bir kısayol listesinin ya da bir ipucunun kısayolu yazdığı gibi. Kısayol bir `PantrixShortcut`'tır; kapaklar Apple'ın tuşlarını yazdığı simgeleri ve sırayı alır.
 
 - **Apple'ın yazışı.** `⌥` `⇧` `⌘` `F`: basılı tutulan tuşlar simgeleriyle, tuşun kendisi en sonda. Sıra ve adlar `keys()`'indir.
+- **Bir karakter.** `PantrixShortcut(character: "?")` bir tuş değil, bir karakterdir: kapağında kendisi yazar.
+- **Boşluk.** Tuşların adları her dilde üstlerinde yazandır; üstünde adı olmayan boşluk tuşu temanın dilinde yazılır: "Space", "Boşluk".
 - **VoiceOver.** Kısayol bir kez, yazıldığı gibi okunur (`written()`): "⌘K". Kapaklar basılmaz ve Tam Klavye Erişimi onlarda durmaz.
 - **İki boyut.** `.medium` bir kısayol listesi için, `footnote` stiliyle; `.small` bir menü satırının sonu ya da bir tooltip için, `caption` ile.
 - **Cümlenin içinde.** Kapakların ilk taban çizgisi tuşlarınındır: `.firstTextBaseline`'a hizalanan bir `HStack`'te yanındaki yazıyla aynı çizgide durur.

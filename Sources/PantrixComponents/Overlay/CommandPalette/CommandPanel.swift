@@ -323,7 +323,7 @@ private struct CommandRow: View {
             )
             .disabled(!command.enabled)
             .accessibilityAddTraits(isHighlighted ? .isSelected : [])
-            .accessibilityValue(command.shortcut?.written() ?? "")
+            .accessibilityValue(command.shortcut?.written(strings: around.theme.strings) ?? "")
             .checkName("Command", name: command.label)
             .checkContrast("CommandPalette") { [paint = look.paint, isHighlighted, isEnabled = command.enabled] in
                 guard isHighlighted, isEnabled else { return [] }
@@ -354,7 +354,7 @@ private struct CommandRow: View {
             if let shortcut = command.shortcut {
                 // The row says the shortcut as a whole.
                 KeycapRow(
-                    keys: shortcut.keys(),
+                    keys: shortcut.keys(strings: around.theme.strings),
                     size: .medium,
                     style: nil,
                     container: theme.colors.background,

@@ -6,6 +6,7 @@ Pano, düz metin için. `PantrixClipboard` bir metni oraya koyar, varıp varmad�
 - **Panonun huyu.** `PantrixClipboardTraits` panonun nasıl olduğunu söyler: yazılabilir mi (`writable`), okunabilir mi (`readable`), sistem kopyalananı kendisi gösteriyor mu (`announcedBySystem`). Cihazınki yazılır ve okunur, iOS kopyalananı göstermez.
 - **Bir testte.** `.environment(\.pantrixClipboard, …)` bir ekrana ve bileşenlerine başka bir pano verir: bir test ya da önizleme kendininkini verir.
 - **Başka bir uygulamaya göndermek.** `@Environment(\.pantrixShareSheet)` bir temanın içinde sistemin paylaşım sayfasını verir. `nil` olduğu yerde ekran onun yerine kopyalamayı önerir. `share(_:title:)` sonucu bir `PantrixShareResult` olarak söyler; başlık, sayfanın uygulamaların üstünde gösterdiği ve bir e-postanın konusudur. `.environment(\.pantrixShareSheet, …)` bir test ya da önizlemeye başka bir sayfa verir, ya da hiçbirini.
+- **Bir dosya göndermek.** `share(files:text:title:)` resimleri ve dosyaları (`PantrixFile`) yanlarında bir metinle verir. `takesFiles` sayfanın dosya alıp almadığını söyler: sisteminki alır.
 
 ## ClipboardCopyText: Bir metni kopyalamak
 Bir metni kopyalamak. Düğme IBAN'ı panoya koyar ve sonucu kartın "Son olay" satırına yazar. Sistem kopyalananı kendisi gösteriyorsa uygulama bir şey söylemez: başarıyı ikinci kez duyurmak gürültüdür. iOS göstermez, bu yüzden uygulama söyler. Üstteki satır bu cihazın panosunu anlatır (`traits`).
@@ -20,3 +21,6 @@ Yazılamayan bir pano: kod bloğuna `.environment(\.pantrixClipboard, …)` ile 
 
 ## ClipboardShare: Başka bir uygulamaya göndermek
 Başka bir uygulamaya göndermek: düğme bağlantıyı sistemin paylaşım sayfasına verir, sonucu kartın "Son olay" satırına yazar: gönderildi ya da sayfa kapatıldı. Anahtarı aç: içteki bölüme `.environment(\.pantrixShareSheet, nil)` ile hiçbir paylaşım sayfası verilmez ve düğme orada bağlantıyı kopyalar.
+
+## ClipboardShareFile: Bir dosya göndermek
+Bir dosyayı yanında bir metinle göndermek: uygulamanın kendi yaptığı küçük bir tablo, bir `PantrixFile` olarak. Paylaşım sayfası olmayan ya da dosya almayan (`takesFiles`) bir yerde düğme dosyayı kaydeder (`pantrixFileSaver`).

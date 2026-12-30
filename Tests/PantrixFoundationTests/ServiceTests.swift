@@ -191,10 +191,17 @@ private struct FileSaverReader: View {
 struct ShareSheetTests {
     /// Opens the share sheet over a hosted theme, answers it as iOS does, and gives what the library made of it.
     private func shared(_ answer: @MainActor (UIActivityViewController) -> Void) async throws -> PantrixShareResult {
+        try await shared({ sheet, title in await sheet.share("Order 1042", title: title) }, answer: answer)
+    }
+
+    private func shared(
+        _ share: @escaping @MainActor (any PantrixShareSheet, String?) async -> PantrixShareResult,
+        answer: @MainActor (UIActivityViewController) -> Void
+    ) async throws -> PantrixShareResult {
         var sheet: (any PantrixShareSheet)?
         let hosted = try await HostedView { PantrixTheme { ShareSheetReader { sheet = $0 } } }
-        let share = try #require(sheet)
-        let result = Task { await share.share("Order 1042", title: nil) }
+        let shown = try #require(sheet)
+        let result = Task { await share(shown, nil) }
         var opened: UIActivityViewController?
         try await hosted.settle {
             opened = hosted.presented as? UIActivityViewController
@@ -213,6 +220,57 @@ struct ShareSheetTests {
         }
         #expect(left == .cancelled)
         #expect(try await shared { $0.completionWithItemsHandler?(.mail, true, nil, nil) } == .shared)
+    }
+
+    @Test func `files are shared under their names, and a copy nobody took is taken away`() async throws {
+        let onDisk = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).txt")
+        try Data("one".utf8).write(to: onDisk)
+        defer { try? FileManager.default.removeItem(at: onDisk) }
+        for isTaken in [true, false] {
+            var urls: [URL] = []
+            var isWritten = false
+            let result = try await shared { sheet, _ in
+                await sheet.share(
+                    files: [
+                        PantrixFile(url: onDisk), PantrixFile(url: onDisk, name: "order.txt"),
+                        PantrixFile(name: "result.png", data: Data("three".utf8))
+                    ],
+                    text: "Solved"
+                )
+            } answer: { opened in
+                let items = opened.items
+                urls = items.compactMap { $0 as? URL }
+                isWritten = urls.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
+                #expect(items.last as? String == "Solved" && items.count == 4)
+                opened.completionWithItemsHandler?(isTaken ? .airDrop : nil, isTaken, nil, nil)
+            }
+            #expect(result == (isTaken ? .shared : .cancelled) && isWritten)
+            #expect(urls.first == onDisk, "one that has its name already is not copied")
+            #expect(urls.map(\.lastPathComponent) == [onDisk.lastPathComponent, "order.txt", "result.png"])
+            // The app that took them may read them yet.
+            #expect(urls.dropFirst().allSatisfy { FileManager.default.fileExists(atPath: $0.path) == isTaken })
+            #expect(FileManager.default.fileExists(atPath: onDisk.path))
+            for url in urls.dropFirst() { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        }
+    }
+
+    @Test func `a sheet that says nothing of files takes none`() async {
+        struct Texts: PantrixShareSheet {
+            func share(_ text: String, title: String?) async -> PantrixShareResult { .shared }
+        }
+        let file = PantrixFile(name: "a.txt", data: Data())
+        #expect(!Texts().takesFiles)
+        #expect(await Texts().share(files: [file]) == .failed)
+    }
+}
+
+extension UIActivityViewController {
+    /// What the sheet hands to an app.
+    fileprivate var items: [Any] {
+        let given = value(forKey: "activityItems") as? [Any] ?? []
+        return given.compactMap { item in
+            (item as? any UIActivityItemSource)?.activityViewController(self, itemForActivityType: .airDrop) ?? item
+        }
     }
 }
 
@@ -268,6 +326,17 @@ struct ShortcutTests {
             (.deleteForward, "⌦"), (.home, "↖"), (.end, "↘"), (.pageUp, "⇞"), (.pageDown, "⇟")
         ]
         for (key, name) in names { #expect(PantrixShortcut(key).written() == name) }
+        #expect(PantrixShortcut(.space, command: true).written(strings: .turkish) == "⌘Boşluk")
+        #expect(PantrixShortcut(.space).keys(strings: .arabic) == ["مسافة"])
+    }
+
+    @Test func `a shortcut that is a character is written as it is typed`() {
+        let help = PantrixShortcut(character: "?")
+        #expect(help.character == "?" && help.keys() == ["?"] && help.written() == "?")
+        #expect(PantrixShortcut(character: "ş").written() == "ş", "a letter is told from its capital")
+        #expect(PantrixShortcut("?").character == nil)
+        #expect(help != PantrixShortcut("?"))
+        #expect(help == PantrixShortcut(character: "?"))
     }
 }
 

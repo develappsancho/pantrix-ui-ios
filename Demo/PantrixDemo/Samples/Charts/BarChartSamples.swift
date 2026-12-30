@@ -11,7 +11,8 @@ import SwiftUI
 ///
 /// - **Side by side or stacked.** A place's bars stand side by side; given a `stacking` they stand on one another, in
 ///   the order of `values`. Side by side suits a few values compared at each place; stacked suits the parts of a whole:
-///   the whole reads as well. A stack's tooltip writes the total after the values.
+///   the whole reads as well. A stack's tooltip writes the total after the values. `PantrixChartStyle(stackGap:)`
+///   leaves room between the parts: an eye that cannot tell their colours apart tells them apart by it.
 /// - **Shares.** `stacking: .percent` counts every stack as a hundred percent: the parts' shares read, not the whole.
 ///   The axis writes percentages, the tooltip adds each value's share beside it, and a label writes the share.
 /// - **Zero.** A bar chart's value axis starts at zero: a bar's length is read as an amount. A value below zero goes
@@ -115,6 +116,7 @@ private struct BarChartPlainSample: View {
 
 /// Three sales channels, side by side each month: which of them leads in each month is read. Turn the switch: the bars
 /// go on one another (`stacking`) and each month's total is read too; the channels' shares are seen from the colours.
+/// The parts stand 2 points apart (`stackGap` of `PantrixChartStyle`): not given, they touch.
 ///
 /// Press a name in the legend: the channel goes, and the bars that stay widen or the stack gets shorter.
 private struct BarChartStackedSample: View {
@@ -132,6 +134,7 @@ private struct BarChartStackedSample: View {
             ],
             stacking: isStacked ? .normal : nil,
             accessibilityLabel: String(localized: "Sales of three channels by month"),
+            style: PantrixChartStyle(stackGap: 2),
             tagKey: "stacked"
         )
     }

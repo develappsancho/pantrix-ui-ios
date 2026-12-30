@@ -12,6 +12,8 @@ struct SankeyParts: TileParts {
     /// How a value is written in the tooltip and to a screen reader, where the tooltip says.
     let format: ((Double) -> String)?
     let writesNames: Bool
+    /// How what a node counts for is written beside it, or nil where it is not.
+    let labels: PantrixChartDataLabels?
     let isRightToLeft: Bool
 
     var part: String { "Node" }
@@ -20,6 +22,8 @@ struct SankeyParts: TileParts {
 
     private func written(_ amount: Double) -> String { format?(amount) ?? strings.decimal(amount) }
     private func color(_ node: Int) -> Color { look.paint.color(node, own: model.nodes[node].color) }
+    /// The colour of a flow: its own, or that of the node it leaves.
+    private func color(_ flow: Flow) -> Color { flow.color ?? color(flow.from) }
 
     private func flow(_ index: Int) -> Flow? {
         let place = index - model.nodes.count
@@ -45,7 +49,7 @@ struct SankeyParts: TileParts {
                 label: name,
                 value: flow.amount,
                 text: written(flow.amount),
-                color: color(flow.from)
+                color: color(flow)
             )
         }
         guard model.nodes.indices.contains(index), model.totals[index] > 0 else { return nil }
@@ -62,8 +66,8 @@ struct SankeyParts: TileParts {
     }
 
     /// The node with what it counts for, then each flow into it, named by the node it comes from, and each flow out of
-    /// it, named by the node it goes to, in the colour of the node at its other end. A flow's tooltip has its own row
-    /// alone.
+    /// it, named by the node it goes to, in its own colour or that of the node at its other end. A flow's tooltip has
+    /// its own row alone.
     func rows(of index: Int) -> [PantrixChartPoint] {
         guard let own = point(index) else { return [] }
         guard flow(index) == nil else { return [own] }
@@ -76,7 +80,7 @@ struct SankeyParts: TileParts {
                 label: end.name,
                 value: flow.amount,
                 text: written(flow.amount),
-                color: color(other)
+                color: flow.color ?? color(other)
             )
         }
         return [own] + model.flows.filter { $0.to == index }.map { row($0, $0.from, strings.flowFrom) }
@@ -148,7 +152,7 @@ struct SankeyParts: TileParts {
             boxes[node].map { Tile(index: node, rect: $0, tint: look.tint(color(node))) }
         }
         geometry.ribbons = ribbons(boxes, widths, room.isRightToLeft)
-        if writesNames { geometry.words = names(boxes, between: stride - wide, room) }
+        if writesNames || labels != nil { geometry.words = words(boxes, between: stride - wide, room) }
         return geometry
     }
 
@@ -170,7 +174,7 @@ struct SankeyParts: TileParts {
                 start: CGPoint(x: isRightToLeft ? from.minX : from.maxX, y: from.minY + leaves[first]),
                 end: CGPoint(x: isRightToLeft ? to.maxX : to.minX, y: to.minY + comes[last]),
                 width: widths[first],
-                tint: look.tint(color(flow.from))
+                tint: look.tint(color(flow))
             )
             ribbon.index = model.nodes.count + place
             ribbon.by = legs.dropFirst().compactMap { boxes[lanes.legs[$0].from] }.map { stop in
@@ -181,37 +185,53 @@ struct SankeyParts: TileParts {
         }
     }
 
-    /// The names of the nodes, each beside its node, halfway up it, towards the middle of the chart: after the nodes of
-    /// every column but the last, and before those of the last. A name wider than the room two columns leave is cut
-    /// short to it, and one that would stand on the name over it is left out. The last two columns write into the same
-    /// room, from its two sides: two names of theirs that stand beside each other share it.
-    private func names(_ boxes: [Int: CGRect], between: CGFloat, _ room: TileRoom) -> [PlacedWords] {
+    /// What is written beside a node in a room: its name, and after it what it counts for where the labels say so.
+    ///
+    /// A name that has no room is cut short, and what the node counts for is kept, since a part of a number says
+    /// another; where not one letter of the name has room beside it, the name stands alone. Without the names what it
+    /// counts for is written by itself, whole. Nil where nothing has room, or nothing is written.
+    private func words(of node: Int, in across: CGFloat, _ room: TileRoom) -> String? {
+        let total = model.totals[node]
+        let label = labels.map { $0.format?(total) ?? strings.compact(total) }.flatMap { $0.isEmpty ? nil : $0 }
+        guard writesNames else { return label.flatMap { room.wide($0) <= across ? $0 : nil } }
+        let name = model.nodes[node].name
+        guard let label else { return room.shortened(name, to: across) }
+        return shortened(name, to: across) { room.wide("\($0) \(label)") }.map { "\($0) \(label)" }
+            ?? room.shortened(name, to: across)
+    }
+
+    /// The words of the nodes, each node's beside it, halfway up it, towards the middle of the chart: after the nodes
+    /// of every column but the last, and before those of the last. Words wider than the room two columns leave are cut
+    /// short to it, and those that would stand on the words over them are left out. The last two columns write into the
+    /// same room, from its two sides: two nodes of theirs whose words stand beside each other share it.
+    private func words(_ boxes: [Int: CGRect], between: CGFloat, _ room: TileRoom) -> [PlacedWords] {
         let across = between - room.labelGap * 2
-        func name(_ node: Int) -> String { model.nodes[node].name }
+        /// How wide the words of a node are where they have all the room they need.
+        func wide(_ node: Int) -> CGFloat { words(of: node, in: .infinity, room).map(room.wide) ?? 0 }
         func top(_ node: Int) -> CGFloat { (boxes[node]?.midY ?? 0) - room.line / 2 }
         // In each column those that stand clear of the one over them.
-        let named = model.columns.map { column -> [Int] in
+        let written = model.columns.map { column -> [Int] in
             var free = -CGFloat.infinity
             return column.filter { node in
-                guard top(node) >= free, room.shortened(name(node), to: across) != nil else { return false }
+                guard top(node) >= free, words(of: node, in: across, room) != nil else { return false }
                 free = top(node) + room.line
                 return true
             }
         }
-        let last = named.count - 1
-        /// The room the name of a node has beside the names that stand at its height, across from it.
+        let last = written.count - 1
+        /// The room the words of a node have beside those that stand at their height, across from them.
         func share(_ node: Int, beside others: [Int]) -> CGFloat {
             let shared = across - room.labelGap
             return others.filter { abs(top($0) - top(node)) < room.line }.map { other in
-                let left = shared - room.wide(name(other))
-                return room.wide(name(node)) <= left ? across : max(left, shared / 2)
+                let left = shared - wide(other)
+                return wide(node) <= left ? across : max(left, shared / 2)
             }.min() ?? across
         }
-        return named.enumerated().flatMap { place, column in
+        return written.enumerated().flatMap { place, column in
             let isBefore = place == last
-            let others = isBefore ? (last > 0 ? named[last - 1] : []) : place == last - 1 ? named[last] : []
+            let others = isBefore ? (last > 0 ? written[last - 1] : []) : place == last - 1 ? written[last] : []
             return column.compactMap { node -> PlacedWords? in
-                guard let box = boxes[node], let text = room.shortened(name(node), to: share(node, beside: others))
+                guard let box = boxes[node], let text = words(of: node, in: share(node, beside: others), room)
                 else { return nil }
                 let x =
                     isBefore != room.isRightToLeft

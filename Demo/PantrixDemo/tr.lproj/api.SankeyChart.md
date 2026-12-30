@@ -73,6 +73,11 @@ Grafiğin otomasyon anahtarı: grafik `Sankey_<tagKey>` olur; içinde düğümle
 > What is shown for the node that is pointed at: its name and what it counts for, and under them each flow into it and out of it, with the node at its other end. Its `format` writes the values; `shared` and `crosshair` are not read. Nil shows none.
 Gösterilen düğüm için ne yazıldığı: adı ve saydığı miktar, altlarında da içine ve dışına akan her akış, öbür ucundaki düğümle. Değerleri `format`'ı yazar; `shared` ve `crosshair` okunmaz. Nil verilirse tooltip gösterilmez.
 
+### labels
+
+> What each node counts for, written after its name, as its `format` says or short in the theme's language: a `format` that divides by the whole writes each node's share of it. Where the two have no room together the name is cut short and the value kept; without `names` the value stands alone. Nil writes no value beside the nodes, and the tooltip and a screen reader have it either way.
+Her düğümün ne kadar ettiği; adından sonra, `format`'ının söylediği gibi ya da temanın dilinde kısaca yazılır. Bütüne bölen bir `format` her düğümün bütündeki payını yazar. İkisine birlikte yer yoksa ad kısaltılır, değer kalır; `names` olmadan değer tek başına durur. Nil düğümlerin yanına değer yazmaz; ipucunda ve ekran okuyucuda değer her durumda vardır.
+
 ## PantrixSankeyNode
 
 > One node of a sankey: something that what the chart follows flows out of, into, or through.
@@ -147,6 +152,14 @@ Vardığı düğümün anahtarı: çıktığı düğümden başka bir düğüm.
 
 > How much flows. One that is no number, has no end or is not over nought is no flow.
 Ne kadar aktığı. Sayı olmayan, sonsuz olan ya da sıfırdan büyük olmayan bir değer akış değildir.
+
+### color
+
+> The colour the flow is drawn in, fainter than a node is, and its row in a tooltip has: what sets a flow apart from the others of its node, as those who left from those who went on. Left out, it is the colour of the node the flow leaves. Of several links between the same two nodes, which are one flow, the first that has a colour gives it.
+Akışın, bir düğümden daha soluk çizildiği ve ipucundaki satırının taşıdığı renk: bir akışı düğümünün öteki akışlarından ayırır; ayrılanları devam edenlerden ayırmak gibi. Verilmezse akışın çıktığı düğümün rengidir. Aynı iki düğüm arasındaki birkaç bağlantı tek bir akıştır ve rengini, rengi olan ilk bağlantı verir.
+
+> The colour the flow is drawn in, or nil for that of the node it leaves.
+Akışın çizildiği renk, ya da çıktığı düğümün rengi için nil.
 
 ## PantrixSankeyAlign
 

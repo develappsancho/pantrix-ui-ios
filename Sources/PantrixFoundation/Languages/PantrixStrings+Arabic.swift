@@ -229,6 +229,7 @@ extension PantrixStrings {
         words.unsaved = "غير محفوظ"
         words.searching = "جارٍ البحث"
         words.optional = "اختياري"
+        words.spaceKey = "مسافة"
         words.cancel = "إلغاء"
     }
 }

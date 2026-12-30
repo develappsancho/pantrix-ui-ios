@@ -191,7 +191,10 @@ public struct PantrixCarousel<Page: View>: View {
         turning.asked = nil
         let page = ring.page(of: slide, from: shown ?? heading, by: way)
         heading = page
-        withAnimation(around.theme.motion.animation(around.theme.motion.slow)) { shown = page }
+        let animation = around.theme.motion.animation(around.theme.motion.slow)
+        withAnimation(animation) { shown = page }
+        // A slide that is there at once tells nothing where it stood the last time it was on screen.
+        if animation == nil { turning.moved(to: CGFloat(page), ring) }
     }
 
     /// Stands on a slide at once, as a carousel of other slides than before does.
@@ -238,6 +241,12 @@ public struct PantrixCarousel<Page: View>: View {
                             .onGeometryChange(for: CGFloat.self, of: \.size.height) { [turning, ring] height in
                                 turning.measured(slide, height, ring)
                             }
+                            .onGeometryChange(for: CGFloat?.self) { [spacing = look.style.pageSpacing ?? 0] in
+                                CarouselTurning.pages(past: $0, spacing: spacing)
+                            } action: { [turning, ring, direction] past in
+                                guard let past, abs(past) < 1 else { return }
+                                turning.moved(to: CGFloat(index) + (direction == .rightToLeft ? -past : past), ring)
+                            }
                             .accessibilityElement(children: .contain)
                             .pantrixTestTag(look.tag.map { "\($0).Page_\(slide)" })
                     }
@@ -249,18 +258,17 @@ public struct PantrixCarousel<Page: View>: View {
             .scrollDisabled(!swipeEnabled)
             .scrollClipDisabled()
             .contentMargins(.horizontal, look.style.peek ?? 0, for: .scrollContent)
-            .onScrollGeometryChange(for: CGFloat.self) { [direction, spacing = look.style.pageSpacing ?? 0] in
-                CarouselTurning.pages(in: $0, isRightToLeft: direction == .rightToLeft, spacing: spacing)
-            } action: { [turning, ring] _, pages in
-                turning.moved(to: pages, ring)
-            }
             // A scroll keeps how far it is along as its room changes, and a slide is as wide as the room.
             .onScrollGeometryChange(for: CGFloat.self, of: \.containerSize.width) { _, _ in
                 scroll.scrollTo(heading, anchor: .center)
+                // How wide the slides before it are is guessed until they are laid out, and it stands elsewhere then.
+                Task { scroll.scrollTo(heading, anchor: .center) }
             }
             .onScrollPhaseChange { old, new in
                 isHeld = new == .tracking || new == .interacting
-                if new == .idle, old != .idle { rested() }
+                guard new == .idle, old != .idle else { return }
+                rested()
+                turning.moved(to: CGFloat(heading), ring)
             }
         }
         .id(ring)
@@ -443,16 +451,11 @@ final class CarouselTurning {
         if tall.map({ abs($0 - now) > 0.1 }) ?? true { tall = now }
     }
 
-    /// How many pages a scroll is along, from the side the reading starts at.
-    nonisolated static func pages(in scroll: ScrollGeometry, isRightToLeft: Bool, spacing: CGFloat) -> CGFloat {
-        let insets = scroll.contentInsets
-        let page = scroll.containerSize.width - insets.leading - insets.trailing + spacing
-        guard page > 0 else { return 0 }
-        let along =
-            isRightToLeft
-            ? scroll.contentSize.width + insets.trailing - scroll.containerSize.width - scroll.contentOffset.x
-            : scroll.contentOffset.x + insets.leading
-        return along / page
+    /// How many pages the middle of the scroll is to the right of a slide's own, or nil outside a scroll. It is told by
+    /// the slides and not by how far the scroll is along: the slides it has not laid out yet are guessed in that.
+    nonisolated static func pages(past slide: GeometryProxy, spacing: CGFloat) -> CGFloat? {
+        guard let scroll = slide.bounds(of: .scrollView(axis: .horizontal)), slide.size.width > 0 else { return nil }
+        return (scroll.midX - slide.size.width / 2) / (slide.size.width + spacing)
     }
 }
 

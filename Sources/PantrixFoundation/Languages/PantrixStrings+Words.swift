@@ -272,9 +272,8 @@ extension PantrixStrings {
         public var dateTemplate: String = "{month} {day}, {year}"
 
         /// The ten digits numbers are written in, from nought to nine: what `number` writes a number with, and so every
-        /// number these words hold but those in the phrases of time, `timeWords`, which are written in their own. The
-        /// Arabic pack has the digits Arabic is written with; give it the English pack's `digits` to write them as
-        /// English does.
+        /// number these words hold, those in the phrases of time among them. The Arabic pack has the digits Arabic is
+        /// written with; give it the English pack's `digits` to write them as English does.
         public var digits: String = "0123456789"
 
         /// What stands between the whole of a quantity and its fraction: English's point, Turkish's comma. `decimal`,
@@ -416,10 +415,10 @@ extension PantrixStrings {
         /// half of the day does: `{time} {period}`, `2:05 PM`. `time` fills it in.
         public var twelveHourTemplate: String = "{time} {period}"
 
-        /// The phrases that count time, a function for each: "Last 15 minutes", "~ 2 hours ago". `PantrixTimeWords`'s
-        /// own come with the packs.
+        /// The phrases that count time, a function for each: "Last 15 minutes", "~ 2 hours ago". The library's own
+        /// come with the packs, and write their numbers in `digits`.
         public var timeWords: any PantrixTimeWords {
-            get { timeWordsOfAnyLanguage.words }
+            get { timeWordsOfAnyLanguage.words.written(in: digits) }
             set { timeWordsOfAnyLanguage = AnyTimeWords(words: newValue) }
         }
 
@@ -790,6 +789,9 @@ extension PantrixStrings {
 
         /// What stands between two things a screen reader is told one after the other, each a sentence of its own.
         public var sentenceSeparator: String = ". "
+
+        /// What the space bar is called on a keycap: it is the one key a keyboard writes no name on.
+        public var spaceKey: String = "Space"
     }
 }
 
